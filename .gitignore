@@ -32,3 +32,6 @@ wrangler.production.generated.toml
 .wrangler-production-dry-run
 .venv
 backups/
+
+# devrules project-owned reusable build cache
+/.build/
