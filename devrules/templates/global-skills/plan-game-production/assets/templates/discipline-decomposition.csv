@@ -1,0 +1,1 @@
+DisciplineID,FamilyID,Capability,Purpose,AuthorityBoundary,Applicability,ApplicabilityRationale,ParentAuthority,CanonicalPath,ProposedSpecPath,MaterializationStatus,OwnerHat,ReviewerHats,DataDomains,UpstreamRefs,DownstreamRefs,NumericalRelationship,NumericalRationale,ParameterFamilyRefs,ExperienceCurveRefs,Status,Depth,RequirementRefs,TestRefs,EvidenceRefs,UpdatedAt,Notes

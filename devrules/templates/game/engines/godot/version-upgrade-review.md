@@ -33,7 +33,8 @@ last_reviewed: 2026-07-13
 
 ## Trial Evidence
 
-- Isolated branch/copy and clean import procedure:
+- Clean import procedure on the configured default branch; if the documented
+  Git-topology exception applies, identify the minimal isolated branch/copy:
 - Automated/headless checks:
 - Core-loop and representative scene checks:
 - Visual/physics/audio comparison:

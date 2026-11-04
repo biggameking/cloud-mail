@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.invalid/run-game-production/evidence-manifest.schema.json",
+  "title": "Candidate evidence manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "authority", "project_id", "updated_at", "evidence"],
+  "properties": {
+    "schema_version": {"const": "2.0.0"},
+    "authority": {"const": "candidate_evidence_only"},
+    "project_id": {"$ref": "#/$defs/id"},
+    "updated_at": {"$ref": "#/$defs/timestamp"},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "evidence_economics_policy": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "retention_classes": {"type": "array", "items": {"$ref": "#/$defs/retentionClass"}},
+        "raw_evidence_policy": {"type": "string"},
+        "deduplicate_by": {"type": "string"},
+        "forbidden_minimal_proof": {"type": "array", "items": {"type": "string"}},
+        "authority": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "retentionClass": {"type": "string", "enum": ["hot", "cold", "archive", "ephemeral"]},
+    "nonNegativeNumber": {"type": "number", "minimum": 0},
+    "recipe": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {"type": "array", "items": {}},
+        {"type": "object", "additionalProperties": true}
+      ]
+    },
+    "productDelta": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "outcome_class": {"type": "string", "enum": ["player_visible", "enabling", "risk_reduction", "maintenance", "unknown"]},
+        "playable_delta_id": {"type": "string"},
+        "description": {"type": "string"},
+        "risk_reduction": {},
+        "artifact_maturity_observation": {"type": "string"}
+      }
+    },
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "build": {"type": "object", "required": ["git_sha", "branch", "artifact_id", "dirty"], "properties": {"git_sha": {"type": "string", "minLength": 1}, "branch": {"type": "string"}, "artifact_id": {"type": "string"}, "dirty": {"type": "boolean"}}, "additionalProperties": false},
+    "environment": {"type": "object", "required": ["platform", "hardware", "os", "engine", "engine_version", "tool", "tool_version", "configuration"], "properties": {"platform": {"type": "string"}, "hardware": {"type": "string"}, "os": {"type": "string"}, "engine": {"type": "string"}, "engine_version": {"type": "string"}, "tool": {"type": "string"}, "tool_version": {"type": "string"}, "configuration": {"type": "object"}}, "additionalProperties": false},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "claim", "evidence_type", "task_id", "build", "environment", "seed", "scene_or_fixture", "camera", "state_predicate", "state_reached", "artifact_path", "artifact_sha256", "metrics", "valid", "invalid_reason", "claim_scope", "captured_at", "captured_by"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/id"},
+        "claim": {"type": "string", "minLength": 1},
+        "evidence_type": {"type": "string", "minLength": 1},
+        "task_id": {"type": ["string", "null"]},
+        "build": {"$ref": "#/$defs/build"},
+        "environment": {"$ref": "#/$defs/environment"},
+        "seed": {},
+        "scene_or_fixture": {"type": "string"},
+        "camera": {"type": "string"},
+        "state_predicate": {"type": "string"},
+        "state_reached": {"type": "boolean"},
+        "artifact_path": {"$ref": "#/$defs/path"},
+        "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "metrics": {"type": "object"},
+        "valid": {"type": "boolean"},
+        "invalid_reason": {"type": "string"},
+        "claim_scope": {"enum": ["agent_observable", "experiential_candidate"]},
+        "captured_at": {"$ref": "#/$defs/timestamp"},
+        "captured_by": {"$ref": "#/$defs/id"},
+        "expected_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "observed_bytes": {"type": "integer", "minimum": 0},
+        "duration_seconds": {"type": ["number", "null"], "minimum": 0},
+        "attempts": {"type": "integer", "minimum": 1},
+        "retention_class": {"$ref": "#/$defs/retentionClass"},
+        "dedup_key": {"type": "string"},
+        "raw_evidence_policy": {"type": "string", "minLength": 1},
+        "reproduction_recipe": {"$ref": "#/$defs/recipe"},
+        "product_delta": {"$ref": "#/$defs/productDelta"},
+        "risk_reduction": {},
+        "artifact_maturity_observation": {"type": "string"}
+      }
+    }
+  }
+}

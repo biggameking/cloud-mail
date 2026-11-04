@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "pack_id": "godogen.proof-loop",
+  "pack_version": "1.0.0",
+  "capability_id": "godogen.proof-loop",
+  "lifecycle_status": "trusted",
+  "summary": "A provider- and engine-neutral loop that binds one runnable game slice to an explicit evidence target, executes it, diagnoses the smallest failure, and returns candidate proof to the owning stage gate.",
+  "source": {
+    "integration_id": "github:htdt/godogen",
+    "repository_url": "https://github.com/htdt/godogen",
+    "reviewed_commit": "05cebffc8b10c5817e8a3db495b82e7b6004ab84",
+    "tree_hash": "fff34a233374d5cd4efcced3c3e76b3479d627fe",
+    "license_evidence_hash": "2a615e648f971a022d44d8aa4eb0f36123ff7adc82f62d5d276bee8b63e4ab1c",
+    "reviewed_at": "2026-08-10"
+  },
+  "inputs": ["Accepted runtime or prototype brief", "One evidence target and representative play path", "Engine/runtime constraints and package write boundary"],
+  "outputs": ["Runnable proof plan", "Failure-localized iteration record", "Candidate playable and check evidence"],
+  "assumptions": ["The game project already owns design, package, state, and acceptance authority", "The selected runtime can be invoked without widening protected-action authority"],
+  "failure_modes": ["A generated or staged runtime is treated as accepted gameplay", "The loop expands scope instead of isolating the first failing boundary", "Editor or tool success substitutes for a representative play path"],
+  "required_approvals": ["stage-owner-review"],
+  "downstream_uses": [
+    {"surface": "workflow", "effect": "Strengthens prototype and vertical-slice work with acceptance-first proof sequencing."},
+    {"surface": "execution", "effect": "Gives $develop-game a bounded run-diagnose-rerun pattern while leaving acceptance upstream."},
+    {"surface": "project-binding", "effect": "Can be locked to one execution package as a method-only capability."}
+  ],
+  "artifacts": [
+    {"path": "method.md", "role": "method-contract", "media_type": "text/markdown"},
+    {"path": "transformation-ledger.json", "role": "transformation-ledger", "media_type": "application/json"},
+    {"path": "lifecycle-ledger.json", "role": "lifecycle-ledger", "media_type": "application/json"}
+  ],
+  "pack_digest": "sha256:668dc0394501862316b1e27ae8945da15478e236cfa92cedd6c2dc0ecf696934"
+}

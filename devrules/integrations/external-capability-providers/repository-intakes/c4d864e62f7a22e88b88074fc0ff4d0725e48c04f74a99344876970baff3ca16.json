@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:jkudish/jev-mcp",
+  "repository": "https://github.com/jkudish/jev-mcp",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/jkudish/jev-mcp"
+  ],
+  "disposition": "candidate",
+  "reason": "任务工具形态能减少 Agent 反复写通用判断提示词；调用身份/费用/权限必须经现有 owner 适配。",
+  "reviews": [
+    {
+      "commit": "67dd9fa5a6e895909f1b2d80bf45534c29cff25a",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/jkudish/jev-mcp/blob/67dd9fa5a6e895909f1b2d80bf45534c29cff25a/README.md",
+        "https://github.com/jkudish/jev-mcp/blob/67dd9fa5a6e895909f1b2d80bf45534c29cff25a/src/index.ts",
+        "https://github.com/jkudish/jev-mcp/blob/67dd9fa5a6e895909f1b2d80bf45534c29cff25a/src/provider.ts",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "decision.task-oriented-mcp",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills",
+            "traderules"
+          ],
+          "platforms": [
+            "node"
+          ],
+          "useCases": [
+            "candidates.rerank",
+            "evidence.claim-triage"
+          ],
+          "triggers": [
+            "typed judgments MCP",
+            "候选重排",
+            "声明与证据预筛"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "受限证据或候选、固定问题与任务策略；凭据由宿主托管。",
+          "output": "带来源和状态的候选判断；未知用量/版本仍为未知。",
+          "entrypoint": "src/index.ts 工具面；src/provider.ts 的多通道适配需替换身份/费用不明语义。",
+          "mode": "bounded-adapter",
+          "steps": [
+            "选择实际需要的最小工具集。",
+            "用既有 Provider 与域绑定封装传输、版本、用量和预算。",
+            "在公开材料上与原流程及通用模型做同输入对照。"
+          ],
+          "verification": "错误脱敏、未知不归零、版本可追溯、候选不获得事实/批准权威。",
+          "fallback": "回到原证据读取与强模型复核；MCP 不可用不阻塞本来能完成的任务。",
+          "evidenceRefs": [
+            "https://github.com/jkudish/jev-mcp/blob/67dd9fa5a6e895909f1b2d80bf45534c29cff25a/README.md",
+            "https://github.com/jkudish/jev-mcp/blob/67dd9fa5a6e895909f1b2d80bf45534c29cff25a/src/index.ts",
+            "https://github.com/jkudish/jev-mcp/blob/67dd9fa5a6e895909f1b2d80bf45534c29cff25a/src/provider.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:50.654Z",
+  "updatedAt": "2026-09-20T05:16:50.654Z",
+  "digest": "sha256:2dc8c386fcb3d68ababfd275aadf2bed2d8db4e31e89cb4030d710e0383eea2a"
+}

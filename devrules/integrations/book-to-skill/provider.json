@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-knowledge-extraction-provider",
+  "providerId": "provider:virgiliojr94.book-to-skill",
+  "displayName": "book-to-skill 1.4.0 offline extractor",
+  "source": {"repository":"virgiliojr94/book-to-skill","commit":"9c207f870adebe20ade4f7d2f11bc3d759c2fd88","treeSha":"e237e963e43292f1fed6b6e00bc4b0ff4f39f8e3","version":"1.4.0","license":"MIT","pinned":true,"immutable":true},
+  "entrypoint": "scripts/extract.py",
+  "outputs": ["full_text.txt","metadata.json"],
+  "execution": {"runtime":"python>=3.9","modes":["text","technical"],"workdirEnvironment":"BOOK_SKILL_WORKDIR","installMissing":"no","network":"deny","generatedSkill":"disabled","normalRunDependencyInstallation":false},
+  "authority": {"candidateOnly":true,"extractionOnly":true,"installAuthorized":false,"networkAuthorized":false,"modelAuthorized":false,"candidateRenderingAuthorized":false,"promotionAuthorized":false,"projectionAuthorized":false,"publicationAuthorized":false}
+}

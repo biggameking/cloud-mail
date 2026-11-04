@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "queryId": "knowledge-query-template",
+  "query": "Find mechanisms that improve information hierarchy without adding nested cards.",
+  "locale": "auto",
+  "target": "ui",
+  "asOf": "2026-08-27",
+  "context": {
+    "projectRef": "",
+    "authorityDigest": "",
+    "intentDigest": "",
+    "surfaceFamily": "productivity",
+    "platforms": [
+      "web"
+    ]
+  },
+  "desiredMechanisms": [
+    "information-hierarchy",
+    "low-chrome-structure"
+  ],
+  "excludedMechanisms": [
+    "generic-saas-template"
+  ],
+  "includeResearch": false,
+  "includeStale": false,
+  "maxResults": 8
+}

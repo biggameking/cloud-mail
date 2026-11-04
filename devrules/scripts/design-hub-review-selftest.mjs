@@ -1,0 +1,14 @@
+await import('./design-hub-critique-contract-selftest.mjs');
+await import('./design-hub-review-evidence-selftest.mjs');
+await import('./design-hub-critique-selftest.mjs');
+await import('./design-hub-pairwise-selftest.mjs');
+await import('./design-hub-review-workspace-selftest.mjs');
+await import('./design-hub-review-cli-selftest.mjs');
+await import('./design-hub-critique-module-selftest.mjs');
+await import('./design-hub-critique-routing-selftest.mjs');
+await import('./design-hub-critique-pilot-selftest.mjs');
+await import('./design-hub-critique-private-pilot-selftest.mjs');
+await import('./design-hub-phase4-acceptance-selftest.mjs');
+await import('./design-hub-review-intake-selftest.mjs');
+await import('./design-hub-review-filesystem-selftest.mjs');
+console.log('design-hub Phase 4 review selftest suite: PASS');

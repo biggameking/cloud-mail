@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pack",
+  "id": "agent-workspace",
+  "name": "Agent Workspace",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "An observable agent workspace that keeps plan, execution, approvals, tools, and deliverables in one controllable surface.",
+  "layout": "operator",
+  "tags": [
+    "agent",
+    "workspace",
+    "tools",
+    "artifacts"
+  ],
+  "suitableFor": [
+    "agent operators",
+    "long-running task execution",
+    "tool-rich assistants"
+  ],
+  "notFor": [
+    "single-turn marketing chat",
+    "purely decorative demos"
+  ],
+  "platforms": [
+    "web",
+    "native"
+  ],
+  "rights": {
+    "mode": "original",
+    "assetPolicy": "original-structure-and-synthetic-data-only"
+  },
+  "sources": [
+    {
+      "name": "CopilotKit",
+      "revision": "bd2b2a7a9c0dd457973177abd9e0189688eabf3f"
+    },
+    {
+      "name": "assistant-ui",
+      "revision": "c67168eef015da3885ee22d4f6aae4f624a681b5"
+    },
+    {
+      "name": "UI-TARS Desktop",
+      "revision": "c2ad42e3eb9b27830db41a3e6f51ca7179d9b168"
+    }
+  ],
+  "files": {
+    "catalog": "catalog.json",
+    "evidence": "evidence.json",
+    "application": "application.md",
+    "scenarios": "scenarios",
+    "manifest": "dist/manifest.json",
+    "blueprint": "dist/blueprint.json",
+    "css": "dist/experience.css",
+    "variables": "dist/variables.css",
+    "previews": "dist/scenarios"
+  },
+  "surfaceContract": {
+    "entrySurface": "workspace",
+    "surfaces": [
+      {
+        "id": "workspace",
+        "role": "agent execution workspace",
+        "regions": [
+          "navigation",
+          "plan",
+          "working-area",
+          "context"
+        ],
+        "primaryActions": [
+          "run",
+          "cancel"
+        ]
+      },
+      {
+        "id": "deliverables",
+        "role": "verified deliverables",
+        "regions": [
+          "artifact-list",
+          "evidence"
+        ],
+        "primaryActions": [
+          "inspect-artifact"
+        ]
+      }
+    ]
+  },
+  "stateModel": {
+    "states": [
+      {
+        "id": "idle",
+        "phase": "idle",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "queued",
+        "phase": "queued",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "connecting",
+        "phase": "connecting",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "streaming",
+        "phase": "streaming",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "executing",
+        "phase": "executing",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "awaiting-user",
+        "phase": "awaiting-user",
+        "terminal": false,
+        "requiresResolution": true
+      },
+      {
+        "id": "approved",
+        "phase": "recovery",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "denied",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "succeeded",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "failed",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "canceled",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "restored",
+        "phase": "recovery",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "reconnecting",
+        "phase": "connecting",
+        "terminal": false,
+        "requiresResolution": false
+      }
+    ],
+    "transitions": [
+      {
+        "from": "idle",
+        "event": "start",
+        "to": "queued"
+      },
+      {
+        "from": "queued",
+        "event": "connect",
+        "to": "connecting"
+      },
+      {
+        "from": "connecting",
+        "event": "receive",
+        "to": "streaming"
+      },
+      {
+        "from": "streaming",
+        "event": "arguments-complete",
+        "to": "executing"
+      },
+      {
+        "from": "executing",
+        "event": "request-approval",
+        "to": "awaiting-user"
+      },
+      {
+        "from": "awaiting-user",
+        "event": "approve",
+        "to": "approved"
+      },
+      {
+        "from": "awaiting-user",
+        "event": "deny",
+        "to": "denied"
+      },
+      {
+        "from": "approved",
+        "event": "continue",
+        "to": "executing"
+      },
+      {
+        "from": "executing",
+        "event": "complete",
+        "to": "succeeded"
+      },
+      {
+        "from": "executing",
+        "event": "error",
+        "to": "failed"
+      },
+      {
+        "from": "executing",
+        "event": "cancel",
+        "to": "canceled"
+      },
+      {
+        "from": "failed",
+        "event": "retry",
+        "to": "queued"
+      },
+      {
+        "from": "connecting",
+        "event": "disconnect",
+        "to": "reconnecting"
+      },
+      {
+        "from": "reconnecting",
+        "event": "restore",
+        "to": "restored"
+      },
+      {
+        "from": "restored",
+        "event": "continue",
+        "to": "executing"
+      }
+    ],
+    "coverage": {
+      "idle": "idle",
+      "queued": "queued",
+      "connecting": "connecting",
+      "streaming": "streaming",
+      "executing": "executing",
+      "awaiting-user": "awaiting-user",
+      "approved": "approved",
+      "denied": "denied",
+      "succeeded": "succeeded",
+      "failed": "failed",
+      "canceled": "canceled",
+      "restored": "restored",
+      "reconnecting": "reconnecting"
+    }
+  }
+}

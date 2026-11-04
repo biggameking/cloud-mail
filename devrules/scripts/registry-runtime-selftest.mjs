@@ -70,6 +70,7 @@ function runtimeEnvironment(templateRoot, deviceId, additions = {}) {
   return {
     ...process.env,
     DEVRULES_TEMPLATE_ROOT: templateRoot,
+    DEVRULES_SOURCE_ROOT: templateRoot,
     DEVRULES_DEVICE_ID: deviceId,
     ...additions,
   };
@@ -118,7 +119,7 @@ async function testRegistrySharding(root) {
   for (const record of workspaceRecords) {
     const workspace = record.projects.workspaces.find((item) => item.workspaceId === record.projects.workspaceId);
     assert.equal(workspace.templateBinding.templateId, 'selftest/registry-sharding');
-    assert.equal(workspace.templateBinding.realpath, templateRealpath);
+    assert.equal(workspace.templateBinding.realpath, templateRealpath.split(path.sep).join('/'));
     assert.equal(workspace.devrulesRealpath, '', 'explicit template binding must not forge a workspace-local devrules realpath');
     assert.equal(await fs.stat(path.join(workspace.path, 'devrules')).then(() => true).catch(() => false), false, 'registered workspaces must not require a devrules clone or symlink');
   }
@@ -131,14 +132,17 @@ async function testRegistrySharding(root) {
     [CLI, 'workspace', 'sync-template', '--registered', '--json'],
     { env: deviceAEnv },
   ));
-  assert.deepEqual(registered.roots, [workspaceA, workspaceASecond].sort(), 'registered sync must read current-device sharded authority records');
-  assert.equal(registered.roots.includes(workspaceB), false, 'registered sync must exclude foreign-device workspaces');
+  const normalizedWorkspaceA = workspaceA.split(path.sep).join('/');
+  const normalizedWorkspaceASecond = workspaceASecond.split(path.sep).join('/');
+  const normalizedWorkspaceB = workspaceB.split(path.sep).join('/');
+  assert.deepEqual(registered.roots, [normalizedWorkspaceA, normalizedWorkspaceASecond].sort(), 'registered sync must read current-device sharded authority records');
+  assert.equal(registered.roots.includes(normalizedWorkspaceB), false, 'registered sync must exclude foreign-device workspaces');
   const currentOnly = JSON.parse(await run(
     process.execPath,
     [CLI, 'workspace', 'sync-template', '--current-only', '--json'],
     { env: deviceAEnv },
   ));
-  assert.deepEqual(currentOnly.roots, [workspaceA], 'current-only must exclude other registered workspaces');
+  assert.deepEqual(currentOnly.roots, [normalizedWorkspaceA], 'current-only must exclude other registered workspaces');
 
   const offlinePath = workspaceASecond + '-offline';
   await fs.rename(workspaceASecond, offlinePath);
@@ -153,7 +157,7 @@ async function testRegistrySharding(root) {
     }
     assert.equal(offline.status, 'partial');
     assert.equal(offline.missingWorkspaceCount, 1, 'an offline registered workspace must be reported explicitly');
-    assert.equal(offline.missingRoots[0].root, workspaceASecond);
+    assert.equal(offline.missingRoots[0].root, normalizedWorkspaceASecond);
     assert.equal(await fs.stat(workspaceASecond).then(() => true).catch(() => false), false, 'workspace sync must not recreate an offline mount path');
   } finally {
     await fs.rename(offlinePath, workspaceASecond);
@@ -210,6 +214,45 @@ async function testRegistrySharding(root) {
   assert.equal(await read(workspaceRecordPath), malformedWorkspaceBytes, 'malformed registry preflight must preserve recoverable bytes');
 }
 
+async function testMutableSourceRegistryAuthority(root) {
+  const templateRoot = path.join(root, 'releases', 'v1.0.0');
+  const sourceRoot = path.join(root, 'mutable-source');
+  const workspace = path.join(root, 'source-authority-workspace');
+  await prepareRuntimeTemplateRoot(templateRoot, 'selftest/source-authority');
+  await prepareRuntimeTemplateRoot(sourceRoot, 'selftest/source-authority');
+  await initializeRepository(workspace, 'source-authority-project');
+  const env = runtimeEnvironment(templateRoot, 'source-authority-device', {
+    DEVRULES_SOURCE_ROOT: sourceRoot,
+  });
+
+  const refreshed = JSON.parse(await run(
+    process.execPath,
+    [CLI, 'registry', 'refresh', '--root', workspace, '--apply', '--json'],
+    { env },
+  ));
+  const sourceRealpath = await fs.realpath(sourceRoot);
+  assert.equal(
+    refreshed.actions.every((action) => action.path.startsWith(path.join(sourceRealpath, 'registry') + path.sep)),
+    true,
+    'registry refresh must write only to the configured mutable source',
+  );
+  assert.equal(
+    await fs.stat(path.join(templateRoot, 'registry')).then(() => true).catch(() => false),
+    false,
+    'registry refresh must not mutate an immutable release runtime',
+  );
+  const inspected = JSON.parse(await run(
+    process.execPath,
+    [CLI, 'registry', 'inspect', '--root', workspace, '--json'],
+    { env },
+  ));
+  assert.equal(
+    inspected.registry.devices.devices.some((device) => device.deviceId === 'source-authority-device'),
+    true,
+    'registry inspect must read the mutable source authority',
+  );
+}
+
 async function testRegistryRetirement(root) {
   const templateRoot = path.join(root, 'registry-template');
   const registryDir = path.join(templateRoot, 'registry');
@@ -261,6 +304,7 @@ async function main() {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'registry-runtime-selftest-'));
   try {
     await testRegistrySharding(root);
+    await testMutableSourceRegistryAuthority(root);
     await testRegistryRetirement(root);
     console.log('registry runtime selftest: PASS');
   } finally {

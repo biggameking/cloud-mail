@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "queryId": "knowledge-query-template",
+  "queryDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "registryDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "ontologyDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "authority": {
+    "projectRef": "",
+    "authorityDigest": "",
+    "intentDigest": "",
+    "surfaceFamily": "general",
+    "platforms": []
+  },
+  "corpusDigests": {
+    "visual-taxonomy": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "filters": {
+    "includeResearch": false,
+    "includeStale": false,
+    "excludedStatuses": ["blocked"]
+  },
+  "ranking": {
+    "policyVersion": "deterministic-v1",
+    "deterministic": true,
+    "projectAuthorityFirst": true,
+    "notForExcludes": true
+  },
+  "results": [
+    {
+      "id": "recipe-production-ui-surface",
+      "kind": "recipe",
+      "owner": "design-knowledge",
+      "catalogId": "visual-recipes",
+      "title": "Production UI Surface",
+      "summary": "A portable mechanism result bound to fit, notFor, rights and provenance.",
+      "status": "current",
+      "rightsMode": "original",
+      "score": 100,
+      "fit": ["Product UI work"],
+      "notFor": ["Copying another product identity"],
+      "mechanisms": ["production-ui-surface"],
+      "targetFit": "direct",
+      "adapterRisk": "none",
+      "provenance": {
+        "path": "design-hub/knowledge/recipe-catalog.json",
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "recordDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "sourceDisposition": "original"
+    }
+  ],
+  "excluded": [],
+  "limitations": ["No source bytes were ingested."],
+  "status": "ready"
+}

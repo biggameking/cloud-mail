@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/apple-app-review-risk-plan.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "project",
+    "release",
+    "policySnapshot",
+    "applicability",
+    "controlDecisions",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "apple-app-review-risk-plan" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidateId", "sourceCommit"],
+      "properties": {
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "sourceCommit": { "type": "string" }
+      }
+    },
+    "policySnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkedAt", "validUntil", "sources"],
+      "properties": {
+        "checkedAt": { "type": "string" },
+        "validUntil": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "url", "checkedAt"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "pattern": "^https://developer\\.apple\\.com/" },
+              "checkedAt": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    },
+    "applicability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["controlId", "status", "rationale"],
+        "properties": {
+          "controlId": { "type": "string", "pattern": "^[CMLPBSUTR][0-9]{2}$" },
+          "status": { "enum": ["applicable", "not_applicable"] },
+          "rationale": { "type": "string", "minLength": 1 },
+          "evidenceRefs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "controlDecisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["controlId", "status", "rationale"],
+        "properties": {
+          "controlId": { "type": "string", "pattern": "^[CMLPBSUTR][0-9]{2}$" },
+          "status": {
+            "enum": [
+              "passed",
+              "blocked",
+              "awaiting_decision",
+              "stale",
+              "draft",
+              "not_applicable"
+            ]
+          },
+          "rationale": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string" },
+          "reviewedAt": { "type": "string" },
+          "validUntil": { "type": "string" },
+          "evidenceRefs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "path", "sha256", "capturedAt"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": {
+            "enum": ["code", "configuration", "binary", "runtime", "provider", "document", "video"]
+          },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "capturedAt": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "command": "design-hub adapter plan",
+  "status": "ready",
+  "capability": "design.project-compilation@1",
+  "requestDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "planDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "registryDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "sourceAtlasDigest": "sha256:042b62d5469907b9f5e233f3969dd23ea5d2a5caaae0dc6c459d95f50e413944",
+  "projectSnapshotDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "selectedCandidateId": "focused-stage",
+  "projectWrites": 0,
+  "productionUiWrites": 0,
+  "authorityPromotions": 0,
+  "dependencyInstalls": 0,
+  "externalExecutions": 0,
+  "networkRequests": 0,
+  "cloudEvidence": "source-plan-only",
+  "localValidation": "deferred",
+  "limitations": [
+    "project-native-plan-only",
+    "no-adapter-installation",
+    "no-external-runtime-execution",
+    "no-project-authority-write",
+    "no-production-ui-write"
+  ]
+}

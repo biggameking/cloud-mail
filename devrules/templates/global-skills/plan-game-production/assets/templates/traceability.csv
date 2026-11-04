@@ -1,0 +1,2 @@
+TraceID,RequirementRefs,DesignRefs,ExecutionPackages,AssetOrUIRefs,TestIDs,Stage,EvidenceDestination,CoverageStatus,Notes
+TRACE-OPS-001,REQ-OPS-001,canonical-registry|stage-gates,PKG-OPS-001,None,Planned:OPS-VALIDATE-001,Intake,docs/game/evidence/repository-handoff/,Planned,Repository structure is not product acceptance

@@ -92,6 +92,14 @@ Set `required` when schema or storage format changes. Record:
 
 High and critical changes need at least two rollout stages. Each stage records cohort/percentage, observation window, success criteria, and stop criteria. `featureFlagOrIsolation` and `killSwitchOrStopMechanism` may name an equivalent platform control when a literal feature flag is not applicable.
 
+For any criterion that can trigger rollback, destructive repair, schema
+contraction, or broad exposure change, state the healthy baseline, safety
+margin, minimum observation window, repeated-window or independent-signal
+confirmation, and immediate revalidation step. A short dashboard refresh or one
+noisy sample may pause and investigate; it is not automatically the action
+deadline. Immediate containment remains valid for acute security, privacy,
+integrity, or financial harm.
+
 Rollback records executable code rollback, data recovery or roll-forward, point of no return, owner, RTO, RPO, and preflight evidence.
 
 ### Observability And Audit

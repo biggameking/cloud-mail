@@ -15,6 +15,10 @@ side_effects: local
 存量 UI 重构、SEO 和分析仍由项目已启用的专门工作流负责。本流程只向下路由，下游
 工作流不得反向调用本流程。
 
+> **Freshness**: conversion best practices, search-engine algorithm signals,
+> and platform-specific landing-page requirements are time-sensitive claims:
+> revalidate them against current provider documentation before applying.
+
 ## 触发与排除
 
 适用于：

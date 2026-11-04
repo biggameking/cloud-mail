@@ -1,0 +1,60 @@
+{
+  "schema_version": "3.0.0",
+  "handoff_id": "HANDOFF-EXAMPLE-001",
+  "project": {"id": "example-game", "name": "Example Game", "engine": "unknown", "engine_version": "", "platforms": ["unknown"]},
+  "plan_baseline": {"version": "V1", "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000", "source": "docs/game/source-of-truth-registry.md"},
+  "projected_stage": "prototype",
+  "target_milestone": {"id": "M1", "title": "Representative playable outcome", "player_visible_outcome_required": true},
+  "artifact_maturity": {"authority": "plan-game-production", "artifact_id": "ARTIFACT-MAIN", "current": "NO_RUNNABLE_ARTIFACT", "target": "OWNER_ONE_CLICK_PLAYABLE"},
+  "production_profile": {
+    "mode": "FAST_DEMO",
+    "rationale": "One bounded risk path with low parallelism and explicit reproducibility.",
+    "max_concurrency": 1,
+    "snapshot_triggers": ["before uncertain-effect work", "session handoff"],
+    "evidence_requirements": [
+      {"id": "PROFILE-PLAYABLE-PATH", "applies_to": ["player_visible"], "claim": "The representative player path reaches its terminal state.", "type": "play-path", "state_predicate": "outcome_reached", "required": true}
+    ]
+  },
+  "authority_scope": {
+    "scope_id": "AUTH-SCOPE-001",
+    "source": "docs/game/00_governance/owner-delegation-and-asset-attestation.md",
+    "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "delegated_actions": ["routine internal production operations", "local reversible tool provisioning"],
+    "protected_actions": ["external publication", "spend", "credential disclosure", "destructive action"],
+    "expires_at": null
+  },
+  "gate_owner": "plan-game-production",
+  "candidate_evidence_destination": "docs/execution-plan/candidate-evidence",
+  "packages": [
+    {
+      "StateWorkItemID": "SWI-001",
+      "ExecutionPackageID": "EP-001",
+      "PackagePath": "docs/execution-plan/packages/EP-001.md",
+      "PackageDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "Readiness": "accepted",
+      "Title": "Build one complete representative loop",
+      "OutcomeClass": "player_visible",
+      "PlayableDeltaID": "DELTA-001",
+      "ContentDomain": "gameplay",
+      "PlayerOutcome": "The player can launch, control, reach the play peak, and finish the representative loop.",
+      "ArtifactMaturityCandidate": "OWNER_ONE_CLICK_PLAYABLE",
+      "IntegrationCheckpoint": null,
+      "SuccessorLineage": {"parent_execution_package_id": null, "changed_hypothesis": null, "new_evidence_claims": ["One-click launch and direct-input loop"], "player_visible_delta": true},
+      "StylePreflight": {"phase": "not_applicable", "physical_feel_contract_ref": null, "visual_style_contract_ref": null, "style_bible_id": null, "style_bible_hash": null, "feedback_revision": null, "supersedes_refs": [], "canary_evidence_ref": null, "fixed_state_review_ref": null, "lock_status": "not_applicable"},
+      "EvidenceBudget": {"mode": "signal", "expected_bytes": 52428800, "expected_minutes": 30, "expected_attempts": 2, "retention_class": "hot", "dedup_key": "EP-001:representative-loop", "raw_evidence_policy": "Keep the smallest direct proof bundle; exclude caches and routine logs.", "reproduction_recipe": "Run the declared launch command and direct-input path against the locked build identity."},
+      "OperationalPriority": 100,
+      "RiskOrderingSignal": 100,
+      "WriteBoundary": ["src/gameplay", "tests/gameplay"],
+      "EvidenceDestination": "docs/production-evidence/EP-001",
+      "Dependencies": [],
+      "AcceptanceCriteria": ["A representative path reaches its declared terminal outcome through direct player input."],
+      "EvidenceRequirements": [{"claim": "The declared representative state is reached.", "type": "play-path", "state_predicate": "outcome_reached", "required": true}],
+      "RetryPolicy": {"max_attempts": 2, "stopping_condition": "Retry only for a new causal hypothesis with known prior effect state.", "uncertain_effect_action": "block_for_reconciliation"},
+      "RollbackOrRecovery": "Restore the prior package-scoped snapshot or request a changed successor package.",
+      "CapabilityBindings": []
+    }
+  ],
+  "protected_actions": ["project gate acceptance", "canonical stage transition", "Git commit or push", "release or provider mutation", "unapproved spend"],
+  "known_gaps": [],
+  "created_at": "2026-08-22T00:00:00Z"
+}

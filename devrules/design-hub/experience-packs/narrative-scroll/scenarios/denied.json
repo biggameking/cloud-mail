@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "denied", "kind": "denied", "title": "Handoff denied", "surface": "handoff", "synthetic": true,
+  "viewport": { "width": 1440, "height": 960 }, "reducedMotion": false,
+  "steps": [
+    { "state": "awaiting-user", "actor": "user", "statusText": "Handoff decision remains unresolved", "component": "approval-card" },
+    { "state": "denied", "actor": "user", "statusText": "Handoff denied and story remains unchanged", "component": "approval-card", "action": "deny" }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "replace-with-catalog-id",
+  "scope": {
+    "productArchetype": "pure-local",
+    "recurringServiceCost": "negligible",
+    "paidValueRunsOnDevice": true,
+    "excludedRecurringLiabilities": ["cloud-compute", "hosted-sync", "licensed-content", "human-service"]
+  },
+  "strategy": {
+    "primaryConversion": "lifetime",
+    "yearlyRole": "genuine-anchor",
+    "monthlyRole": "low-commitment-entry",
+    "chinaProfile": "reach-98"
+  },
+  "referencePreset": {
+    "presetId": "pure-local-lifetime-first-v1",
+    "purpose": "starting-reference-not-a-mandatory-price",
+    "prices": {
+      "usd": { "monthly": 2.99, "yearly": 29.99, "lifetime": 49.99, "launchLifetime": 29.99 },
+      "cnyReach": { "monthly": 8.8, "yearly": 68, "lifetime": 98, "launchLifetime": 68 },
+      "cnyValue": { "monthly": 8.8, "yearly": 68, "lifetime": 128, "launchLifetime": 68 }
+    }
+  },
+  "prices": {
+    "usd": { "monthly": 2.99, "yearly": 29.99, "lifetime": 49.99, "launchLifetime": 29.99 },
+    "cny": { "monthly": 8.8, "yearly": 68, "lifetime": 98, "launchLifetime": 68 }
+  },
+  "pricingDecision": {
+    "objective": "maximize-paid-user-reach",
+    "adjustmentFromReference": "same",
+    "proposalSummary": "replace-with-concrete-price-recommendation",
+    "recommendationRationale": "replace-with-product-and-market-specific-reasoning",
+    "volumeFirstRationale": "replace-with-why-this-price-maximizes-activated-paid-users",
+    "whyNotLower": "replace-with-lower-price-tradeoff",
+    "whyNotHigher": "replace-with-higher-price-conversion-risk",
+    "competitorResearch": {
+      "checkedAt": "replace-with-iso-date",
+      "market": "replace-with-primary-market",
+      "substituteDensity": "high",
+      "alternatives": [
+        {
+          "name": "replace-with-competitor-or-substitute",
+          "pricingSummary": "replace-with-observed-pricing-and-purchase-model",
+          "featureComparison": "replace-with-relevant-feature-comparison",
+          "sourceRef": "replace-with-public-or-project-evidence-reference",
+          "observedAt": "replace-with-iso-date"
+        }
+      ]
+    },
+    "productAssessment": {
+      "coreFunctions": ["replace-with-core-function"],
+      "differentiation": "replace-with-product-differentiation",
+      "audiencePriceSensitivity": "high",
+      "recurringCostEvidence": "replace-with-evidence-that-recurring-cost-is-negligible"
+    },
+    "userApproval": {
+      "status": "pending",
+      "decisionRef": "replace-after-user-approval",
+      "approvedAt": "replace-after-user-approval",
+      "approvedPrices": null
+    }
+  },
+  "regionalPolicy": {
+    "baseMethod": "provider-equalization",
+    "manualOverridesNeedEvidence": true,
+    "preservePlanRelationships": true,
+    "reviewBandsPercent": {
+      "A": [90, 110],
+      "B": [70, 90],
+      "C": [50, 70],
+      "D": [30, 50]
+    }
+  },
+  "launchOffer": {
+    "campaignId": "replace-with-campaign-id",
+    "startsAt": "2026-09-01T00:00:00Z",
+    "endsAt": "2026-12-01T00:00:00Z",
+    "maxCalendarMonths": 3,
+    "displayAbsoluteDeadline": true,
+    "evergreenCountdown": false
+  },
+  "paywall": {
+    "highlightsLifetime": true,
+    "defaultsToLifetime": true,
+    "yearlyIsGenuineAndPurchasable": true,
+    "callsLifetimeOneTimePurchase": true,
+    "showsNormalAndOfferPrice": true,
+    "showsYearlyTotalAndRenewal": true,
+    "showsOfferEndDate": true,
+    "showsRestoreAndManagePaths": true,
+    "warnsLifetimeDoesNotCancelActiveSubscription": true
+  },
+  "entitlement": {
+    "stableId": "replace-with-entitlement-id",
+    "lifetimeUnlocksCompleteLocalFeatureSet": true
+  },
+  "measurement": {
+    "activationEvent": "replace-with-core-activation-event",
+    "d90CoreValueEvent": "replace-with-core-value-event",
+    "primaryKpis": [
+      "activated_lifetime_buyers_per_1000_qualified_paywall_views",
+      "d90_core_value_retention_lifetime",
+      "d90_net_proceeds_per_activated_user"
+    ],
+    "guardrails": ["refund_rate", "chargeback_rate", "negative_review_themes", "support_contacts_per_buyer", "recurring_cost_per_active_buyer"]
+  },
+  "providers": {
+    "apple": { "enabled": true, "accountRef": "replace-with-account-ref", "baseTerritory": "USA", "readbackRequired": true },
+    "stripe": { "enabled": false, "accountRef": "replace-if-enabled", "mode": "test", "readbackRequired": true }
+  },
+  "policySnapshot": {
+    "checkedAt": "2026-08-05",
+    "applePricingSource": "https://developer.apple.com/help/app-store-connect/manage-app-pricing/set-a-price",
+    "stripePricingSource": "https://docs.stripe.com/products-prices/manage-prices"
+  }
+}

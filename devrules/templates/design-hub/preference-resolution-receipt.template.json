@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "command": "design-hub preference resolve",
+  "status": "ready",
+  "requestDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "policyDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "recommendations": [
+    {
+      "recordId": "preference-11111111111111111111111111111111",
+      "mechanismKey": "axis-macrostructure-example",
+      "polarity": "prefer",
+      "scope": "project",
+      "scopeRef": "project-1111111111111111",
+      "confidence": 0.78,
+      "applyMode": "eligible-within-exact-scope",
+      "precedence": 4,
+      "reason": "active-record-at-highest-matching-precedence"
+    }
+  ],
+  "suppressed": [],
+  "conflicts": [],
+  "override": {
+    "explicitInstruction": false,
+    "projectAuthorityDirective": false
+  },
+  "projectWriteCount": 0,
+  "sharedGitWriteCount": 0,
+  "networkRequestCount": 0
+}

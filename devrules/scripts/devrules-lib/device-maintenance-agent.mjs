@@ -1,13 +1,13 @@
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { executionFreshness } from './device-maintenance-health.mjs';
+import { buildDeviceAgentSpec, windowsTaskConfigurationCurrent } from './device-maintenance-agent-spec.mjs';
+export { buildDeviceAgentSpec, windowsTaskConfigurationCurrent } from './device-maintenance-agent-spec.mjs';
 
 const execFileAsync = promisify(execFile);
-const MAC_AGENT_LABEL = 'com.devrules.idle-resource-maintenance';
-const WINDOWS_TASK_NAME = 'devrules-idle-resource-maintenance';
-const DEFAULT_SCHEDULE_TIME = '10:15';
+const STATUS_CONFIRMATION_DELAY_MS = 5_000;
 
 async function runCapture(command, args) {
   try {
@@ -26,142 +26,6 @@ async function runCapture(command, args) {
   }
 }
 
-function bashQuote(value) {
-  return `'${String(value).replaceAll("'", `'"'"'`)}'`;
-}
-
-function powershellQuote(value) {
-  return `'${String(value).replaceAll("'", "''")}'`;
-}
-
-function xmlEscape(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;');
-}
-
-function commonArguments(policy) {
-  return [
-    '--idle-days', String(policy.idleDays),
-    '--soft-booted-target', String(policy.softBootedSimulatorTarget),
-    '--memory-pressure-free-warn-percent', String(policy.memoryPressureFreeWarnPercent),
-    '--pressure-sample-count', String(policy.memoryPressureSampleCount),
-    '--pressure-sample-interval-ms', String(policy.memoryPressureSampleIntervalMs),
-    '--lease-heartbeat-ttl-minutes', String(policy.simulatorLeaseHeartbeatTtlMinutes),
-  ];
-}
-
-function renderMacWrapper(options) {
-  const common = commonArguments(options.policy).map(bashQuote).join(' ');
-  return `#!/bin/bash
-set -euo pipefail
-export DEVELOPER_DIR="\${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
-mkdir -p ${bashQuote(options.logDir)}
-if [[ "$(/bin/date +%w)" == "0" ]]; then
-  ${bashQuote(options.nodePath)} ${bashQuote(options.scriptPath)} apply --apply ${common} >> ${bashQuote(options.logPath)} 2>&1
-else
-  ${bashQuote(options.nodePath)} ${bashQuote(options.scriptPath)} pressure --apply ${common} >> ${bashQuote(options.logPath)} 2>&1
-fi
-`;
-}
-
-function renderMacPlist(options) {
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key>
-  <string>${MAC_AGENT_LABEL}</string>
-  <key>ProgramArguments</key>
-  <array>
-    <string>/bin/bash</string>
-    <string>${xmlEscape(options.wrapper)}</string>
-  </array>
-  <key>StartCalendarInterval</key>
-  <dict>
-    <key>Hour</key>
-    <integer>10</integer>
-    <key>Minute</key>
-    <integer>15</integer>
-  </dict>
-  <key>StandardOutPath</key>
-  <string>${xmlEscape(path.join(options.logDir, 'idle-resource-maintenance.out.log'))}</string>
-  <key>StandardErrorPath</key>
-  <string>${xmlEscape(path.join(options.logDir, 'idle-resource-maintenance.err.log'))}</string>
-  <key>RunAtLoad</key>
-  <false/>
-</dict>
-</plist>
-`;
-}
-
-function renderWindowsWrapper(options) {
-  const common = commonArguments(options.policy).map(powershellQuote).join(', ');
-  return `$ErrorActionPreference = 'Stop'
-$logDirectory = ${powershellQuote(options.logDir)}
-$logPath = ${powershellQuote(options.logPath)}
-New-Item -ItemType Directory -Force -Path $logDirectory | Out-Null
-$commonArguments = @(${common})
-if ((Get-Date).DayOfWeek -eq [DayOfWeek]::Sunday) {
-  $commandArguments = @('apply', '--apply') + $commonArguments
-} else {
-  $commandArguments = @('pressure', '--apply') + $commonArguments
-}
-& ${powershellQuote(options.nodePath)} ${powershellQuote(options.scriptPath)} @commandArguments >> $logPath 2>&1
-exit $LASTEXITCODE
-`;
-}
-
-export function buildDeviceAgentSpec(options) {
-  const platform = options.platform || process.platform;
-  const homeDir = options.homeDir || os.homedir();
-  const logDir = options.logDir || path.join(homeDir, '.config', 'devrules', 'logs');
-  const base = {
-    platform,
-    homeDir,
-    logDir,
-    logPath: path.join(logDir, 'idle-resource-maintenance.jsonl'),
-    scriptPath: path.resolve(options.scriptPath),
-    nodePath: options.nodePath || process.execPath,
-    policy: options.policy,
-    scheduleTime: options.scheduleTime || DEFAULT_SCHEDULE_TIME,
-  };
-  if (platform === 'darwin') {
-    const wrapper = path.join(homeDir, '.config', 'devrules', 'idle-resource-maintenance-agent.sh');
-    const plist = path.join(homeDir, 'Library', 'LaunchAgents', `${MAC_AGENT_LABEL}.plist`);
-    const spec = { ...base, scheduler: 'launchd', label: MAC_AGENT_LABEL, wrapper, plist };
-    return {
-      ...spec,
-      wrapperContent: renderMacWrapper(spec),
-      plistContent: renderMacPlist(spec),
-      taskCommand: '',
-    };
-  }
-  if (platform === 'win32') {
-    const wrapper = path.join(homeDir, '.config', 'devrules', 'idle-resource-maintenance-agent.ps1');
-    const taskCommand = `powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "${wrapper.replaceAll('"', '""')}"`;
-    const spec = { ...base, scheduler: 'task-scheduler', taskName: WINDOWS_TASK_NAME, wrapper, taskCommand };
-    return {
-      ...spec,
-      wrapperContent: renderWindowsWrapper(spec),
-      plist: '',
-      plistContent: '',
-    };
-  }
-  return {
-    ...base,
-    scheduler: 'project-fallback',
-    wrapper: '',
-    wrapperContent: '',
-    plist: '',
-    plistContent: '',
-    taskCommand: '',
-  };
-}
-
 async function fileMatches(filePath, expected) {
   if (!filePath) return false;
   try {
@@ -171,30 +35,68 @@ async function fileMatches(filePath, expected) {
   }
 }
 
+async function taskXmlMatches(filePath, expected) {
+  if (!filePath) return false;
+  try {
+    const content = await fs.readFile(filePath);
+    let actual;
+    if (content.length >= 2 && content[0] === 0xff && content[1] === 0xfe) {
+      actual = content.subarray(2).toString('utf16le');
+    } else {
+      actual = content.toString('utf8').replace(/^\uFEFF/, '');
+    }
+    return actual === expected;
+  } catch {
+    return false;
+  }
+}
+
+async function pauseBeforeStatusConfirmation(options) {
+  const delayMs = Number(options.statusConfirmationDelayMs ?? STATUS_CONFIRMATION_DELAY_MS);
+  if (!Number.isFinite(delayMs) || delayMs <= 0) return;
+  const wait = options.wait || ((milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)));
+  await wait(delayMs);
+}
+
+async function confirmUnhealthyStatus(options, first) {
+  if (first.healthy) return { status: first, confirmedUnhealthy: false, observations: 1 };
+  await pauseBeforeStatusConfirmation(options);
+  const second = await deviceAgentStatus(options);
+  return { status: second, confirmedUnhealthy: !second.healthy, observations: 2 };
+}
+
+async function snapshotFile(filePath) {
+  if (!filePath) return { exists: false, content: null, mode: 0 };
+  try {
+    const stat = await fs.lstat(filePath);
+    if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`managed scheduler path is not a regular file: ${filePath}`);
+    return { exists: true, content: await fs.readFile(filePath), mode: stat.mode & 0o777 };
+  } catch (error) {
+    if (error?.code === 'ENOENT') return { exists: false, content: null, mode: 0 };
+    throw error;
+  }
+}
+
+async function restoreFile(filePath, snapshot) {
+  if (!filePath) return;
+  if (!snapshot.exists) {
+    await fs.rm(filePath, { force: true });
+    return;
+  }
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, snapshot.content, { mode: snapshot.mode });
+  await fs.chmod(filePath, snapshot.mode);
+}
+
 async function schedulerRegistration(spec, run = runCapture) {
   if (spec.scheduler === 'launchd') {
-    return run('launchctl', ['print', `gui/${process.getuid()}/${spec.label}`]);
+    const uid = typeof process.getuid === 'function' ? process.getuid() : 0;
+    return run('launchctl', ['print', `gui/${uid}/${spec.label}`]);
   }
   if (spec.scheduler === 'task-scheduler') {
     return run('schtasks.exe', ['/Query', '/TN', spec.taskName, '/XML']);
   }
   return { ok: false, stdout: '', stderr: 'no supported device scheduler' };
-}
-
-export function windowsTaskConfigurationCurrent(spec, xml) {
-  const normalized = String(xml || '').replaceAll('\0', '').toLowerCase();
-  const expected = [
-    `t${spec.scheduleTime}:`,
-    '<schedulebyday>',
-    '<daysinterval>1</daysinterval>',
-    '<command>powershell.exe</command>',
-    '-noprofile',
-    '-noninteractive',
-    '-windowstyle hidden',
-    '-executionpolicy bypass',
-    xmlEscape(spec.wrapper).toLowerCase(),
-  ];
-  return expected.every((value) => normalized.includes(value));
 }
 
 export async function deviceAgentStatus(options) {
@@ -213,6 +115,12 @@ export async function deviceAgentStatus(options) {
     };
   }
   const wrapperCurrent = await fileMatches(spec.wrapper, spec.wrapperContent);
+  const vbsCurrent = spec.scheduler === 'task-scheduler'
+    ? await fileMatches(spec.vbsPath, spec.vbsContent)
+    : true;
+  const taskXmlCurrent = spec.scheduler === 'task-scheduler'
+    ? await taskXmlMatches(spec.taskXmlPath, spec.taskXmlContent)
+    : true;
   const plistCurrent = spec.scheduler === 'launchd'
     ? await fileMatches(spec.plist, spec.plistContent)
     : true;
@@ -221,28 +129,39 @@ export async function deviceAgentStatus(options) {
   const registered = registration.ok;
   const schedulerCurrent = registered && (spec.scheduler !== 'task-scheduler'
     || windowsTaskConfigurationCurrent(spec, registration.stdout));
-  const configurationCurrent = wrapperCurrent && plistCurrent && schedulerCurrent;
+  const configurationCurrent = wrapperCurrent && vbsCurrent && taskXmlCurrent && plistCurrent && schedulerCurrent;
   const enabled = registered && (spec.scheduler !== 'task-scheduler'
     || !/<Enabled>\s*false\s*<\/Enabled>/i.test(registration.stdout.replaceAll('\0', '')));
+  const configurationHealthy = installed && registered && enabled && configurationCurrent;
+  const freshness = await executionFreshness(spec, options);
   return {
     installed,
     loaded: registered,
     registered,
     enabled,
+    taskXmlCurrent,
     schedulerConfigurationCurrent: schedulerCurrent,
     configurationCurrent,
-    healthy: installed && registered && enabled && configurationCurrent,
+    configurationHealthy,
+    ...freshness,
+    healthy: configurationHealthy && freshness.executionFresh,
     scheduler: spec.scheduler,
     label: spec.label || '',
     taskName: spec.taskName || '',
     wrapper: spec.wrapper,
     plist: spec.plist,
+    successPath: spec.successPath,
     registrationDetail: registration.ok ? (enabled ? 'registered and enabled' : 'registered but disabled') : registration.stderr.trim(),
   };
 }
 
 function plannedActions(spec) {
-  const actions = [{ kind: 'write', path: spec.wrapper }];
+  const actions = [
+    { kind: 'write', path: spec.wrapper },
+    ...(spec.vbsPath ? [{ kind: 'write', path: spec.vbsPath }] : []),
+    ...(spec.taskXmlPath ? [{ kind: 'write', path: spec.taskXmlPath }] : []),
+    { kind: 'remove-stale-success-marker', path: spec.successPath },
+  ];
   if (spec.plist) actions.push({ kind: 'write', path: spec.plist });
   actions.push({
     kind: spec.scheduler === 'launchd' ? 'launchctl' : 'task-scheduler',
@@ -274,30 +193,88 @@ export async function installDeviceAgent(options) {
       taskName: spec.taskName || '',
     };
   }
-  await fs.mkdir(path.dirname(spec.wrapper), { recursive: true });
-  await fs.mkdir(spec.logDir, { recursive: true });
-  await fs.writeFile(spec.wrapper, spec.wrapperContent, { encoding: 'utf8', mode: 0o755 });
+  const registrationBefore = await schedulerRegistration(spec, run);
+  const snapshots = {
+    wrapper: await snapshotFile(spec.wrapper),
+    vbs: await snapshotFile(spec.vbsPath),
+    taskXml: await snapshotFile(spec.taskXmlPath),
+    plist: await snapshotFile(spec.plist),
+    success: await snapshotFile(spec.successPath),
+  };
+  const restoreManagedFiles = async () => {
+    await restoreFile(spec.wrapper, snapshots.wrapper);
+    await restoreFile(spec.vbsPath, snapshots.vbs);
+    await restoreFile(spec.taskXmlPath, snapshots.taskXml);
+    await restoreFile(spec.plist, snapshots.plist);
+    await restoreFile(spec.successPath, snapshots.success);
+  };
+  try {
+    await fs.mkdir(path.dirname(spec.wrapper), { recursive: true });
+    await fs.mkdir(spec.logDir, { recursive: true });
+    await fs.writeFile(spec.wrapper, spec.wrapperContent, { encoding: 'utf8', mode: 0o755 });
+    if (spec.scheduler === 'task-scheduler') {
+      await fs.mkdir(path.dirname(spec.vbsPath), { recursive: true });
+      await fs.writeFile(spec.vbsPath, spec.vbsContent, { encoding: 'utf8', mode: 0o600 });
+    }
+    if (spec.taskXmlPath) {
+      // schtasks.exe requires the XML declaration and payload to use UTF-16.
+      // Keep the in-memory contract as a normal JS string, but write the exact
+      // UTF-16LE+BOM bytes accepted by Task Scheduler.
+      await fs.writeFile(spec.taskXmlPath, `\uFEFF${spec.taskXmlContent}`, { encoding: 'utf16le', mode: 0o600 });
+    }
+    await fs.rm(spec.successPath, { force: true });
+    if (spec.scheduler === 'launchd') {
+      await fs.chmod(spec.wrapper, 0o755);
+      await fs.mkdir(path.dirname(spec.plist), { recursive: true });
+      await fs.writeFile(spec.plist, spec.plistContent, 'utf8');
+    }
+  } catch (error) {
+    try {
+      await restoreManagedFiles();
+    } catch (restoreError) {
+      throw new AggregateError([error, restoreError], 'scheduler file preparation failed and prior files could not be fully restored');
+    }
+    throw error;
+  }
   if (spec.scheduler === 'launchd') {
-    await fs.chmod(spec.wrapper, 0o755);
-    await fs.mkdir(path.dirname(spec.plist), { recursive: true });
-    await fs.writeFile(spec.plist, spec.plistContent, 'utf8');
-    await run('launchctl', ['bootout', `gui/${process.getuid()}/${spec.label}`]);
-    await run('launchctl', ['bootstrap', `gui/${process.getuid()}`, spec.plist]);
+    const domain = `gui/${process.getuid()}`;
+    const bootout = await run('launchctl', ['bootout', `${domain}/${spec.label}`]);
+    if (registrationBefore.ok && !bootout.ok) {
+      await restoreManagedFiles();
+      return { command: 'install-agent', status: 'fail', applied: false, scheduler: spec.scheduler,
+        reason: 'existing scheduler registration could not be stopped; managed files were restored' };
+    }
+    const bootstrap = await run('launchctl', ['bootstrap', domain, spec.plist]);
+    if (!bootstrap.ok) {
+      await restoreManagedFiles();
+      const restoredRegistration = registrationBefore.ok && snapshots.plist.exists
+        ? await run('launchctl', ['bootstrap', domain, spec.plist])
+        : { ok: true };
+      return { command: 'install-agent', status: 'fail', applied: false, scheduler: spec.scheduler,
+        reason: restoredRegistration.ok
+          ? 'scheduler bootstrap failed; prior managed files and registration were restored'
+          : 'scheduler bootstrap failed and prior registration could not be restored' };
+    }
   } else {
-    await run('schtasks.exe', [
+    const created = await run('schtasks.exe', [
       '/Create',
       '/TN', spec.taskName,
-      '/SC', 'DAILY',
-      '/ST', spec.scheduleTime,
-      '/TR', spec.taskCommand,
+      '/XML', spec.taskXmlPath,
       '/F',
     ]);
+    if (!created.ok) {
+      await restoreManagedFiles();
+      return { command: 'install-agent', status: 'fail', applied: false, scheduler: spec.scheduler,
+        reason: 'scheduled task creation failed; managed files were restored' };
+    }
   }
-  const status = await deviceAgentStatus(options);
+  const confirmation = await confirmUnhealthyStatus(options, await deviceAgentStatus(options));
+  const status = confirmation.status;
   return {
     command: 'install-agent',
     status: status.healthy ? 'pass' : 'fail',
     applied: true,
+    statusObservations: confirmation.observations,
     ...status,
   };
 }
@@ -315,6 +292,18 @@ export async function ensureDeviceAgent(options) {
       ...current,
     };
   }
+  if (current.configurationHealthy) {
+    return {
+      command: 'ensure-agent',
+      status: 'stale',
+      applied: false,
+      changed: false,
+      repairAttempted: false,
+      requiresApply: false,
+      reason: 'scheduler configuration is current, but no successful maintenance run is fresh enough; use project fallback until the next confirmed run',
+      ...current,
+    };
+  }
   if (options.apply !== true) {
     const planned = await installDeviceAgent({ ...options, apply: false });
     return {
@@ -326,6 +315,20 @@ export async function ensureDeviceAgent(options) {
       changed: false,
       repairAttempted: false,
       requiresApply: true,
+    };
+  }
+  const confirmation = await confirmUnhealthyStatus(options, current);
+  if (!confirmation.confirmedUnhealthy) {
+    return {
+      command: 'ensure-agent',
+      status: 'pass',
+      applied: false,
+      changed: false,
+      repairAttempted: false,
+      requiresApply: false,
+      transientStatusRecovered: true,
+      statusObservations: confirmation.observations,
+      ...confirmation.status,
     };
   }
   const installed = await installDeviceAgent(options);
@@ -347,15 +350,28 @@ export async function uninstallDeviceAgent(options) {
   const actions = [
     { kind: spec.scheduler === 'launchd' ? 'launchctl.remove' : 'task-scheduler.remove', label: spec.label || spec.taskName },
     { kind: 'remove', path: spec.wrapper },
+    ...(spec.vbsPath ? [{ kind: 'remove', path: spec.vbsPath }] : []),
+    ...(spec.taskXmlPath ? [{ kind: 'remove', path: spec.taskXmlPath }] : []),
+    { kind: 'remove', path: spec.successPath },
     ...(spec.plist ? [{ kind: 'remove', path: spec.plist }] : []),
   ];
   if (options.apply !== true) return { command: 'uninstall-agent', status: 'dry-run', scheduler: spec.scheduler, actions };
-  if (spec.scheduler === 'launchd') {
-    await run('launchctl', ['bootout', `gui/${process.getuid()}/${spec.label}`]);
-  } else {
-    await run('schtasks.exe', ['/Delete', '/TN', spec.taskName, '/F']);
+  const removed = spec.scheduler === 'launchd'
+    ? await run('launchctl', ['bootout', `gui/${process.getuid()}/${spec.label}`])
+    : await run('schtasks.exe', ['/Delete', '/TN', spec.taskName, '/F']);
+  if (!removed.ok) {
+    return { command: 'uninstall-agent', status: 'fail', scheduler: spec.scheduler, applied: false,
+      reason: 'scheduler registration removal was not confirmed; managed files were preserved', actions };
+  }
+  const registrationAfter = await schedulerRegistration(spec, run);
+  if (registrationAfter.ok) {
+    return { command: 'uninstall-agent', status: 'fail', scheduler: spec.scheduler, applied: false,
+      reason: 'scheduler registration is still present after removal; managed files were preserved', actions };
   }
   await fs.rm(spec.wrapper, { force: true });
+  if (spec.vbsPath) await fs.rm(spec.vbsPath, { force: true });
+  if (spec.taskXmlPath) await fs.rm(spec.taskXmlPath, { force: true });
+  await fs.rm(spec.successPath, { force: true });
   if (spec.plist) await fs.rm(spec.plist, { force: true });
   return { command: 'uninstall-agent', status: 'pass', scheduler: spec.scheduler, applied: true, actions };
 }

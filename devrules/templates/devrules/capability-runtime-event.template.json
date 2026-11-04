@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "capability-runtime-event",
+  "observedAt": "2026-01-01T00:00:00.000Z",
+  "implementationId": "pi-goal-kernel",
+  "implementationRevision": 1,
+  "runtimeIdentity": "devrules-runtime:pi-goal-kernel@1",
+  "capability": "goal.persistence@1",
+  "outcome": "pass",
+  "degradation": "none",
+  "durationMs": 0,
+  "retryCount": 0,
+  "coordinationCount": 0,
+  "recovery": "not-needed",
+  "resourceBand": "unknown",
+  "costBand": "unknown",
+  "privacyEvent": "none",
+  "issueClass": "none",
+  "issueSeverity": "none",
+  "lifecycleObservationRef": null
+}

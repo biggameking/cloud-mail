@@ -10,6 +10,7 @@ import {
   IDLE_RESOURCE_AUTO_REPAIR_ENV,
   ensureIdleResourceScheduler,
   findIdleResourceScript,
+  reclaimReleasedTaskArtifacts,
 } from '../hooks/device-maintenance-bootstrap-core.mjs';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -53,6 +54,15 @@ async function main() {
     await fs.writeFile(idleScript, `import fs from 'node:fs';\nconst args = process.argv.slice(2);\nfs.appendFileSync(process.env.DEVRULES_BOOTSTRAP_RECORD, JSON.stringify(args) + '\\n');\nprocess.stdout.write(JSON.stringify({ healthy: true, changed: args.includes('--apply'), status: 'pass', scheduler: 'task-scheduler' }));\n`, 'utf8');
 
     assert.equal(findIdleResourceScript({ rulesDir }), idleScript);
+    const cleanupOwner = path.join(rulesDir, 'scripts', 'devrules-lib', 'task-artifact-cleanup.mjs');
+    await fs.mkdir(path.dirname(cleanupOwner), { recursive: true });
+    await fs.writeFile(cleanupOwner, `export async function cleanupReleasedTaskArtifacts(taskId) { return { status: 'pass', taskId }; }\n`);
+    assert.deepEqual(await reclaimReleasedTaskArtifacts({ rulesDir, taskId: 'native-task-123' }), { status: 'pass', taskId: 'native-task-123' });
+    assert.deepEqual(await reclaimReleasedTaskArtifacts({ rulesDir, taskId: '' }), { status: 'skipped' });
+    const incompleteRules = path.join(root, 'incomplete-runtime');
+    await fs.mkdir(path.join(incompleteRules, 'scripts'), { recursive: true });
+    await fs.writeFile(path.join(incompleteRules, 'scripts', 'idle-resource-maintenance.mjs'), '');
+    assert.deepEqual(await reclaimReleasedTaskArtifacts({ rulesDir: incompleteRules, taskId: 'native-task-123' }), { status: 'deferred' });
     const calls = [];
     const result = ensureIdleResourceScheduler({
       platform: 'win32',
@@ -84,7 +94,7 @@ async function main() {
     assert.deepEqual(calls[1].args.slice(1), ['ensure-agent', '--apply', '--json']);
     assert.match(optedIn.context, /explicitly enabled/);
 
-    const envOptedIn = ensureIdleResourceScheduler({
+    const ambientEnvCannotOptIn = ensureIdleResourceScheduler({
       platform: 'win32',
       rulesDir,
       env: { [IDLE_RESOURCE_AUTO_REPAIR_ENV]: '1' },
@@ -93,8 +103,9 @@ async function main() {
         return JSON.stringify({ healthy: true, changed: false, status: 'pass', scheduler: 'task-scheduler' });
       },
     });
-    assert.equal(envOptedIn.mode, 'auto-repair');
-    assert.deepEqual(calls[2].args.slice(1), ['ensure-agent', '--apply', '--json']);
+    assert.equal(ambientEnvCannotOptIn.mode, 'status-only');
+    assert.equal(ambientEnvCannotOptIn.repairEnabled, false);
+    assert.deepEqual(calls[2].args.slice(1), ['agent-status', '--json']);
     assert.equal(calls[2].options.env[IDLE_RESOURCE_AUTO_REPAIR_ENV], '1');
 
     let unsupportedCalled = false;
@@ -121,11 +132,16 @@ async function main() {
       workspace_roots: [repo],
     }, env);
     assert.doesNotMatch(cursor.additional_context, /installed or repaired/);
-    const invocations = (await fs.readFile(record, 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
-    assert.deepEqual(invocations, [
-      ['agent-status', '--json'],
-      ['agent-status', '--json'],
-    ]);
+    if (['darwin', 'win32'].includes(process.platform)) {
+      const invocations = (await fs.readFile(record, 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
+      assert.deepEqual(invocations, [
+        ['agent-status', '--json'],
+        ['agent-status', '--json'],
+      ]);
+    } else {
+      await assert.rejects(fs.access(record), { code: 'ENOENT' },
+        'unsupported hosts must not invoke the device scheduler even for status');
+    }
     await assert.rejects(
       fs.access(path.join(env.HOME, '.config', 'devrules', 'idle-resource-maintenance-agent.sh')),
       'read-only SessionStart must not create the macOS wrapper',

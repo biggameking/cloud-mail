@@ -1,6 +1,6 @@
 ---
 title: Commerce Domain Templates
-description: Index for pricing, subscriptions, entitlement gates, credits, payment webhooks, and RevenueCat implementation references.
+description: Index for local-app pricing, App Store commerce localization, subscriptions, entitlement gates, credits, payment webhooks, Stripe, Apple, and RevenueCat implementation references.
 ownership: shared
 governs: product
 activation: conditional
@@ -13,11 +13,12 @@ applies_to:
   - subscription products
   - usage-based billing products
   - desktop or mobile apps with cloud account billing
+  - pure-local paid applications
 use_when:
   - A project needs paid plans, credit packs, usage quotas, invoices, or webhook-driven state.
   - Product features must be gated by entitlement rather than UI-only checks.
 do_not_use_when:
-  - The product is fully offline or has no monetization surface.
+  - The product has no monetization surface.
   - The task only changes marketing copy for an existing pricing page.
 outputs:
   - pricing model
@@ -26,21 +27,13 @@ outputs:
   - usage accounting plan
   - webhook handling checklist
 case_sources:
-  - planner-v0/lib/subscription
-  - planner-v0/lib/stripe
-  - NovelWiki/src/lib/stripe.ts
-  - NovelWiki/src/lib/credits
-  - NovelWiki/src/components/subscription
-  - NovelWiki/src/components/credits
-  - DeGit/src/components/subscription
-  - structureUI/services/api/src/lib/stripe-billing.ts
-  - FrameCast/cloud/src/stripe.ts
-  - auto-threads/supabase/migrations/004_subscription_system.sql
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
   - devrules/workflows/debug-root-cause.md
+  - devrules/workflows/web-payment-integration.md
   - devrules/workflows/revenuecat-integration.md
-last_reviewed: 2026-07-17
+last_reviewed: 2026-08-06
 ---
 
 # Commerce Domain Templates
@@ -57,8 +50,15 @@ Commerce is a system of truth, not a modal. The durable model is:
 
 | Task | Read |
 | --- | --- |
+| Select and operate a Web processor or merchant of record | `../../workflows/web-payment-integration.md` |
 | Design pricing plans and subscription lifecycle | `pricing-subscription.md` |
+| Apply the pure-local lifetime-first pricing preset | `local-app-pricing-policy.md` and `pricing-policy.template.json` |
+| Configure Apple products, price schedules, and readback | `apple-pricing-operations.md` |
+| Prepare and validate App Store subscription-group, subscription, and IAP localizations | `apple-commerce-localization.template.json`; run `devrules commerce localization audit --stage draft`, then rerun at `--stage submission` after approval and provider readback |
+| Configure Stripe Products, Prices, promotions, and readback | `stripe-catalog-operations.md` |
+| Define a pricing experiment and KPI decision | `pricing-experiment.template.json` |
 | Gate product features by plan, role, or resource limits | `entitlement-gating.md` |
+| Define provider-neutral cross-platform catalog, validation, entitlement projection, offline, restore, revocation, and server enforcement | `cross-platform-entitlement-contract.md` |
 | Charge, grant, reserve, consume, and reconcile credits | `credits-usage.md` |
 | Process checkout and provider webhooks safely | `payment-webhook.md` |
 | Decide RevenueCat project/platform/Web topology, identity, and app architecture | `revenuecat-topology.md` |
@@ -72,3 +72,12 @@ Commerce is a system of truth, not a modal. The durable model is:
 - Credits should use a ledger, not only a mutable balance.
 - Gating should happen where the expensive or privileged operation starts.
 - Admin adjustments must record who changed what, why, and which support ticket or context justified it.
+- Provider-approved continuity must not become duplicate-account or identity evasion.
+- A one-time lifetime purchase and an auto-renewable subscription are distinct
+  billing products even when they grant the same stable entitlement.
+- App-version localizations do not localize subscription groups, subscriptions,
+  or IAP products. Keep commerce locale coverage explicit, keep storefront
+  prices and offers out of static product copy, and bind native review, owner
+  approval, provider authorization, and terminal readback independently.
+- Pure-local lifetime-first pricing is conditional on negligible recurring
+  delivery cost and must be reclassified when that premise changes.

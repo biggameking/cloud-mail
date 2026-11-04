@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "pi-plugin-management",
+  "revision": 1,
+  "archetypes": [
+    "workflow"
+  ],
+  "owner": "hooks/pi-plugin-extension.ts",
+  "summary": "Pi host adapter for governed project-local plugin discovery, planning, mutation, and adoption audit.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-plugin-extension.ts"
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-plugin-management-registration.ts"
+    },
+    {
+      "id": "workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/pi-plugin-management.md"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "resource",
+      "channel": "pi-extension",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "pi-adapter",
+          "target": "pi-plugin-extension.ts"
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-plugin-management-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "pi-plugin-management",
+        "after": [
+          "governed-orchestration"
+        ]
+      },
+      "limitations": [
+        "project-scope-only",
+        "update-cross-scope-blocked"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "pi-plugin-management"
+    ],
+    "commands": [
+      "devrules-plugin"
+    ],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write",
+      "provider-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "public-network",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/pi-plugin-command-selftest.mjs",
+      "test:scripts/pi-plugin-contract-parity-selftest.mjs",
+      "test:scripts/pi-capability-cutover-transaction-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "workflow": {
+      "id": "pi-plugin-management",
+      "resource": "workflow",
+      "routes": [
+        "pi-plugin-management"
+      ]
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:pi-plugin-management",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/pi-plugin-capability-decoupling-implementation-ledger.md#f2"
+    ]
+  }
+}

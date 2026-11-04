@@ -24,17 +24,27 @@ outputs:
   - verification plan
   - change checklist
 case_sources:
-  - planner-v0 route and app manifests
-  - SetMail local API and SDK
-  - DeGit CLI command manifest
-  - structureUI domain tests
-  - FrameCast project command tests
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/devrules-audit.md
 last_reviewed: 2026-06-11
 ---
 
 # Contract Governance
+
+## Control-Plane Projection Contract
+
+For a modular product with privileged operations, each domain module declares:
+
+- one domain-kernel owner for state, policy, transitions, services, events, and data;
+- an optional product projection with user-safe queries and commands;
+- an optional operator projection with permissioned diagnostics, configuration, review, recovery, and governance;
+- ports for databases, queues, storage, and external providers;
+- one resource/action/scope requirement per privileged operation.
+
+Product and operator projections depend inward on the domain kernel. They do
+not depend on one another. Shared UI workbenches may standardize query and
+action presentation but never become a second domain-policy owner.
 
 Contracts are promises between parts of the system. They deserve names, tests, and change policy.
 

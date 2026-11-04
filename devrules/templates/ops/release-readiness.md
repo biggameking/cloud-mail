@@ -24,13 +24,12 @@ outputs:
   - support notes
   - post-release monitoring plan
 case_sources:
-  - devrules/workflows/release.md
-  - DeGit/src/services/runtime-diagnostics.ts
-  - FrameCast/docs/execution-plan
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
   - devrules/workflows/production-change.md
-last_reviewed: 2026-07-14
+  - devrules/workflows/web-application-development.md
+last_reviewed: 2026-07-27
 ---
 
 # Release Readiness
@@ -100,6 +99,23 @@ Watch:
 
 Define when to roll back before deployment.
 
+## Environment And Readback Evidence
+
+Before a target-environment release, record:
+
+- exact target/account/project/environment identity;
+- approved commit/version and clean source state;
+- migration list, replay result, compatibility order, and recovery point;
+- multi-user/tenant authorization denial evidence where applicable;
+- runtime/Edge/function version and secret-reference presence without values;
+- critical-path smoke results and request/operation correlation;
+- rollback or forward-recovery owner and rehearsal;
+- actual deployed commit/version, URL, health, and affected journey readback.
+
+An upload, CLI success response, Git push, or local build is not deployment
+acceptance. Unknown environment state remains pending; it is never rewritten as
+passed to complete a report.
+
 ## Review Checklist
 
 - Risk class is named.
@@ -108,3 +124,5 @@ Define when to roll back before deployment.
 - Support/admin impact is clear.
 - Monitoring signals are known.
 - Any triggered production change plan passes its current stage gate.
+- The approved candidate and deployed readback identify the same bytes.
+- Environment evidence contains no credentials or sensitive business content.

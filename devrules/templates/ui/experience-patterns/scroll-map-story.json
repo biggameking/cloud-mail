@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pattern",
+  "id": "scroll-map-story",
+  "name": "Scroll Map Story",
+  "level": "scene",
+  "maturity": "reusable",
+  "source": { "url": "https://tympanus.net/codrops/2026/05/21/creating-scroll-driven-svg-map-animations-with-gsap/", "role": "tutorial", "observedAt": "2026-08-14", "rightsMode": "demo-mit-default", "disposition": "adapt" },
+  "fit": ["journeys, geographic histories, logistics, and route explanations", "ordered location narratives"],
+  "notFor": ["maps used for precise navigation", "stories whose meaning exists only in an animated path"],
+  "contract": {
+    "outcome": "Narrative checkpoints explain an ordered route while the map remains a supporting visualization.",
+    "surfaces": ["chapter list", "map viewport", "active location detail"],
+    "states": ["before", "active checkpoint", "settled checkpoint", "complete"],
+    "triggers": ["scroll checkpoint", "chapter selection", "resize"],
+    "invariants": ["Every checkpoint has a textual location and outcome.", "Map decoration is excluded from the accessibility tree.", "Direct chapter selection produces the same settled state as scrolling."]
+  },
+  "implementation": { "families": ["semantic HTML", "inline SVG", "CSS transforms"], "optionalDependencies": ["GSAP", "ScrollTrigger"] },
+  "fallbacks": { "reducedMotion": "Show the full route and update only the active checkpoint marker.", "narrow": "Place the compact map above the current chapter or make it non-sticky.", "capability": "Render the ordered chapter list with static location labels when SVG or script support is absent." }
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "governed-orchestration",
+  "revision": 3,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/orchestration",
+  "summary": "Bounded declarative DAG orchestration plus fresh, read-only D1/D2 clean-room diagnosis with device-local semantic model profiles.",
+  "provides": {
+    "capabilities": [
+      "orchestration.background@1",
+      "orchestration.budget@1",
+      "orchestration.fanout@1",
+      "orchestration.isolation@1",
+      "orchestration.journal@1",
+      "orchestration.pipeline@1",
+      "orchestration.structured-result@1"
+    ]
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/orchestration",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "pi-clean-room-diagnostic-contract.mjs",
+        "pi-clean-room-diagnostic-schema.mjs",
+        "pi-clean-room-diagnostic-runner.mjs",
+        "pi-clean-room-diagnostic-workspace.mjs",
+        "pi-declarative-orchestration-controller.mjs",
+        "pi-declarative-orchestration-extension.ts",
+        "pi-local-model-profiles.mjs"
+      ]
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-governed-orchestration-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/governed-orchestration",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "orchestration.background@1",
+        "orchestration.budget@1",
+        "orchestration.fanout@1",
+        "orchestration.isolation@1",
+        "orchestration.journal@1",
+        "orchestration.pipeline@1",
+        "orchestration.structured-result@1"
+      ],
+      "requiredEvents": [
+        "onSessionStart"
+      ],
+      "requiresModules": [
+        "capability-runtime-foundation",
+        "routing-runtime",
+        "web-acquisition"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "orchestration"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": ""
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-governed-orchestration-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "governed-orchestration",
+        "after": [
+          "web-acquisition"
+        ]
+      },
+      "limitations": [
+        "clean-room-device-profile-required",
+        "declarative-graph-only",
+        "private-device-journal",
+        "result-pending-acceptance-owner"
+      ]
+    },
+    "codex": {
+      "strategy": "auto",
+      "channel": "module-bundle",
+      "adapterId": "devrules/governed-orchestration",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "on-demand",
+      "capabilities": [
+        "orchestration.background@1",
+        "orchestration.fanout@1",
+        "orchestration.isolation@1"
+      ],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [],
+      "limitations": [
+        "host-native-subset"
+      ]
+    },
+    "claude-code": {
+      "strategy": "auto",
+      "channel": "module-bundle",
+      "adapterId": "devrules/governed-orchestration",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "on-demand",
+      "capabilities": [
+        "orchestration.background@1",
+        "orchestration.fanout@1",
+        "orchestration.isolation@1",
+        "orchestration.structured-result@1"
+      ],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [],
+      "limitations": [
+        "host-native-subset"
+      ]
+    },
+    "workbuddy": {
+      "strategy": "auto",
+      "channel": "module-bundle",
+      "adapterId": "devrules/governed-orchestration",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "on-demand",
+      "capabilities": [
+        "orchestration.background@1",
+        "orchestration.fanout@1",
+        "orchestration.isolation@1",
+        "orchestration.structured-result@1"
+      ],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [],
+      "limitations": [
+        "host-native-subset",
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "clean-room-diagnostic-escalation",
+      "governed-orchestration",
+      "managed-agent-thread-orchestration"
+    ],
+    "commands": [],
+    "capabilities": [
+      "orchestration.background@1",
+      "orchestration.budget@1",
+      "orchestration.fanout@1",
+      "orchestration.isolation@1",
+      "orchestration.journal@1",
+      "orchestration.pipeline@1",
+      "orchestration.structured-result@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "explicit-opt-in"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/orchestration-contract-selftest.mjs",
+      "test:scripts/native-orchestration-mapping-selftest.mjs",
+      "test:scripts/pi-clean-room-diagnostic-selftest.mjs",
+      "test:scripts/pi-clean-room-diagnostic-runtime-smoke.mjs",
+      "test:scripts/pi-declarative-orchestration-extension-selftest.mjs",
+      "test:scripts/pi-declarative-orchestration-runtime-smoke.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "pi-governed-orchestration"
+    ],
+    "conflicts": [],
+    "supersedes": [
+      "npm:@quintinshaw/pi-dynamic-workflows"
+    ]
+  },
+  "origin": {
+    "kind": "absorbed-external",
+    "source": "npm:@quintinshaw/pi-dynamic-workflows@3.7.0",
+    "sourceRevision": "fad6ef36990394621b08b245b16d355ccdfcc175",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/pi-plugin-capability-decoupling-implementation-ledger.md#d5"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "pi-governed-orchestration"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "skillUsage": {
+    "skillId": "ui-visual-quality",
+    "instructionDigest": "sha256:replace-with-current-dispatch-skill-md-digest",
+    "readComplete": true,
+    "usedFor": [
+      "intent and visual-direction review",
+      "claim-matched rendered evidence and residual critique"
+    ]
+  }
+}

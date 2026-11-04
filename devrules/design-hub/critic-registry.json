@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-hub-critic-registry",
+  "capability": "design.critique@1",
+  "roles": [
+    {
+      "id": "product-ia",
+      "dimensions": ["product-fit", "information-hierarchy"],
+      "requiredForRisks": ["low", "medium", "high", "flagship"],
+      "visualObservationRequired": false,
+      "criticalVetoClasses": ["product-truth-conflict", "content-lock-mismatch", "unreachable-critical-state"],
+      "questions": ["Does the direction preserve the current product task, hierarchy, content lock, states and protected behavior?", "Does the structure improve the real user journey instead of decorating an incorrect information architecture?"]
+    },
+    {
+      "id": "art-direction",
+      "dimensions": ["composition", "product-specificity"],
+      "requiredForRisks": ["high", "flagship"],
+      "visualObservationRequired": true,
+      "criticalVetoClasses": [],
+      "questions": ["Is the visual hierarchy deliberate, coherent and specific to this product?", "Does the signature move remain legible without becoming decorative noise?"]
+    },
+    {
+      "id": "typography",
+      "dimensions": ["typography", "information-hierarchy"],
+      "requiredForRisks": ["medium", "high", "flagship"],
+      "visualObservationRequired": true,
+      "criticalVetoClasses": ["accessibility-blocker"],
+      "questions": ["Do type roles, wrapping, density and emphasis preserve reading order across locked viewports and states?", "Are labels and text scaling usable rather than merely stylistically consistent?"]
+    },
+    {
+      "id": "color-material",
+      "dimensions": ["color-material", "composition"],
+      "requiredForRisks": ["high", "flagship"],
+      "visualObservationRequired": true,
+      "criticalVetoClasses": ["accessibility-blocker"],
+      "questions": ["Do color, material, depth and imagery carry semantic roles rather than fashion defaults?", "Are contrast, state distinctions and surface boundaries clear in the locked appearance?"]
+    },
+    {
+      "id": "interaction",
+      "dimensions": ["interaction", "information-hierarchy"],
+      "requiredForRisks": ["medium", "high", "flagship"],
+      "visualObservationRequired": false,
+      "criticalVetoClasses": ["unreachable-critical-state"],
+      "questions": ["Are primary, secondary and recovery actions reachable and predictable?", "Do transitions explain state changes without hiding meaning or causing context loss?"]
+    },
+    {
+      "id": "platform",
+      "dimensions": ["platform-conformance", "interaction"],
+      "requiredForRisks": ["medium", "high", "flagship"],
+      "visualObservationRequired": false,
+      "criticalVetoClasses": ["platform-safety-blocker"],
+      "questions": ["Does the direction respect platform navigation, safe areas, input, text scaling and window behavior?", "Is responsive behavior a recomposition rather than a desktop shrink?"]
+    },
+    {
+      "id": "accessibility",
+      "dimensions": ["accessibility", "interaction", "typography", "color-material"],
+      "requiredForRisks": ["low", "medium", "high", "flagship"],
+      "visualObservationRequired": false,
+      "criticalVetoClasses": ["accessibility-blocker", "unreachable-critical-state"],
+      "questions": ["Can keyboard, assistive technology, text scaling and reduced-motion users complete the primary task?", "Are errors, permissions, state changes and focus transitions perceivable and recoverable?"]
+    },
+    {
+      "id": "product-specificity",
+      "dimensions": ["product-specificity", "composition"],
+      "requiredForRisks": ["high", "flagship"],
+      "visualObservationRequired": true,
+      "criticalVetoClasses": [],
+      "questions": ["Would this direction still make sense if the product name were removed?", "Does it express a product-specific mechanism rather than a generic fashionable layout?"]
+    },
+    {
+      "id": "anti-template",
+      "dimensions": ["anti-template", "composition", "product-specificity"],
+      "requiredForRisks": ["medium", "high", "flagship"],
+      "visualObservationRequired": true,
+      "criticalVetoClasses": ["fabricated-content-or-metric"],
+      "questions": ["Does the direction avoid generic SaaS hero, equal feature cards, fake metrics, nested surfaces and ornamental gradients?", "Are containers, badges and effects justified by real content, state or interaction boundaries?"]
+    },
+    {
+      "id": "asset-rights",
+      "dimensions": ["asset-rights"],
+      "requiredForRisks": ["high", "flagship"],
+      "visualObservationRequired": false,
+      "criticalVetoClasses": ["rights-or-privacy-blocker"],
+      "questions": ["Are every image, icon, font, animation and identity asset provenance and rights explicit?", "Does reference-only material leak source identity, trade dress, private UI or protected content?"]
+    },
+    {
+      "id": "engineering",
+      "dimensions": ["engineering-feasibility", "platform-conformance"],
+      "requiredForRisks": ["medium", "high", "flagship"],
+      "visualObservationRequired": false,
+      "criticalVetoClasses": ["platform-safety-blocker"],
+      "questions": ["Can the direction be implemented through current project owners without an unnecessary framework migration?", "Are performance, fallback, localization and state complexity explicit and bounded?"]
+    },
+    {
+      "id": "evidence-auditor",
+      "dimensions": ["evidence-integrity"],
+      "requiredForRisks": ["low", "medium", "high", "flagship"],
+      "visualObservationRequired": false,
+      "criticalVetoClasses": ["evidence-integrity-failure", "content-lock-mismatch"],
+      "questions": ["Are all claims bound to current candidate, content lock, state, viewport and environment evidence?", "Are stale, mismatched, missing or self-reported artifacts prevented from supporting completion?"]
+    }
+  ],
+  "policies": {
+    "scalarScore": "forbidden",
+    "criticalVeto": "non-overridable",
+    "contradiction": "preserve",
+    "generatorSoleEvaluator": "forbidden",
+    "userMayOverrideVeto": false,
+    "missingVisualEvidence": "not-observed"
+  }
+}

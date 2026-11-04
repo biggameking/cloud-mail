@@ -17,6 +17,7 @@ import {
   renderLaunchAgent,
   renderLaunchEnvironmentSetter,
   renderNodeReplProxyWrapper,
+  selectBrowserRuntimeProcesses,
 } from './devrules-lib/codex-browser-network-core.mjs';
 
 function usage() {
@@ -215,11 +216,7 @@ function summarizeMissing(processes, expected) {
 function runtimeState(paths, proxy) {
   if (process.platform !== 'darwin') return { state: 'unsupported', missingParentKeys: [], missingHelperKeys: [] };
   const inventory = processInventory();
-  const parents = inventory.filter((entry) => entry.command.includes('/ChatGPT.app/Contents/Resources/codex')
-    && entry.command.includes('app-server'));
-  const parentIds = new Set(parents.map((entry) => entry.pid));
-  const helpers = inventory.filter((entry) => parentIds.has(entry.ppid)
-    && entry.command.includes('/cua_node/bin/node_repl'));
+  const { parents, helpers } = selectBrowserRuntimeProcesses(inventory);
   const missingParentKeys = summarizeMissing(parents, expectedLaunchEnvironment(paths));
   const missingHelperKeys = summarizeMissing(helpers, expectedHelperEnvironment(proxy));
   if (missingParentKeys.length > 0 || missingHelperKeys.length > 0) {

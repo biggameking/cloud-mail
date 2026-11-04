@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "recordType": "apple-app-store-product-page-creative",
+  "project": {
+    "id": "example-app",
+    "displayName": "Example App",
+    "repository": "."
+  },
+  "campaign": {
+    "id": "example-en-us-iphone",
+    "locale": "en-US",
+    "deviceClass": "iphone-6.9",
+    "intent": "default-product-page",
+    "baseline": {
+      "kind": "moving-draft",
+      "sourceCommit": "",
+      "marketingVersion": "",
+      "buildNumber": "",
+      "capturedAt": ""
+    }
+  },
+  "boundaries": {
+    "localOnly": true,
+    "providerMutation": false,
+    "generatedProductUIAllowed": false
+  },
+  "policySnapshot": {
+    "checkedAt": "",
+    "validUntil": "",
+    "sources": [],
+    "screenshots": {
+      "minimumCount": 1,
+      "maximumCount": 10,
+      "allowedDimensions": [[1320, 2868]],
+      "formats": ["png", "jpg", "jpeg"],
+      "alphaAllowed": false
+    },
+    "preview": {
+      "minimumDurationSeconds": 15,
+      "maximumDurationSeconds": 30,
+      "maximumFramesPerSecond": 30,
+      "allowedDimensions": [[886, 1920]],
+      "formats": ["mov", "mp4"]
+    }
+  },
+  "productTruth": {
+    "sources": [],
+    "claims": []
+  },
+  "copy": {
+    "sourceLocale": "en-US",
+    "status": "draft",
+    "confirmedStoryIds": [],
+    "alignmentModel": [
+      "painPoint",
+      "scenario",
+      "userNeed",
+      "shippedFeature",
+      "proofSurface",
+      "headline",
+      "subhead"
+    ],
+    "approval": {
+      "copy": "pending",
+      "sourceLocaleCreative": "blocked",
+      "localizedCreative": "blocked"
+    },
+    "localization": {
+      "mode": "source-locale-first",
+      "sourceLocale": "en-US",
+      "targetLocales": [],
+      "rawUiPolicy": "strict-locale-match"
+    }
+  },
+  "references": [],
+  "assets": [],
+  "storyboard": {
+    "recommendedPageRange": [6, 8],
+    "firstThreeContract": {
+      "whatItIsPageId": "",
+      "whatItDoesPageId": "",
+      "whyCarePageId": ""
+    },
+    "pages": []
+  },
+  "visualSystem": {
+    "referenceBarPageIds": [],
+    "typography": {
+      "displayFamily": "",
+      "supportFamily": "",
+      "headlineSizeRange": [],
+      "supportSizeRange": []
+    },
+    "color": {
+      "palette": [],
+      "contrastRule": ""
+    },
+    "grid": {
+      "safeArea": {},
+      "headlineZone": "",
+      "heroZone": "",
+      "footerPolicy": ""
+    },
+    "device": {
+      "shellRule": "",
+      "cropRule": "",
+      "perspectiveRule": "",
+      "shadowRule": ""
+    },
+    "compositionGrammar": [],
+    "maximumAdjacentSameComposition": 2,
+    "screenshotTreatment": {
+      "mode": "screenshot-led",
+      "outerCanvas": "square",
+      "rawUiCoverageRange": [0.6, 0.8],
+      "screenTreatment": "rounded-screen-or-complete-device-shell",
+      "localeGate": "strict-locale-match",
+      "forbiddenDecorations": [
+        "black-frame",
+        "left-accent-bar",
+        "redundant-page-number"
+      ]
+    }
+  },
+  "appPreview": {
+    "status": "not-planned",
+    "durationSeconds": 0,
+    "width": 0,
+    "height": 0,
+    "framesPerSecond": 0,
+    "footagePolicy": "real-app-capture-only",
+    "shots": [],
+    "output": null
+  },
+  "review": {
+    "selfCritiqueRounds": [],
+    "surfaces": {
+      "fullSize": { "status": "pending", "evidenceRefs": [] },
+      "thumbnail": { "status": "pending", "evidenceRefs": [] },
+      "contactSheet": { "status": "pending", "evidenceRefs": [] }
+    },
+    "roles": []
+  },
+  "outputs": {
+    "posters": [],
+    "contactSheet": null,
+    "thumbnailSheet": null,
+    "provenanceManifest": "",
+    "generationManifest": "",
+    "visualAuditReport": "",
+    "reproducibilityReceipt": "",
+    "hashes": {}
+  },
+  "freeze": {
+    "acceptedPages": []
+  }
+}

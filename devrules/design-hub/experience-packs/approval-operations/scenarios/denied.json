@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "denied",
+  "kind": "denied",
+  "title": "Approval Operations: Denied",
+  "surface": "review-queue",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "awaiting-user",
+      "actor": "system",
+      "statusText": "Approval Operations — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "denied",
+      "actor": "agent",
+      "statusText": "Approval Operations — Denied",
+      "component": "review-queue",
+      "action": "deny"
+    }
+  ]
+}

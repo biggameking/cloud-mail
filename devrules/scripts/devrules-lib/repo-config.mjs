@@ -10,10 +10,9 @@ import {
 export const ADOPTION_LEVEL_BY_PROFILE = { minimal: 1, standard: 2, full: 3 };
 export const DEFAULT_ADOPTION_PROFILE = 'minimal';
 export const DEFAULT_MATURITY_LEVEL = ADOPTION_LEVEL_BY_PROFILE[DEFAULT_ADOPTION_PROFILE];
-export const DEFAULT_ENTRY_CREATE_FILES = ['AGENTS.md'];
+export const DEFAULT_ENTRY_CREATE_FILES = ['AGENTS.md', 'CLAUDE.md'];
 export const DEFAULT_ENTRY_BIND_IF_PRESENT_FILES = [
   '.cursor/rules/devrules.mdc',
-  'CLAUDE.md',
   '.cursorrules',
   '.windsurfrules',
 ];
@@ -38,7 +37,7 @@ export const DEFAULT_CONFIG = {
   },
   agentSurfaces: {
     selectionOwner: 'host-user',
-    supported: ['codex', 'claude-code', 'cursor', 'windsurf', 'future-agent'],
+    supported: ['codex', 'claude-code', 'cursor', 'windsurf', 'droid', 'antigravity', 'grok', 'opencode', 'pi', 'hermes', 'workbuddy', 'future-agent'],
     singleOrchestrationRoot: 'devrules/always-readme.md',
   },
   entryFiles: {
@@ -70,7 +69,9 @@ export const DEFAULT_CONFIG = {
     fileLinesNoGrowth: 800,
     excludeDirs: [],
     excludePaths: ['devrules/**'],
+    snapshotPaths: ['releases/**'],
     largeFileAllowlist: [],
+    reviewedLargeFileBaselines: {},
   },
   hooks: {
     enabled: true,
@@ -87,9 +88,19 @@ export const DEFAULT_CONFIG = {
     mode: 'safety-only',
     managedProviders: [],
   },
+  skills: {
+    profiles: [],
+    required: [],
+    optional: [],
+  },
+  publication: {
+    standard: 'private',
+    visibility: 'private',
+    documentationLanguage: 'project-default',
+  },
   automation: {
     allowProjectLocalScripts: true,
-    githubActionsPolicy: 'inherit',
+    githubActionsPolicy: 'deny',
     preferredRuntime: 'node-mjs',
     dryRunDefault: true,
     mutationFlag: '--apply',
@@ -140,8 +151,8 @@ export function normalizeConfig(config) {
   const configuredAdoptionProfile = config?.initialization?.defaultAdoptionProfile;
   const configuredLegacyMaturity = Number(config?.initialization?.defaultMaturityLevel);
   const configuredAgentSurfaces = isPlainObject(config?.agentSurfaces) ? config.agentSurfaces : {};
-  const configuredGitHubActionsPolicy = config?.automation?.githubActionsPolicy;
-  const configuredLegacyAllowGitHubActions = config?.automation?.allowGitHubActions === true;
+  const configuredPublication = isPlainObject(config?.publication) ? config.publication : {};
+  const configuredAutomation = isPlainObject(config?.automation) ? config.automation : {};
   const next = mergeConfig(DEFAULT_CONFIG, config);
   next.workspace = isPlainObject(next.workspace) ? next.workspace : structuredClone(DEFAULT_CONFIG.workspace);
   next.workspace.defaultRoot = typeof next.workspace.defaultRoot === 'string' && next.workspace.defaultRoot.trim()
@@ -163,7 +174,10 @@ export function normalizeConfig(config) {
   next.entryFiles = isPlainObject(next.entryFiles) ? next.entryFiles : structuredClone(DEFAULT_CONFIG.entryFiles);
   next.entryFiles.create = asArray(next.entryFiles.create);
   next.entryFiles.bindIfPresent = asArray(next.entryFiles.bindIfPresent);
-  if (!next.entryFiles.create.includes('AGENTS.md')) next.entryFiles.create.unshift('AGENTS.md');
+  next.entryFiles.create = [
+    ...DEFAULT_ENTRY_CREATE_FILES,
+    ...next.entryFiles.create.filter((entryRel) => !DEFAULT_ENTRY_CREATE_FILES.includes(entryRel)),
+  ];
   next.entryFiles.create = [...new Set(next.entryFiles.create.map(normalizeRel))];
   next.entryFiles.bindIfPresent = [...new Set(
     next.entryFiles.bindIfPresent
@@ -205,10 +219,31 @@ export function normalizeConfig(config) {
     ? next.developerServices.mode
     : DEFAULT_CONFIG.developerServices.mode;
   next.developerServices.managedProviders = asArray(next.developerServices.managedProviders);
+  next.skills = isPlainObject(next.skills) ? next.skills : structuredClone(DEFAULT_CONFIG.skills);
+  next.skills.profiles = asArray(next.skills.profiles);
+  next.skills.required = asArray(next.skills.required);
+  next.skills.optional = asArray(next.skills.optional);
+  next.publication = isPlainObject(next.publication)
+    ? next.publication
+    : structuredClone(DEFAULT_CONFIG.publication);
+  const legacyPublicationMode = ['private', 'open-source'].includes(configuredPublication.mode)
+    ? configuredPublication.mode
+    : null;
+  next.publication.standard = ['private', 'open-source'].includes(configuredPublication.standard)
+    ? configuredPublication.standard
+    : (legacyPublicationMode || DEFAULT_CONFIG.publication.standard);
+  next.publication.visibility = ['private', 'public'].includes(configuredPublication.visibility)
+    ? configuredPublication.visibility
+    : DEFAULT_CONFIG.publication.visibility;
+  next.publication.documentationLanguage = next.publication.standard === 'open-source'
+    ? 'english'
+    : (next.publication.documentationLanguage === 'english' ? 'english' : 'project-default');
+  delete next.publication.mode;
   next.automation = isPlainObject(next.automation) ? next.automation : structuredClone(DEFAULT_CONFIG.automation);
-  next.automation.githubActionsPolicy = ['inherit', 'allow', 'deny'].includes(configuredGitHubActionsPolicy)
-    ? configuredGitHubActionsPolicy
-    : (configuredLegacyAllowGitHubActions ? 'allow' : DEFAULT_CONFIG.automation.githubActionsPolicy);
+  // Hosted workflows are never an allowed devrules/project dependency. Keep
+  // the key for backwards-compatible config shape, but normalize every legacy
+  // or project-owned value to the universal deny policy.
+  next.automation.githubActionsPolicy = 'deny';
   delete next.automation.allowGitHubActions;
   next.codeHealth = isPlainObject(next.codeHealth) ? next.codeHealth : structuredClone(DEFAULT_CONFIG.codeHealth);
   next.codeHealth.mode = ['off', 'advisory', 'ratchet', 'strict'].includes(next.codeHealth.mode)
@@ -222,7 +257,14 @@ export function normalizeConfig(config) {
     : DEFAULT_CONFIG.codeHealth.fileLinesNoGrowth;
   next.codeHealth.excludeDirs = asArray(next.codeHealth.excludeDirs);
   next.codeHealth.excludePaths = asArray(next.codeHealth.excludePaths);
+  next.codeHealth.snapshotPaths = asArray(next.codeHealth.snapshotPaths);
   next.codeHealth.largeFileAllowlist = asArray(next.codeHealth.largeFileAllowlist);
+  next.codeHealth.reviewedLargeFileBaselines = isPlainObject(next.codeHealth.reviewedLargeFileBaselines)
+    ? Object.fromEntries(Object.entries(next.codeHealth.reviewedLargeFileBaselines).filter(
+      ([file, lineCount]) => typeof file === 'string' && file.trim()
+        && Number.isInteger(lineCount) && lineCount > 0,
+    ))
+    : {};
   const maxAuto = Number(next.detection.semanticModules.maxAutomaticPerSourceRoot);
   next.detection.semanticModules.maxAutomaticPerSourceRoot = Number.isFinite(maxAuto) && maxAuto >= 0 ? maxAuto : 12;
   return next;
@@ -254,8 +296,12 @@ export function configContent(config, sourceRoots = [], semanticModules = [], an
     'templateSync.moduleSelection=manifest follows manifest.installedModules; explicit uses templateSync.modules and automatically includes declared module dependencies.',
     'memory settings describe Agent-mediated feedback capture; project memory stays local to this repository.',
     'automation settings describe devrules script defaults; writes still require explicit --apply.',
-    'automation.githubActionsPolicy defaults to inherit: preserve committed workflows, but require approval before Agent-created or materially changed hosted CI.',
+    'automation.githubActionsPolicy is permanently deny: projects never depend on or proactively use GitHub Actions; local verification remains authoritative.',
     'developerServices defaults to safety-only; managed-registry is an explicit project choice.',
+    'skills.profiles and skills.required opt a project into host skill-governance checks; optional skills remain advisory.',
+    'publication.standard defaults to private; open-source enables English documentation, license, privacy, and public-readiness gates without changing repository visibility.',
+    'publication.visibility defaults to private and changes to public only after the user explicitly requests the external visibility change.',
+    'Public repositories must Git-ignore project-local devrules/ and .env.local; private repositories may track devrules/ under the tracked-instance contract, while .env.local remains ignored.',
     'Entry-file paths are canonical repository-relative paths using forward slashes; parent traversal, version-control/devrules control data, symlink topology, and non-regular targets are rejected before writes.',
   ];
   next._lastDetected = {

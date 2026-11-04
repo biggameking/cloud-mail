@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/intelligence-kernel/growth-migration-receipt.schema.json",
+  "title": "Intelligence Kernel Growth Migration Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "receiptId", "createdAt", "sourceKind", "sourceOwner", "sourceRef", "sourceDigest", "status", "importedSignalIds", "skippedSignalIds", "previousRevision", "nextRevision", "rollbackRef", "candidateOnly"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "receiptId": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "sourceKind": { "enum": ["legacy-evolution", "retrospective-candidate", "manual-import"] },
+    "sourceOwner": { "type": "string" },
+    "sourceRef": { "type": "string" },
+    "sourceDigest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "status": { "enum": ["planned", "applied", "no-op", "blocked"] },
+    "importedSignalIds": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "skippedSignalIds": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "previousRevision": { "type": "integer", "minimum": 0 },
+    "nextRevision": { "type": "integer", "minimum": 0 },
+    "rollbackRef": { "type": "string" },
+    "candidateOnly": { "const": true }
+  }
+}

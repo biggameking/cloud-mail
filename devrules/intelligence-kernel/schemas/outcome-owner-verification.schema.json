@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/intelligence-kernel/outcome-owner-verification.schema.json",
+  "title": "Owner-authored outcome verification receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "owner",
+    "contextRef",
+    "cycleDigest",
+    "claimDigest",
+    "classification",
+    "window",
+    "checks",
+    "sourceFiles",
+    "reviewedAt",
+    "reviewRef",
+    "realObserved",
+    "synthetic",
+    "testFixture"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "outcome-owner-verification"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contextRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cycleDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "claimDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "classification": {
+      "enum": [
+        "success",
+        "partial",
+        "failure",
+        "rollback",
+        "evidence-insufficient"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "startedAt",
+        "endedAt",
+        "complete"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "criterion",
+          "result",
+          "evidenceRefs"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "expected-outcome",
+              "success-indicator",
+              "failure-threshold"
+            ]
+          },
+          "criterion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "enum": [
+              "met",
+              "not-met",
+              "insufficient"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "sourceFiles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "digest"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "realObserved": {
+      "type": "boolean"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "testFixture": {
+      "type": "boolean"
+    }
+  }
+}

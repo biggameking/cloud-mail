@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "critiqueBundleId": "critique-template",
+  "capability": "design.critique@1",
+  "candidateSetId": "candidate-set-template",
+  "candidateSetDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "evidenceBundleId": "evidence-template",
+  "evidenceBundleDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "evidenceVerificationDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "criticRegistryDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "requestDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "observationSetDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+  "deterministicChecks": [
+    {"id":"evidence-artifact-byte-verification","status":"pass","detail":"Evidence bytes and formats were verified."},
+    {"id":"same-context-lock","status":"pass","detail":"All candidates use one locked context."}
+  ],
+  "roleCoverage": {
+    "requiredRoles": ["product-ia"],
+    "observedRoles": ["product-ia"],
+    "notObservedRoles": [],
+    "missingRoles": []
+  },
+  "candidateCritiques": [
+    {
+      "role": "product-ia",
+      "candidateId": "candidate-a",
+      "evaluatorActorId": "independent-critic",
+      "verdict": "pass",
+      "findings": [
+        {
+          "id": "product-task-preserved",
+          "dimension": "product-fit",
+          "region": "primary task",
+          "polarity": "support",
+          "severity": "info",
+          "status": "observed",
+          "evidenceRefs": ["candidate-a-default-390"],
+          "finding": "The primary task is preserved.",
+          "repairHypothesis": "",
+          "vetoClass": ""
+        }
+      ],
+      "largestResidualFamily": "",
+      "limitations": []
+    }
+  ],
+  "contradictions": [],
+  "criticalVetoes": [],
+  "repairHypotheses": [],
+  "candidateEligibility": [
+    {"candidateId":"candidate-a","eligible":true,"reasons":[]}
+  ],
+  "aggregationPolicy": {
+    "scalarScore": "forbidden",
+    "criticalVeto": "non-overridable",
+    "contradiction": "preserve",
+    "userMayOverrideVeto": false
+  },
+  "status": "complete"
+}

@@ -1,0 +1,1 @@
+SimulationID,Hypothesis,ParameterRefs,ParameterSetHash,InputRefs,InputHash,FormulaSchemaVersion,FormulaSchemaHash,Seed,Iterations,Scenarios,Metrics,BaselineVersion,BaselineMetricRefs,Tolerance,SuccessGuardrails,StopConditions,RollbackTrigger,RollbackValues,ScriptPath,InputPath,OutputPath,EvidenceState,OwnerHat,AuditEvidenceRefs,Limitations

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "compiler_version": "devrules-game-intent-v1",
+  "project_id": "{{PROJECT_ID}}",
+  "status": "Candidate",
+  "source_refs": ["SOURCE-TBD-001"],
+  "player_promise": {
+    "value": "TBD — compile the player's desired experience without inventing product facts.",
+    "classification": "Open question",
+    "source_refs": ["SOURCE-TBD-001"],
+    "validation": "Confirm against the user statement and the canonical project brief."
+  },
+  "target_player": {
+    "description": {
+      "value": "TBD — target player requires project evidence.",
+      "classification": "Open question",
+      "source_refs": [],
+      "validation": "Confirm before scope or market claims."
+    },
+    "context": {
+      "value": "TBD — play context requires project evidence.",
+      "classification": "Open question",
+      "source_refs": [],
+      "validation": "Confirm against platform and session constraints."
+    },
+    "session_range_minutes": {
+      "minimum": null,
+      "maximum": null,
+      "classification": "Open question",
+      "source_refs": []
+    }
+  },
+  "core_loop": [
+    {
+      "step": 1,
+      "player_action": "TBD — name the first intentional player action.",
+      "feedback": "TBD — name observable feedback.",
+      "consequence": "TBD — name the state change and next decision.",
+      "classification": "Open question",
+      "source_refs": []
+    }
+  ],
+  "distinctive_hook": {
+    "summary": {
+      "value": "TBD — express the hook as a mechanic, spatial rule, interaction or decision.",
+      "classification": "Open question",
+      "source_refs": [],
+      "validation": "Reject theme-only differentiation and test the smallest observable form."
+    },
+    "mechanical_or_spatial_basis": ["TBD — identify the rule that creates the distinction."],
+    "anti_template_checks": ["Explain why the same experience would not survive a generic skin swap."]
+  },
+  "current_slice": {
+    "player_outcome": "TBD — one complete start-to-result player outcome.",
+    "start_condition": "TBD — deterministic start condition.",
+    "end_condition": "TBD — observable end predicate.",
+    "content_bounds": ["TBD — smallest representative content boundary."],
+    "non_goals": ["TBD — explicitly cut work that does not test the current risk."],
+    "evidence_questions": ["TBD — what evidence would change the next decision?"]
+  },
+  "art_intent": {
+    "emotional_targets": ["TBD — desired player perception."],
+    "observable_attributes": ["TBD — convert adjectives into visible, audible or motion rules."],
+    "reference_translations": [],
+    "forbidden_copying": ["Do not copy a named work's protected expression, assets or signature composition."]
+  },
+  "platform": {
+    "targets": ["TBD — target platform."],
+    "inputs": ["TBD — input mode."],
+    "online_status": "unresolved",
+    "engine_status": "unresolved",
+    "engine": null
+  },
+  "assertions": [],
+  "risks": [
+    {
+      "id": "RISK-TBD-001",
+      "category": "product",
+      "statement": "TBD — highest unresolved risk.",
+      "priority_rationale": "TBD — explain impact, uncertainty and late-change cost without a universal score.",
+      "cheapest_test": "TBD — smallest reversible experiment.",
+      "stop_condition": "Stop or return upstream when the named evidence cannot answer the risk."
+    }
+  ],
+  "runtime_profile": {
+    "mode": "FAST_DEMO",
+    "rationale": "Candidate default only; select the lightest profile justified by project scope and durability.",
+    "evidence_requirements": ["One reproducible start-to-outcome path with exact build and state identity."]
+  },
+  "blocking_questions": []
+}

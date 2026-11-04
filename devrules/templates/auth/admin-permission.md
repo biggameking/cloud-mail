@@ -25,12 +25,7 @@ outputs:
   - elevated verification plan
   - audit checklist
 case_sources:
-  - magic-novel-forge/docs/templates early admin permission experience
-  - planner-v0/lib/permissions
-  - planner-v0/lib/admin/audit-utils.ts
-  - NovelWiki/src/lib/admin
-  - NovelWiki/src/components/admin
-  - auto-threads/src/components/admin
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/backup-maintenance.md
   - devrules/workflows/debug-root-cause.md
@@ -40,6 +35,28 @@ last_reviewed: 2026-06-11
 # Admin Permission System
 
 A serious admin system should not rely on `isAdmin` alone. The early dual-dimension permission idea remains valuable: separate platform/operator authority from business-domain authority.
+
+The admin system consumes the same module-owned domain kernel as the product
+surface. It is a permissioned operator projection, not a second business-logic
+implementation. Product and operator APIs must converge on the same
+server-side policy and state-transition authority.
+
+## Resource, Action, And Scope Authority
+
+Maintain one canonical registry:
+
+| Dimension | Contract |
+| --- | --- |
+| Resource | Stable operated object or configuration domain. |
+| Action | Explicit verb such as `read`, `operate`, `approve`, `export`, `restore`, `purge`, or `configure`. |
+| Scope | Organization, tenant, workspace, project, record, region, or another product-owned hierarchy. |
+| Risk | Standard, elevated, or critical. |
+| Enforcement | Server/database/provider boundary that executes the decision. |
+
+Navigation, direct routes, APIs, jobs, database policies, and provider calls
+consume the same requirement. Unknown privileged resources/actions deny by
+default. A module may contribute an operator projection only when its domain
+kernel, actions, scope, and enforcement owner are declared.
 
 ## Dual-Dimension Role Model
 
@@ -148,3 +165,5 @@ Admin permission does not automatically grant all resource access. Consider:
 - Audit logs are written for both success and failure where useful.
 - Admin UI hides unavailable actions but does not replace server checks.
 - Tests cover privilege escalation attempts and cross-domain admin limits.
+- Product and operator projections share one domain-policy authority.
+- Resource, action, and scope requirements do not drift across UI, API, jobs, database, or provider boundaries.

@@ -3,6 +3,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import {
+  matchesAnyPath,
+  toPosixPath,
+} from './devrules-lib/path-patterns.mjs';
+import { classifyOutcome, outcomeExitCode } from './devrules-lib/outcome-status.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -11,14 +16,19 @@ const DEFAULT_POLICY = {
   fileLinesWarn: 500,
   fileLinesNoGrowth: 800,
   excludeDirs: [
-    '.git', '.build', '.cache', '.codegraph', '.codex-copilot', '.gradle',
+    '.git', '.build', '.cache', '.codegraph', '.codex-copilot', '.devrules-source-journal', '.gradle',
     '.mypy_cache', '.next', '.nox', '.omx', '.pytest_cache', '.ruff_cache',
     '.swiftpm', '.tox', '.venv', '__pycache__', 'build', 'coverage',
     'deriveddata', 'dist', 'generated', 'logs', 'node_modules', 'out', 'pods',
     'target', 'temp', 'tmp', 'vendor', 'venv',
   ],
-  excludePaths: ['devrules/**'],
+  excludePaths: ['devrules/**', 'core-skills/library/**'],
+  // Immutable release snapshots remain auditable, but are separated from the
+  // maintained source surface so a strict triage run can reach current code
+  // without hiding historical findings.
+  snapshotPaths: ['releases/**'],
   largeFileAllowlist: [],
+  reviewedLargeFileBaselines: {},
 };
 
 const SOURCE_EXTENSIONS = new Set([
@@ -32,7 +42,9 @@ const GENERIC_MODULE_NAMES = new Set([
 ]);
 
 function parseArgs(argv) {
-  const args = { command: 'audit', repo: process.cwd(), base: null, all: false, strict: false, json: false };
+  const args = {
+    command: 'audit', repo: process.cwd(), base: null, all: false, scope: null, strict: false, json: false,
+  };
   const values = [...argv];
   if (values[0] && !values[0].startsWith('-')) args.command = values.shift();
   while (values.length > 0) {
@@ -40,12 +52,19 @@ function parseArgs(argv) {
     if (token === '--repo') args.repo = values.shift();
     else if (token === '--base') args.base = values.shift();
     else if (token === '--all') args.all = true;
+    else if (token === '--scope') {
+      args.scope = values.shift();
+      if (!args.scope) throw new Error('--scope requires a value');
+    }
     else if (token === '--strict') args.strict = true;
     else if (token === '--json') args.json = true;
     else if (token === '--help' || token === '-h') args.help = true;
     else throw new Error(`Unknown argument: ${token}`);
   }
   if (!args.repo) throw new Error('--repo requires a path');
+  if (args.scope && !['changed', 'maintained', 'snapshot', 'all'].includes(args.scope)) {
+    throw new Error('--scope must be one of: changed, maintained, snapshot, all');
+  }
   return args;
 }
 
@@ -53,12 +72,14 @@ function usage() {
   return `code-health.mjs
 
 Usage:
-  node devrules/scripts/code-health.mjs audit [--repo <repo>] [--base <git-ref>] [--all] [--strict] [--json]
+  node devrules/scripts/code-health.mjs audit [--repo <repo>] [--base <git-ref>] [--all] [--scope <changed|maintained|snapshot|all>] [--strict] [--json]
   node devrules/scripts/code-health.mjs profiles [--repo <repo>] [--json]
 
 Defaults to a read-only advisory audit of changed and untracked source files.
 --base includes committed task changes since a Git ref plus current changes.
---all scans all handwritten source files. --strict promotes warnings to failure.`;
+--all scans all handwritten source files. --scope maintained or snapshot selects
+the corresponding full-source surface; --scope all is the explicit full scan.
+--strict promotes warnings to failure.`;
 }
 
 async function pathExists(target) {
@@ -86,8 +107,22 @@ function stringList(value, fallback = []) {
   return Array.isArray(value) ? value.filter((item) => typeof item === 'string' && item.trim()) : fallback;
 }
 
+function reviewedLargeFileBaselines(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(
+    ([file, lineCount]) => typeof file === 'string' && file.trim()
+      && Number.isInteger(lineCount) && lineCount > 0,
+  ));
+}
+
 async function readPolicy(repo) {
-  const config = await readJson(path.join(repo, 'devrules', 'config.json'));
+  const nestedConfig = path.join(repo, 'devrules', 'config.json');
+  const sourceConfig = path.join(repo, 'config.json');
+  const isTemplateSource = await pathExists(path.join(repo, 'always-readme.md'))
+    && await pathExists(path.join(repo, 'scripts', 'code-health.mjs'));
+  const config = await readJson(
+    await pathExists(nestedConfig) ? nestedConfig : (isTemplateSource ? sourceConfig : nestedConfig),
+  );
   const local = config.codeHealth ?? {};
   return {
     mode: ['off', 'advisory', 'ratchet', 'strict'].includes(local.mode) ? local.mode : DEFAULT_POLICY.mode,
@@ -95,36 +130,10 @@ async function readPolicy(repo) {
     fileLinesNoGrowth: positiveInteger(local.fileLinesNoGrowth, DEFAULT_POLICY.fileLinesNoGrowth),
     excludeDirs: [...new Set([...DEFAULT_POLICY.excludeDirs, ...stringList(local.excludeDirs)].map((item) => item.toLowerCase()))],
     excludePaths: [...new Set([...DEFAULT_POLICY.excludePaths, ...stringList(local.excludePaths)])],
+    snapshotPaths: [...new Set([...DEFAULT_POLICY.snapshotPaths, ...stringList(local.snapshotPaths)])],
     largeFileAllowlist: stringList(local.largeFileAllowlist),
+    reviewedLargeFileBaselines: reviewedLargeFileBaselines(local.reviewedLargeFileBaselines),
   };
-}
-
-function toPosix(value) {
-  return value.split(path.sep).join('/').replace(/^\.\//, '');
-}
-
-function globToRegExp(pattern) {
-  let source = '^';
-  const normalized = toPosix(pattern);
-  for (let index = 0; index < normalized.length; index += 1) {
-    const char = normalized[index];
-    if (char === '*' && normalized[index + 1] === '*') {
-      source += '.*';
-      index += 1;
-    } else if (char === '*') source += '[^/]*';
-    else if (char === '?') source += '[^/]';
-    else source += char.replace(/[|\\{}()[\]^$+?.]/g, '\\$&');
-  }
-  return new RegExp(`${source}$`);
-}
-
-function matchesAny(relativePath, patterns) {
-  return patterns.some((pattern) => {
-    const normalized = toPosix(pattern);
-    return relativePath === normalized
-      || relativePath.startsWith(`${normalized.replace(/\/$/, '')}/`)
-      || globToRegExp(normalized).test(relativePath);
-  });
 }
 
 function isSourceFile(relativePath) {
@@ -132,9 +141,13 @@ function isSourceFile(relativePath) {
 }
 
 function isExcluded(relativePath, policy) {
-  const segments = toPosix(relativePath).split('/');
+  const segments = toPosixPath(relativePath).split('/');
   return segments.some((segment) => policy.excludeDirs.includes(segment.toLowerCase()))
-    || matchesAny(toPosix(relativePath), policy.excludePaths);
+    || matchesAnyPath(relativePath, policy.excludePaths);
+}
+
+function isSnapshotPath(relativePath, policy) {
+  return matchesAnyPath(relativePath, policy.snapshotPaths);
 }
 
 async function runGit(repo, args, allowFailure = false) {
@@ -167,7 +180,7 @@ async function changedFiles(repo, base = null) {
     ? lines(await runGit(repo, ['diff', '--name-only', '--diff-filter=ACMR', base || 'HEAD', '--']))
     : lines(await runGit(repo, ['ls-files', '--cached']));
   const untracked = lines(await runGit(repo, ['ls-files', '--others', '--exclude-standard']));
-  return [...new Set([...tracked, ...untracked].map(toPosix))].sort();
+  return [...new Set([...tracked, ...untracked].map(toPosixPath))].sort();
 }
 
 async function changeStats(repo, base = null) {
@@ -176,25 +189,34 @@ async function changeStats(repo, base = null) {
   if (hasHead) {
     for (const row of lines(await runGit(repo, ['diff', '--numstat', base || 'HEAD', '--']))) {
       const [addedRaw, deletedRaw, ...nameParts] = row.split('\t');
-      const name = toPosix(nameParts.join('\t'));
+      const name = toPosixPath(nameParts.join('\t'));
       if (!name || addedRaw === '-' || deletedRaw === '-') continue;
       stats.set(name, { added: Number(addedRaw), deleted: Number(deletedRaw), untracked: false });
     }
   }
   for (const name of lines(await runGit(repo, ['ls-files', '--others', '--exclude-standard']))) {
-    stats.set(toPosix(name), { added: null, deleted: 0, untracked: true });
+    stats.set(toPosixPath(name), { added: null, deleted: 0, untracked: true });
   }
   return stats;
 }
 
-async function scanAll(repo, policy) {
+async function scanAll(repo, policy, scope = 'all') {
   const results = [];
   async function visit(current, prefix = '') {
     const entries = await fs.readdir(current, { withFileTypes: true });
     entries.sort((a, b) => a.name.localeCompare(b.name));
     for (const entry of entries) {
-      const relativePath = toPosix(path.join(prefix, entry.name));
+      const relativePath = toPosixPath(path.join(prefix, entry.name));
       if (isExcluded(relativePath, policy)) continue;
+      // A glob such as `releases/**` matches snapshot files, but not the
+      // directory token `releases` itself. Treat a directory prefix as part
+      // of the snapshot so scoped traversal can still descend into it.
+      const snapshot = isSnapshotPath(relativePath, policy)
+        || (entry.isDirectory() && isSnapshotPath(`${relativePath}/`, policy));
+      if (scope === 'maintained' && snapshot) continue;
+      // A nonmatching directory may contain a configured nested snapshot.
+      // Filter files only; excluded directories remain pruned above.
+      if (scope === 'snapshot' && !snapshot && !entry.isDirectory()) continue;
       if (entry.isDirectory()) await visit(path.join(current, entry.name), relativePath);
       else if (entry.isFile() && isSourceFile(relativePath)) results.push(relativePath);
     }
@@ -228,7 +250,7 @@ function countLines(text) {
 }
 
 function genericModuleName(relativePath) {
-  const normalized = toPosix(relativePath);
+  const normalized = toPosixPath(relativePath);
   const segments = normalized.split('/');
   const fileStem = path.basename(normalized, path.extname(normalized)).toLowerCase();
   return GENERIC_MODULE_NAMES.has(fileStem)
@@ -247,7 +269,8 @@ async function inspectFile(repo, relativePath, policy, stats, touched) {
   const text = buffer.toString('utf8');
   const lineCount = countLines(text);
   const fileIssues = [];
-  const allowlisted = matchesAny(relativePath, policy.largeFileAllowlist);
+  const allowlisted = matchesAnyPath(relativePath, policy.largeFileAllowlist);
+  const reviewedBaseline = policy.reviewedLargeFileBaselines[relativePath] || 0;
   const stat = stats.get(relativePath);
   const added = stat?.untracked ? lineCount : (stat?.added ?? 0);
   const deleted = stat?.deleted ?? 0;
@@ -260,7 +283,7 @@ async function inspectFile(repo, relativePath, policy, stats, touched) {
   if (trailingWhitespaceLine >= 0) {
     fileIssues.push(issue(relativePath, 'trailing-whitespace', 'warning', `Trailing whitespace starts at line ${trailingWhitespaceLine + 1}.`));
   }
-  if (!allowlisted && lineCount > policy.fileLinesWarn) {
+  if (!allowlisted && lineCount > policy.fileLinesWarn && lineCount > reviewedBaseline) {
     fileIssues.push(issue(relativePath, 'large-file-review', 'warning', `${lineCount} lines exceeds the ${policy.fileLinesWarn}-line review budget.`));
   }
   if (!allowlisted && touched && lineCount > policy.fileLinesNoGrowth && growth > 0) {
@@ -275,12 +298,19 @@ async function inspectFile(repo, relativePath, policy, stats, touched) {
 }
 
 function renderHuman(report) {
-  const scope = report.all ? 'all source files' : (report.base ? `task delta since ${report.base}` : 'changed source files');
+  const scope = report.scope === 'all'
+    ? 'all source files'
+    : report.scope === 'maintained'
+      ? 'maintained source files'
+      : report.scope === 'snapshot'
+        ? 'immutable snapshot source files'
+        : (report.base ? `task delta since ${report.base}` : 'changed source files');
   const output = [
     `Code health: ${report.summary.status.toUpperCase()}`,
     `Repository: ${report.repo}`,
     `Policy: ${report.policy.mode}; scope: ${scope}; profiles: ${report.profiles.join(', ') || 'none detected'}`,
     `Files: ${report.summary.files}; errors: ${report.summary.errors}; warnings: ${report.summary.warnings}`,
+    `Maintained findings: ${report.scopeSummary.maintained.errors} errors, ${report.scopeSummary.maintained.warnings} warnings; snapshot findings: ${report.scopeSummary.snapshot.errors} errors, ${report.scopeSummary.snapshot.warnings} warnings`,
   ];
   for (const item of report.issues) output.push(`${item.severity.toUpperCase()} ${item.file} [${item.rule}] ${item.message}`);
   return output.join('\n');
@@ -306,17 +336,45 @@ async function main() {
     throw new Error(`--base is not a valid commit: ${args.base}`);
   }
   const stats = await changeStats(repo, args.base);
-  const candidates = args.all ? await scanAll(repo, policy) : await changedFiles(repo, args.base);
+  const scope = args.scope || (args.all ? 'all' : 'changed');
+  const candidates = scope === 'changed'
+    ? await changedFiles(repo, args.base)
+    : await scanAll(repo, policy, scope);
   const files = candidates.filter((file) => isSourceFile(file) && !isExcluded(file, policy));
   const issues = [];
   if (policy.mode !== 'off') {
     for (const file of files) issues.push(...await inspectFile(repo, file, policy, stats, stats.has(file)));
   }
   issues.sort((a, b) => a.file.localeCompare(b.file) || a.rule.localeCompare(b.rule));
-  const errors = issues.filter((item) => item.severity === 'error').length;
-  const warnings = issues.length - errors;
+  const classifiedIssues = issues.map((item) => ({
+    ...item,
+    scope: isSnapshotPath(item.file, policy) ? 'snapshot' : 'maintained',
+  }));
+  const errors = classifiedIssues.filter((item) => item.severity === 'error').length;
+  const warnings = classifiedIssues.length - errors;
+  const scopeSummary = {
+    maintained: {
+      files: files.filter((file) => !isSnapshotPath(file, policy)).length,
+      errors: classifiedIssues.filter((item) => item.scope === 'maintained' && item.severity === 'error').length,
+      warnings: classifiedIssues.filter((item) => item.scope === 'maintained' && item.severity === 'warning').length,
+    },
+    snapshot: {
+      files: files.filter((file) => isSnapshotPath(file, policy)).length,
+      errors: classifiedIssues.filter((item) => item.scope === 'snapshot' && item.severity === 'error').length,
+      warnings: classifiedIssues.filter((item) => item.scope === 'snapshot' && item.severity === 'warning').length,
+    },
+  };
   const strict = args.strict || policy.mode === 'strict';
   const failed = errors > 0 || (strict && warnings > 0);
+  const outcome = classifyOutcome({
+    failed,
+    degraded: !failed && warnings > 0,
+    reason: failed
+      ? `${errors} error(s) and ${warnings} warning(s) violate the selected code-health contract`
+      : warnings > 0
+        ? `${warnings} advisory warning(s) require review but do not block work`
+        : 'selected code-health contract passed',
+  });
   const report = {
     schemaVersion: 1,
     repo,
@@ -325,11 +383,14 @@ async function main() {
     policy,
     profiles,
     files,
-    issues,
-    summary: { files: files.length, errors, warnings, status: failed ? 'fail' : 'pass' },
+    issues: classifiedIssues,
+    scope,
+    scopeSummary,
+    outcome,
+    summary: { files: files.length, errors, warnings, status: outcome.status },
   };
   process.stdout.write(args.json ? `${JSON.stringify(report, null, 2)}\n` : `${renderHuman(report)}\n`);
-  if (failed && policy.mode !== 'advisory') process.exitCode = 1;
+  process.exitCode = outcomeExitCode(outcome);
 }
 
 main().catch((error) => {

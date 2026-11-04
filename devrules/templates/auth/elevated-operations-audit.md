@@ -24,13 +24,7 @@ outputs:
   - audit event contract
   - support/recovery checklist
 case_sources:
-  - magic-novel-forge/docs/templates early admin permission experience
-  - planner-v0/lib/permissions/otp.ts
-  - planner-v0/lib/admin/audit-utils.ts
-  - planner-v0/lib/data-backup
-  - planner-v0/lib/data-export
-  - DeGit/src/services/backup-job-runner.ts
-  - DeGit/src/services/admin-diagnostics.test.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/backup-maintenance.md
   - devrules/workflows/release.md
@@ -50,6 +44,7 @@ Some operations require more than a normal permission check. Elevated operation 
 | Destructive | delete, restore, revoke, purge | elevated verification plus confirmation |
 | Security config | key rotation, provider disable, webhook secret change | elevated verification plus audit |
 | Customer-impacting | plan downgrade, credit reset, account suspension | reason and support trace |
+| Bulk/multi-target | batch moderation, migration, purge, entitlement update | preview, idempotency, per-target result, and recovery |
 
 ## Verification Options
 
@@ -75,6 +70,10 @@ Confirmation screens should show:
 
 Avoid vague "Are you sure?" prompts for destructive operations.
 
+For bulk operations also show the exact query/snapshot, selected count, excluded
+targets, estimated impact, partial-failure behavior, cancellation boundary, and
+where operators can retrieve the result manifest.
+
 ## Audit Event Contract
 
 Audit events should be structured and queryable:
@@ -90,6 +89,9 @@ Audit events should be structured and queryable:
 - error category if failed
 - trace ID
 - timestamp
+- idempotency key and concurrency/version evidence
+- parent operation plus per-target result for bulk work
+- approval chain or separation-of-duties evidence
 
 When before/after state is useful, store summarized diffs rather than full sensitive payloads.
 
@@ -112,3 +114,5 @@ Every elevated operation should define:
 - Reasons are required for customer-impacting actions.
 - Sensitive details are redacted in logs and UI.
 - Tests cover expired verification and replayed verification attempts.
+- Bulk operations expose success, skipped, denied, failed, and retryable targets separately.
+- Critical actions define two-person approval or an explicit evidenced reason why it is not required.

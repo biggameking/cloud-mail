@@ -1,0 +1,11 @@
+name: devrules
+version: 1.0.0
+description: Canonical DevRules context and task routing for Hermes.
+provides_tools: []
+provides_hooks:
+  - pre_llm_call
+config_schema:
+  repository:
+    type: str
+    default: ""
+    description: Optional exact project root for a profile without a session working directory.

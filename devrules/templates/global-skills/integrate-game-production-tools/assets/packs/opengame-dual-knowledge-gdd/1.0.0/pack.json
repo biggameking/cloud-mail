@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "pack_id": "opengame.dual-knowledge-gdd",
+  "pack_version": "1.0.0",
+  "capability_id": "opengame.dual-knowledge-gdd",
+  "lifecycle_status": "trusted",
+  "summary": "A dual-layer design method that keeps human-readable game intent canonical while mapping only accepted rules into explicit consumer-facing data, template, engine, test, and evidence contracts.",
+  "source": {
+    "integration_id": "github:leigest519/opengame",
+    "repository_url": "https://github.com/leigest519/OpenGame",
+    "reviewed_commit": "c54307efe1dab927e7fc52dbb92af6b3df1d1c66",
+    "tree_hash": "b0f2980952f02b1fd7b35d54f46ae9c0e54542d3",
+    "license_evidence_hash": "c6ce1b0645f8183e274ba7f642b23b81a99c1f9090ba535adb72a900d2385f71",
+    "reviewed_at": "2026-08-10"
+  },
+  "inputs": ["Canonical player and game-rule intent", "Consumer inventory for engine, data, UI, content, test, and tooling", "Project-owned identity, IP, and template boundaries"],
+  "outputs": ["Canonical intent-to-consumer map", "Typed implementation-facing contracts without duplicated design truth", "Traceability from rule to evidence and gate"],
+  "assumptions": ["The project canonical registry decides which design source is authoritative", "Consumers can reference stable IDs rather than copy prose"],
+  "failure_modes": ["A generated GDD becomes a second source of truth", "Consumer schemas silently invent or reinterpret game rules", "Project-specific IP or templates leak into shared material"],
+  "required_approvals": ["IP-review", "stage-owner-review"],
+  "downstream_uses": [
+    {"surface": "workflow", "effect": "Adds consumer mapping to design-to-implementation handoff."},
+    {"surface": "template", "effect": "Separates canonical semantic fields from generated consumer views."},
+    {"surface": "validator", "effect": "Supports checks for stable IDs, owner references, and missing consumer links."}
+  ],
+  "artifacts": [
+    {"path": "method.md", "role": "method-contract", "media_type": "text/markdown"},
+    {"path": "transformation-ledger.json", "role": "transformation-ledger", "media_type": "application/json"},
+    {"path": "lifecycle-ledger.json", "role": "lifecycle-ledger", "media_type": "application/json"}
+  ],
+  "pack_digest": "sha256:a1bbf2bca464227bad8e8f43e0bc7378e92da7459312efda953375ed982702c5"
+}

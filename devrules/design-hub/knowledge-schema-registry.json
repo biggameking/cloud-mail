@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-knowledge-contract-registry",
+  "capability": "design.knowledge-retrieval@1",
+  "contracts": [
+    {"kind":"knowledge-registry","template":"design-hub/knowledge-registry.json"},
+    {"kind":"ontology-crosswalk","template":"design-hub/ontology-crosswalk.json"},
+    {"kind":"knowledge-query","template":"templates/design-hub/knowledge-query.template.json"},
+    {"kind":"project-knowledge-context","template":"templates/design-hub/project-knowledge-context.template.json"},
+    {"kind":"knowledge-retrieval-receipt","template":"templates/design-hub/knowledge-retrieval-receipt.template.json"},
+    {"kind":"source-freshness-report","template":"templates/design-hub/source-freshness-report.template.json"},
+    {"kind":"clean-room-observation","template":"templates/design-hub/clean-room-observation.template.json"},
+    {"kind":"clean-room-author-brief","template":"templates/design-hub/clean-room-author-brief.template.json"}
+  ],
+  "strictness": {
+    "unknownFields": "reject",
+    "unsafePaths": "reject",
+    "sensitiveValues": "reject",
+    "projectAuthorityFirst": true,
+    "notFor": "exclude",
+    "blockedSources": "exclude",
+    "researchAndStale": "opt-in",
+    "sourceBytes": "forbidden",
+    "network": "forbidden",
+    "writes": "forbidden"
+  }
+}

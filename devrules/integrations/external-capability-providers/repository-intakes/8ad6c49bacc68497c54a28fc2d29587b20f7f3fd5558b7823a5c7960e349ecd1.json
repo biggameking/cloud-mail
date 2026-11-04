@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:jcodesmore/ai-website-cloner-template",
+  "repository": "https://github.com/jcodesmore/ai-website-cloner-template",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/JCodesMore/ai-website-cloner-template"
+  ],
+  "disposition": "candidate",
+  "reason": "Pinned workflow and scaffold candidate; source reviewed, whole-workflow benefit unproven.",
+  "reviews": [
+    {
+      "commit": "0fc4dca34fcfcfd32108fb67118aa897a6045414",
+      "license": "MIT",
+      "evidenceRefs": [
+        "delivery/changes/2026-09-28-website-cloner-intake-pilot/report.md"
+      ],
+      "capabilities": [
+        {
+          "capability": "frontend.website-reconstruction",
+          "domains": [
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "browser"
+          ],
+          "useCases": [
+            "visual.website-reconstruction"
+          ],
+          "triggers": [
+            "Authorized reference website reconstruction"
+          ],
+          "excludedUseCases": [
+            "canvas.behavior-equivalence"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "Authorized website URLs, captured states, prepared Next.js application.",
+          "output": "Per-component specifications and candidate implementation with visual comparisons.",
+          "entrypoint": ".agents/skills/clone-website/SKILL.md at pinned revision",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Acquire authorized reference states and assets.",
+            "Inspect truncation and renderer limitations; supplement evidence.",
+            "Apply within the existing project and UI owners.",
+            "Compare required states and behavior before acceptance."
+          ],
+          "verification": "Complete state matrix and interaction tests; DOM extraction alone does not prove Canvas equivalence.",
+          "fallback": "Use current UI acquisition and implementation owners; do not enable upstream globally.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-28-website-cloner-intake-pilot/report.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-29T12:53:11.265Z",
+  "updatedAt": "2026-09-29T12:53:11.265Z",
+  "digest": "sha256:8cf3dc9a5d15a65d21eea2001c957e232a285d37a7055886c02571429bb61eec"
+}

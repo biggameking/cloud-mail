@@ -25,11 +25,7 @@ outputs:
   - denial handling plan
   - policy test checklist
 case_sources:
-  - planner-v0/lib/permissions/check-permission.ts
-  - planner-v0/lib/auth/api-request.ts
-  - NovelWiki/src/lib/admin
-  - DeGit/src/stores/adminStore.ts
-  - structureUI/services/api/src/routes/auth.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

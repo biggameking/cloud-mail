@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Production Planner"
+  short_description: "Build industrial and large-scale game production systems"
+  default_prompt: "Use $plan-game-production to build an automation-ready game production system, industrial package, or large-scale discipline and numerical-governance layer from my concept or existing project."

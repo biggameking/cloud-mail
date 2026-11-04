@@ -25,12 +25,7 @@ outputs:
   - template library structure
   - quality checklist
 case_sources:
-  - NovelEditor/src/modules/template-factory
-  - NovelEditor/src/prompts/template-factory
-  - NovelEditor/src/modules/template-library
-  - NovelEditor/src/modules/prompt-generator
-  - FrameCast/src/templates
-  - DeGit/src/components/business/FileTemplates
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/documentation-update.md
 last_reviewed: 2026-06-11

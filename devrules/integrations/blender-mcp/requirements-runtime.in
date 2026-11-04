@@ -1,0 +1,3 @@
+# Runtime dependencies declared by the reviewed blender-mcp 1.9.1 wheel.
+mcp>=1.9.0,<2
+httpx>=0.27.0

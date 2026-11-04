@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-intelligence-kernel",
+  "revision": 8,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/intelligence-kernel",
+  "summary": "DevRules cognition, feature-entry, candidate growth coordination, and evidence-bound outcome-learning plane. It records project-local candidate state and feeds bounded validated history into later decisions without taking over implementation, Memory, Retrospective, Outcome Evidence, Delivery, or specialist authorities.",
+  "provides": {
+    "capabilities": [
+      "intelligence.contract@1",
+      "intelligence.feature-assessment@1",
+      "intelligence.system-snapshot@1",
+      "intelligence.activation-gate@1",
+      "intelligence.self-growth@1",
+      "intelligence.outcome-learning@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "safeguard"
+    ],
+    "capabilities": [],
+    "optionalCapabilities": [
+      "goal.persistence@1",
+      "memory.project@1",
+      "orchestration.structured-result@1",
+      "routing.context-injection@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "intelligence-kernel-contract",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/intelligence-kernel",
+      "files": [
+        "contract-core.mjs",
+        "contract.mjs",
+        "decision.mjs",
+        "experience.mjs",
+        "growth-contract.mjs",
+        "index.mjs",
+        "proposal-snapshot.mjs"
+      ]
+    },
+    {
+      "id": "intelligence-kernel-read-only-engine",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib/intelligence-kernel",
+      "files": [
+        "activation-command.mjs",
+        "activation.mjs",
+        "command.mjs",
+        "decision-engine.mjs",
+        "decision-policy.mjs",
+        "engine.mjs",
+        "proposal.mjs",
+        "relevance.mjs",
+        "repository.mjs",
+        "snapshot.mjs",
+        "activation-input.mjs"
+      ]
+    },
+    {
+      "id": "intelligence-kernel-growth-coordination",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib/intelligence-kernel",
+      "files": [
+        "growth-command.mjs",
+        "growth-inventory.mjs",
+        "growth-signal.mjs",
+        "growth-store.mjs",
+        "growth.mjs",
+        "legacy-growth-adapter.mjs"
+      ]
+    },
+    {
+      "id": "intelligence-kernel-cli-entry",
+      "kind": "host-entry",
+      "mode": "set",
+      "source": "scripts",
+      "files": [
+        "devrules-lib/intelligence-kernel-command.mjs",
+        "intelligence-kernel.mjs"
+      ]
+    },
+    {
+      "id": "intelligence-kernel-schema-registry",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "intelligence-kernel",
+      "files": [
+        "schema-registry.json",
+        "policy.json"
+      ]
+    },
+    {
+      "id": "intelligence-kernel-schemas",
+      "kind": "runtime-support",
+      "mode": "tree",
+      "source": "intelligence-kernel/schemas",
+      "extensions": [
+        ".json"
+      ]
+    },
+    {
+      "id": "intelligence-kernel-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/devrules-intelligence-kernel.md"
+    },
+    {
+      "id": "intelligence-kernel-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/devrules-intelligence-kernel.md"
+    },
+    {
+      "id": "intelligence-kernel-outcome-learning",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib/intelligence-kernel",
+      "files": [
+        "experience-feedback.mjs",
+        "learning.mjs",
+        "outcome-adapters.mjs",
+        "outcome.mjs",
+        "outcome-contract.mjs",
+        "outcome-verification.mjs"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "devrules-system-change"
+    ],
+    "commands": [
+      "intelligence"
+    ],
+    "capabilities": [
+      "intelligence.contract@1",
+      "intelligence.feature-assessment@1",
+      "intelligence.system-snapshot@1",
+      "intelligence.activation-gate@1",
+      "intelligence.self-growth@1",
+      "intelligence.outcome-learning@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/intelligence-kernel-contract-selftest.mjs",
+      "test:scripts/intelligence-kernel-module-selftest.mjs",
+      "test:scripts/intelligence-kernel-assessment-selftest.mjs",
+      "test:scripts/intelligence-kernel-decision-semantics-selftest.mjs",
+      "test:scripts/intelligence-kernel-activation-selftest.mjs",
+      "test:scripts/intelligence-kernel-cli-selftest.mjs",
+      "test:scripts/intelligence-kernel-capability-registry-selftest.mjs",
+      "test:scripts/intelligence-kernel-cli-registry-selftest.mjs",
+      "test:scripts/intelligence-kernel-growth-selftest.mjs",
+      "test:scripts/intelligence-kernel-growth-inventory-selftest.mjs",
+      "test:scripts/intelligence-kernel-activation-intake-selftest.mjs",
+      "test:scripts/intelligence-kernel-growth-intake-selftest.mjs",
+      "test:scripts/intelligence-kernel-growth-binding-selftest.mjs",
+      "test:scripts/intelligence-kernel-outcome-learning-selftest.mjs",
+      "test:scripts/intelligence-kernel-outcome-intake-selftest.mjs",
+      "test:scripts/intelligence-kernel-outcome-verification-selftest.mjs",
+      "test:scripts/intelligence-kernel-outcome-credential-selftest.mjs",
+      "test:scripts/intelligence-kernel-specialist-routing-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "discovery": {
+    "terms": [
+      "intelligence kernel",
+      "intelligence hub",
+      "智能中枢",
+      "智能中枢系统"
+    ]
+  },
+  "compatibility": {
+    "aliases": [
+      "devrules-intelligence-hub"
+    ],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:devrules-intelligence-kernel",
+    "sourceRevision": "revision:8",
+    "reviewedAt": "2026-08-31",
+    "evidenceRefs": [
+      "test:scripts/intelligence-kernel-growth-selftest.mjs",
+      "test:scripts/intelligence-kernel-growth-inventory-selftest.mjs",
+      "repo:docs/intelligence-kernel/phase-4-execution-plan.md",
+      "test:scripts/intelligence-kernel-outcome-verification-selftest.mjs",
+      "test:scripts/intelligence-kernel-specialist-routing-selftest.mjs"
+    ]
+  }
+}

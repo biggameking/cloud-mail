@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "reviewed-case",
+  "caseId": "replace-with-stable-case-id",
+  "observedAt": "2026-01-01T00:00:00.000Z",
+  "outcome": "pass",
+  "summary": "Replace with a bounded, redacted paraphrase of the reviewed capability outcome.",
+  "evidenceRef": "test:replace-with-governed-evidence-ref",
+  "acceptedAt": "2026-01-01T00:00:00.000Z",
+  "acceptedBy": "project-owner",
+  "failures": [],
+  "limitations": []
+}

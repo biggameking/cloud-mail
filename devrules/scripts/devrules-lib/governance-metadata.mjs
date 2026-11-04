@@ -1,129 +1,19 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const GOVERNANCE_FIELDS = [
-  'ownership',
-  'governs',
-  'activation',
-  'enforcement',
-  'decision_owner',
-  'side_effects',
-];
+import {
+  ALLOWED,
+  GOVERNANCE_FIELDS,
+  HARDENED_ENFORCEMENT,
+  MATURITY_REQUIRED_FIELDS,
+  RULE_MATURITY,
+  classifyGovernanceOwnership,
+  migrateGovernanceDocument,
+  normalizeRelativePath,
+  parseGovernanceMetadata,
+} from './governance-metadata-contract.mjs';
 
-const ALLOWED = {
-  ownership: new Set(['shared', 'seed', 'local']),
-  governs: new Set(['agent', 'product', 'device', 'release', 'external_service']),
-  activation: new Set(['always', 'conditional', 'explicit']),
-  enforcement: new Set(['hard', 'gate', 'advisory', 'example']),
-  decision_owner: new Set(['devrules', 'project', 'user']),
-  side_effects: new Set(['none', 'local', 'external']),
-};
-
-const LEGACY_OWNERSHIP = new Map([
-  ['universal', 'shared'],
-  ['seed', 'seed'],
-  ['local', 'local'],
-]);
-
-function normalizeRelativePath(value) {
-  return String(value || '').split(path.sep).join('/').replace(/^\.\//, '');
-}
-
-function splitFrontmatter(content) {
-  const normalized = String(content || '').replace(/\r\n/g, '\n');
-  const match = normalized.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
-  if (!match) return null;
-  return {
-    body: match[1],
-    rest: normalized.slice(match[0].length),
-  };
-}
-
-function parseGovernanceMetadata(content) {
-  const split = splitFrontmatter(content);
-  if (!split) return {};
-  const metadata = {};
-  for (const line of split.body.split('\n')) {
-    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*?)\s*$/);
-    if (!match) continue;
-    metadata[match[1]] = match[2].replace(/^['"]|['"]$/g, '');
-  }
-  return metadata;
-}
-
-function inferredGovernance(relativePath, content) {
-  const rel = normalizeRelativePath(relativePath).toLowerCase();
-  const metadata = parseGovernanceMetadata(content);
-  const oldScope = String(metadata.scope || '').toLowerCase();
-  const ownership = ALLOWED.ownership.has(metadata.ownership)
-    ? metadata.ownership
-    : (LEGACY_OWNERSHIP.get(oldScope) || 'shared');
-
-  const area = rel.split('/')[0];
-  const isTemplate = area === 'templates';
-  const isTemplateIndex = isTemplate && /(?:^|\/)readme\.md$/.test(rel);
-
-  let governs = isTemplate ? 'product' : 'agent';
-  if (/(developer-service|cloudflare|supabase|revenuecat|github|app-store)/.test(rel)) governs = 'external_service';
-  else if (/(simulator|idle-resource|multi-device|credential-prompt|terminal-popup)/.test(rel)) governs = 'device';
-  else if (/(release|production-change|deployment|backup-maintenance|template-promotion|git-multi-device-sync)/.test(rel)) governs = 'release';
-  else if (/(product-architecture|ios-account-data|landing-page|design-|game-|i18n|seo-|prisma)/.test(rel)) governs = 'product';
-  else if (isTemplate && /templates\/(?:devrules|quality|architecture|security)\//.test(rel)) governs = 'agent';
-
-  const isWorkflow = area === 'workflows';
-  const isAlwaysCore = rel === 'always-readme.md';
-  const activation = isAlwaysCore
-    ? 'always'
-    : (['external_service', 'release'].includes(governs) || rel.includes('idle-resource-maintenance') ? 'explicit' : 'conditional');
-  const enforcement = isAlwaysCore
-    ? 'hard'
-    : (isTemplate ? 'example' : (['external_service', 'release'].includes(governs) ? 'gate' : 'advisory'));
-  const decisionOwner = isAlwaysCore ? 'devrules' : (governs === 'external_service' ? 'user' : 'project');
-  const sideEffects = isAlwaysCore || !isWorkflow
-    ? 'none'
-    : (['external_service', 'release'].includes(governs) ? 'external' : 'local');
-
-  return {
-    ownership: ALLOWED.ownership.has(metadata.ownership)
-      ? metadata.ownership
-      : (isTemplate && !isTemplateIndex ? 'seed' : ownership),
-    governs,
-    activation,
-    enforcement,
-    decision_owner: decisionOwner,
-    side_effects: sideEffects,
-    ...Object.fromEntries(GOVERNANCE_FIELDS
-      .filter((field) => ALLOWED[field].has(metadata[field]))
-      .map((field) => [field, metadata[field]])),
-  };
-}
-
-function migrateGovernanceDocument(content, relativePath) {
-  const split = splitFrontmatter(content);
-  if (!split) {
-    const governance = inferredGovernance(relativePath, content);
-    const governanceLines = GOVERNANCE_FIELDS.map((field) => `${field}: ${governance[field]}`);
-    return {
-      changed: true,
-      content: `---\n${governanceLines.join('\n')}\n---\n\n${String(content).replace(/^\s*/, '')}`,
-      metadata: governance,
-    };
-  }
-
-  const governance = inferredGovernance(relativePath, content);
-  const controlledFields = new Set([...GOVERNANCE_FIELDS, 'scope', 'model_support']);
-  const kept = split.body.split('\n').filter((line) => {
-    const match = line.match(/^([A-Za-z0-9_-]+):/);
-    return !match || !controlledFields.has(match[1]);
-  });
-  const descriptionIndex = kept.findIndex((line) => /^description:/.test(line));
-  const insertionIndex = descriptionIndex === -1 ? 0 : descriptionIndex + 1;
-  const governanceLines = GOVERNANCE_FIELDS.map((field) => `${field}: ${governance[field]}`);
-  kept.splice(insertionIndex, 0, ...governanceLines);
-
-  const next = `---\n${kept.join('\n')}\n---\n${split.rest}`;
-  return { changed: next !== String(content).replace(/\r\n/g, '\n'), content: next, metadata: governance };
-}
+export { classifyGovernanceOwnership, parseGovernanceMetadata } from './governance-metadata-contract.mjs';
 
 async function listMarkdownFiles(dirPath) {
   const files = [];
@@ -143,8 +33,11 @@ async function listMarkdownFiles(dirPath) {
   return files;
 }
 
-async function collectGovernanceTargets(devrulesRoot) {
+async function collectGovernanceTargets(devrulesRoot, { includePrefixes = [] } = {}) {
   const targets = [];
+  const prefixes = includePrefixes
+    .map((entry) => normalizeRelativePath(entry).replace(/\/$/, ''))
+    .filter(Boolean);
   const alwaysReadme = path.join(devrulesRoot, 'always-readme.md');
   try {
     await fs.access(alwaysReadme);
@@ -169,7 +62,18 @@ async function collectGovernanceTargets(devrulesRoot) {
       // Partial project instances may omit optional operating surfaces.
     }
   }
-  return [...new Set(targets)].sort((left, right) => left.localeCompare(right));
+  return [...new Set(targets)]
+    .filter((filePath) => {
+      const relativePath = normalizeRelativePath(path.relative(devrulesRoot, filePath));
+      // A managed global Skill is an opaque, independently validated module
+      // resource. Its SKILL.md uses the host Skill frontmatter contract, while
+      // references and copyable project templates may intentionally have no
+      // devrules governance header. The directory-level README and module
+      // manifest remain inside their respective devrules audits.
+      if (!/^templates\/global-skills\/[^/]+\//.test(relativePath)) return true;
+      return prefixes.some((prefix) => relativePath === prefix || relativePath.startsWith(`${prefix}/`));
+    })
+    .sort((left, right) => left.localeCompare(right));
 }
 
 const TEMPLATE_OVERREACH_PATTERNS = [
@@ -182,11 +86,6 @@ const TEMPLATE_OVERREACH_PATTERNS = [
     code: 'session-start-write',
     pattern: /SessionStart[^\n]{0,160}(?:automatically\s+run|runs?)\s+`?ensure-agent\s+--apply/i,
     message: 'SessionStart must remain read-only unless automatic repair is explicitly opted into',
-  },
-  {
-    code: 'hosted-ci-default',
-    pattern: /(?:GitHub Actions|Hosted workflows?)\s+(?:is|are|remain|remains)\s+disabled by default/i,
-    message: 'shared guidance must inherit repository CI policy instead of disabling hosted CI globally',
   },
   {
     code: 'maturity-default',
@@ -255,44 +154,168 @@ function metadataIssues(relativePath, content) {
   if (metadata.side_effects === 'external' && !['project', 'user'].includes(metadata.decision_owner)) {
     issues.push({ code: 'side-effect', message: `${relativePath} external side effects require a project or user decision owner.` });
   }
+  if (/^(?:devrules\/)?(?:rules|workflows)\//.test(relativePath) && Object.hasOwn(metadata, 'status')) {
+    issues.push({ code: 'delivery-status-in-authority', message: `${relativePath} carries a delivery status; rules and workflows hold authority only, so record progress in the delivery packet or status document.` });
+  }
   return issues;
 }
 
-export async function auditGovernanceMetadata(devrulesRoot, { templateMode = false } = {}) {
+function isIsoDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+export function assessRuleMaturityMetadata(relativePath, metadata, { now = new Date() } = {}) {
   const findings = [];
+  const advisories = [];
+  const hardened = HARDENED_ENFORCEMENT.has(metadata.enforcement);
+  if (!metadata.maturity) {
+    if (hardened) {
+      advisories.push({
+        code: 'maturity-legacy-unclassified',
+        path: relativePath,
+        message: `${relativePath} is a grandfathered ${metadata.enforcement} contract without maturity evidence; review it when behavior next changes.`,
+      });
+    }
+    return { findings, advisories };
+  }
+  if (!RULE_MATURITY.has(metadata.maturity)) {
+    findings.push({
+      code: 'maturity-invalid',
+      message: `${relativePath} has invalid maturity metadata; use experimental, validated, or proven.`,
+    });
+    return { findings, advisories };
+  }
+  if (metadata.maturity === 'experimental' && hardened) {
+    findings.push({
+      code: 'maturity-overreach',
+      message: `${relativePath} cannot enforce experimental guidance as ${metadata.enforcement}; keep it advisory until evidence validates promotion.`,
+    });
+    return { findings, advisories };
+  }
+  if (!hardened) return { findings, advisories };
+
+  for (const field of MATURITY_REQUIRED_FIELDS) {
+    if (!String(metadata[field] || '').trim()) {
+      findings.push({
+        code: 'maturity-evidence',
+        message: `${relativePath} ${metadata.enforcement} maturity ${metadata.maturity} requires ${field}.`,
+      });
+    }
+  }
+  if (metadata.review_after && !isIsoDate(metadata.review_after)) {
+    findings.push({
+      code: 'maturity-review-date',
+      message: `${relativePath} review_after must be an ISO date (YYYY-MM-DD).`,
+    });
+  } else if (metadata.review_after) {
+    const nowDate = new Date(now);
+    const today = Number.isNaN(nowDate.getTime())
+      ? new Date().toISOString().slice(0, 10)
+      : nowDate.toISOString().slice(0, 10);
+    if (metadata.review_after < today) {
+      advisories.push({
+        code: 'maturity-review-expired',
+        path: relativePath,
+        message: `${relativePath} maturity review expired on ${metadata.review_after}; reassess evidence and enforcement without blocking unrelated work.`,
+      });
+    }
+  }
+  if (metadata.escape_scope && metadata.escape_scope !== 'rule-applicability') {
+    findings.push({
+      code: 'maturity-escape-scope',
+      message: `${relativePath} escape_scope must be rule-applicability; an escape cannot bypass safety, authority, Production, destructive-action, credential, or privacy boundaries.`,
+    });
+  }
+  return { findings, advisories };
+}
+
+function maturityRecommendations(advisories) {
+  const groups = new Map();
+  for (const advisory of advisories) {
+    if (!groups.has(advisory.code)) groups.set(advisory.code, []);
+    groups.get(advisory.code).push(advisory);
+  }
+  return [...groups.entries()].map(([code, entries]) => ({
+    level: 3,
+    code,
+    message: `${entries.length} rule maturity review item(s): ${entries
+      .slice(0, 3)
+      .map((entry) => entry.path)
+      .join(', ')}${entries.length > 3 ? `, and ${entries.length - 3} more` : ''}.`,
+  }));
+}
+
+export async function auditGovernanceMetadata(devrulesRoot, { templateMode = false, now = new Date() } = {}) {
+  const findings = [];
+  const maturityAdvisories = [];
   const targets = await collectGovernanceTargets(devrulesRoot);
   for (const filePath of targets) {
     const relativePath = normalizeRelativePath(path.relative(devrulesRoot, filePath));
     const content = await fs.readFile(filePath, 'utf8');
+    const metadata = parseGovernanceMetadata(content);
     findings.push(...metadataIssues(relativePath, content));
+    const maturity = assessRuleMaturityMetadata(relativePath, metadata, { now });
+    findings.push(...maturity.findings);
+    maturityAdvisories.push(...maturity.advisories);
+    if (templateMode && metadata.ownership === 'local') {
+      findings.push({
+        code: 'local-template-ownership',
+        message: `${relativePath} declares local ownership inside the shared template; move it to the owning project repository.`,
+      });
+    }
   }
   if (templateMode) findings.push(...await templateOverreachFindings(devrulesRoot, targets));
-  if (!findings.length) return { findings, issues: [], recommendations: [] };
+  const reviewRecommendations = maturityRecommendations(maturityAdvisories);
+  if (!findings.length) {
+    return {
+      findings,
+      maturityAdvisories,
+      issues: [],
+      recommendations: reviewRecommendations,
+    };
+  }
   if (templateMode) {
     return {
       findings,
+      maturityAdvisories,
       issues: findings.map((finding) => ({ severity: 'error', message: finding.message })),
-      recommendations: [],
+      recommendations: reviewRecommendations,
     };
   }
   return {
     findings,
+    maturityAdvisories,
     issues: [],
-    recommendations: [{
-      level: 3,
-      message: `${findings.length} governance metadata finding(s) remain; run the explicit v3 migration before relying on automatic routing.`,
-    }],
+    recommendations: [
+      {
+        level: 3,
+        message: `${findings.length} governance metadata finding(s) remain; run the explicit v3 migration before relying on automatic routing.`,
+      },
+      ...reviewRecommendations,
+    ],
   };
 }
 
-export async function migrateGovernanceTree(devrulesRoot, { apply = false } = {}) {
+export async function migrateGovernanceTree(devrulesRoot, { apply = false, includePrefixes = [] } = {}) {
   const actions = [];
-  for (const filePath of await collectGovernanceTargets(devrulesRoot)) {
+  const prefixes = includePrefixes.map((entry) => normalizeRelativePath(entry).replace(/\/$/, ''));
+  for (const filePath of await collectGovernanceTargets(devrulesRoot, { includePrefixes: prefixes })) {
     const relativePath = normalizeRelativePath(path.relative(devrulesRoot, filePath));
+    if (prefixes.length && !prefixes.some((prefix) => relativePath === prefix || relativePath.startsWith(`${prefix}/`))) continue;
     const current = await fs.readFile(filePath, 'utf8');
     const migrated = migrateGovernanceDocument(current, relativePath);
     if (!migrated.changed) continue;
-    actions.push({ action: 'write', path: relativePath, mode: apply ? 'apply' : 'dry-run' });
+    const route = classifyGovernanceOwnership(relativePath, current);
+    actions.push({
+      action: 'write',
+      path: relativePath,
+      mode: apply ? 'apply' : 'dry-run',
+      ownership: route.ownership,
+      ownershipSource: route.source,
+      ownershipReason: route.reason,
+    });
     if (apply) await fs.writeFile(filePath, migrated.content, 'utf8');
   }
   return { apply, actions };

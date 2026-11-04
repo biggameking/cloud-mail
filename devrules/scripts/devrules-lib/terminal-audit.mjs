@@ -6,7 +6,9 @@ import {
   findGitRepos,
   isGitRepo,
 } from './repo-discovery.mjs';
+import { matchesAnyPath, toPosixPath } from './path-patterns.mjs';
 import { README_ANCHOR_SKIP_DIRS } from './readme-anchors.mjs';
+import { loadRepoConfig } from './repo-config.mjs';
 
 const TERMINAL_AUDIT_EXTENSIONS = new Set(['.js', '.cjs', '.mjs', '.ts', '.tsx', '.rs', '.ps1', '.cmd', '.bat', '.json']);
 const TERMINAL_AUDIT_SKIP_FILES = new Set(['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lockb']);
@@ -151,7 +153,12 @@ function auditTerminalFile(repoPath, filePath, content) {
   return findings;
 }
 
-async function collectTerminalAuditFiles(dirPath, repoPath, files = []) {
+function isConfiguredTerminalAuditExclusion(relativePath, excludePaths, directory = false) {
+  if (matchesAnyPath(relativePath, excludePaths)) return true;
+  return directory && matchesAnyPath(`${toPosixPath(relativePath)}/__terminal-audit-probe__`, excludePaths);
+}
+
+async function collectTerminalAuditFiles(dirPath, repoPath, excludePaths, files = []) {
   let entries;
   try {
     entries = await fs.readdir(dirPath, { withFileTypes: true });
@@ -162,12 +169,15 @@ async function collectTerminalAuditFiles(dirPath, repoPath, files = []) {
   for (const entry of entries) {
     if (entry.name.toLowerCase() === 'nul') continue;
     const fullPath = path.join(dirPath, entry.name);
+    const relativePath = normalizeRel(path.relative(repoPath, fullPath));
     if (entry.isDirectory()) {
       if (TERMINAL_AUDIT_SKIP_DIRS.has(entry.name)) continue;
-      await collectTerminalAuditFiles(fullPath, repoPath, files);
+      if (isConfiguredTerminalAuditExclusion(relativePath, excludePaths, true)) continue;
+      await collectTerminalAuditFiles(fullPath, repoPath, excludePaths, files);
       continue;
     }
     if (!entry.isFile()) continue;
+    if (isConfiguredTerminalAuditExclusion(relativePath, excludePaths)) continue;
     if (TERMINAL_AUDIT_SKIP_FILES.has(entry.name)) continue;
     const ext = path.extname(entry.name).toLowerCase();
     if (!TERMINAL_AUDIT_EXTENSIONS.has(ext)) continue;
@@ -178,7 +188,12 @@ async function collectTerminalAuditFiles(dirPath, repoPath, files = []) {
 }
 
 async function auditRepoTerminalSpawns(repoPath) {
-  const files = await collectTerminalAuditFiles(repoPath, repoPath);
+  const { config } = await loadRepoConfig(repoPath);
+  const files = await collectTerminalAuditFiles(
+    repoPath,
+    repoPath,
+    config.codeHealth.excludePaths,
+  );
   const findings = [];
   for (const file of files) {
     let stat;

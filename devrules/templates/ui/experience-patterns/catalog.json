@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pattern-catalog",
+  "entries": [
+    { "id": "clip-reveal-menu", "name": "Interruptible Clip Reveal Menu", "level": "primitive", "maturity": "reusable", "artifactType": "experience-pattern", "path": "clip-reveal-menu.json" },
+    { "id": "editorial-portfolio-shell", "name": "Editorial Portfolio Shell", "level": "product-shell", "maturity": "research", "artifactType": "experience-pattern", "path": "editorial-portfolio-shell.json" },
+    { "id": "immersive-3d-gallery", "name": "Immersive 3D Gallery", "level": "experimental", "maturity": "experimental", "artifactType": "experience-pattern", "path": "immersive-3d-gallery.json" },
+    { "id": "infinite-gallery", "name": "Infinite Gallery", "level": "scene", "maturity": "reusable", "artifactType": "experience-pattern", "path": "infinite-gallery.json" },
+    { "id": "media-catalog-shell", "name": "Media Catalog Shell", "level": "product-shell", "maturity": "reusable", "artifactType": "experience-pattern", "path": "media-catalog-shell.json" },
+    { "id": "narrative-scroll", "name": "Narrative Scroll", "level": "scene", "maturity": "reusable", "artifactType": "experience-pack", "path": "../../../design-hub/experience-packs/narrative-scroll/experience.json" },
+    { "id": "persistent-page-transition", "name": "Persistent Page Transition", "level": "scene", "maturity": "reusable", "artifactType": "experience-pattern", "path": "persistent-page-transition.json" },
+    { "id": "scroll-map-story", "name": "Scroll Map Story", "level": "scene", "maturity": "reusable", "artifactType": "experience-pattern", "path": "scroll-map-story.json" },
+    { "id": "semantic-webgl-text", "name": "Semantic WebGL Text", "level": "primitive", "maturity": "reusable", "artifactType": "experience-pattern", "path": "semantic-webgl-text.json" }
+  ]
+}

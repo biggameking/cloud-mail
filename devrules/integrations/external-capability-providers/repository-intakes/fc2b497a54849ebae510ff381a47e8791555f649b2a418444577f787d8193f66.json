@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:tamaratran/fast-jev-compaction",
+  "repository": "https://github.com/tamaratran/fast-jev-compaction",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/tamaratran/fast-jev-compaction"
+  ],
+  "disposition": "reference-only",
+  "reason": "Fixed-source W4 qualification completed. 9 compatibility checks pass; 10 required active-integration checks fail (8 requirement groups) with synthetic scores and full native core. Preserve useful pairing/pinning methods and replay evidence; do not install or use this revision to replace live context. No live model/host efficacy claim.",
+  "reviews": [
+    {
+      "commit": "e3f262a7f4d42bd8dd32ced30d26176f7cb545b0",
+      "license": "MIT",
+      "evidenceRefs": [
+        "delivery/changes/2026-09-22-agent-thread-advice/w4-verification.json",
+        "delivery/changes/2026-09-22-agent-thread-advice/w4.md",
+        "docs/jev-compaction-qualification.md",
+        "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/LICENSE",
+        "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/hooks/fast-jev.ts",
+        "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/compact.ts",
+        "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/request.ts",
+        "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/state.ts",
+        "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/types.ts"
+      ],
+      "capabilities": [
+        {
+          "capability": "context.compaction-qualification",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "context.compaction-offline-qualification"
+          ],
+          "triggers": [
+            "Jev context compaction qualification",
+            "单层压缩 回放验证",
+            "压缩 原文 恢复"
+          ],
+          "excludedUseCases": [
+            "automation.write-replay",
+            "context.active-compaction",
+            "context.protected-evidence-deletion"
+          ],
+          "requiredProjectConstraints": [
+            "existing-typescript-compiler",
+            "fixed-reviewed-source"
+          ],
+          "excludedProjectConstraints": [],
+          "input": "Pinned source and self-contained synthetic fixtures only. The qualification runner never reads a user transcript, credentials or a live tool result.",
+          "output": "Native behavioral pass/fail evidence and a reference-only disposition; not a replacement transcript, install authorization or model-quality score.",
+          "entrypoint": "FAST_JEV_SOURCE_ROOT=<reviewed-source> node --test integrations/external-capability-sidecars/fast-jev-compaction/qualification-selftest.mjs; nonzero exit is retained when active-use requirements are unmet.",
+          "mode": "reference-only",
+          "steps": [
+            "Verify the four full core TypeScript source blobs; compile an isolated copy using an existing tsc, without installing dependencies or hooks.",
+            "Run baseline and active-use requirement checks separately; keep observed failures and raw TAP rather than weakening assertions.",
+            "Preserve user constraints, critical failures, unresolved writes and exact raw recovery outside model deletion authority; rerunning a tool is not general evidence recovery.",
+            "Prefer the existing context evidence owner and its shadow mode for any later permitted pilot; do not stack compaction layers or forward private history by default.",
+            "The reviewed revision is not adopted for live context replacement. A new source or bounded adapter requires fresh qualification and real-host comparison."
+          ],
+          "verification": "Pinned synthetic qualification: 19 total, 9 pass, 10 fail across 8 active-use requirement groups. Source decoding/strict compilation succeed. No upstream official suite, host hooks or Jev inference were run.",
+          "fallback": "Keep the original context and existing context owner. Do not recover omitted evidence by replaying a mutating command. No additional human sign-off for ordinary scoped source work.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-22-agent-thread-advice/w4-verification.json",
+            "delivery/changes/2026-09-22-agent-thread-advice/w4.md",
+            "docs/jev-compaction-qualification.md",
+            "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/LICENSE",
+            "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/hooks/fast-jev.ts",
+            "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/compact.ts",
+            "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/request.ts",
+            "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/state.ts",
+            "https://github.com/tamaratran/fast-jev-compaction/blob/e3f262a7f4d42bd8dd32ced30d26176f7cb545b0/src/types.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-21T16:02:13.632Z",
+  "updatedAt": "2026-09-22T05:02:08.942Z",
+  "digest": "sha256:d621cfb5c37bc97cfbc9f899443759cc8e9b9258fd900789f6f83eb38dd03653"
+}

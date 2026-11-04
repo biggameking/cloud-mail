@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-component-catalog",
+  "components": [
+    {
+      "id": "brief-panel",
+      "role": "product and audience truth"
+    },
+    {
+      "id": "direction-board",
+      "role": "distinct visual directions"
+    },
+    {
+      "id": "artifact-canvas",
+      "role": "source artifact"
+    },
+    {
+      "id": "critique-panel",
+      "role": "evidence-backed review"
+    },
+    {
+      "id": "approval-card",
+      "role": "export or handoff decision"
+    }
+  ],
+  "actions": [
+    {
+      "id": "create-direction",
+      "risk": "low",
+      "confirmation": "never"
+    },
+    {
+      "id": "refine",
+      "risk": "low",
+      "confirmation": "never"
+    },
+    {
+      "id": "approve-export",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "deny-export",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "retry",
+      "risk": "medium",
+      "confirmation": "conditional"
+    },
+    {
+      "id": "inspect-export",
+      "risk": "low",
+      "confirmation": "never"
+    }
+  ],
+  "renderers": [
+    {
+      "id": "artifact-preview",
+      "accepts": [
+        "html",
+        "document",
+        "deck",
+        "image"
+      ]
+    },
+    {
+      "id": "provenance-card",
+      "accepts": [
+        "provenance",
+        "manifest"
+      ]
+    },
+    {
+      "id": "critique-report",
+      "accepts": [
+        "critique",
+        "evidence"
+      ]
+    }
+  ]
+}

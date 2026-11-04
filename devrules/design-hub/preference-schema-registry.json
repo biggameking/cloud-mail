@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "design-hub-preference-schema-registry-v1",
+  "capability": "design.preference-learning@1",
+  "contracts": [
+    {"kind":"preference-attribution","template":"templates/design-hub/preference-attribution.template.json"},
+    {"kind":"preference-observation","template":"templates/design-hub/preference-observation.template.json"},
+    {"kind":"preference-promotion-request","template":"templates/design-hub/preference-promotion-request.template.json"},
+    {"kind":"preference-record","template":"templates/design-hub/preference-record.template.json"},
+    {"kind":"preference-resolution-request","template":"templates/design-hub/preference-resolution-request.template.json"},
+    {"kind":"preference-resolution-receipt","template":"templates/design-hub/preference-resolution-receipt.template.json"},
+    {"kind":"preference-store-event","template":"templates/design-hub/preference-store-event.template.json"},
+    {"kind":"preference-store-receipt","template":"templates/design-hub/preference-store-receipt.template.json"}
+  ],
+  "unknownFields": "reject",
+  "storage": "device-private-only",
+  "sharedGitWrites": "forbidden",
+  "projectWrites": "forbidden"
+}

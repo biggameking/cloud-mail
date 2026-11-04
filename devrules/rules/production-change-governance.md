@@ -12,6 +12,10 @@ side_effects: none
 
 Use this rule when a change can affect an already released product, deployed service, persistent user data, public contract, local storage format, background job, permission boundary, or mixed-version client population.
 
+`safety-bottom-line.md` governs the narrower execution gate for authoritative
+data destruction, real-value movement, and device-root actions. This workflow
+adds the Production evidence; it does not weaken that human-authority boundary.
+
 The governing constraint is simple: a production system already has state. A change is complete only when existing users, data, clients, integrations, and operators can move through it safely.
 
 ## Non-Negotiable Invariants
@@ -163,6 +167,15 @@ A rollout plan includes:
 - feature flag, tenant/user isolation, version gate, traffic split, or equivalent control;
 - kill switch or safe stop mechanism tested before exposure.
 
+Apply `decision-threshold-governance.md` to stage advancement, pause, rollback,
+and contraction criteria. Observation windows must cover the slowest credible
+signal and include baseline variance, delayed work, and low-volume cohorts. A
+single noisy sample may alert or pause exposure, but it does not by itself
+authorize destructive data rollback, schema contraction, or broad repair.
+Predeclare repeated-window or independent-signal confirmation for those actions.
+Acute security, privacy, integrity, or financial harm may trigger immediate
+containment; containment still is not evidence that destructive rollback is safe.
+
 Do not advance while an anomaly is unexplained. Pausing is not rollback; define the safe state of partially migrated users and in-flight work.
 
 ## Rollback, Recovery, And Roll-Forward
@@ -223,6 +236,13 @@ node devrules/scripts/production-readiness.mjs --plan <plan.json> --stage post-r
 - **Post-release:** monitoring and migration reconciliation are complete; compatibility/flag/old-schema cleanup is tracked.
 
 Automated validation is a minimum gate, not a substitute for project-specific tests, review, restore rehearsal, or operational judgment.
+
+When a readiness gate fails, the protected Production transition remains
+closed, but diagnosis and authorized remediation continue. Preserve the
+evidence, fix the smallest in-scope root cause, repeat the required rehearsal
+or check, and proceed only on fresh passing evidence. Follow
+`first-principles-development.md`; never manufacture readiness by weakening the
+gate or bypassing data, approval, credential, or destructive-action authority.
 
 ## Prohibited Shortcuts
 

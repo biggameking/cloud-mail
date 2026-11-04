@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "projectRef": "project-0000000000000000",
+  "authority": {
+    "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "mode": "established",
+  "surfaces": [
+    {
+      "id": "surface-home",
+      "primaryTask": "Replace with the authentic surface task.",
+      "contentHierarchy": [
+        {
+          "priority": "P1",
+          "id": "primary",
+          "summary": "Replace with authentic content."
+        }
+      ],
+      "states": [
+        "default"
+      ],
+      "viewports": [
+        "390x844"
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "protectedBehavior": [],
+      "currentOwners": [
+        "project-native-design-authority"
+      ]
+    }
+  ]
+}

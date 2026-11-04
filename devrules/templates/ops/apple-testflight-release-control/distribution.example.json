@@ -1,0 +1,9 @@
+{
+  "buildNumber": 20,
+  "status": "internal-testing",
+  "appleBuildId": "<app-store-connect-build-id>",
+  "ipaSha256": "<sha-256-of-the-exact-uploaded-ipa>",
+  "internalGroup": "<existing-internal-group>",
+  "externalGroupAssigned": false,
+  "readbackAt": "<iso-8601-time>"
+}

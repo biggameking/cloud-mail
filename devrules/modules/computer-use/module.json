@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "computer-use",
+  "revision": 1,
+  "archetypes": [
+    "capability",
+    "skill",
+    "connector"
+  ],
+  "owner": "scripts/devrules-lib/computer-use",
+  "summary": "Agent-neutral browser use in a dedicated Chrome profile, macOS computer use through Accessibility, and a Jev-decided fast goal loop, projected as Pi tools and a shared Skill.",
+  "provides": {
+    "capabilities": [
+      "browser.control@1",
+      "desktop.control@1",
+      "automation.fast-goal@1"
+    ]
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/computer-use",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "jev-connector",
+      "kind": "connector",
+      "mode": "file",
+      "source": "scripts/devrules-lib/computer-use/jev-client.mjs"
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-computer-use-extension.ts"
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-computer-use-registration.ts"
+    },
+    {
+      "id": "skill-assets",
+      "kind": "skill",
+      "mode": "set",
+      "source": "templates/global-skills/computer-use",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/computer-use",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "browser.control@1",
+        "desktop.control@1",
+        "automation.fast-goal@1"
+      ],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "computer-use"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": "pi-computer-use-extension.ts"
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-computer-use-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "computer-use",
+        "after": []
+      },
+      "limitations": [
+        "desktop-control-macos-only",
+        "desktop-requires-host-accessibility-permission",
+        "jev-goal-requires-typesafe-credential"
+      ]
+    },
+    "codex": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "computer-use"
+        }
+      ],
+      "limitations": [
+        "shell-cli-surface"
+      ]
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "computer-use"
+        }
+      ],
+      "limitations": [
+        "shell-cli-surface"
+      ]
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "computer-use"
+        }
+      ],
+      "limitations": [
+        "interim-bridge-projects-the-claude-code-runtime-hook",
+        "shell-cli-surface"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "computer-use"
+        }
+      ],
+      "limitations": [
+        "shell-cli-surface"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [],
+    "commands": [
+      "computer"
+    ],
+    "capabilities": [
+      "browser.control@1",
+      "desktop.control@1",
+      "automation.fast-goal@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write",
+      "provider-read"
+    ],
+    "credentials": "reference-only",
+    "credentialRefs": [
+      "TYPESAFE_API_KEY",
+      "TYPESAFE_API_KEY_FILE"
+    ],
+    "dataEgress": "declared-provider",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/computer-use-selftest.mjs",
+      "test:scripts/computer-use-browser-runtime-smoke.mjs"
+    ]
+  },
+  "interfaces": {
+    "skill": {
+      "id": "computer-use",
+      "resource": "skill-assets",
+      "defaultEnabled": true,
+      "enabledSince": "5.80.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    },
+    "connector": {
+      "id": "typesafe-jev",
+      "resource": "jev-connector",
+      "provider": "api.typesafe.ai",
+      "mode": "read-only",
+      "credentialRefs": [
+        "TYPESAFE_API_KEY",
+        "TYPESAFE_API_KEY_FILE"
+      ],
+      "dataEgress": "declared-provider"
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:computer-use",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-09-25",
+    "evidenceRefs": [
+      "repo:docs/computer-use.md"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "devrules-computer-use"
+  }
+}

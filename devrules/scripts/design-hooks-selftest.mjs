@@ -88,7 +88,11 @@ function testInstallAndCommitGate(tempRoot) {
   assert.equal(gitConfig(repo, 'core.hooksPath'), 'devrules/hooks/design-githooks', 're-install must stay idempotent');
 
   const installedShim = path.join(repo, 'devrules', 'hooks', 'design-githooks', 'pre-commit');
-  assert(fs.statSync(installedShim).mode & 0o100, 'the pre-commit shim must stay executable');
+  const shimStat = fs.statSync(installedShim);
+  assert(shimStat.isFile(), 'the pre-commit shim must be a regular file');
+  if (process.platform !== 'win32') {
+    assert(shimStat.mode & 0o100, 'the pre-commit shim must stay executable');
+  }
 
   const direct = sh(process.execPath, [preCommit], { cwd: repo, expectStatus: 0 });
   assert.match(direct.stdout, /design gate passed/, 'pre-commit with nothing staged must pass');

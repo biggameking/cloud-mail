@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "awaiting-approval",
+  "kind": "awaiting-approval",
+  "title": "Approval Operations: Awaiting Approval",
+  "surface": "review-queue",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Approval Operations — Executing",
+      "component": "review-queue"
+    },
+    {
+      "state": "awaiting-user",
+      "actor": "agent",
+      "statusText": "Approval Operations — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "approved",
+      "actor": "system",
+      "statusText": "Approval Operations — Approved",
+      "component": "review-queue",
+      "action": "approve"
+    }
+  ]
+}

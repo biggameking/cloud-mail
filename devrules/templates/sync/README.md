@@ -23,11 +23,7 @@ outputs:
   - conflict policy
   - import/export contract
 case_sources:
-  - planner-v0 sync-v2 and platform sync docs
-  - DeGit cloud/LAN sync and backup modules
-  - structureUI offline workspace cache
-  - SetMail local storage and backup
-  - NovelX cloud sync and local backup panels
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/backup-maintenance.md
   - devrules/workflows/debug-root-cause.md

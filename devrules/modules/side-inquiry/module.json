@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "side-inquiry",
+  "revision": 1,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/side-inquiry",
+  "summary": "Immutable main-thread snapshots, ephemeral isolated inquiry, and explicit selective transfer.",
+  "provides": {
+    "capabilities": [
+      "conversation.isolated-thread@1",
+      "conversation.selective-transfer@1",
+      "conversation.snapshot@1"
+    ]
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/side-inquiry",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "pi-side-inquiry-controller.mjs",
+        "pi-side-inquiry-extension.ts"
+      ]
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-side-inquiry-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/side-inquiry",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "conversation.isolated-thread@1",
+        "conversation.selective-transfer@1",
+        "conversation.snapshot@1"
+      ],
+      "requiredEvents": [
+        "onSessionStart"
+      ],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "side-inquiry"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": ""
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-side-inquiry-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "side-inquiry",
+        "after": [
+          "goal-kernel"
+        ]
+      },
+      "limitations": [
+        "ephemeral-session-retention",
+        "explicit-editor-transfer-only",
+        "no-mutating-tools"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "side-inquiry"
+    ],
+    "commands": [
+      "devrules-side"
+    ],
+    "capabilities": [
+      "conversation.isolated-thread@1",
+      "conversation.selective-transfer@1",
+      "conversation.snapshot@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/side-inquiry-kernel-selftest.mjs",
+      "test:scripts/pi-side-inquiry-extension-selftest.mjs",
+      "test:scripts/pi-side-inquiry-runtime-smoke.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "pi-side-inquiry"
+    ],
+    "conflicts": [],
+    "supersedes": [
+      "npm:@narumitw/pi-btw"
+    ]
+  },
+  "origin": {
+    "kind": "absorbed-external",
+    "source": "npm:@narumitw/pi-btw@0.54.1",
+    "sourceRevision": "854a742e0b8e0f79a5c30b30d4bb9783322390ef",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/pi-plugin-capability-decoupling-implementation-ledger.md#d2"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "pi-side-inquiry"
+  }
+}

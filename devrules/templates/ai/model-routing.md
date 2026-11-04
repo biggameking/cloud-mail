@@ -25,15 +25,10 @@ outputs:
   - model discovery workflow
   - route review checklist
 case_sources:
-  - NovelEditor/src/services/ai/modelRoutePolicyService.ts
-  - NovelEditor/src/services/ai/gatewayRouteService.ts
-  - NovelEditor/src/services/ai/modelDiscoveryService.ts
-  - NovelEditor/src/services/ai/resolvedModelService.ts
-  - NovelWiki/src/lib/ai/model-routing.ts
-  - planner-v0/lib/ai/assistant-suite.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
-last_reviewed: 2026-06-11
+last_reviewed: 2026-08-24
 ---
 
 # AI Model Routing
@@ -144,6 +139,28 @@ Do not hardcode exact provider pricing in templates. Instead, classify route opt
 - `local/offline`: privacy, desktop, or no-network mode.
 
 Map these classes to providers inside the project instance.
+
+## Cache-Aware Routing
+
+Treat cache state as observable route context, not as model authority:
+
+- Keep prompt-prefix reuse, exact-result reuse, and semantic-result reuse as
+  separate metrics and policy decisions.
+- Record the effective provider/model, prompt/schema revision, tool contract,
+  retrieval/index revision, tenant/authorization scope, locale, safety policy,
+  and freshness class needed to invalidate a result safely.
+- Prefer deterministic prompt assembly and append-only volatile suffixes.
+  Provider/model changes or a known retention-window expiry may justify
+  activating an already prepared checkpoint; they do not justify extracting
+  new truth or returning a stale cached answer.
+- Read provider-reported cache-read/cache-write token fields when available and
+  report `unknown` otherwise. Do not infer a hit from latency alone.
+- Keep TTLs configurable at the route/provider boundary. A template heuristic
+  is not a provider guarantee, pricing fact, or product freshness policy.
+- Disable semantic-result reuse for high-risk, identity-sensitive,
+  authorization-sensitive, rapidly changing, tool-side-effecting, or
+  non-deterministic requests unless the product owns an explicit equivalence
+  and invalidation contract.
 
 ## Route Review Checklist
 

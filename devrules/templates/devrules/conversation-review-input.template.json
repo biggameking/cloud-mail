@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-conversation-review",
+  "generatedAt": "2026-08-02T00:00:00.000Z",
+  "analysisMode": "host-assisted-redacted-structured-review",
+  "source": {
+    "adapter": "agent-thread",
+    "conversationRef": "conversation-example01",
+    "title": "Long-running development example",
+    "projectRef": "project-example01",
+    "projectLabel": "example-project",
+    "startedAt": "2026-07-27T00:00:00.000Z",
+    "endedAt": "2026-08-02T00:00:00.000Z"
+  },
+  "processing": {
+    "pipelineSchemaVersion": 15,
+    "unitRef": "unit-example01",
+    "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sourceRecordCount": 10,
+    "eventCount": 5,
+    "coordinateSystem": "adapter-event-v1",
+    "evidenceScope": "Five complete adapter events in the example source version; replace all example bindings with observed values.",
+    "status": "complete",
+    "readRanges": [
+      {
+        "start": 1,
+        "end": 5
+      }
+    ],
+    "reflectedRanges": [
+      {
+        "start": 1,
+        "end": 5
+      }
+    ],
+    "reason": "First semantic review of this exact source version; diagnostic scan passes are not reflection.",
+    "experienceLinks": [
+      {
+        "findingId": "finding-blocker",
+        "candidateId": "candidate-existing-example01",
+        "implementationStatus": "proposal-only",
+        "effectiveness": "not-established"
+      },
+      {
+        "findingId": "finding-scope",
+        "candidateId": "candidate-existing-example01",
+        "implementationStatus": "proposal-only",
+        "effectiveness": "not-established"
+      },
+      {
+        "findingId": "finding-binding",
+        "candidateId": "candidate-existing-example01",
+        "implementationStatus": "no-change",
+        "effectiveness": "not-established"
+      }
+    ]
+  },
+  "coverage": {
+    "status": "complete",
+    "scope": "full-conversation",
+    "paginationComplete": true,
+    "chronological": true,
+    "exactEventOrderPreserved": true,
+    "totalTurns": 5,
+    "reviewedTurns": 5,
+    "userInterventionCount": 2,
+    "mappedUserInterventionCount": 2,
+    "limitations": []
+  },
+  "metrics": {
+    "countsAreDiagnosticOnly": true,
+    "taskTurns": 5,
+    "userInterventions": 2,
+    "contextCompactions": 1,
+    "toolCalls": 12,
+    "failedToolCalls": 3,
+    "distinctMacroPhases": 2
+  },
+  "steeringTimeline": [
+    {
+      "sequence": 1,
+      "eventRef": "event-001",
+      "kind": "user-direction",
+      "summary": "The user authorizes a bounded audit outcome.",
+      "effect": "The initial goal and local acceptance boundary are established.",
+      "mappedFindingIds": ["finding-scope"]
+    },
+    {
+      "sequence": 2,
+      "eventRef": "event-002",
+      "kind": "blocker",
+      "summary": "A routine local prerequisite is reported as terminally blocked.",
+      "effect": "Work pauses even though safe in-scope remediation remains available.",
+      "mappedFindingIds": ["finding-blocker"]
+    },
+    {
+      "sequence": 3,
+      "eventRef": "event-003",
+      "kind": "user-correction",
+      "summary": "The user asks the Agent to resolve the task-owned prerequisite directly.",
+      "effect": "The blocker is reclassified as safe in-scope remediation.",
+      "mappedFindingIds": ["finding-blocker"]
+    },
+    {
+      "sequence": 4,
+      "eventRef": "event-004",
+      "kind": "boundary-transition",
+      "summary": "Local acceptance completes and a separate downstream lifecycle is identified.",
+      "effect": "The current task stops at its owned handoff boundary.",
+      "mappedFindingIds": ["finding-scope"]
+    },
+    {
+      "sequence": 5,
+      "eventRef": "event-005",
+      "kind": "effective-pattern",
+      "summary": "The final receipt binds evidence to the accepted source identity.",
+      "effect": "A later workflow can consume current evidence without reopening the audit.",
+      "mappedFindingIds": ["finding-binding"]
+    }
+  ],
+  "goalRevisions": [
+    {
+      "revisionId": "goal-001",
+      "sequence": 1,
+      "status": "superseded",
+      "summary": "Audit the repository and prepare a local acceptance receipt.",
+      "reason": "Initial authorized outcome.",
+      "evidenceRefs": ["event-001"]
+    },
+    {
+      "revisionId": "goal-002",
+      "sequence": 4,
+      "status": "completed",
+      "summary": "Close the local audit and hand off downstream release work separately.",
+      "reason": "The user clarified the lifecycle boundary.",
+      "evidenceRefs": ["event-003", "event-004"],
+      "supersedes": "goal-001"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "finding-blocker",
+      "classification": "problem",
+      "category": "avoidable-blocker",
+      "summary": "A repairable local prerequisite was treated as terminal.",
+      "impact": "The conversation waited for user intervention and lost execution continuity.",
+      "evidenceRefs": ["event-002", "event-003"],
+      "causalStatus": "confirmed",
+      "rootCause": "Blocker classification occurred before safe task-owned remediation was exhausted.",
+      "confidence": "high",
+      "existingOwnerAudit": {
+        "inspectedOwners": ["rules/first-principles-development.md", "rules/workflow-management.md"],
+        "coverage": "partial",
+        "disposition": "strengthen",
+        "canonicalOwner": "rules/first-principles-development.md",
+        "rationale": "The existing blocker-resolution owner is correct but needs a regression-facing review signal."
+      },
+      "recommendation": {
+        "summary": "Strengthen the existing blocker audit and preserve independent in-scope work.",
+        "acceptanceChecks": ["A repeated unchanged attempt cannot execute.", "A safe local repair does not require another user prompt."]
+      }
+    },
+    {
+      "findingId": "finding-scope",
+      "classification": "problem",
+      "category": "scope-boundary",
+      "summary": "The audit and downstream release lifecycle need an explicit handoff boundary.",
+      "impact": "Without the boundary, local acceptance can drift into provider mutation.",
+      "evidenceRefs": ["event-001", "event-004"],
+      "causalStatus": "probable",
+      "confidence": "high",
+      "existingOwnerAudit": {
+        "inspectedOwners": ["workflows/full-repository-audit.md", "workflows/product-development-lifecycle.md"],
+        "coverage": "partial",
+        "disposition": "strengthen",
+        "canonicalOwner": "workflows/full-repository-audit.md",
+        "rationale": "The audit already owns local acceptance and should state the stop condition more visibly."
+      },
+      "recommendation": {
+        "summary": "End local audit at a compact review handoff; enter release only under its own authority.",
+        "acceptanceChecks": ["Audit completion emits no provider write.", "The handoff names the exact frozen product-input identity."]
+      }
+    },
+    {
+      "findingId": "finding-binding",
+      "classification": "effective-pattern",
+      "category": "effective-pattern",
+      "summary": "Exact source and evidence binding prevented stale proof reuse.",
+      "impact": "The downstream workflow can invalidate only the affected evidence closure.",
+      "evidenceRefs": ["event-005"],
+      "causalStatus": "not-applicable",
+      "confidence": "high",
+      "existingOwnerAudit": {
+        "inspectedOwners": ["rules/workflow-management.md"],
+        "coverage": "complete",
+        "disposition": "no-change",
+        "canonicalOwner": "rules/workflow-management.md",
+        "rationale": "The current receipt freshness and invalidation contract already covers this pattern."
+      },
+      "recommendation": {
+        "summary": "Retain the current binding contract and monitor later evidence consumption.",
+        "acceptanceChecks": ["Unchanged evidence remains reusable.", "Changed inputs invalidate only dependent receipts."]
+      }
+    }
+  ],
+  "improvements": [
+    {
+      "improvementId": "improvement-existing-owners",
+      "action": "strengthen",
+      "summary": "Strengthen the current blocker and audit-boundary owners without creating a second lifecycle.",
+      "findingIds": ["finding-blocker", "finding-scope"],
+      "canonicalOwners": ["rules/first-principles-development.md", "workflows/full-repository-audit.md"],
+      "displacedGuidance": [],
+      "acceptanceChecks": ["Focused self-tests cover both corrections.", "No duplicate workflow or routing owner is introduced."]
+    },
+    {
+      "improvementId": "improvement-retain-binding",
+      "action": "no-change",
+      "summary": "Keep the existing exact-evidence binding contract.",
+      "findingIds": ["finding-binding"],
+      "canonicalOwners": ["rules/workflow-management.md"],
+      "displacedGuidance": [],
+      "acceptanceChecks": ["The current owner remains canonical and regression-tested."]
+    }
+  ],
+  "privacy": {
+    "redacted": true,
+    "rawTranscriptStored": false,
+    "secretsPresent": false,
+    "privatePathsPresent": false,
+    "evidenceRefsContainRawText": false
+  },
+  "limitations": []
+}

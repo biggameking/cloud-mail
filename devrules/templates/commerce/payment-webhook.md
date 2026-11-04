@@ -24,10 +24,7 @@ outputs:
   - reconciliation plan
   - diagnostics checklist
 case_sources:
-  - planner-v0/lib/stripe
-  - NovelWiki/src/lib/stripe.ts
-  - structureUI/services/api/src/lib/stripe-billing.ts
-  - FrameCast/cloud/src/stripe.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
   - devrules/workflows/debug-root-cause.md

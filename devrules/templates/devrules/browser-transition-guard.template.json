@@ -1,0 +1,7 @@
+{
+  "phase": "before-transition",
+  "lane": "in-app-browser",
+  "baselineState": "authenticated-target",
+  "currentState": "authenticated-target",
+  "signals": []
+}

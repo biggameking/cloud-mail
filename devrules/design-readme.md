@@ -7,12 +7,22 @@ decision_owner: project
 side_effects: local
 ---
 
-# design-readme · Optional Managed Design Toolkit
+# design-readme · Managed Design Toolkit And UI Outcome Boundary
 
 This is the operating manual for the devrules managed-design toolkit. It is not
-an always-on UI standard and does not make `DESIGN.md`, `designmd`, generated
-tokens, design hooks, scorecards, or a particular component stack mandatory for
-repositories that contain devrules.
+an always-on managed toolchain and does not make `DESIGN.md`, `designmd`,
+generated tokens, design hooks, scorecards, or a particular component stack
+mandatory for repositories that contain devrules.
+
+The project-wide UI **outcome contract is different from managed-tool
+adoption**. Whenever prompt or edited-path evidence shows that a task changes a
+user-facing surface in a repository governed by devrules,
+`workflows/ui-execution-contract.md` applies automatically. `project_native`
+means “use this project's owners and mechanisms”; it never means “UI consistency
+is optional”. The Agent must recover or establish one active standard, reuse or
+extend its semantic component owners, reconcile affected legacy drift, and
+produce fresh rendered evidence without waiting for the user to repeat those
+requirements.
 
 The overall Agent entry remains `always-readme.md`. Do not copy this document or
 `rules/design-agent-rules.md` into `AGENTS.md`, `CLAUDE.md`, `WARP.md`, or another
@@ -25,25 +35,39 @@ Classify the target before following commands in this manual:
 
 | Mode | Evidence | What applies |
 | --- | --- | --- |
-| `project_native` | Default when the project uses its own design docs, platform assets, components, scripts, or has not declared managed tooling. | Follow the project's existing system. This manual, `DESIGN.md`, `designmd`, `design:*` aliases, managed hooks, generated token files, changelog, and scorecards are `N/A`. |
+| `project_native` | Default when the project uses its own design docs, platform assets, components, scripts, or has not declared managed tooling. | Follow or establish the project's existing system and satisfy the automatic UI outcome contract. Only this manual's managed mechanics—`DESIGN.md`, `designmd`, `design:*` aliases, managed hooks, generated token files, changelog, and scorecards—are `N/A`. |
 | `devrules_managed` | Repository guidance/configuration explicitly adopts this toolkit, or an existing `DESIGN.md` plus its declared config/scripts is confirmed active. | Use only the managed artifacts and commands actually declared by that project. |
 | `adoption_task` | The user explicitly asks to initialize, adopt, port, extract, or apply this managed system/style. | The selected adoption workflow may propose local artifacts within scope. Dependencies, hooks, CI changes, and broad UI migration remain separate decisions. |
 
-The presence of `devrules/`, a template, or an unused script is not adoption. A
-template update or project sync can make tooling available without activating it
-for that project. When evidence is ambiguous, remain `project_native` and ask or
-report the ambiguity only if it affects the requested work.
+The presence of `devrules/`, a template, or an unused script is not managed-tool
+adoption. A template update or project sync can make tooling available without
+activating that toolchain for the project. It does, however, make the shared UI
+outcome contract available to routing. When evidence is ambiguous, remain
+`project_native`, infer settled choices from the current product and code, and
+ask only when a genuine product-direction conflict affects the requested work.
 
 ## What The Toolkit Provides When Selected
 
+- A guidance-first `devrules ui` surface graph, analysis, planning, evidence,
+  and approval loop that remains useful in project-native mode.
+- A source-backed UI quality reference that separates surfaces, task patterns,
+  reusable components, semantic tokens, primitives, and evidence capability.
 - An optional `DESIGN.md` format for semantic tokens plus design rationale.
 - Local sync, check, lint, guard, inventory, and refactor-state scripts.
 - Conditional design workflows for direction, component/page work, audits,
   refactors, and deliberate system adoption.
-- An optional named style library with evidence extraction, validation, dry-run
-  application, conflict protection, and explicit publication.
-- Local hook and hosted-CI examples that a project may adopt through its own
-  automation policy.
+- An optional Design Pack v2 library with DTCG tokens, deterministic offline
+  previews, external-source absorption, rights-aware evidence, validation,
+  dry-run application, conflict protection, and explicit publication.
+- An optional Experience Pack v1 library with machine-readable Surface contracts,
+  state transitions, guarded actions, artifact renderers, six acceptance scenarios,
+  deterministic UI Blueprints, and independent Design Pack composition.
+- An optional Visual Explanation Contract for diagrams, charts, maps, timelines,
+  and similar artifacts, separating semantic truth, layout grammar, output
+  context, source fidelity, accessibility, and layered visual proof without
+  imposing a renderer.
+- Local hook examples for repository-native design checks. GitHub Actions
+  examples are intentionally excluded by the universal automation policy.
 
 These are composable tools, not a required bundle. A project can select only the
 pieces that fit its stack and mark the rest `N/A`.
@@ -89,33 +113,37 @@ devrules/
 ├── design.config.json             bundled tool configuration
 ├── design-guard.allow.json        optional guard exceptions with reasons
 ├── rules/
-│   └── design-agent-rules.md      conditional shared design governance; not copied into Agent entries
-├── design-styles/                 named style catalog and lintable style packs
+│   ├── design-agent-rules.md      conditional shared design governance; not copied into Agent entries
+│   └── ui-quality-foundations.md  source-backed quality, system, and evidence reference
+├── design-hub/styles/                 named style catalog and lintable style packs
+├── design-hub/experience-packs/              executable interaction/state/template catalog
 ├── workflows/
+│   ├── ui-execution-contract.md   guidance-first cross-platform coordinator
 │   ├── design-read.md             risk-based direction review
 │   ├── design-change.md           focused project-native or managed change
 │   ├── design-new-component.md    component reuse/contract/implementation
 │   ├── design-new-page.md         page/surface construction and verification
 │   ├── design-audit.md            project-native or managed audit
 │   ├── design-refactor-existing-project.md  risk-based incremental refactor
-│   ├── design-init-new-project.md explicit managed initialization
-│   ├── design-adopt-existing-project.md explicit existing-project adoption
-│   ├── design-port-to-new-project.md explicit high-coupling port
-│   ├── design-extract-style.md    explicit evidence-backed style extraction
-│   └── design-apply-style.md      explicit dry-run-first style application
+│   ├── design-system-adoption.md  explicit initialize / adopt / extract / apply / port
+│   ├── design-absorb-external-source.md explicit rights-aware external absorption
+│   └── design-experience-system.md external experience/visual-system classification, absorption, composition, and application
 ├── scripts/
+│   ├── ui-maintenance.mjs         product-surface graph, guidance, evidence, approval
+│   ├── ui-maintenance-selftest.mjs cross-platform UI workflow regression suite
 │   ├── design-sync.mjs            managed source compiler and --check mode
 │   ├── design-lint.mjs            managed source validation
 │   ├── design-guard.mjs           optional source/content guard and inventory
 │   ├── design-inventory.mjs       read-only UI inventory/debt scanner
 │   ├── design-refactor-state.mjs  optional refactor-state validator
-│   ├── design-style-library.mjs   extract/validate/publish/list/apply styles
+│   ├── design-style-library.mjs   absorb/build/catalog/extract/validate/publish/list/apply packs
+│   ├── design-experience-library.mjs absorb/build/compose/catalog/validate/publish/apply Experience Packs
 │   └── design-selftest.mjs        shared-tooling regression suite
 ├── hooks/
 │   ├── design-pre-commit.mjs      optional local managed check
-│   ├── design-install-hooks.mjs   explicit local hook installer
-│   └── ci/design-check.yml        hosted-CI reference; repository policy decides use
+│   └── design-install-hooks.mjs   explicit local hook installer
 └── templates/                     optional briefs, specifications, reports, and examples
+    └── design/visual-explanation-brief.md semantic, fidelity, accessibility, and verification contract
 ```
 
 Templates are aids, not mandatory project artifacts. Project-native locations,
@@ -125,13 +153,16 @@ formats, and acceptance criteria take precedence.
 
 | Situation | Smallest route |
 | --- | --- |
-| Ordinary UI work in a project without managed adoption | Follow project-native guidance; optionally use the relevant design workflow as a checklist. Do not initialize this toolkit. |
+| Establish or continuously apply a consistent UI execution standard | `workflows/ui-execution-contract.md` plus `devrules ui`; visual heuristics remain guidance unless the project explicitly promotes a named rule. |
+| Ordinary UI work in a project without managed adoption | The routed `ui-execution-contract.md` is required; follow project-native authority and use only the smallest applicable specialist continuation. `devrules ui init` may enroll the project-native maintenance runner, but it does not adopt the managed token/toolchain bundle. |
 | Materially open direction or broad redesign | `workflows/design-read.md` at a risk-proportionate depth. |
 | Focused style, component, or page work | `design-change.md`, `design-new-component.md`, or `design-new-page.md`. These support project-native mode. |
 | Requested audit or existing-UI refactor | `design-audit.md` or `design-refactor-existing-project.md`; managed artifacts remain optional. |
-| Explicitly initialize managed tooling | `design-init-new-project.md`. |
-| Explicitly migrate an existing project into managed tooling | `design-adopt-existing-project.md`. |
-| Explicitly extract/apply/port a design system or style | The matching `design-extract-style.md`, `design-apply-style.md`, or `design-port-to-new-project.md`. |
+| Explicitly initialize managed tooling, or migrate an existing project into it | `design-system-adoption.md` (Initialize or Adopt mode). |
+| Absorb an external repository, URL, or content corpus into templates | `design-absorb-external-source.md`, then the pack build/validation/publication gates. |
+| Absorb Agent UI, dynamic UI, workflow, state, HITL, renderer, trace, or artifact patterns | `design-experience-system.md`; create an original Experience Pack and compose it with a separate Design Pack. |
+| Absorb a diagram, chart, map, timeline, or visual-explanation system | `design-experience-system.md`; classify it independently, then use `templates/design/visual-explanation-brief.md` without forcing an Experience Pack or renderer adoption. |
+| Explicitly extract/apply/port a project-owned design system or style | `design-system-adoption.md` (Extract, Apply or Port mode). |
 
 `workflows/landing-page.md` and the product-architecture workflow activate from
 their own product risk and task signals. This manual does not make them universal
@@ -148,9 +179,9 @@ Before any local write, record:
 5. representative UI and accessibility evidence needed to show behavior is
    preserved or intentionally changed.
 
-Then follow `workflows/design-init-new-project.md` or
-`workflows/design-adopt-existing-project.md`. Do not install dependencies, hooks,
-or hosted workflows merely because the bundled scripts support them.
+Then follow `workflows/design-system-adoption.md`. Do not install dependencies or
+hooks merely because the bundled scripts support them. GitHub Actions workflows
+are prohibited rather than an adoption choice.
 
 ## Direct Script Commands
 
@@ -167,6 +198,7 @@ node devrules/scripts/design-guard.mjs --inventory --format json
 node devrules/scripts/design-inventory.mjs --root . --json
 node devrules/scripts/design-refactor-state.mjs --state <state-file> --check-files --json
 node devrules/scripts/design-style-library.mjs list
+node devrules/scripts/design-experience-library.mjs list
 node devrules/scripts/design-selftest.mjs
 ```
 
@@ -184,7 +216,8 @@ manual.
 | `design-guard.mjs` | Scan selected source paths for configured literals, arbitrary values, fonts, and placeholder patterns. | `--staged`, `--inventory`, `--format json`, and `--strict`; severity and scope come from project config. |
 | `design-inventory.mjs` | Inspect page/component/style evidence and design debt. | `--json` is read-only output; `--out <dir> --apply` writes the selected reports locally. |
 | `design-refactor-state.mjs` | Validate an adopted refactor-state file. | `--state`, `--check-files`, and `--json`; the state file itself is optional. |
-| `design-style-library.mjs` | Extract, validate, publish, list, and apply named style packs. | Write-capable subcommands are dry-run first and require `--apply`; inspect conflicts and publication scope before applying. |
+| `design-style-library.mjs` | Absorb external sources and build, catalog, extract, validate, publish, list, or apply Design Packs. | Write-capable subcommands are dry-run first and require `--apply`; absorption never executes source code, and publish/apply preserve conflicts. |
+| `design-experience-library.mjs` | Classify external design/experience/visual-explanation sources, validate/build/list/catalog Experience Packs, compose UI Blueprints, and publish/apply reviewed packs. | Intake never executes the source; source classification produces artifact-specific completion outputs; compose/publish/apply are dry-run first, generated previews are offline and deterministic, and differing targets fail closed. |
 | `design-install-hooks.mjs` | Install the local managed pre-commit integration. | Local write; run only after explicit project selection and review existing hook ownership. |
 | `design-selftest.mjs` | Exercise shared managed-tool behavior and fixtures. | Intended for devrules/tool maintenance, not as a universal product check. |
 
@@ -196,6 +229,15 @@ Use only inside an explicit extraction/application task:
 # Read-only discovery and validation
 node devrules/scripts/design-style-library.mjs list
 node devrules/scripts/design-style-library.mjs validate --style <style-id>
+
+# External absorption: deterministic read-only intake before review-workspace write
+node devrules/scripts/design-style-library.mjs absorb \
+  --source <isolated-source> --source-url <url> --revision <revision> \
+  --id <candidate-id> --json
+
+# Design Pack v2 build and catalog are dry-run first
+node devrules/scripts/design-style-library.mjs build --style <style-id> --json
+node devrules/scripts/design-style-library.mjs catalog --json
 
 # Extraction: first preview JSON, then write only to an approved review directory
 node devrules/scripts/design-style-library.mjs extract \

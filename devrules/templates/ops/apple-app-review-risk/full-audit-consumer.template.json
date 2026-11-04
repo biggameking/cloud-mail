@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "recordType": "full-audit-external-gate",
+  "gateId": "apple-app-review-risk",
+  "receiptRef": "docs/app-store/releases/<candidate-id>/review-risk/generated/review-risk-receipt.json",
+  "requiredStage": "candidate",
+  "requiredStatus": "passed",
+  "bindings": {
+    "candidateId": "<candidate-id>",
+    "sourceCommit": "<source-commit>"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "recordType": "design-evidence-bundle",
+  "source": {
+    "label": "Public design reference",
+    "canonicalUrl": "https://example.com/demo",
+    "revision": null,
+    "rightsMode": "reference-only"
+  },
+  "receiptRef": "acquisition-00000000000000000000",
+  "observations": [
+    {
+      "id": "primary-transition",
+      "sourceRole": "demo",
+      "designLayers": ["motion-language", "interaction-pattern"],
+      "surface": "primary narrative surface",
+      "viewport": { "width": 1440, "height": 960 },
+      "trigger": "scroll",
+      "sequence": [
+        { "state": "before", "visualChange": "Content is stable and fully legible.", "motion": { "properties": [], "durationMs": 0, "easing": null, "spatialPath": "none", "interruptible": true } },
+        { "state": "active", "visualChange": "Hierarchy changes progressively with the trigger.", "motion": { "properties": ["opacity", "filter"], "durationMs": null, "easing": "scroll-linked", "spatialPath": "scroll-linked", "interruptible": true } }
+      ],
+      "fallback": {
+        "reducedMotion": "Render the final legible state without interpolation.",
+        "narrowViewport": "Preserve reading order and reduce the transformation range."
+      }
+    }
+  ],
+  "fit": {
+    "retain": ["trigger-to-state relationship", "legibility-preserving fallback"],
+    "reject": ["source code and assets", "brand identity and product copy"]
+  },
+  "privacy": { "containsPersonalData": false, "containsSecrets": false }
+}

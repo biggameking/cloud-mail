@@ -1,0 +1,15 @@
+{
+  "buildNumber": 20,
+  "results": [
+    {
+      "testId": "FOCUS-EXAMPLE",
+      "status": "passed",
+      "device": "<device>",
+      "os": "<os-version>",
+      "evidence": "<evidence-reference>",
+      "notes": ""
+    }
+  ],
+  "defects": [],
+  "resolvedDefectIds": []
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "inspect-files-efficiently",
+  "revision": 3,
+  "archetypes": [
+    "skill"
+  ],
+  "owner": "templates/global-skills/inspect-files-efficiently",
+  "summary": "Managed semantic-first file inspection Skill distributed through the existing Skill authority.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "skill-assets",
+      "kind": "skill",
+      "mode": "set",
+      "source": "templates/global-skills/inspect-files-efficiently",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    }
+  ],
+  "projections": {
+    "codex": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "inspect-files-efficiently"
+        }
+      ],
+      "limitations": []
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "inspect-files-efficiently"
+        }
+      ],
+      "limitations": []
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "inspect-files-efficiently"
+        }
+      ],
+      "limitations": [
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "inspect-files-efficiently"
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/global-managed-skills-selftest.mjs",
+      "test:scripts/skills-quick-consistency-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "skill": {
+      "id": "inspect-files-efficiently",
+      "resource": "skill-assets",
+      "defaultEnabled": false,
+      "enabledSince": "5.1.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "aa4f881e50f94878b3eb5272dec6b1c89b0d9025e5153258bcfb0fb77ef1602d",
+          "7ee78d33359f7f15eb8a413eebd905de1d6f944ad5b94c5c32445010bcbe0be6"
+        ]
+      }
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:inspect-files-efficiently",
+    "sourceRevision": "revision:3",
+    "reviewedAt": "2026-08-22",
+    "evidenceRefs": [
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  }
+}

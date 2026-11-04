@@ -1,0 +1,850 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/apple-app-store-launch-plan.schema.json",
+  "title": "Apple App Store Launch Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "project",
+    "release",
+    "controlPlane",
+    "policySnapshot",
+    "references",
+    "product",
+    "decisions",
+    "listing",
+    "screenshots",
+    "review",
+    "compliance",
+    "monetization",
+    "binary",
+    "runtime",
+    "submission",
+    "liveStorefront",
+    "evidence",
+    "approvals"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+    },
+    "decisionStatus": {
+      "enum": ["unknown", "draft", "proposed", "pending", "approved", "confirmed", "passed", "verified", "blocked", "rejected", "superseded", "stale", "not_applicable"]
+    },
+    "decisionValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value"],
+      "properties": {
+        "status": { "$ref": "#/$defs/decisionStatus" },
+        "value": {},
+        "valueRedacted": { "type": "boolean" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "status", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": {
+          "enum": [
+            "policy",
+            "identity",
+            "capability",
+            "metadata",
+            "screenshot",
+            "asset",
+            "privacy",
+            "legal",
+            "compliance",
+            "monetization",
+            "iap",
+            "binary",
+            "runtime",
+            "provider-readback",
+            "storefront-readback",
+            "code",
+            "document",
+            "approval"
+          ]
+        },
+        "status": { "$ref": "#/$defs/decisionStatus" },
+        "label": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "reference": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "candidateId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "marketingVersion": { "type": "string", "minLength": 1 },
+        "buildNumber": { "type": "string", "minLength": 1 },
+        "bundleId": { "type": "string", "minLength": 1 },
+        "teamId": { "type": "string", "minLength": 1 },
+        "appStoreConnectAppId": { "type": "string", "minLength": 1 },
+        "platform": { "type": "string", "minLength": 1 },
+        "deviceClass": { "type": "string", "minLength": 1 },
+        "deviceFamily": { "enum": ["iphone", "ipad"] },
+        "model": { "type": "string", "minLength": 1 },
+        "osVersion": { "type": "string", "minLength": 1 },
+        "physical": { "type": "boolean" },
+        "latestStableOS": { "type": "boolean" },
+        "startedFromAppLaunch": { "type": "boolean" },
+        "sourceEvidenceRef": { "$ref": "#/$defs/id" },
+        "deliveryChannel": { "enum": ["app-review-attachment", "review-notes-url"] },
+        "deliveryState": { "enum": ["available", "processing", "missing", "rejected"] },
+        "reviewerReferenceVerified": { "type": "boolean" },
+        "capturedAt": { "type": "string" },
+        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "resolution": { "type": "string", "pattern": "^[0-9]+x[0-9]+$" },
+        "coveredFlows": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "checkedAt": { "type": "string" },
+        "validUntil": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "status", "usedInListing", "evidenceRefs", "verificationRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["shipped", "gated", "planned"] },
+        "usedInListing": { "type": "boolean" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "verificationRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locale", "status", "name", "subtitle", "description", "keywords", "promotionalText"],
+      "properties": {
+        "locale": { "type": "string", "minLength": 2, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+        "status": { "$ref": "#/$defs/decisionStatus" },
+        "name": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "keywords": { "type": "string" },
+        "promotionalText": { "type": "string" },
+        "supportUrl": { "type": "string" },
+        "privacyPolicyUrl": { "type": "string" },
+        "marketingUrl": { "type": "string" },
+        "whatsNew": { "type": "string" },
+        "nativeReview": { "$ref": "#/$defs/decisionStatus" }
+      }
+    },
+    "policySource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "url"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": {
+          "enum": [
+            "app-information",
+            "app-privacy",
+            "field-limits",
+            "locale-shortcodes",
+            "metadata-field-requirements",
+            "platform-version-information",
+            "review-guidelines",
+            "screenshot-specifications",
+            "submission-process",
+            "third-party-sdk-requirements",
+            "upcoming-requirements",
+            "other"
+          ]
+        },
+        "url": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fieldLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "max"],
+      "properties": {
+        "unit": { "enum": ["characters", "utf8-bytes"] },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "required": { "type": "boolean" }
+      }
+    },
+    "requiredScreenshotSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deviceClass", "locale", "allowedDimensions", "sourceId"],
+      "properties": {
+        "deviceClass": { "type": "string", "minLength": 1 },
+        "locale": { "type": "string", "minLength": 1 },
+        "allowedDimensions": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[1-9][0-9]*x[1-9][0-9]*$" },
+          "uniqueItems": true
+        },
+        "sourceId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "screenshotCapture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "candidateId", "buildNumber", "commit", "device"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "candidateId": { "type": "string", "minLength": 1 },
+        "buildNumber": { "type": "string" },
+        "commit": { "type": "string" },
+        "device": { "type": "string", "minLength": 1 }
+      }
+    },
+    "screenshotAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "visualQa", "capture"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "visualQa": { "type": "string", "minLength": 1 },
+        "capture": { "$ref": "#/$defs/screenshotCapture" },
+        "reuseApprovalRef": { "$ref": "#/$defs/id" }
+      }
+    },
+    "screenshotDeviceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "deviceClass", "locale", "nativeReview", "claimIds", "assets"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "deviceClass": { "type": "string", "minLength": 1 },
+        "locale": { "type": "string", "minLength": 1 },
+        "nativeReview": { "$ref": "#/$defs/decisionStatus" },
+        "claimIds": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "assets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/screenshotAsset" }
+        }
+      }
+    },
+    "reviewTestDevice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deviceFamily", "model", "osVersion", "buildNumber", "physical", "coverage"],
+      "properties": {
+        "deviceFamily": { "enum": ["iphone", "ipad"] },
+        "model": { "type": "string", "minLength": 1 },
+        "osVersion": { "type": "string", "minLength": 1 },
+        "buildNumber": { "type": "string", "minLength": 1 },
+        "physical": { "type": "boolean" },
+        "coverage": { "type": "string", "minLength": 1 }
+      }
+    },
+    "reviewInformationPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "screenRecordingEvidenceRefs",
+        "screenRecordingDeliveryEvidenceRefs",
+        "recordingRequiredFlows",
+        "requiredDeviceFamilies",
+        "testedDevices",
+        "latestStableOSConfirmed",
+        "productSummary",
+        "setupAndAccess",
+        "externalServices",
+        "regionalDifferences",
+        "regulatedOrProtectedMaterial",
+        "purchaseDetails"
+      ],
+      "properties": {
+        "screenRecordingEvidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "screenRecordingDeliveryEvidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "recordingRequiredFlows": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "requiredDeviceFamilies": {
+          "type": "array",
+          "items": { "enum": ["iphone", "ipad"] },
+          "uniqueItems": true
+        },
+        "testedDevices": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reviewTestDevice" }
+        },
+        "latestStableOSConfirmed": { "type": "boolean" },
+        "productSummary": { "type": "string" },
+        "setupAndAccess": { "type": "string" },
+        "externalServices": { "type": "string" },
+        "regionalDifferences": { "type": "string" },
+        "regulatedOrProtectedMaterial": { "type": "string" },
+        "purchaseDetails": { "type": "string" }
+      }
+    },
+    "preparationChangeClass": {
+      "enum": [
+        "bug-fix",
+        "visual-polish",
+        "copy-adjustment",
+        "performance",
+        "localization-correction",
+        "accessibility-fix",
+        "feature-scope",
+        "brand-system",
+        "account-model",
+        "data-privacy",
+        "capability-entitlement",
+        "monetization",
+        "device-support",
+        "legal-position"
+      ]
+    },
+    "preparationImpactArea": {
+      "enum": [
+        "product-positioning",
+        "metadata",
+        "localization",
+        "screenshots",
+        "privacy-compliance",
+        "legal",
+        "monetization",
+        "identity-capabilities",
+        "binary",
+        "runtime",
+        "review",
+        "storefront"
+      ]
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "apple-app-store-launch" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "repository"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "displayName": { "type": "string", "minLength": 1 },
+        "repository": { "const": "." }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidateId", "marketingVersion", "buildNumber", "platforms", "locales", "source", "identity", "capabilities"],
+      "properties": {
+        "candidateId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "marketingVersion": { "type": "string" },
+        "buildNumber": { "type": "string" },
+        "platforms": { "type": "array", "minItems": 1, "items": { "type": "string" }, "uniqueItems": true },
+        "locales": { "type": "array", "minItems": 1, "items": { "type": "string" }, "uniqueItems": true },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commit", "clean", "target", "scheme", "configuration", "xcodeVersion", "sdk"],
+          "properties": {
+            "commit": { "type": "string" },
+            "clean": { "type": "boolean" },
+            "target": { "type": "string" },
+            "scheme": { "type": "string" },
+            "configuration": { "type": "string" },
+            "xcodeVersion": { "type": "string" },
+            "sdk": { "type": "string" }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bundleId", "teamId", "appStoreConnectAppId", "appleBindingRef", "sku"],
+          "properties": {
+            "bundleId": { "type": "string" },
+            "teamId": { "type": "string" },
+            "appStoreConnectAppId": { "type": "string" },
+            "appleBindingRef": { "type": "string" },
+            "sku": { "type": "string" }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status", "value"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "status": { "$ref": "#/$defs/decisionStatus" },
+              "value": {},
+              "evidenceRefs": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+            }
+          }
+        }
+      }
+    },
+    "preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "maturity",
+        "audit",
+        "baseline",
+        "allowedLateChangeClasses",
+        "knownChanges"
+      ],
+      "properties": {
+        "mode": { "enum": ["serial", "parallel"] },
+        "maturity": { "enum": ["unknown", "feature-active", "near-final", "candidate-frozen"] },
+        "audit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reference"],
+          "properties": {
+            "status": { "enum": ["not_started", "in_progress", "passed", "blocked"] },
+            "reference": { "type": "string" }
+          }
+        },
+        "baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commit", "marketingVersion", "buildNumber", "capturedAt"],
+          "properties": {
+            "commit": { "type": "string" },
+            "marketingVersion": { "type": "string" },
+            "buildNumber": { "type": "string" },
+            "capturedAt": { "type": "string" }
+          }
+        },
+        "allowedLateChangeClasses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/preparationChangeClass" },
+          "uniqueItems": true
+        },
+        "knownChanges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "class", "status", "summary", "impactAreas"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "class": { "$ref": "#/$defs/preparationChangeClass" },
+              "status": { "enum": ["planned", "in_progress", "landed", "discarded"] },
+              "summary": { "type": "string", "minLength": 1 },
+              "impactAreas": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/preparationImpactArea" },
+                "uniqueItems": true
+              },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "controlPlane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template", "projectConverged", "conflicts"],
+      "properties": {
+        "template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "id", "version", "revision", "commit", "checkedAt"],
+          "properties": {
+            "status": { "$ref": "#/$defs/decisionStatus" },
+            "id": { "type": "string" },
+            "version": { "type": "string" },
+            "revision": { "type": "number" },
+            "commit": { "type": "string" },
+            "checkedAt": { "type": "string" }
+          }
+        },
+        "projectConverged": { "type": "boolean" },
+        "conflicts": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "policySnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkedAt",
+        "validUntil",
+        "sources",
+        "supportedLocaleShortcodes",
+        "fieldLimits",
+        "requiredScreenshotSets"
+      ],
+      "properties": {
+        "checkedAt": { "type": "string" },
+        "validUntil": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/policySource" }
+        },
+        "supportedLocaleShortcodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "fieldLimits": {
+          "type": "object",
+          "required": ["name", "subtitle", "description", "keywords", "promotionalText", "reviewNotes"],
+          "properties": {
+            "name": { "$ref": "#/$defs/fieldLimit" },
+            "subtitle": { "$ref": "#/$defs/fieldLimit" },
+            "description": { "$ref": "#/$defs/fieldLimit" },
+            "promotionalText": { "$ref": "#/$defs/fieldLimit" },
+            "keywords": { "$ref": "#/$defs/fieldLimit" },
+            "reviewNotes": { "$ref": "#/$defs/fieldLimit" }
+          }
+        },
+        "requiredScreenshotSets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/requiredScreenshotSet" }
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "developerServicesInventory",
+        "accountDataDecision",
+        "productSources",
+        "designSources",
+        "legalSources"
+      ],
+      "properties": {
+        "developerServicesInventory": { "type": "string" },
+        "accountDataDecision": { "type": "string" },
+        "productSources": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "designSources": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "legalSources": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audiences", "positioning", "claims"],
+      "properties": {
+        "audiences": { "type": "array", "items": { "type": "string" } },
+        "positioning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["canonicalEntitySentence", "promise", "differentiators"],
+          "properties": {
+            "canonicalEntitySentence": { "type": "string" },
+            "promise": { "type": "string" },
+            "differentiators": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "claims": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/claim" } }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "value"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "status": { "$ref": "#/$defs/decisionStatus" },
+          "value": { "type": "string", "minLength": 1 },
+          "kind": { "$ref": "#/$defs/id" },
+          "gate": { "enum": ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10"] },
+          "owner": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "listing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primaryCategory", "secondaryCategory", "copyright", "localizations"],
+      "properties": {
+        "primaryCategory": { "type": "string" },
+        "secondaryCategory": { "type": "string" },
+        "copyright": { "$ref": "#/$defs/decisionValue" },
+        "localizations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/localization" } }
+      }
+    },
+    "screenshots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coveragePolicy", "deviceSets"],
+      "properties": {
+        "coveragePolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requireEveryReleaseLocale", "requiredDeviceClasses"],
+          "properties": {
+            "requireEveryReleaseLocale": { "type": "boolean" },
+            "requiredDeviceClasses": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "uniqueItems": true
+            }
+          }
+        },
+        "deviceSets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/screenshotDeviceSet" }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notes",
+        "reviewPath",
+        "hardware",
+        "offlineICloudPaywallBehavior",
+        "newAppSubmission",
+        "priorInformationNeeded",
+        "informationPackage",
+        "demoCredentialRef",
+        "contact",
+        "contactRef"
+      ],
+      "properties": {
+        "notes": { "type": "string" },
+        "reviewPath": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "hardware": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "offlineICloudPaywallBehavior": { "type": "string" },
+        "newAppSubmission": { "type": "boolean" },
+        "priorInformationNeeded": { "type": "boolean" },
+        "informationPackage": { "$ref": "#/$defs/reviewInformationPackage" },
+        "signInRequired": { "type": "boolean" },
+        "demoCredentialRef": { "type": "string" },
+        "contact": { "$ref": "#/$defs/decisionValue" },
+        "contactRef": { "type": "string" }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "privacyManifestRef",
+        "privacyAnswers",
+        "tracking",
+        "encryption",
+        "contentRights",
+        "ageRating",
+        "regionalAvailability",
+        "legalPublication",
+        "legalNativeReview"
+      ],
+      "properties": {
+        "privacyManifestRef": { "type": "string" },
+        "privacyAnswers": { "$ref": "#/$defs/decisionValue" },
+        "tracking": { "$ref": "#/$defs/decisionValue" },
+        "encryption": { "$ref": "#/$defs/decisionValue" },
+        "contentRights": { "$ref": "#/$defs/decisionValue" },
+        "ageRating": { "$ref": "#/$defs/decisionValue" },
+        "regionalAvailability": { "$ref": "#/$defs/decisionValue" },
+        "legalPublication": { "$ref": "#/$defs/decisionValue" },
+        "legalNativeReview": { "$ref": "#/$defs/decisionValue" },
+        "regionalComplianceRef": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "monetization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "productRefs", "pricingDecisionRef", "regionsDecisionRef", "subscriptionLevelAlignment"],
+      "properties": {
+        "mode": { "$ref": "#/$defs/decisionValue" },
+        "productRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "pricingDecisionRef": { "type": "string" },
+        "regionsDecisionRef": { "type": "string" },
+        "subscriptionLevelAlignment": { "$ref": "#/$defs/decisionValue" }
+      }
+    },
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "artifactRef",
+        "sha256",
+        "marketingVersion",
+        "buildNumber",
+        "bundleId",
+        "teamId",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "status": { "type": "string", "minLength": 1 },
+        "artifactRef": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^$|^[a-f0-9]{64}$" },
+        "marketingVersion": { "type": "string" },
+        "buildNumber": { "type": "string" },
+        "bundleId": { "type": "string" },
+        "teamId": { "type": "string" },
+        "evidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["testFlight", "deviceChecks"],
+      "properties": {
+        "testFlight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "buildNumber", "buildId", "evidenceRefs"],
+          "properties": {
+            "status": { "type": "string", "minLength": 1 },
+            "buildNumber": { "type": "string" },
+            "buildId": { "type": "string" },
+            "evidenceRefs": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/id" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "deviceChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status", "platform", "deviceClass", "buildNumber", "evidenceRefs"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "status": { "$ref": "#/$defs/decisionStatus" },
+              "platform": { "type": "string", "minLength": 1 },
+              "deviceClass": { "type": "string", "minLength": 1 },
+              "buildNumber": { "type": "string" },
+              "evidenceRefs": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/id" },
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "readbackRefs"],
+      "properties": {
+        "status": { "type": "string", "minLength": 1 },
+        "readbackRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "liveStorefront": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "readbackRefs"],
+      "properties": {
+        "status": { "type": "string", "minLength": 1 },
+        "readbackRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "status", "fingerprint"],
+        "properties": {
+          "type": { "enum": ["materials", "candidate", "submission", "release"] },
+          "status": { "$ref": "#/$defs/decisionStatus" },
+          "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "approvedAt": { "type": "string" },
+          "evidenceRef": { "$ref": "#/$defs/id" }
+        }
+      }
+    }
+  }
+}

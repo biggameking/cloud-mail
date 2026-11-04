@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "restored-session",
+  "kind": "restored-session",
+  "title": "Research Trace: Restored Session",
+  "surface": "research-workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": true,
+  "steps": [
+    {
+      "state": "reconnecting",
+      "actor": "system",
+      "statusText": "Research Trace — Reconnecting",
+      "component": "trace-timeline"
+    },
+    {
+      "state": "restored",
+      "actor": "agent",
+      "statusText": "Research Trace — Restored",
+      "component": "trace-timeline"
+    }
+  ]
+}

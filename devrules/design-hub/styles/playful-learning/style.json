@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-design-pack",
+  "tokenFormat": "dtcg-2025.10",
+  "id": "playful-learning",
+  "name": "Playful Learning / 活力学习",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "A warm, optimistic learning system with bold rounded hierarchy, joyful color roles, and visible progress feedback.",
+  "tags": ["learning", "playful", "optimistic", "progress"],
+  "suitableFor": ["learning products", "guided onboarding", "habit and progress experiences"],
+  "notFor": ["formal financial operations", "breaking news", "minimal luxury retail"],
+  "rights": { "mode": "original", "assetPolicy": "no-external-assets" },
+  "sources": [{ "name": "devrules original synthesis", "revision": "playful-learning-v1", "relationship": "independently-authored" }],
+  "files": { "design": "DESIGN.md", "tokens": "design.tokens.json", "evidence": "evidence.json", "application": "application.md", "previewRecipe": "preview/recipe.json", "css": "dist/variables.css", "resolvedTokens": "dist/resolved.tokens.json", "previewCss": "dist/preview.css", "preview": "dist/preview.html", "manifest": "dist/manifest.json" }
+}

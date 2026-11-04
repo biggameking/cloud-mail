@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:ellipsis-dev/blink",
+  "repository": "https://github.com/ellipsis-dev/blink",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/ellipsis-dev/blink"
+  ],
+  "disposition": "reference-only",
+  "reason": "许可证尚未核实；保留目录引导搜索与轨迹的研究参考，不复制或运行代码。",
+  "reviews": [
+    {
+      "commit": "a621ede75649303a933828c18c27ad800bb43ef0",
+      "license": null,
+      "evidenceRefs": [
+        "https://github.com/ellipsis-dev/blink/blob/a621ede75649303a933828c18c27ad800bb43ef0/README.md",
+        "https://github.com/ellipsis-dev/blink/blob/a621ede75649303a933828c18c27ad800bb43ef0/src/search.ts",
+        "https://github.com/ellipsis-dev/blink/blob/a621ede75649303a933828c18c27ad800bb43ef0/src/walkers.ts",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "retrieval.directory-candidate-ranking",
+          "domains": [
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "code-search.candidate-ranking"
+          ],
+          "triggers": [
+            "directory walkers",
+            "代码位置预检索",
+            "目录候选排序"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "可发送的目录摘要、查询与固定检索预算。",
+          "output": "建议优先读取的路径和未覆盖范围，仅作为常规检索的补充。",
+          "entrypoint": "src/walkers.ts 的有限份额分配方法；原代码暂不复用。",
+          "mode": "reference-only",
+          "steps": [
+            "参考方法组织候选，不复制源代码。",
+            "与既有 rg/LSP/AST 召回取并集。",
+            "正式执行复用前先完成许可证核实与新的来源决策。"
+          ],
+          "verification": "真实定位任务召回、隐私目录不外发、未命中不推断不存在。",
+          "fallback": "原来的确定性/语义检索继续；许可未知不影响既有查找能力。",
+          "evidenceRefs": [
+            "https://github.com/ellipsis-dev/blink/blob/a621ede75649303a933828c18c27ad800bb43ef0/README.md",
+            "https://github.com/ellipsis-dev/blink/blob/a621ede75649303a933828c18c27ad800bb43ef0/src/search.ts",
+            "https://github.com/ellipsis-dev/blink/blob/a621ede75649303a933828c18c27ad800bb43ef0/src/walkers.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:50.995Z",
+  "updatedAt": "2026-09-20T05:16:50.995Z",
+  "digest": "sha256:17e1f43d47c413a9a55cc89b8516d31774af0bbeda6b874c6fca153f2dc7c8b9"
+}

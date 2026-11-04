@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "https://devrules.local/schemas/intelligence-kernel/experience-episode.schema.json",
+  "title": "DevRules Intelligence Kernel Experience Episode",
+  "required": ["schemaVersion", "episodeId", "createdAt", "state", "sourceDecisionId", "contextSnapshotId", "originalProblem", "selectedOption", "expectedOutcomes", "actualOutcomes", "unexpectedEffects", "userCorrection", "regressionOrRework", "causalAssessment", "reusableLesson", "confidenceBefore", "confidenceAfter", "evidence", "promotionRecommendation", "applicability", "counterexamples"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "episodeId": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "state": { "enum": ["observed", "outcome-verified", "pattern-candidate", "promotion-proposed", "promoted", "rejected", "superseded"] },
+    "sourceDecisionId": { "type": "string" },
+    "contextSnapshotId": { "type": "string" },
+    "originalProblem": { "type": "string" },
+    "selectedOption": { "type": "string" },
+    "expectedOutcomes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "actualOutcomes": { "type": "array", "items": { "type": "string" } },
+    "unexpectedEffects": { "type": "array", "items": { "type": "string" } },
+    "userCorrection": { "type": "string" },
+    "regressionOrRework": { "type": "string" },
+    "causalAssessment": { "type": "string" },
+    "reusableLesson": { "type": "string" },
+    "confidenceBefore": { "type": "number", "minimum": 0, "maximum": 1 },
+    "confidenceAfter": { "type": "number", "minimum": 0, "maximum": 1 },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "promotionRecommendation": { "enum": ["none", "observe-more", "candidate", "promote", "reject", "supersede"] },
+    "applicability": { "type": "array", "items": { "type": "string" } },
+    "counterexamples": { "type": "array", "items": { "type": "string" } }
+  }
+}

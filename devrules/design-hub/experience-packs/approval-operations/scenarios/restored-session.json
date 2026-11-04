@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "restored-session",
+  "kind": "restored-session",
+  "title": "Approval Operations: Restored Session",
+  "surface": "review-queue",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": true,
+  "steps": [
+    {
+      "state": "reconnecting",
+      "actor": "system",
+      "statusText": "Approval Operations — Reconnecting",
+      "component": "review-queue"
+    },
+    {
+      "state": "restored",
+      "actor": "agent",
+      "statusText": "Approval Operations — Restored",
+      "component": "review-queue"
+    }
+  ]
+}

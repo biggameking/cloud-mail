@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:spacezephyr/creator-buddy",
+  "repository": "https://github.com/spacezephyr/creator-buddy",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/SpaceZephyr/creator-buddy"
+  ],
+  "disposition": "candidate",
+  "reason": "用户批准继续既定最小试点；登记方法与裁切预览能力，不授予安装、执行、健康、采用或发布权。",
+  "reviews": [
+    {
+      "commit": "edf46c567ff54b72ee2157d06f3a02dbd67aaa9c",
+      "license": null,
+      "evidenceRefs": [
+        "https://github.com/SpaceZephyr/creator-buddy/blob/edf46c567ff54b72ee2157d06f3a02dbd67aaa9c/README.md",
+        "https://github.com/SpaceZephyr/creator-buddy/blob/edf46c567ff54b72ee2157d06f3a02dbd67aaa9c/gzh-Skills/gzh-longform-writer/SKILL.md",
+        "https://github.com/SpaceZephyr/creator-buddy/blob/edf46c567ff54b72ee2157d06f3a02dbd67aaa9c/gzh-Skills/space-gzh-cover/scripts/check_cover.py"
+      ],
+      "capabilities": [
+        {
+          "domains": [
+            "autogrowth"
+          ],
+          "excludedUseCases": [
+            "automatic-publication"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [
+            "no-external-source-use"
+          ],
+          "capability": "editorial.material-start",
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "editorial.material-organization",
+            "editorial.partial-draft"
+          ],
+          "triggers": [
+            "半篇草稿",
+            "整理写作材料",
+            "补全文章"
+          ],
+          "input": "本任务授权的草稿、提纲或零散材料；已有用途与作者文笔上下文。",
+          "output": "内部起点诊断与限定编辑范围的候选稿；不含作者认可或发布批准。",
+          "entrypoint": "gzh-Skills/gzh-longform-writer/SKILL.md",
+          "mode": "method-absorption",
+          "steps": [
+            "先读现有材料，不重复问已知信息。",
+            "沿用既有 prepareWechatWritingContext，不添加未知请求字段。",
+            "只补被允许的缺口；不采用固定访谈轮数或第一人称配额。"
+          ],
+          "verification": "检查受保护段落、新增事实来源与未决个人事实；实际作者效果未验证。",
+          "fallback": "继续原编辑流程；已有实现满足时不增加步骤。",
+          "evidenceRefs": [
+            "https://github.com/SpaceZephyr/creator-buddy/blob/edf46c567ff54b72ee2157d06f3a02dbd67aaa9c/gzh-Skills/gzh-longform-writer/SKILL.md"
+          ]
+        },
+        {
+          "domains": [
+            "autogrowth"
+          ],
+          "excludedUseCases": [
+            "automatic-publication"
+          ],
+          "requiredProjectConstraints": [
+            "isolated-disposable-output",
+            "reviewed-python-pillow-runtime"
+          ],
+          "excludedProjectConstraints": [
+            "no-external-source-use"
+          ],
+          "capability": "media.cover-crop-preview",
+          "platforms": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "useCases": [
+            "media.cover-thumbnail",
+            "media.simulated-square-crop"
+          ],
+          "triggers": [
+            "公众号封面缩略图",
+            "封面裁切预览"
+          ],
+          "input": "授权图片的临时副本；固定脚本提交与独立的新输出目录。",
+          "output": "中心方形、安全区、260px 缩略图；仅候选预览，不代表真实平台呈现。",
+          "entrypoint": "gzh-Skills/space-gzh-cover/scripts/check_cover.py",
+          "mode": "direct-use",
+          "steps": [
+            "核验固定脚本字节与本任务输入范围。",
+            "在独立临时目录运行已审查脚本，原件保持不动。",
+            "核对退出码与全部预览；失败也可能留下输出；同名预览可能被覆盖。",
+            "图意及真实客户端独立验收，不能从比例 PASS 推断标题完整。"
+          ],
+          "verification": "Linux 合成输入 7 项脚本行为验证；macOS/Windows、中文可读性和微信客户端仍待验证。",
+          "fallback": "保留原图并使用现有预览/人工裁切；不改变 ImageProduction/ImageDelivery owner。",
+          "evidenceRefs": [
+            "artifact:sha256:4dcf41423d691379f81fd6fe1516ab4f99ce5a4d6e19a2632fdc59644a39d296",
+            "https://github.com/SpaceZephyr/creator-buddy/blob/edf46c567ff54b72ee2157d06f3a02dbd67aaa9c/gzh-Skills/space-gzh-cover/scripts/check_cover.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-17T01:14:20.306Z",
+  "updatedAt": "2026-09-17T01:14:20.306Z",
+  "digest": "sha256:9f59e4d154282c8ff10fafc141818844f4a113168e54a75bb660c26ed21ef929"
+}

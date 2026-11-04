@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "streaming",
+  "kind": "streaming",
+  "title": "Approval Operations: Streaming",
+  "surface": "review-queue",
+  "synthetic": true,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "connecting",
+      "actor": "system",
+      "statusText": "Approval Operations — Connecting",
+      "component": "review-queue"
+    },
+    {
+      "state": "streaming",
+      "actor": "agent",
+      "statusText": "Approval Operations — Streaming",
+      "component": "review-queue"
+    }
+  ]
+}

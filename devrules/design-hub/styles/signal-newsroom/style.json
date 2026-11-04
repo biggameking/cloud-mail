@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-design-pack",
+  "tokenFormat": "dtcg-2025.10",
+  "id": "signal-newsroom",
+  "name": "Signal Newsroom / 信号编辑部",
+  "version": "2.0.0",
+  "status": "published",
+  "description": "A high-signal editorial system with serif-led hierarchy, warm paper surfaces, disciplined rules, and one urgent red accent.",
+  "tags": ["editorial", "newsroom", "publication", "long-form"],
+  "suitableFor": ["news and analysis", "narrative publications", "editorial knowledge products"],
+  "notFor": ["dense administration consoles", "playful children's products", "gradient-led marketing sites"],
+  "rights": { "mode": "original", "assetPolicy": "no-external-assets" },
+  "sources": [
+    { "name": "devrules editorial synthesis", "revision": "signal-newsroom-v2", "relationship": "independently-authored" }
+  ],
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "design.tokens.json",
+    "evidence": "evidence.json",
+    "application": "application.md",
+    "previewRecipe": "preview/recipe.json",
+    "css": "dist/variables.css",
+    "resolvedTokens": "dist/resolved.tokens.json",
+    "previewCss": "dist/preview.css",
+    "preview": "dist/preview.html",
+    "manifest": "dist/manifest.json"
+  }
+}

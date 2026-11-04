@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:sparkjsdev/spark",
+  "repository": "https://github.com/sparkjsdev/spark",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/sparkjsdev/spark"
+  ],
+  "disposition": "pending",
+  "reason": "Bounded historical backfill from existing Provider catalog and merged PR123. Existing Spark review pins f22236f95fdd8078f0c12e3aab479523d401daf6; normalized governed frame-production recipe, artifact provenance and Adapter remain pending. This provenance record adds no review, capability, route, installation or execution authority.",
+  "reviews": [],
+  "providerRefs": [
+    "provider:sparkjsdev.spark"
+  ],
+  "createdAt": "2026-09-09T04:54:11.126Z",
+  "updatedAt": "2026-09-09T04:54:11.126Z",
+  "digest": "sha256:57a9f7501a09d5716b9c0fedb40320c9f7edc6ac7ecc3bd61b1f568c50b5e912"
+}

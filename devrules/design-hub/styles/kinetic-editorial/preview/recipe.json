@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "title": "Kinetic Editorial",
+  "sections": [
+    { "type": "hero", "eyebrow": "Field note 04", "headline": "A story can move without losing its place.", "copy": "An original editorial system for progressive hierarchy, visible checkpoints, and calm fallbacks." },
+    { "type": "storyboard", "title": "Three legible checkpoints", "copy": "The frames describe intent; they are not an animated reproduction.", "frames": [
+      { "state": "before", "headline": "Establish the chapter", "copy": "The statement and reading order are complete before the trigger begins." },
+      { "state": "active", "headline": "Shift the emphasis", "copy": "Secondary type softens while the current idea gains scale and contrast." },
+      { "state": "settled", "headline": "Resolve without residue", "copy": "The next chapter is fully legible and focus remains under user control." }
+    ], "fallback": "Skip interpolation and render the settled state in document order." },
+    "principles", "article", "components", "form", "tokens"
+  ]
+}

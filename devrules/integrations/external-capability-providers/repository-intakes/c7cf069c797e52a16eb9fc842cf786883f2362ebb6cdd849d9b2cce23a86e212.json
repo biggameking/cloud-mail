@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:vercel-labs/fx",
+  "repository": "https://github.com/vercel-labs/fx",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/vercel-labs/fx"
+  ],
+  "disposition": "reference-only",
+  "reason": "Historical 2026-09-21 static review limited to TypeSafe reviewer adaptation, not the complete fx authorization chain. License not verified for reuse. A non-malicious clear is not user authorization; reference only, no agent/runtime replacement.",
+  "reviews": [
+    {
+      "commit": "707afac508e1abb237d5ba051526c99653265f58",
+      "license": null,
+      "evidenceRefs": [
+        "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+        "https://github.com/vercel-labs/fx/blob/707afac508e1abb237d5ba051526c99653265f58/src/builtins/gateway/typesafe_permission_reviewer.zig"
+      ],
+      "capabilities": [
+        {
+          "capability": "review.exact-action-risk-signal",
+          "domains": [
+            "autogrowth",
+            "devrules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "review.action-risk-pretriage"
+          ],
+          "triggers": [
+            "exact action risk",
+            "动作 风险 预筛"
+          ],
+          "excludedUseCases": [
+            "review.automatic-permission-grant",
+            "routing.main-model-replacement"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "Current policy/context plus the exact pending action and call identity.",
+          "output": "Additional risk-review evidence for the existing execution owner; never an authorization decision.",
+          "entrypoint": "src/builtins/gateway/typesafe_permission_reviewer.zig, reviewed adaptation path only",
+          "mode": "reference-only",
+          "steps": [
+            "Keep task scope and explicit deny decisions authoritative.",
+            "Evaluate exact final arguments and preserve call identity when comparing implementations.",
+            "Treat missing response, clear and uncalibrated confidence as non-authorizing evidence."
+          ],
+          "verification": "Scope/deny decisions must remain unchanged for all model answers; final arguments must match reviewed input.",
+          "fallback": "Use the original execution and review owners without extra model dependency.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+            "https://github.com/vercel-labs/fx/blob/707afac508e1abb237d5ba051526c99653265f58/src/builtins/gateway/typesafe_permission_reviewer.zig"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-21T16:02:13.750Z",
+  "updatedAt": "2026-09-21T16:02:13.750Z",
+  "digest": "sha256:5380b72feb33abfe699bee1a9161321d398c7a12514c85ec0ca62329324df234"
+}

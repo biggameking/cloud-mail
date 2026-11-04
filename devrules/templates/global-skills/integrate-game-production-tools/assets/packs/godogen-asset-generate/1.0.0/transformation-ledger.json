@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pack_id": "godogen.asset-generate",
+  "pack_version": "1.0.0",
+  "source": {
+    "integration_id": "github:htdt/godogen",
+    "repository_url": "https://github.com/htdt/godogen",
+    "reviewed_commit": "05cebffc8b10c5817e8a3db495b82e7b6004ab84",
+    "tree_hash": "fff34a233374d5cd4efcced3c3e76b3479d627fe",
+    "license_evidence_hash": "2a615e648f971a022d44d8aa4eb0f36123ff7adc82f62d5d276bee8b63e4ab1c"
+  },
+  "transformations": [
+    {
+      "id": "asset-candidate-method",
+      "source_evidence": ["asset-gen/tools/asset_gen.py", "task sidecar pattern"],
+      "extracted_mechanism": "Keep an asset-generation task and its metadata beside the resulting candidate so production can continue and audit provenance.",
+      "transformed_into": ["method.md"],
+      "changes": ["Separated provider invocation from the reusable method", "Added explicit approval, cost, rights, technical, import, and representative-build gates", "Made candidate versus accepted status non-negotiable"],
+      "omissions": ["No provider implementation or credential flow copied", "No provider/model chosen by default", "No source-specific task schema adopted as project authority"],
+      "verification": ["Capability Pack structural and digest validator", "Project asset register, import evidence, and owning gate decision"]
+    }
+  ],
+  "rejected_material": [
+    {"source_evidence": "asset-gen/tools/asset_gen.py", "reason": "Executable provider behavior needs a separate reviewed adapter with credential, privacy, terms, and spend controls."}
+  ]
+}

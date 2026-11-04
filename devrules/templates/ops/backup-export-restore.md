@@ -24,12 +24,7 @@ outputs:
   - retention and cleanup policy
   - roundtrip test checklist
 case_sources:
-  - planner-v0/lib/data-backup
-  - planner-v0/lib/data-export
-  - DeGit/src/services/backup-job-runner.ts
-  - DeGit/src/services/tauri-api/backup.ts
-  - FrameCast/src/projects/export-job.ts
-  - NovelWiki/src/lib/export
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/backup-maintenance.md
 last_reviewed: 2026-06-11
@@ -100,6 +95,9 @@ Policy should cover:
 - cleanup job
 - manual deletion
 - legal hold or compliance constraints
+- user/customer deletion requests and erasure evidence
+- soft-delete window, restore deadline, and purge authorization
+- reconciliation between database, object storage, indexes, caches, and providers
 
 ## Roundtrip Test
 
@@ -113,6 +111,8 @@ Test:
 6. verify files open
 7. verify permissions and ownership
 8. verify app can run on restored data
+9. verify product and operator permissions after restore
+10. reconcile external artifacts and prove purge/retention boundaries
 
 ## Review Checklist
 
@@ -121,3 +121,5 @@ Test:
 - Export has manifest and version.
 - Roundtrip restore is tested.
 - Cleanup does not delete active or unverified backups.
+- Legal hold, deletion request, soft-delete, restore, and purge precedence is explicit.
+- Cross-system reconciliation has a repeatable evidence path.

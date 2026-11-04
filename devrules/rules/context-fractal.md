@@ -1,5 +1,5 @@
 ---
-description: Semantic README anchor system for fast Agent navigation.
+description: Layered README context anchors, document-role uniqueness, and project-instance convergence for low-cost Agent navigation.
 ownership: shared
 governs: agent
 activation: conditional
@@ -10,156 +10,214 @@ side_effects: none
 
 # Context Fractal
 
-The context fractal is a documentation system that keeps project structure legible as code changes. It favors semantic anchors over mechanical documentation.
+The context fractal keeps project structure understandable without loading the
+whole repository or the whole devrules catalog into every Agent turn. It uses
+small README directory maps for ordinary navigation and project-owned deeper
+context only when implementation evidence makes that context relevant.
 
-## Purpose
+## Apply Invariant
 
-README anchors help Agents quickly answer:
+A devrules version is not considered applied to a project merely because
+shared template files were copied into `devrules/`.
 
-- What is this directory responsible for?
-- Which files are entry points?
-- What depends on what?
-- What should be updated when this area changes?
-- Which checks prove this area still works?
+After core-orchestration sync is unblocked, every apply path must converge the
+project instance:
 
-## Available Anchor Levels
+- explicit initialization or repair;
+- `repo sync-template --apply`;
+- batch or registered-workspace template sync;
+- automatic template update;
+- direct Project Truth bootstrap with `--apply`.
 
-The context fractal offers three anchor levels. A repository uses only the
-levels selected by its installation profile or an explicit project decision;
-the shared template does not require every project to create all three.
+Project-instance convergence must:
 
-| Level | Location | Useful when |
+1. create a source-root README baseline when the managed project has no context
+   fractal yet;
+2. upgrade every existing devrules README anchor to the current schema;
+3. preserve human README prose and project-owned deep context;
+4. establish high-signal semantic-module anchors for every managed profile,
+   while the full profile may expand to broader public-entry boundaries;
+5. write the copied template version and context-fractal projection into the
+   project manifest; during first initialization a provisional projection may
+   be created and must be preserved by the final initializer manifest;
+6. remain a truthful dry-run when `--apply` is absent;
+7. be idempotent when the project structure and template version are already
+   current.
+
+Ordinary template sync must not adopt unrelated repositories. The convergence
+step requires an existing project-local `devrules/always-readme.md`, or one
+that has just been created by an explicit initialization/adoption operation.
+
+## Layered Read Model
+
+README anchors have two layers.
+
+### Layer 1: Directory Map
+
+The generated block at the top is small and safe to refresh automatically. It
+contains only:
+
+- relative path and anchor type;
+- schema version;
+- immediate source files;
+- immediate child areas;
+- the shallow-to-deep escalation rule.
+
+For normal file lookup or orientation, an Agent should stop after this block.
+It should not walk every parent and child README merely because they exist.
+
+### Layer 2: Project Context
+
+The lower `Project Context` block is project-owned and preserved across
+upgrades. It may record:
+
+- stable responsibility that is not obvious from names;
+- public interfaces and dependency direction;
+- persistent state, external calls, credentials, user data, or other side
+  effects;
+- exact route, workflow, or Skill identifiers that may apply in this module;
+- the closest existing verification command or manual proof.
+
+Read this layer only when a change, failure, public-boundary question, risky
+side effect, cross-module dependency, or explicit capability-routing need
+requires it. Continue to a parent or child anchor only when the current anchor
+cannot resolve the boundary.
+
+README capability hints are discovery evidence. They never override the
+central routing catalog, grant protected-action authority, promote advisory
+rules to hard gates, or execute a listed command automatically.
+
+## Anchor Levels
+
+| Level | Location | Baseline |
 | --- | --- | --- |
-| 1. Repository | Root entry docs and `devrules/memory/project-profile.md` | The selected profile includes a project map or commands are otherwise hard to discover. |
-| 2. Source root | Project-shaped source roots such as `src/`, `app/`, `server/`, `packages/*`, `src-tauri/src/`, `ios/`, `android/`, `cmd/`, `internal/`, or equivalents | The directory contains active source code. |
-| 3. Semantic module | Feature modules, services, data layer, complex UI areas, native modules, shared packages, public contract boundaries | The directory owns behavior, interfaces, data shape, or risky side effects. |
+| Repository | Root Agent entries and `devrules/memory/project-profile.md` | Project map and orchestration entry. |
+| Source root | `src/`, `app/`, `server/`, `ios/`, `android/`, `packages/*`, or equivalent | Created for every managed project when active source roots exist. |
+| Semantic module | Feature, domain, service, integration, data, native, or public-contract boundary | Strong names and package boundaries are established for every managed profile; full may additionally expand public-entry and classifier-selected boundaries. Existing anchors are always preserved and upgraded. |
+| Leaf detail | Deep reused or risky subdirectory | Explicit or evidence-driven only. |
 
-Leaf detail anchors are optional. Add them only when a deep subdirectory is complex, reused, or risky enough that future Agents need a local map.
+The levels are semantic, not a requirement to create a README in every physical
+directory. Search may inspect several levels, but creation remains bounded by
+stable boundary signals.
 
-Do not create noisy README files for tiny folders that contain obvious implementation detail. When a source root has many same-depth implementation modules, record them as anchor candidates and create README files only when a task needs that boundary.
+## Selection Heuristics
 
-## Anchor Selection Heuristics
+Good semantic anchors include:
 
-Create README anchors for directories that reduce future search cost. Do not anchor directories merely because they are deep.
+- package, crate, app, platform, or native boundaries;
+- public routes, commands, screens, services, or exported registration;
+- auth/session, billing/payment, migration, sync, storage, AI provider,
+  background job, signing, release, or other risky side-effect boundaries;
+- shared domain layers and reused modules;
+- existing human README locations that already serve as local maps.
 
-Good automatic anchor targets:
+Prefer candidate recording over README creation when a directory is generated,
+static, a fixture/snapshot, an obvious implementation detail, or fully covered
+by its parent anchor.
 
-- Source roots that contain active product, platform, backend, native, or shared code.
-- Package or crate boundaries with their own manifest file.
-- Feature modules with public routes, commands, screens, workflows, or exported registration.
-- Platform lanes such as `ios/`, `android/`, `src-tauri/`, `electron/`, `workers/`, or `apps/*`.
-- Shared domain layers such as `domain/`, `core/`, `services/`, `integrations/`, `api/`, `lib/`, or `packages/*`.
-- Risky side-effect boundaries: auth/session, billing, migrations, sync, storage, AI provider calls, background jobs, native bridge, release packaging.
-- Existing human README locations that already act as project maps.
+## Ownership And Migration
 
-Prefer candidate recording instead of README creation when:
+The generated Directory Map is owned by devrules. The Project Context block and
+all prose outside managed markers are owned by the project.
 
-- A directory is one of many same-depth implementation modules.
-- The ownership is obvious from naming and no public surface exists.
-- The files are generated, static assets, fixtures, snapshots, examples, or build output.
-- A parent anchor already explains the child well enough.
-- Creating dozens of anchors would make initialization noisy.
-
-When in doubt, create fewer anchors and record candidates in `manifest.json` and `memory/project-profile.md`.
-
-## README Template
-
-```markdown
-# Directory Name
-
-<!-- DEVRULES:README-ANCHOR-START -->
-## devrules Context Anchor
-
-- Path: `relative/path`
-- Anchor type: source-root | semantic-module | leaf-detail
-- Last reviewed: YYYY-MM-DD
-
-## Responsibility
-
-Short description of what this directory owns.
-
-## Key Files
-
-| Path | Purpose | Public surface / side effects |
-| --- | --- | --- |
-| example.ts | Example responsibility | exportedName |
-
-## Child Areas
-
-| Path | Responsibility |
-| --- | --- |
-| child/ | Child responsibility |
-
-## Workflows And Checks
-
-Relevant workflows and verification commands.
-
-## Update Rules
-
-Update this anchor when responsibilities, public interfaces, key files, dependency direction, or workflows change.
-<!-- DEVRULES:README-ANCHOR-END -->
-```
-
-When a README already exists, initialization should preserve the human-authored prose and insert or update only the managed anchor block.
+When upgrading an older anchor, devrules must migrate non-placeholder
+Responsibility, Key Files, Child Areas, Workflows, and Checks into the
+project-owned block before replacing the generated inventory. Placeholder text
+may be discarded. No apply operation may erase project-authored content.
 
 ## Update Triggers
 
-Update anchors when:
+Refresh or upgrade anchors when:
 
-- Files or directories are added, removed, renamed, or moved.
-- Public exports, routes, commands, schemas, or APIs change.
-- A module responsibility changes.
-- A dependency direction changes.
-- A repeated onboarding question reveals missing context.
+- a devrules template apply changes the README schema;
+- source roots or semantic module boundaries change;
+- files/directories are added, removed, renamed, or moved;
+- public exports, routes, commands, schemas, APIs, dependency direction, or
+  side effects change;
+- repeated navigation or routing misses show that deeper local context is
+  missing.
 
-## Source Root Detection
+## Document Role Resolution
 
-When the selected profile enables automatic anchor discovery, infer source
-roots from project shape rather than a fixed `src/` assumption. These are
-common signals, not mandatory names:
+A filename requested by a user expresses intent; it does not determine repository
+topology. Before adding documentation, resolve:
 
-- Web: `src`, `app`, `pages`, `components`, `lib`, `server`, `api`.
-- Monorepo: `apps/*`, `packages/*`.
-- Desktop/native: `src-tauri/src`, `src-tauri`, `electron`, `native`.
-- Mobile: `ios`, `android`, `app`, `src`, platform packages, shared core packages.
-- Backend: `cmd`, `internal`, `pkg`, `routes`, `controllers`, `services`.
-- Cross-platform shared code: `core`, `shared`, `domain`, `packages/*`, `modules/*`.
+1. concern and scope;
+2. document role;
+3. current authority;
+4. time horizon;
+5. existing owner and readers;
+6. whether the proposed document is a child, peer, projection, replacement, or
+   archive.
 
-Project instances can override or refine this list in `devrules/manifest.json` or `memory/project-profile.md`.
+Required outcomes:
 
-Nested Git repositories should not be treated as source roots of the parent repository. Initialize them separately only when recursive workspace scanning is explicitly requested.
+- same role plus same scope -> merge, supersede, or archive;
+- plan plus implementation ledger -> explicit hierarchy, with ledger/source
+  owning current status;
+- repository structure -> README;
+- whole-system causality -> the single canonical system map;
+- project-specific plan/status/handoff -> one named initiative package;
+- non-authoritative research -> `references/`;
+- durable rationale/lesson -> `memory/`;
+- released behavior -> `CHANGELOG.md`;
+- machine/human pair -> machine source remains authoritative and the projection
+  names it.
 
-## Platform Lane Notes
+Do not create “quick” and “deep” peer maps for the same system. Use sections and
+shallow-to-deep reading inside one canonical owner.
 
-When a mixed repository selects lane-level anchoring, these are useful starting
-approaches:
+## DevRules Source Repository Dogfood
 
-| Shape | Anchor approach |
-| --- | --- |
-| React/Vite/Next web app | Anchor `src/`, `app/`, or `pages/`, then high-signal `modules/`, `routes/`, `services/`, `integrations/`, or `components/ui/`. |
-| Mobile app | Anchor `ios/`, `android/`, and shared JS/TS/native source roots separately. |
-| Desktop app | Anchor frontend and native runtime separately, such as `src-tauri/`, `electron/`, `crates/*`, and UI source roots. |
-| Backend service | Anchor command entry points, API/routes, domain/service layers, migrations, jobs, and integration adapters. |
-| Monorepo | Anchor `apps/*` and `packages/*` as package boundaries, then only semantic modules inside high-change packages. |
+The devrules source repository applies the same fractal principle without using
+the project-instance generator as a second source owner.
 
-The goal is that an Agent can identify the correct lane before opening implementation files.
+- Root `README.md` is the exhaustive structural anchor.
+- Every authored top-level area has a local `README.md`; stable nested semantic
+  boundaries continue the chain.
+- `system-map.md` is the single canonical system map for cross-domain triggers,
+  dependencies, state, authority, outputs, side effects, propagation, failure,
+  and recovery.
+- `docs/README.md` owns document-role classification and named initiative
+  packages; it does not become runtime policy.
+- A functional source change updates `system-map.md`. A structural,
+  responsibility, interface, or dependency-direction change updates the nearest
+  README and affected ancestors.
+- Same-role/same-scope documentation is merged, explicitly superseded, or moved
+  behind a current status index into `docs/archive/`.
+- Generated output, caches, fixtures, snapshots, static/data-only leaves, and
+  delivery command output are covered by their parent unless they become a
+  stable public subsystem.
+- Ordinary work reads root plus nearest anchors; the canonical system map is
+  conditional and does not enter the always-read context by default.
+- `node scripts/repository-self-model/audit.mjs` verifies static coverage,
+  document-role uniqueness, and named package placement. With `--base <ref>` it
+  also verifies system-map and README synchronization. The command is read-only
+  and never rewrites human prose.
 
-## Initialization Expectations
+This source dogfood complements project-instance convergence. It does not copy
+source-repository READMEs into application projects or import project-local
+context back into the template.
 
-Apply this system only when context anchoring is included by the selected
-installation profile or explicitly requested for an existing project:
+## Acceptance
 
-- a minimal profile may use no generated anchors;
-- a standard profile may add a project map and selected source-root anchors;
-- a full profile may additionally add high-signal semantic anchors and record
-  lower-signal candidates.
+A passing implementation proves all of the following:
 
-These are available footprints, not quality grades or automatic defaults.
-Preserve existing human README prose, create no empty anchors merely to reach a
-level, and record only candidates that would reduce future search cost.
+- a managed project without README anchors receives source-root anchors during
+  apply;
+- an existing legacy anchor upgrades without losing human content;
+- dry-run reports the same intended writes without mutating the project;
+- a second identical apply performs no writes;
+- full-profile semantic anchors remain available;
+- unadopted repositories remain untouched;
+- the manifest reflects the applied template version and README projection;
+- repository, workspace, and automatic sync reach the same convergence boundary
+  through Project Truth;
+- the devrules source tree has root and local fractal anchors;
+- `system-map.md` is the only root whole-system map;
+- generic project-scoped documents do not occupy `docs/` root;
+- plans, ledgers, research, memory, and release history have distinct authority;
+- functional and structural source diffs pass the repository self-model audit;
+- no hosted workflow is introduced for validation.
 
-Generated anchors are starting points. Future work should refine them when the
-project continues to use the subsystem and responsibilities, public surfaces,
-or checks actually change.
-
-Last updated: 2026-07-17
+Last updated: 2026-08-28

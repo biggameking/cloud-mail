@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "awaiting-approval",
+  "kind": "awaiting-approval",
+  "title": "Agent Workspace: Awaiting Approval",
+  "surface": "workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Agent Workspace — Executing",
+      "component": "plan-board"
+    },
+    {
+      "state": "awaiting-user",
+      "actor": "agent",
+      "statusText": "Agent Workspace — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "approved",
+      "actor": "system",
+      "statusText": "Agent Workspace — Approved",
+      "component": "plan-board",
+      "action": "approve"
+    }
+  ]
+}

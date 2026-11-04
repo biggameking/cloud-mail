@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "observationId": "observation-template",
+  "sourceDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "rightsMode": "reference-only",
+  "portableMechanisms": [
+    {
+      "id": "mechanism-template",
+      "axis": "structure",
+      "description": "Describe one portable mechanism without source identity, copy, assets, or distinctive composition.",
+      "fit": [
+        "A bounded product problem with current project authority."
+      ],
+      "notFor": [
+        "Source reconstruction or brand imitation."
+      ]
+    }
+  ],
+  "excludedIdentityTraits": [
+    "source-name-url-brand-assets-copy-and-distinctive-subject-matter"
+  ],
+  "observerLimitations": [
+    "Only portable mechanisms were retained; visual fidelity was not evaluated."
+  ],
+  "status": "observer-reviewed"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "session-template",
+  "briefDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "status": "not-generated",
+  "reason": "phase-0-contract-only",
+  "candidateCount": 0,
+  "candidates": [],
+  "blockedCapabilities": [
+    "design.intent@1",
+    "design.knowledge-retrieval@1",
+    "design.direction-synthesis@1",
+    "design.critique@1",
+    "design.pairwise-preference@1",
+    "design.project-compilation@1",
+    "design.portfolio-evolution@1"
+  ]
+}

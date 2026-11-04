@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Package Developer"
+  short_description: "Execute one accepted game package with evidence"
+  default_prompt: "Use $develop-game to implement or repair one already-accepted game execution package and return validated candidate evidence without advancing project state."

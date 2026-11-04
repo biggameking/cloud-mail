@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "external-capability-adoption",
+  "revision": 1,
+  "archetypes": [
+    "workflow"
+  ],
+  "owner": "workflows/external-capability-adoption.md",
+  "summary": "Workflow-only module linking external adoption, structural audit, privacy-safe observation, and candidate evolution.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/external-capability-adoption.md"
+    }
+  ],
+  "projections": {
+    "generic": {
+      "strategy": "resource",
+      "channel": "workflow-bundle",
+      "distribution": "on-demand",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "workflow",
+          "target": "external-capability-adoption.md"
+        }
+      ],
+      "limitations": [
+        "routing-authority-remains-external"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "external-capability-adoption"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/external-capability-adoption-selftest.mjs",
+      "test:scripts/capability-lifecycle-selftest.mjs",
+      "test:scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "workflow": {
+      "id": "external-capability-adoption",
+      "resource": "workflow",
+      "routes": [
+        "external-capability-adoption"
+      ]
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:external-capability-adoption",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/pi-plugin-capability-decoupling-implementation-ledger.md#f2"
+    ]
+  }
+}

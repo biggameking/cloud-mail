@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "recordType": "apple-app-store-launch",
+  "project": {
+    "id": "example-app",
+    "displayName": "Example App",
+    "repository": "."
+  },
+  "release": {
+    "candidateId": "example-ios-1.0.0-1",
+    "marketingVersion": "",
+    "buildNumber": "",
+    "platforms": ["ios"],
+    "locales": ["en-US"],
+    "source": {
+      "commit": "",
+      "clean": false,
+      "target": "",
+      "scheme": "",
+      "configuration": "Release",
+      "xcodeVersion": "",
+      "sdk": ""
+    },
+    "identity": {
+      "bundleId": "",
+      "teamId": "",
+      "appStoreConnectAppId": "",
+      "appleBindingRef": "",
+      "sku": ""
+    },
+    "capabilities": [
+      {
+        "id": "capability-inventory-pending",
+        "status": "unknown",
+        "value": "replace with an explicit capability inventory",
+        "evidenceRefs": []
+      }
+    ]
+  },
+  "preparation": {
+    "mode": "serial",
+    "maturity": "unknown",
+    "audit": {
+      "status": "not_started",
+      "reference": ""
+    },
+    "baseline": {
+      "commit": "",
+      "marketingVersion": "",
+      "buildNumber": "",
+      "capturedAt": ""
+    },
+    "allowedLateChangeClasses": [],
+    "knownChanges": []
+  },
+  "controlPlane": {
+    "template": {
+      "status": "unknown",
+      "id": "",
+      "version": "",
+      "revision": 0,
+      "commit": "",
+      "checkedAt": ""
+    },
+    "projectConverged": false,
+    "conflicts": []
+  },
+  "policySnapshot": {
+    "checkedAt": "",
+    "validUntil": "",
+    "sources": [],
+    "supportedLocaleShortcodes": ["en-US"],
+    "fieldLimits": {
+      "name": { "unit": "characters", "min": 2, "max": 30, "required": true },
+      "subtitle": { "unit": "characters", "max": 30, "required": true },
+      "description": { "unit": "characters", "max": 4000, "required": true },
+      "promotionalText": { "unit": "characters", "max": 170, "required": false },
+      "keywords": { "unit": "utf8-bytes", "max": 100, "required": true },
+      "reviewNotes": { "unit": "utf8-bytes", "max": 4000, "required": true }
+    },
+    "requiredScreenshotSets": [
+      {
+        "deviceClass": "pending-device-class",
+        "locale": "en-US",
+        "allowedDimensions": [],
+        "sourceId": "pending-policy-source"
+      }
+    ]
+  },
+  "references": {
+    "developerServicesInventory": "devrules/memory/developer-services-inventory.json",
+    "accountDataDecision": "",
+    "productSources": [],
+    "designSources": [],
+    "legalSources": []
+  },
+  "product": {
+    "audiences": [],
+    "positioning": {
+      "canonicalEntitySentence": "",
+      "promise": "",
+      "differentiators": []
+    },
+    "claims": [
+      {
+        "id": "claim-pending",
+        "text": "Replace with a shipped, evidence-bound product claim",
+        "status": "planned",
+        "usedInListing": false,
+        "evidenceRefs": [],
+        "verificationRefs": []
+      }
+    ]
+  },
+  "decisions": [],
+  "listing": {
+    "primaryCategory": "",
+    "secondaryCategory": "",
+    "copyright": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "localizations": [
+      {
+        "locale": "en-US",
+        "status": "draft",
+        "name": "",
+        "subtitle": "",
+        "description": "",
+        "keywords": "",
+        "promotionalText": "",
+        "supportUrl": "",
+        "privacyPolicyUrl": "",
+        "marketingUrl": "",
+        "whatsNew": "",
+        "nativeReview": "pending"
+      }
+    ]
+  },
+  "screenshots": {
+    "coveragePolicy": {
+      "requireEveryReleaseLocale": false,
+      "requiredDeviceClasses": []
+    },
+    "deviceSets": [
+      {
+        "id": "pending-device-en-us",
+        "deviceClass": "pending-device-class",
+        "locale": "en-US",
+        "nativeReview": "pending",
+        "claimIds": ["claim-pending"],
+        "assets": []
+      }
+    ]
+  },
+  "review": {
+    "notes": "",
+    "reviewPath": [],
+    "hardware": [],
+    "offlineICloudPaywallBehavior": "",
+    "newAppSubmission": false,
+    "priorInformationNeeded": false,
+    "informationPackage": {
+      "screenRecordingEvidenceRefs": [],
+      "screenRecordingDeliveryEvidenceRefs": [],
+      "recordingRequiredFlows": [],
+      "requiredDeviceFamilies": [],
+      "testedDevices": [],
+      "latestStableOSConfirmed": false,
+      "productSummary": "",
+      "setupAndAccess": "",
+      "externalServices": "",
+      "regionalDifferences": "",
+      "regulatedOrProtectedMaterial": "",
+      "purchaseDetails": ""
+    },
+    "signInRequired": false,
+    "demoCredentialRef": "",
+    "contact": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "contactRef": ""
+  },
+  "compliance": {
+    "privacyManifestRef": "",
+    "privacyAnswers": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "tracking": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "encryption": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "contentRights": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "ageRating": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "regionalAvailability": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "legalPublication": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "legalNativeReview": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    },
+    "regionalComplianceRef": ""
+  },
+  "monetization": {
+    "mode": {
+      "status": "unknown",
+      "value": ""
+    },
+    "productRefs": [],
+    "pricingDecisionRef": "",
+    "regionsDecisionRef": "",
+    "subscriptionLevelAlignment": {
+      "status": "unknown",
+      "value": "",
+      "evidenceRefs": []
+    }
+  },
+  "binary": {
+    "status": "missing",
+    "artifactRef": "",
+    "sha256": "",
+    "marketingVersion": "",
+    "buildNumber": "",
+    "bundleId": "",
+    "teamId": "",
+    "evidenceRefs": []
+  },
+  "runtime": {
+    "testFlight": {
+      "status": "not_uploaded",
+      "buildNumber": "",
+      "buildId": "",
+      "evidenceRefs": []
+    },
+    "deviceChecks": []
+  },
+  "submission": {
+    "status": "not_ready",
+    "readbackRefs": []
+  },
+  "liveStorefront": {
+    "status": "not_live",
+    "readbackRefs": []
+  },
+  "evidence": [],
+  "approvals": []
+}

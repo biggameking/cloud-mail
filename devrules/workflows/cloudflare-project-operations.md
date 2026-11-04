@@ -18,10 +18,26 @@ AI resources, environment bindings, or automation credentials. Read
 inventory, environment-file, selection-group, preflight, deployment, and
 verification contract. Run `developer-service-configuration-governance.md`
 first for account, credential, environment, reuse, consumer, and lifecycle
-decisions. Cloudflare adds a least-privilege token requirement to the core
-goal: bind every automated operation to one explicit scoped token.
+decisions. This workflow is the Cloudflare coordinator. When the selected token
+value must be captured, stored, or activated, invoke
+`developer-service-api-credential-automation.md` as a leaf, receive its
+non-secret result, then continue Cloudflare identity readback here. Cloudflare
+adds a least-privilege token requirement to the core goal: bind every automated
+operation to one explicit scoped token.
 
 ## Required Project Record
+
+Every registered project that contains Cloudflare usage also keeps a
+lightweight `project.serviceAccounts` entry for the exact device, with the
+explicit non-secret login email/label and optional browser profile references.
+Maintain that entry with `devrules projects service-account set`; it is
+separate from the detailed project/resource inventory below and never contains
+an API token, Global API key, cookie, or other credential value.
+
+Authenticated Cloudflare remote automation requires the provider-scoped managed
+binding described by the core workflow. If it is absent, discover the exact
+account/deployable/resource chain through the resumable missing-binding
+bootstrap before any remote write.
 
 Follow the core inventory contract. The Cloudflare-specific non-secret fields
 for `devrules/memory/developer-services-inventory.md` are:
@@ -52,6 +68,8 @@ the core `.env.local`/`.env` contract. Cloudflare specifics:
 - Typical local automation names include `CLOUDFLARE_API_TOKEN` and
   `CLOUDFLARE_ACCOUNT_ID`; a file containing `CLOUDFLARE_API_TOKEN`, a Global
   API key, database credential, or webhook secret must be ignored by Git.
+- Keep the API token's durable value in the encrypted credential authority and
+  inject `CLOUDFLARE_API_TOKEN` only into the bounded Wrangler/API process.
 - Wrangler may not automatically load every repository-specific filename in
   every command path. The project deployment wrapper must explicitly load the
   chosen file and export only the allowlisted Wrangler system variables needed
@@ -78,6 +96,28 @@ shared across several deployables only when they are in the same account and
 the provider scope, permission, environment policy, purpose, owner, consumers,
 and blast radius are intentionally identical. Convenience alone is not reuse
 evidence.
+
+### Token bootstrap and API handoff
+
+- Choose a user token for user-attributed/ad hoc work or an Account API token
+  for a durable service-principal integration when the required endpoints
+  support it. Record that ownership distinction; do not let an employee's token
+  become an anonymous durable service credential.
+- Create the first scoped token from the exact Dashboard account. Restrict
+  permissions, account/zone resources, purpose, environment, and optional
+  TTL/IP limits before the one-time secret is handed to the credential leaf.
+- After a verified bootstrap token exists, additional narrower tokens may be
+  created through the API. A token used for this purpose gets only the required
+  API Tokens write/read capability and no unrelated routine permissions.
+- Verify the new token through the token verification endpoint, then use
+  API/Wrangler for routine work. `401`, `403`, rate limits, wrong
+  account/zone, or a broken adapter is not a reason to switch to the Dashboard
+  as a broader fallback.
+- Reuse a healthy in-app Dashboard session for initial account discovery and
+  token bootstrap. A passkey, biometric, MFA, CAPTCHA, or secret-store unlock
+  pauses the same flow for one deliberate account-holder action and then
+  resumes from visible account/resource readback; it is never bypassed or used
+  as a reason to guess a Chrome profile.
 
 If a project can select between Cloudflare accounts, deployables, D1 databases,
 or other stateful targets, model the alternatives as a selection group under
@@ -209,6 +249,8 @@ The core Done Criteria apply, plus:
 ## Official References
 
 - [Cloudflare API token creation and scope](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
+- [Cloudflare API token creation through API](https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/)
+- [Cloudflare Account API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/)
 - [Wrangler system environment variables](https://developers.cloudflare.com/workers/wrangler/system-environment-variables/)
 - [Workers secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 - [Workers environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/)
@@ -216,4 +258,4 @@ The core Done Criteria apply, plus:
 - [Workers versions and deployments](https://developers.cloudflare.com/workers/versions-and-deployments/)
 - [Workers rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 
-Last updated: 2026-07-19
+Last updated: 2026-07-28

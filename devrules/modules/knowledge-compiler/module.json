@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "knowledge-compiler",
+  "revision": 6,
+  "archetypes": [
+    "foundation"
+  ],
+  "owner": "scripts/devrules-lib/knowledge-compiler",
+  "summary": "Source-neutral Knowledge Compiler contracts and formation planning, pinned offline extraction, isolated private candidates, existing-acquisition compatibility, metadata-only private catalog review, and append-only retrieval/lifecycle/effect observation. No route, command, canonical Host Capability, persistent writer, maintained-Skill mutation, projection, release or publication authority.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "knowledge-compiler-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/knowledge-compiler",
+      "files": [
+        "contract-candidate.mjs",
+        "contract-evaluation.mjs",
+        "contract-intake.mjs",
+        "contract-ir.mjs",
+        "contract-planner.mjs",
+        "contract-primitives.mjs",
+        "contract-source.mjs",
+        "contract.mjs",
+        "index.mjs",
+        "plan.mjs"
+      ]
+    },
+    {
+      "id": "knowledge-compiler-contract-schemas",
+      "kind": "runtime-support",
+      "mode": "tree",
+      "source": "modules/knowledge-compiler/contracts",
+      "extensions": [
+        ".json"
+      ]
+    },
+    {
+      "id": "book-to-skill-provider-adapter",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "integrations/book-to-skill",
+      "files": [
+        "adapter.mjs",
+        "constants.mjs",
+        "lock.json",
+        "outputs.mjs",
+        "plan.mjs",
+        "primitives.mjs",
+        "provider-contract.mjs",
+        "provider.json",
+        "receipts.mjs"
+      ]
+    },
+    {
+      "id": "book-to-skill-provider-bridge",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "scripts/devrules-lib/knowledge-compiler/providers/book-to-skill.mjs"
+    },
+    {
+      "id": "knowledge-compiler-private-candidate-runtime",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib/knowledge-compiler",
+      "files": [
+        "candidate-bundle.mjs",
+        "candidate-constants.mjs",
+        "candidate-content.mjs",
+        "candidate-helpers.mjs",
+        "candidate-input.mjs",
+        "candidate-materializer.mjs",
+        "candidate-pipeline.mjs",
+        "candidate-renderer.mjs",
+        "candidate-reports.mjs",
+        "candidate-revision.mjs",
+        "comparative-evaluation.mjs"
+      ]
+    },
+    {
+      "id": "knowledge-compiler-acquisition-compatibility",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib/knowledge-compiler/acquisition",
+      "files": [
+        "compatibility.mjs",
+        "contract.mjs",
+        "index.mjs",
+        "normalize.mjs"
+      ]
+    },
+    {
+      "id": "knowledge-compiler-private-catalog-review",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib/knowledge-compiler",
+      "files": [
+        "private-catalog.mjs",
+        "promotion-eligibility.mjs"
+      ]
+    },
+    {
+      "id": "knowledge-compiler-lifecycle-observation",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib/knowledge-compiler",
+      "files": [
+        "effect-review.mjs",
+        "lifecycle-observation-primitives.mjs",
+        "lifecycle-observation.mjs",
+        "lifecycle-source-observation.mjs",
+        "retrieval-plan.mjs",
+        "usage-observation.mjs"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "explicit",
+    "routes": [],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/devrules-lib/knowledge-compiler/selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/ir-contract-selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/module-selftest.mjs",
+      "test:integrations/book-to-skill/selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/p4-selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/acquisition/p5-selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/p7-selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/p8-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:knowledge-compiler",
+    "sourceRevision": "revision:6",
+    "reviewedAt": "2026-09-01",
+    "evidenceRefs": [
+      "test:scripts/devrules-lib/knowledge-compiler/selftest.mjs",
+      "test:integrations/book-to-skill/selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/p4-selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/acquisition/p5-selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/p7-selftest.mjs",
+      "test:scripts/devrules-lib/knowledge-compiler/p8-selftest.mjs"
+    ]
+  }
+}

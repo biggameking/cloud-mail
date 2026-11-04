@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "projectId": "replace-with-stable-project-id",
+  "configurationStatus": "project-owned",
+  "emulator": {
+    "steadyState": "one-persistent-project-avd",
+    "selector": {
+      "avdName": "replace-with-project-avd-name",
+      "deviceId": "replace-with-android-device-id",
+      "systemImage": "system-images;android-00;google_apis;replace-with-abi",
+      "abi": "replace-with-abi"
+    },
+    "targeting": {
+      "serialResolution": "adb-serial-to-avd-name-readback",
+      "adbScope": "exact-serial-only",
+      "connectedTestScope": "one-proven-device-only"
+    },
+    "manualAcceptance": {
+      "applicationId": "com.example.product.manual",
+      "variant": "debug",
+      "preserveAppData": true
+    },
+    "automation": {
+      "applicationId": "com.example.product.automation",
+      "mutationScope": "app-data-and-project-packages-only",
+      "parallelUiWorkers": 1,
+      "testPackageIds": [
+        "com.example.product.automation.test"
+      ]
+    },
+    "authenticationState": {
+      "appTestSession": {
+        "manualApp": "preserve-on-persistent-avd",
+        "automationApp": "project-auth-bootstrap-or-bounded-ui-login",
+        "credentialMaterial": "secure-reference-only",
+        "sessionPropagation": "never-copy-tokens-or-account-storage"
+      },
+      "googleAccount": {
+        "mode": "when-applicable",
+        "role": "dedicated-test-account",
+        "persistence": "exact-avd",
+        "credentialMaterial": "not-in-profile",
+        "sessionPropagation": "never-export-or-clone",
+        "userPresence": "first-sign-in-consent-2fa-and-recovery"
+      }
+    },
+    "packageAllowlist": [
+      {
+        "packageId": "com.example.product.manual",
+        "role": "manual-app"
+      },
+      {
+        "packageId": "com.example.product.automation",
+        "role": "automation-app"
+      },
+      {
+        "packageId": "com.example.product.automation.test",
+        "role": "test-package"
+      }
+    ],
+    "disposableDeviceRequiredFor": [
+      "clean-device-state",
+      "destructive-device-state",
+      "identity-sensitive",
+      "parallel-ui-worker"
+    ]
+  }
+}

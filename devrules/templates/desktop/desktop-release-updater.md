@@ -23,10 +23,7 @@ outputs:
   - smoke test checklist
   - rollback plan
 case_sources:
-  - SetMail release runbook
-  - AutoMedia desktop completion audit
-  - DeGit desktop build/release evidence
-  - planner-v0 desktop build artifacts docs
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
 last_reviewed: 2026-06-11

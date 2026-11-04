@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:vercel-labs/vgpu",
+  "repository": "https://github.com/vercel-labs/vgpu",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/vercel-labs/vgpu"
+  ],
+  "disposition": "candidate",
+  "reason": "Bounded historical backfill from the existing pinned Provider catalog, not a new upstream review or runtime admission. Direct/adapter value remains a task candidate subject to the current Provider owner.",
+  "reviews": [
+    {
+      "commit": "7bc3a5301c4df5e893446c26c61b9fea5e92b235",
+      "license": "MIT",
+      "evidenceRefs": [
+        "repo:integrations/external-capability-providers/catalog.json#ba647e2136d10ba95a7b6b6bb0d4b83ef56f1519"
+      ],
+      "capabilities": [
+        {
+          "capability": "frontend.verification.gpu-pixel-proof",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "browser",
+            "node"
+          ],
+          "useCases": [
+            "visual.gpu-pixel-validation"
+          ],
+          "triggers": [
+            "GPU pixel validation",
+            "GPU 像素 验证"
+          ],
+          "excludedUseCases": [
+            "ui.accessibility",
+            "ui.component-design",
+            "ui.form-design",
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.navigation-design"
+          ],
+          "requiredProjectConstraints": [
+            "capture-environment",
+            "expected-pixel-claims",
+            "fixture-identity"
+          ],
+          "excludedProjectConstraints": [
+            "runtime.native-compose-only",
+            "runtime.native-flutter-only",
+            "runtime.native-swiftui-only"
+          ],
+          "input": "Approved project-scoped visual brief and source-bound constraints.",
+          "output": "Real GPU render and pixel-readback evidence for declared visual claims.",
+          "entrypoint": "integrations/external-capability-providers/catalog.json",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Read the exact referenced Provider offer and its source evidence; confirm current project fit.",
+            "Prefer an already adopted interface. Otherwise prepare only the smallest adapter needed by this task; do not execute until its existing owner permits it.",
+            "Produce the scoped artifact through the existing execution owner and check the stated output contract."
+          ],
+          "verification": "Capture actual rendered pixels in the declared environment; DOM snapshots or documentation do not prove GPU output.",
+          "fallback": "Use the current project-native solution; do not change approved visual direction or add a dependency without demonstrated need.",
+          "evidenceRefs": [
+            "repo:integrations/external-capability-providers/catalog.json#ba647e2136d10ba95a7b6b6bb0d4b83ef56f1519"
+          ]
+        },
+        {
+          "capability": "frontend.visual.procedural-asset",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "node-build-tool"
+          ],
+          "useCases": [
+            "visual.offline-procedural-asset"
+          ],
+          "triggers": [
+            "offline procedural visual asset",
+            "离线 程序化 素材"
+          ],
+          "excludedUseCases": [
+            "ui.accessibility",
+            "ui.component-design",
+            "ui.form-design",
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.navigation-design"
+          ],
+          "requiredProjectConstraints": [
+            "asset-contract",
+            "color-space",
+            "deterministic-seed",
+            "output-dimensions",
+            "output-format"
+          ],
+          "excludedProjectConstraints": [],
+          "input": "Approved project-scoped visual brief and source-bound constraints.",
+          "output": "Offline generated visual assets, separately reviewed for rights, hashes, format and integration.",
+          "entrypoint": "integrations/external-capability-providers/catalog.json",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Read the exact referenced Provider offer and its source evidence; confirm current project fit.",
+            "Prefer an already adopted interface. Otherwise prepare only the smallest adapter needed by this task; do not execute until its existing owner permits it.",
+            "Produce the scoped artifact through the existing execution owner and check the stated output contract."
+          ],
+          "verification": "Validate actual target output, fallback behavior and performance; source review alone is not result proof.",
+          "fallback": "Use the current project-native solution; do not change approved visual direction or add a dependency without demonstrated need.",
+          "evidenceRefs": [
+            "repo:integrations/external-capability-providers/catalog.json#ba647e2136d10ba95a7b6b6bb0d4b83ef56f1519"
+          ]
+        },
+        {
+          "capability": "frontend.visual.webgpu-effect",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "browser",
+            "electron-web",
+            "tauri-web"
+          ],
+          "useCases": [
+            "visual.dynamic-webgpu-effect"
+          ],
+          "triggers": [
+            "GPU visual effect",
+            "WebGPU 视觉",
+            "网页 GPU 动效"
+          ],
+          "excludedUseCases": [
+            "ui.accessibility",
+            "ui.component-design",
+            "ui.form-design",
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.navigation-design"
+          ],
+          "requiredProjectConstraints": [
+            "approved-visual-direction",
+            "browser-target",
+            "performance-budget",
+            "reduced-motion-contract",
+            "runtime-fallback"
+          ],
+          "excludedProjectConstraints": [
+            "runtime.native-compose-only",
+            "runtime.native-flutter-only",
+            "runtime.native-swiftui-only"
+          ],
+          "input": "Approved project-scoped visual brief and source-bound constraints.",
+          "output": "An already-approved GPU visual layer, not product UX or information architecture.",
+          "entrypoint": "integrations/external-capability-providers/catalog.json",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Read the exact referenced Provider offer and its source evidence; confirm current project fit.",
+            "Prefer an already adopted interface. Otherwise prepare only the smallest adapter needed by this task; do not execute until its existing owner permits it.",
+            "Produce the scoped artifact through the existing execution owner and check the stated output contract."
+          ],
+          "verification": "Validate actual target output, fallback behavior and performance; source review alone is not result proof.",
+          "fallback": "Use the current project-native solution; do not change approved visual direction or add a dependency without demonstrated need.",
+          "evidenceRefs": [
+            "repo:integrations/external-capability-providers/catalog.json#ba647e2136d10ba95a7b6b6bb0d4b83ef56f1519"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [
+    "provider:vercel-labs.vgpu"
+  ],
+  "createdAt": "2026-09-05T12:00:00.000Z",
+  "updatedAt": "2026-09-05T12:00:00.000Z",
+  "digest": "sha256:d822c5cf272e79f2a2204ebc825305c04fa625188af95a94bb67a7a5466b7835"
+}

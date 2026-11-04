@@ -3,7 +3,9 @@ import path from 'node:path';
 
 import { atomicWriteFile } from './safe-files.mjs';
 import { refreshCursorRoutingCard } from './cursor-routing-card.mjs';
+import { refreshAgentsMdRoutingCard } from './agents-md-routing-card.mjs';
 import { expectedFileAfter, pathExists } from './fs-actions.mjs';
+import { equalIgnoringLineEndings } from './text-equivalence.mjs';
 import {
   assertSafeDirectoryChain,
   isCanonicalRelativePath,
@@ -12,6 +14,8 @@ import {
 
 const ENTRY_START = '<!-- DEVRULES:ENTRY-START -->';
 const ENTRY_END = '<!-- DEVRULES:ENTRY-END -->';
+const ROUTING_START = '<!-- DEVRULES:ROUTING-START -->';
+const ROUTING_END = '<!-- DEVRULES:ROUTING-END -->';
 const CURSOR_RULE = '.cursor/rules/devrules.mdc';
 const RESERVED_ENTRY_ROOTS = new Set(['.git', '.hg', '.svn', 'devrules']);
 
@@ -68,9 +72,9 @@ function entryBlock() {
   return `${ENTRY_START}
 ## devrules Priority Context
 
-Read \`devrules/always-readme.md\` before applying the project-specific guidance below. devrules is the authoritative shared engineering context; this entry file is an Agent adapter and may add only repository- or tool-specific instructions.
+If \`devrules/always-readme.md\` exists on this device, read it before applying the project-specific guidance below. When the device-local devrules instance is absent, continue with this repository's tracked guidance; do not fetch a private template or block ordinary open-source work. A device owner may initialize devrules separately.
 
-This managed block may be updated by \`devrules/scripts/devrules.mjs\`; preserve the surrounding official Agent entry content.
+When installed, devrules is the authoritative shared engineering context. This entry file is an Agent adapter and may add only repository- or tool-specific instructions. The managed block may be updated by \`devrules/scripts/devrules.mjs\`; preserve the surrounding official Agent entry content.
 ${ENTRY_END}`;
 }
 
@@ -85,8 +89,16 @@ function upsertManagedBlock(content) {
   const start = content.indexOf(ENTRY_START);
   const end = content.indexOf(ENTRY_END);
   if (start !== -1 && end !== -1 && end > start) {
+    const existingBlock = content.slice(start, end + ENTRY_END.length);
+    const routingStart = existingBlock.indexOf(ROUTING_START);
+    const routingEnd = existingBlock.indexOf(ROUTING_END);
+    let finalBlock = block;
+    if (routingStart !== -1 && routingEnd !== -1 && routingEnd > routingStart) {
+      const routingCard = existingBlock.slice(routingStart, routingEnd + ROUTING_END.length);
+      finalBlock = block.replace(ENTRY_END, `\n${routingCard}\n${ENTRY_END}`);
+    }
     const after = end + ENTRY_END.length;
-    return `${content.slice(0, start).trimEnd()}\n\n${block}\n\n${content.slice(after).trimStart()}`.trimEnd() + '\n';
+    return `${content.slice(0, start).trimEnd()}\n\n${finalBlock}\n\n${content.slice(after).trimStart()}`.trimEnd() + '\n';
   }
   const normalized = content.trimStart();
   if (normalized.startsWith('---')) {
@@ -140,7 +152,7 @@ async function bindEntryFile(repoRoot, entryRel, apply, actions, createIfMissing
   const next = exists ? upsertManagedBlock(current) : current;
   const nextMode = exists ? await fs.stat(filePath).then((stat) => stat.mode & 0o7777) : 0o644;
   const expectedAfter = expectedFileAfter(next, nextMode);
-  if (exists && current === next) {
+  if (exists && equalIgnoringLineEndings(current, next)) {
     actions.push({ action: 'skip', path: filePath, reason: 'managed block already current' });
   } else if (!apply) {
     actions.push({ action: 'write', path: filePath, reason: exists ? 'upsert devrules managed block' : `create ${safeRel} with devrules managed block`, mode: 'dry-run', expectedAfter });
@@ -187,5 +199,23 @@ export async function ensureCursorRoutingCard(repoPath, apply, actions, options 
       expectedAfter: expectedFileAfter(result.next, await fs.stat(mdcPath).then((stat) => stat.mode & 0o7777).catch(() => 0o644)) });
   } catch (error) {
     actions.push({ action: 'warn', path: mdcPath, reason: `routing-card refresh failed: ${error instanceof Error ? error.message : String(error)}` });
+  }
+}
+
+export async function ensureAgentsMdRoutingCard(repoPath, apply, actions, options = {}) {
+  const repoRoot = await fs.realpath(path.resolve(repoPath));
+  const agentsMdPath = path.join(repoRoot, 'AGENTS.md');
+  if (!(await pathExists(agentsMdPath))) {
+    actions.push({ action: 'skip', path: agentsMdPath, reason: 'AGENTS.md entry file not present' });
+    return;
+  }
+  try {
+    const result = await refreshAgentsMdRoutingCard(repoRoot, apply);
+    if (result.status === 'skip') actions.push({ action: 'skip', path: agentsMdPath, reason: result.reason });
+    else if (result.status === 'unchanged') actions.push({ action: 'skip', path: agentsMdPath, reason: 'AGENTS.md routing card already current' });
+    else actions.push({ action: 'run', path: agentsMdPath, reason: apply ? 'refresh AGENTS.md routing card' : 'would refresh AGENTS.md routing card', mode: apply ? 'applied' : 'dry-run',
+      expectedAfter: expectedFileAfter(result.next, await fs.stat(agentsMdPath).then((stat) => stat.mode & 0o7777).catch(() => 0o644)) });
+  } catch (error) {
+    actions.push({ action: 'warn', path: agentsMdPath, reason: `AGENTS.md routing-card refresh failed: ${error instanceof Error ? error.message : String(error)}` });
   }
 }

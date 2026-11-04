@@ -1,0 +1,1 @@
+ImpactID,FromParameterID,ToParameterID,ParameterFamilyID,AffectedDisciplineID,AffectedSystemID,Relation,Direction,Condition,ExpectedPlayerEffect,Sensitivity,RiskLevel,CompensatingFamilyRefs,GuardrailRefs,SimulationRefs,TelemetryRefs,RegressionTestRefs,DecisionOwner,Status,EvidenceRefs,Notes

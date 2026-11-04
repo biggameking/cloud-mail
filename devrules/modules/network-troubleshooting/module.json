@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "network-troubleshooting",
+  "revision": 7,
+  "archetypes": [
+    "workflow"
+  ],
+  "owner": "workflows/network-troubleshooting.md",
+  "summary": "Network-last-resort, conversation-safe proxy, VPN, DNS, TUN, egress, provider-eligibility, policy/subscription separation, shortest-path checks, task-continuity, and network-performance troubleshooting with sanitized experience accumulation.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/network-troubleshooting.md"
+    },
+    {
+      "id": "rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/network-operations.md"
+    },
+    {
+      "id": "templates",
+      "kind": "template",
+      "mode": "tree",
+      "source": "templates/network",
+      "extensions": [
+        ".js",
+        ".md",
+        ".yaml",
+        ".yml"
+      ]
+    }
+  ],
+  "projections": {
+    "generic": {
+      "strategy": "resource",
+      "channel": "workflow-bundle",
+      "distribution": "on-demand",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "workflow",
+          "target": "network-troubleshooting.md"
+        },
+        {
+          "resource": "rule",
+          "target": "rules/network-operations.md"
+        },
+        {
+          "resource": "templates",
+          "target": "network"
+        }
+      ],
+      "limitations": [
+        "agent-operated-diagnostics",
+        "credential-values-remain-external",
+        "no-automatic-proxy-or-vpn-mutation"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "network-troubleshooting"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "reference-only",
+    "credentialRefs": [
+      "NETWORK_PROXY_CREDENTIALS"
+    ],
+    "dataEgress": "public-network",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/network-troubleshooting-selftest.mjs",
+      "test:scripts/capability-module-engine-selftest.mjs",
+      "test:scripts/routing-catalog-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "workflow": {
+      "id": "network-troubleshooting",
+      "resource": "workflow",
+      "routes": [
+        "network-troubleshooting"
+      ]
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:network-troubleshooting",
+    "sourceRevision": "revision:7",
+    "reviewedAt": "2026-09-20",
+    "evidenceRefs": [
+      "test:scripts/network-troubleshooting-selftest.mjs"
+    ]
+  }
+}

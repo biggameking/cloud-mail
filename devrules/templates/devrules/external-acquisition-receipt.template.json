@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "channel": "github",
+  "provider": "agent-reach",
+  "candidateBackends": [
+    "GitHub CLI",
+    "GitHub API"
+  ],
+  "activeBackend": "GitHub CLI",
+  "probeStatus": "available",
+  "authBoundary": "public",
+  "readOnly": true,
+  "fallbackUsed": false,
+  "limitations": [],
+  "retrievedAt": "2026-01-01T00:00:00.000Z",
+  "canonicalUrl": null,
+  "contentHash": null,
+  "probe": {
+    "executed": true,
+    "method": "doctor",
+    "checkedAt": "2026-01-01T00:00:00.000Z",
+    "evidenceRef": "probe-github-01"
+  }
+}

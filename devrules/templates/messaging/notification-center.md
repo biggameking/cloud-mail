@@ -23,11 +23,7 @@ outputs:
   - UI state checklist
   - diagnostics checklist
 case_sources:
-  - OpsHub notification bell and notifications routes
-  - DeGit notification runtime
-  - NovelWiki notification store
-  - AutoMarketing notification panel
-  - GameArtFactory notification center
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/browser-automation-fix.md
 last_reviewed: 2026-06-11

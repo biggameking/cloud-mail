@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "title": "Field Notes Workspace",
+  "sections": [
+    {"type":"hero","eyebrow":"Collection 07 · Living systems","headline":"Turn scattered field notes into a map of what matters.","copy":"A tactile research workspace for collecting observations, tracing relationships, and publishing a clear account."},
+    {"type":"principles","title":"A hierarchy you can feel"},
+    {"type":"components","title":"Layered work surfaces"},
+    {"type":"dashboard","title":"Research signals"},
+    {"type":"form","title":"Add an observation"},
+    {"type":"tokens","title":"Mineral paper palette"}
+  ]
+}

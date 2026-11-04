@@ -1,0 +1,119 @@
+.preview-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.preview-shell::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(circle at 18% 22%, var(--color-foreground) 0 0.6px, transparent 0.9px),
+    radial-gradient(circle at 72% 61%, var(--color-foreground) 0 0.5px, transparent 0.8px);
+  background-size: 11px 13px, 17px 19px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-2xl);
+  border: var(--border-thin) solid var(--color-border);
+  background: var(--color-card);
+  box-shadow: var(--elevation-card);
+  clip-path: polygon(0.4% 1.2%, 99.2% 0.2%, 99.7% 98.8%, 0.2% 99.6%);
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  right: -8%;
+  width: 48%;
+  height: 38%;
+  border: var(--border-thin) solid var(--color-secondary);
+  border-right: 0;
+  border-left-color: transparent;
+  border-radius: 50% 0 0 50%;
+  content: "";
+  pointer-events: none;
+  opacity: 0.7;
+  transform: rotate(-8deg);
+}
+
+.hero::before { top: 9%; }
+.hero::after { top: 24%; right: -12%; opacity: 0.42; }
+.hero > * { position: relative; z-index: 1; }
+.hero-copy { max-width: 36rem; }
+.hero .actions { margin-top: var(--space-md); }
+
+.button,
+.form-card input,
+.form-card select {
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--color-foreground) 18%, transparent);
+}
+
+.button:active { transform: translate(2px, 2px); box-shadow: 1px 2px 0 color-mix(in srgb, var(--color-foreground) 18%, transparent); }
+.card-grid { align-items: start; }
+.card-grid .card:nth-child(2) { margin-top: var(--space-xl); }
+.card-grid .card:nth-child(3) { margin-top: var(--space-md); }
+.card,
+.feature-card,
+.metric-card,
+.form-card,
+.metric,
+.activity,
+.swatch {
+  position: relative;
+  border-color: var(--color-border);
+}
+
+.card::after,
+.feature-card::after,
+.metric-card::after {
+  position: absolute;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  width: 2.2rem;
+  height: var(--border-thin);
+  background: var(--color-border);
+  box-shadow: 0 -5px 0 var(--color-border), 0 -10px 0 var(--color-border);
+  content: "";
+  opacity: 0.55;
+}
+
+.index,
+.badge {
+  border: var(--border-thin) solid var(--color-border);
+  background: var(--color-background);
+}
+
+.accent-card,
+.feature-card { border-top: var(--border-emphasis) solid var(--color-accent); }
+.metric-card { margin-top: var(--space-xl); background: var(--color-secondary); color: var(--color-secondary-foreground); }
+.metric-card p { color: var(--color-secondary-foreground); }
+.metric:nth-child(2) { margin-top: var(--space-lg); }
+.progress { border: var(--border-thin) solid var(--color-border); }
+.progress span { background: var(--color-accent); }
+.status-dot { box-shadow: 0 0 0 4px var(--color-background), 0 0 0 5px var(--color-border); }
+.swatch { clip-path: polygon(0 1%, 99.5% 0, 100% 99%, 0.5% 100%); }
+
+@media (max-width: 48rem) {
+  .hero { min-height: auto; padding: var(--space-lg); clip-path: none; }
+  .hero .typo-display {
+    font-size: 42px;
+    line-height: 1.04;
+    letter-spacing: -0.6px;
+  }
+  .hero::before,
+  .hero::after { width: 74%; opacity: 0.28; }
+  .card-grid .card:nth-child(2),
+  .card-grid .card:nth-child(3),
+  .metric-card,
+  .metric:nth-child(2) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active { transform: none; }
+}

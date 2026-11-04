@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/intelligence-kernel/learning-candidate.schema.json",
+  "title": "Intelligence Kernel Learning Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "candidateId",
+    "createdAt",
+    "status",
+    "lessonKey",
+    "targetOwner",
+    "lesson",
+    "observationIds",
+    "episodeIds",
+    "cycleIds",
+    "contextKeys",
+    "direction",
+    "applicability",
+    "counterexamples",
+    "evidenceRefs",
+    "blockedReasons",
+    "candidateOnly",
+    "promotionPerformed",
+    "sourceDigest"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "candidateId": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "blocked"
+      ]
+    },
+    "lessonKey": {
+      "type": "string"
+    },
+    "targetOwner": {
+      "enum": [
+        "memory-governance",
+        "retrospective-evidence-governance"
+      ]
+    },
+    "lesson": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observationIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "episodeIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "cycleIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "contextKeys": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "direction": {
+      "enum": [
+        "positive",
+        "negative",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "applicability": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "counterexamples": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockedReasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidateOnly": {
+      "const": true
+    },
+    "promotionPerformed": {
+      "const": false
+    },
+    "sourceDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}

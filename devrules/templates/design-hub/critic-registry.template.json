@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "critic-registry-template",
+  "capability": "design.critique@1",
+  "roles": [
+    {"id":"product-ia","dimensions":["product-fit"],"requiredForRisks":["low","medium","high","flagship"],"visualObservationRequired":false,"criticalVetoClasses":["product-truth-conflict"],"questions":["Does the candidate preserve product truth?"]},
+    {"id":"art-direction","dimensions":["composition"],"requiredForRisks":["high","flagship"],"visualObservationRequired":true,"criticalVetoClasses":[],"questions":["Is the direction coherent and specific?"]},
+    {"id":"typography","dimensions":["typography"],"requiredForRisks":["medium","high","flagship"],"visualObservationRequired":true,"criticalVetoClasses":["accessibility-blocker"],"questions":["Does type preserve hierarchy and readability?"]},
+    {"id":"color-material","dimensions":["color-material"],"requiredForRisks":["high","flagship"],"visualObservationRequired":true,"criticalVetoClasses":["accessibility-blocker"],"questions":["Are color and material semantic and accessible?"]},
+    {"id":"interaction","dimensions":["interaction"],"requiredForRisks":["medium","high","flagship"],"visualObservationRequired":false,"criticalVetoClasses":["unreachable-critical-state"],"questions":["Are states, actions and recovery reachable?"]},
+    {"id":"platform","dimensions":["platform-conformance"],"requiredForRisks":["medium","high","flagship"],"visualObservationRequired":false,"criticalVetoClasses":["platform-safety-blocker"],"questions":["Does the direction respect platform behavior?"]},
+    {"id":"accessibility","dimensions":["accessibility"],"requiredForRisks":["low","medium","high","flagship"],"visualObservationRequired":false,"criticalVetoClasses":["accessibility-blocker"],"questions":["Can assistive-technology users finish the task?"]},
+    {"id":"product-specificity","dimensions":["product-specificity"],"requiredForRisks":["high","flagship"],"visualObservationRequired":true,"criticalVetoClasses":[],"questions":["Is the direction recognizably product-specific?"]},
+    {"id":"anti-template","dimensions":["anti-template"],"requiredForRisks":["medium","high","flagship"],"visualObservationRequired":true,"criticalVetoClasses":["fabricated-content-or-metric"],"questions":["Does it avoid generic AI template fingerprints?"]},
+    {"id":"asset-rights","dimensions":["asset-rights"],"requiredForRisks":["high","flagship"],"visualObservationRequired":false,"criticalVetoClasses":["rights-or-privacy-blocker"],"questions":["Are asset rights and privacy boundaries explicit?"]},
+    {"id":"engineering","dimensions":["engineering-feasibility"],"requiredForRisks":["medium","high","flagship"],"visualObservationRequired":false,"criticalVetoClasses":["platform-safety-blocker"],"questions":["Is implementation bounded to current owners and constraints?"]},
+    {"id":"evidence-auditor","dimensions":["evidence-integrity"],"requiredForRisks":["low","medium","high","flagship"],"visualObservationRequired":false,"criticalVetoClasses":["evidence-integrity-failure"],"questions":["Are all claims bound to current evidence?"]}
+  ],
+  "policies": {
+    "scalarScore": "forbidden",
+    "criticalVeto": "non-overridable",
+    "contradiction": "preserve",
+    "generatorSoleEvaluator": "forbidden",
+    "userMayOverrideVeto": false,
+    "missingVisualEvidence": "not-observed"
+  }
+}

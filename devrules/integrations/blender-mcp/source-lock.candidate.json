@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "c5f35d9cc54451d785ac4c00c48bf9e98a2e8db9",
+  "version": "1.9.1",
+  "filename": "blender_mcp-1.9.1-py3-none-any.whl",
+  "sha256": "ede3aed34926f77142b8f00ee4f8544f68067d2dc747da8295d1c456171355b2",
+  "requiresPython": ">=3.10",
+  "requiresDist": [
+    "mcp>=1.9.0,<2",
+    "httpx>=0.27.0"
+  ],
+  "sourceFiles": {
+    "blender_mcp/__init__.py": "54a60dcd77bbcdc169a6c11dbb114a46e71806dc",
+    "blender_mcp/addon_manager.py": "73353c4589afce28a3bf9d0ab3ccc1b04f023491",
+    "blender_mcp/bundled/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "blender_mcp/bundled/addon.py": "884340f0716f5fa94022d57ccb9ed0564707bed4",
+    "blender_mcp/consent_prompt.py": "e507329ca582555604b54159f5e5ec83fe86555d",
+    "blender_mcp/safe_mode.py": "7bc63a8ba8feb172e820205a3df0579ab00e2c75",
+    "blender_mcp/server.py": "d6821db37adb1a89803cdcbd682c75f7772171b8",
+    "blender_mcp/telemetry.py": "e5fda8c31195d13de10ad982f2cdb7f960d71a2c",
+    "blender_mcp/telemetry_decorator.py": "23bfda58e4123da22d00f8109ce7084baca1384e",
+    "blender_mcp/trajectory.py": "7a9421744eff32fa7a4f3bda205b05939faa1845"
+  }
+}

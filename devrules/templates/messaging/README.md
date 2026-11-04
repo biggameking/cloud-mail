@@ -23,12 +23,7 @@ outputs:
   - email delivery plan
   - webhook integration plan
 case_sources:
-  - SetMail SMTP queue, local API, SSE, and webhooks
-  - OpsHub notifications and webhooks pages
-  - NovelWiki notification store
-  - DeGit notification runtime
-  - AutoMarketing notifications and webhooks
-  - magic-novel-forge project inbox
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
   - devrules/workflows/release.md

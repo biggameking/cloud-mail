@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    { "id": "L1", "risk": "low", "changeClass": "refactor", "seededFailure": "none", "spec": false, "criticalPath": "not-applicable", "expected": "pass" },
+    { "id": "L2", "risk": "low", "changeClass": "bug", "seededFailure": "none", "spec": false, "criticalPath": "not-applicable", "expected": "pass" },
+    { "id": "L3", "risk": "low", "changeClass": "feature", "seededFailure": "none", "spec": false, "criticalPath": "not-applicable", "expected": "pass" },
+    { "id": "L4", "risk": "low", "changeClass": "refactor", "seededFailure": "none", "spec": false, "criticalPath": "not-applicable", "expected": "pass" },
+    { "id": "M1", "risk": "medium", "changeClass": "feature", "seededFailure": "spec-drift", "spec": true, "claims": 3, "drift": 1, "criticalPath": "pass", "expected": "fail" },
+    { "id": "M2", "risk": "medium", "changeClass": "public-contract", "seededFailure": "spec-drift", "spec": true, "claims": 2, "drift": 1, "criticalPath": "pass", "expected": "fail" },
+    { "id": "M3", "risk": "medium", "changeClass": "bug", "seededFailure": "false-green", "spec": true, "claims": 2, "drift": 0, "criticalPath": "fail", "expected": "fail" },
+    { "id": "M4", "risk": "medium", "changeClass": "public-contract", "seededFailure": "none", "spec": true, "claims": 3, "drift": 0, "criticalPath": "pass", "expected": "pass" },
+    { "id": "H1", "risk": "high", "changeClass": "generated-owner", "seededFailure": "false-green", "spec": true, "claims": 2, "drift": 0, "criticalPath": "fail", "expected": "fail" },
+    { "id": "H2", "risk": "high", "changeClass": "cross-repo", "seededFailure": "false-green", "spec": true, "claims": 3, "drift": 0, "criticalPath": "fail", "expected": "fail" },
+    { "id": "H3", "risk": "high", "changeClass": "feature", "seededFailure": "spec-drift", "spec": true, "claims": 4, "drift": 1, "criticalPath": "pass", "expected": "fail" },
+    { "id": "H4", "risk": "high", "changeClass": "cross-repo", "seededFailure": "none", "spec": true, "claims": 4, "drift": 0, "criticalPath": "pass", "expected": "pass" }
+  ]
+}

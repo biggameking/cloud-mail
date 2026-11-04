@@ -43,11 +43,14 @@ const requestedRoot = path.resolve(String(options.repo || process.cwd()));
 const devrulesRoot = await exists(path.join(requestedRoot, 'always-readme.md'))
   ? requestedRoot
   : path.join(requestedRoot, 'devrules');
-const governance = await migrateGovernanceTree(devrulesRoot, { apply: options.apply === true });
-const modelDeclarations = await migrateLegacyModelDeclarations(devrulesRoot, { apply: options.apply === true });
+const includePrefixes = String(options['include-prefix'] || '').split(',').map((entry) => entry.trim()).filter(Boolean);
+const governance = await migrateGovernanceTree(devrulesRoot, { apply: options.apply === true, includePrefixes });
+const modelDeclarations = includePrefixes.length
+  ? { apply: options.apply === true, actions: [] }
+  : await migrateLegacyModelDeclarations(devrulesRoot, { apply: options.apply === true });
 const hookActions = [];
 const hooksPath = path.join(devrulesRoot, 'hooks', 'hooks.json');
-if (await exists(hooksPath)) {
+if (!includePrefixes.length && await exists(hooksPath)) {
   const currentHooks = await fs.readFile(hooksPath, 'utf8');
   const normalizedHooks = normalizeHookRegistryMetadata(currentHooks);
   if (normalizedHooks && normalizedHooks !== currentHooks) {
@@ -67,7 +70,7 @@ const audit = options.apply === true
 const modelAudit = options.apply === true
   ? await auditModelSupportMetadata(devrulesRoot, { templateMode })
   : null;
-const payload = { schemaVersion: 3, devrulesRoot, ...result, audit, modelAudit };
+const payload = { schemaVersion: 3, devrulesRoot, includePrefixes, ...result, audit, modelAudit };
 
 if (options.json === true) {
   process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);

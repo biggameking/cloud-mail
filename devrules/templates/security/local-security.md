@@ -23,12 +23,10 @@ outputs:
   - local API security policy
   - local file access checklist
 case_sources:
-  - SetMail local-first trust model
-  - DeGit Tauri auth and encrypted sync
-  - planner-v0 desktop BYOK storage
-  - Mori local channels and security modules
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
+  - devrules/rules/safety-bottom-line.md
 last_reviewed: 2026-06-11
 ---
 
@@ -79,6 +77,9 @@ For local files:
 - avoid following unsafe symlinks for destructive operations
 - validate import packages
 - protect backup and export destinations
+- route important or uncertain deletion through platform Trash or a bounded
+  quarantine; reserve permanent recursive deletion for exact reproducible
+  disposable targets
 
 ## Review Checklist
 

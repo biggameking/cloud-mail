@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Production Cost Entry",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "milestone_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "asset_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "agent_tokens",
+        "agent_time",
+        "asset_time",
+        "tool_subscription",
+        "api_call",
+        "compute",
+        "storage",
+        "licence",
+        "contractor",
+        "rework",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantity": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3
+    },
+    "total_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "expected_bytes": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "observed_bytes": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "duration_seconds": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "attempts": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "retention_class": {
+      "type": "string",
+      "enum": ["hot", "cold", "archive", "ephemeral"]
+    },
+    "dedup_key": {
+      "type": "string"
+    },
+    "raw_evidence_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reproduction_recipe": {},
+    "product_delta_id": {
+      "type": "string"
+    },
+    "outcome_class": {
+      "type": "string",
+      "enum": ["player_visible", "enabling", "risk_reduction", "maintenance", "unknown"]
+    },
+    "risk_reduction": {},
+    "artifact_maturity_observation": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "entry_id",
+    "project_id",
+    "category",
+    "description",
+    "quantity",
+    "unit",
+    "unit_cost",
+    "currency",
+    "total_cost",
+    "recorded_at",
+    "source"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/evaluation.schema.json",
+  "title": "Knowledge Compiler Comparative Evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "evaluationId", "candidateId", "baseline", "candidate", "comparison", "overallState"],
+  "$defs": {
+    "run": {"type": "object", "additionalProperties": false, "required": ["taskFixtureIds", "modelId", "toolProfileDigest", "sourceSetDigest", "observations"], "properties": {"taskFixtureIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}, "modelId": {"type": "string", "minLength": 1}, "toolProfileDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}, "sourceSetDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}, "observations": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["metric", "state"], "properties": {"metric": {"type": "string", "minLength": 1}, "state": {"enum": ["pass", "fail", "unknown"]}, "value": {}, "evidenceRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}}}}}}
+  },
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "evaluationId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "candidateId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "baseline": {"$ref": "#/$defs/run"},
+    "candidate": {"$ref": "#/$defs/run"},
+    "comparison": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["metric", "state"], "properties": {"metric": {"type": "string", "minLength": 1}, "state": {"enum": ["improved", "unchanged", "regressed", "unknown"]}, "evidenceRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}}}},
+    "overallState": {"enum": ["pass", "fail", "unknown"]}
+  }
+}

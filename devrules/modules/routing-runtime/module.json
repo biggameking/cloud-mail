@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "id": "routing-runtime",
+  "revision": 22,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "hooks",
+  "summary": "Agent-neutral evidence routing, bounded context, Skill dispatch, receipt runtime, ordered template-owned Design Hub module-route fragments through project compilation, project-local overrides, and Safeguard pre-tool enforcement with host projections.",
+  "provides": {
+    "capabilities": [
+      "receipt.verification@1",
+      "routing.command@1",
+      "routing.context-injection@1",
+      "routing.path@1",
+      "routing.prompt@1",
+      "routing.sticky-context@1",
+      "routing.turn@1",
+      "skills.dispatch@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "safeguard"
+    ],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "pi-routing-runtime",
+      "kind": "host-adapter",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "adaptive-assurance-core.mjs",
+        "adaptive-assurance-obligations.mjs",
+        "adaptive-assurance-plan.mjs",
+        "action-envelope.mjs",
+        "cursor-routing-core.mjs",
+        "gate-registry.json",
+        "host-capability-contract.mjs",
+        "host-capability-definitions.mjs",
+        "host-capability-profiles.mjs",
+        "host-capability-registry.mjs",
+        "pi-evidence-routing-adapter.mjs",
+        "pi-gate-guard.mjs",
+        "pi-global-routing-extension.ts",
+        "pi-routing-extension-support.mjs",
+        "pi-routing-fast-match.mjs",
+        "pi-routing-state-machine.mjs",
+        "skill-dispatch.mjs",
+        "workflow-activation-contract.mjs",
+        "workflow-activation-core.mjs",
+        "workflow-activation-engine.mjs",
+        "workflow-activation-verification.mjs",
+        "workflow-completion-policy.mjs",
+        "workflow-capability-slice.mjs",
+        "workflow-host-adapters.mjs",
+        "prompt-routing-scope.mjs",
+        "prompt-outcome-mode.mjs"
+      ]
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-routing-registration.ts"
+    },
+    {
+      "id": "global-routing-runtime",
+      "kind": "host-adapter",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "adaptive-assurance-core.mjs",
+        "adaptive-assurance-obligations.mjs",
+        "adaptive-assurance-plan.mjs",
+        "action-envelope.mjs",
+        "authorization-receipt-core.mjs",
+        "codex-global-code-health-context.mjs",
+        "codex-global-code-health-hook-runtime.mjs",
+        "codex-verification-execution.mjs",
+        "codex-verification-runner.mjs",
+        "codex-native-goal-context.mjs",
+        "codex-workflow-liveness.mjs",
+        "codex-continuity-recovery.mjs",
+        "codex-goal-product-stall.mjs",
+        "goal-fuse-policy.mjs",
+        "goal-fuse-progress.mjs",
+        "goal-product-delta.mjs",
+        "user-directive-ledger.mjs",
+        "codex-plan-binding.mjs",
+        "codex-task-communication-state.mjs",
+        "codex-thread-message-guard.mjs",
+        "device-maintenance-bootstrap-core.mjs",
+        "cursor-routing-core.mjs",
+        "cursor-agent-global-orientation.mjs",
+        "delegated-task-intent.mjs",
+        "experience-loop-core.mjs",
+        "fractal-routing-finish.mjs",
+        "fractal-routing-format.mjs",
+        "fractal-routing-matching.mjs",
+        "fractal-routing-recovery.mjs",
+        "fractal-routing-runtime.mjs",
+        "fractal-routing-support.mjs",
+        "fractal-routing-cards.mjs",
+        "fractal-routing-selection.mjs",
+        "gate-registry.json",
+        "hooks.module.json",
+        "hooks.review.module.json",
+        "hooks.adapter.module.json",
+        "host-capability-contract.mjs",
+        "host-capability-definitions.mjs",
+        "host-capability-profiles.mjs",
+        "host-capability-registry.mjs",
+        "pi-gate-guard.mjs",
+        "project-activity-core.mjs",
+        "project-portfolio-core.mjs",
+        "project-portfolio-cross-record-validation.mjs",
+        "project-portfolio-metadata.mjs",
+        "project-portfolio-pending-decisions.mjs",
+        "project-portfolio-records.mjs",
+        "project-service-account.mjs",
+        "template-deployment-integrity.mjs",
+        "workflow-activation-contract.mjs",
+        "workflow-activation-core.mjs",
+        "workflow-activation-engine.mjs",
+        "workflow-activation-verification.mjs",
+        "workflow-completion-policy.mjs",
+        "workflow-capability-slice.mjs",
+        "workflow-host-adapters.mjs",
+        "workflow-session-core.mjs",
+        "workflow-session-store.mjs",
+        "prompt-routing-scope.mjs",
+        "prompt-outcome-mode.mjs",
+        "safe-files.mjs"
+      ]
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/routing/pi",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "receipt.verification@1",
+        "routing.command@1",
+        "routing.context-injection@1",
+        "routing.path@1",
+        "routing.prompt@1",
+        "routing.sticky-context@1",
+        "routing.turn@1",
+        "skills.dispatch@1"
+      ],
+      "requiredEvents": [
+        "injectContext",
+        "onAfterTool",
+        "onBeforeTool",
+        "onPrompt",
+        "onTurnEnd"
+      ],
+      "requiresModules": [
+        "safeguard"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "pi-routing-runtime",
+          "target": ""
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-routing-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "routing-runtime",
+        "after": []
+      },
+      "limitations": [
+        "no-completion-gate",
+        "output-rewrite-requires-host-proof"
+      ]
+    },
+    "codex": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/routing/codex",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "receipt.verification@1",
+        "routing.context-injection@1",
+        "routing.path@1",
+        "routing.prompt@1"
+      ],
+      "requiredEvents": [
+        "injectContext",
+        "onAfterTool",
+        "onPrompt"
+      ],
+      "requiresModules": [
+        "safeguard"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "global-routing-runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "no-tool-dispatch",
+        "output-rewrite-requires-host-proof"
+      ]
+    },
+    "claude-code": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/routing/claude-code",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "receipt.verification@1",
+        "routing.context-injection@1",
+        "routing.path@1",
+        "routing.prompt@1"
+      ],
+      "requiredEvents": [
+        "injectContext",
+        "onAfterTool",
+        "onPrompt"
+      ],
+      "requiresModules": [
+        "safeguard"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "global-routing-runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "no-completion-gate",
+        "pretool-host-event-proof-required",
+        "output-rewrite-requires-host-proof"
+      ]
+    },
+    "workbuddy": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/routing/workbuddy",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "receipt.verification@1",
+        "routing.context-injection@1",
+        "routing.path@1",
+        "routing.prompt@1"
+      ],
+      "requiredEvents": [
+        "injectContext",
+        "onAfterTool",
+        "onPrompt"
+      ],
+      "requiresModules": [
+        "safeguard"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "global-routing-runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "no-completion-gate",
+        "pretool-host-event-proof-required",
+        "output-rewrite-requires-host-proof",
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/routing/cursor",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "receipt.verification@1",
+        "routing.context-injection@1",
+        "routing.path@1"
+      ],
+      "requiredEvents": [
+        "injectContext",
+        "onAfterTool"
+      ],
+      "requiresModules": [
+        "safeguard"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "global-routing-runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "no-prompt-routing-hook",
+        "pretool-host-event-proof-required",
+        "output-rewrite-requires-host-proof"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "always",
+    "routes": [],
+    "commands": [
+      "devroutes",
+      "devrules-skill",
+      "devrules-status"
+    ],
+    "capabilities": [
+      "routing.context-injection@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/host-capability-contract-selftest.mjs",
+      "test:scripts/routing-activation-precision-selftest.mjs",
+      "test:scripts/routing-composition-precision-selftest.mjs",
+      "test:scripts/workflow-activation-selftest.mjs",
+      "test:scripts/pi-global-routing-extension-selftest.mjs",
+      "test:scripts/global-devrules-selftest.mjs",
+      "test:scripts/codex-thread-message-guard-selftest.mjs",
+      "test:scripts/project-portfolio-selftest.mjs",
+      "test:scripts/workflow-session-selftest.mjs",
+      "test:scripts/design-hub-routing-selftest.mjs",
+      "test:scripts/design-hub-critique-routing-selftest.mjs",
+      "test:scripts/design-hub-adapter-routing-selftest.mjs",
+      "test:scripts/safeguard-selftest.mjs",
+      "test:scripts/codex-native-goal-context-selftest.mjs",
+      "test:scripts/hook-recovery-continuation-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "global-routing-runtime"
+    ],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:routing-runtime",
+    "sourceRevision": "revision:17",
+    "reviewedAt": "2026-09-20",
+    "evidenceRefs": [
+      "repo:docs/devrules-capability-module-engine-plan.md#mde-3",
+      "repo:references/safeguard-control-plane.md",
+      "test:scripts/routing-activation-precision-selftest.mjs",
+      "test:scripts/routing-composition-precision-selftest.mjs",
+      "test:scripts/design-hub-routing-selftest.mjs",
+      "test:scripts/design-hub-critique-routing-selftest.mjs",
+      "test:scripts/design-hub-adapter-routing-selftest.mjs",
+      "test:scripts/safeguard-selftest.mjs",
+      "test:scripts/project-portfolio-selftest.mjs",
+      "test:scripts/global-devrules-selftest.mjs",
+      "test:scripts/codex-thread-message-guard-selftest.mjs",
+      "test:scripts/workflow-session-selftest.mjs",
+      "test:scripts/codex-native-goal-context-selftest.mjs"
+    ]
+  }
+}

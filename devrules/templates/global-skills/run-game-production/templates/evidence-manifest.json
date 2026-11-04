@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.0.0",
+  "authority": "candidate_evidence_only",
+  "project_id": "example-game",
+  "updated_at": "2026-08-21T00:00:00Z",
+  "evidence": [],
+  "evidence_economics_policy": {
+    "retention_classes": ["hot", "cold", "archive", "ephemeral"],
+    "raw_evidence_policy": "minimal-proof",
+    "deduplicate_by": "sha256:artifact",
+    "forbidden_minimal_proof": ["cache", "log", "pyc", "temporary files"],
+    "authority": "observational_only"
+  }
+}

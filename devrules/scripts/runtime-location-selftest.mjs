@@ -21,8 +21,13 @@ async function write(filePath, content) {
   await fs.writeFile(filePath, content, 'utf8');
 }
 
-async function writeConfig(filePath, templateRoot, workspaceRoots = []) {
-  await write(filePath, `${JSON.stringify({ schemaVersion: 1, templateRoot, workspaceRoots }, null, 2)}\n`);
+async function writeConfig(filePath, templateRoot, workspaceRoots = [], sourceRoot = undefined) {
+  await write(filePath, `${JSON.stringify({
+    schemaVersion: 1,
+    ...(sourceRoot === undefined ? {} : { sourceRoot }),
+    templateRoot,
+    workspaceRoots,
+  }, null, 2)}\n`);
 }
 
 async function initializeTemplate(templateRoot, templateId) {
@@ -86,6 +91,8 @@ async function testResolution(root, fixtures) {
   });
   assert.equal(fallback.source, 'fallback');
   assert.equal(fallback.templateRoot, templateA);
+  assert.equal(fallback.sourceRoot, templateA);
+  assert.equal(fallback.sourceAvailable, true);
   assert.deepEqual(fallback.workspaceRoots, []);
 
   const templateLink = path.join(root, '模板 当前链接');
@@ -96,6 +103,7 @@ async function testResolution(root, fixtures) {
   assert.equal(configured.source, 'config');
   assert.equal(configured.templateRoot, templateLink);
   assert.equal(configured.templateRealpath, await fs.realpath(templateA));
+  assert.equal(configured.sourceRoot, templateLink, 'legacy mutable locators use the same clone as source and runtime');
   assert.deepEqual(configured.workspaceRoots, [workspace, offlineWorkspace]);
   assert.equal(configured.workspaceRealpaths[0], await fs.realpath(workspace));
   assert.equal(configured.workspaceRealpaths[1], null, 'offline workspace must remain configured without blocking resolution');
@@ -111,6 +119,13 @@ async function testResolution(root, fixtures) {
   assert.equal(overridden.sources.workspaceRoots, 'environment');
   assert.equal(overridden.templateRoot, templateB);
   assert.deepEqual(overridden.workspaceRoots, [offlineWorkspace, workspace]);
+
+  const sourceOverride = await resolveRuntimeLocation({
+    fallbackTemplateRoot: templateA,
+    env: configEnv(configPath, { DEVRULES_SOURCE_ROOT: templateB }),
+  });
+  assert.equal(sourceOverride.sourceRoot, templateB);
+  assert.equal(sourceOverride.sources.sourceRoot, 'environment');
 }
 
 async function testInvalidConfiguration(root, fixtures) {
@@ -184,6 +199,19 @@ async function testInvalidConfiguration(root, fixtures) {
     () => resolveRuntimeLocation({ env: configEnv(missingCliConfig) }),
     /Runtime devrules CLI is missing or unavailable/,
   );
+
+  const immutableSource = path.join(root, 'runtime', 'releases', 'v1.2.3');
+  await initializeTemplate(immutableSource, 'selftest/immutable-source');
+  await expectReject(
+    () => runRuntimeLocationCommand('configure', {
+      configPath: path.join(root, 'immutable-source.json'),
+      templateRoot: templateA,
+      sourceRoot: immutableSource,
+      workspaceRoots: [],
+      apply: true,
+    }, { env: {} }),
+    /cannot be an immutable releases\/v<version> runtime/,
+  );
 }
 
 async function testConfigureSwitchAndAudit(root, fixtures) {
@@ -208,6 +236,7 @@ async function testConfigureSwitchAndAudit(root, fixtures) {
   assert.equal(appliedA.status, 'pass');
   const locationA = await resolveRuntimeLocation({ configPath, env: {} });
   assert.equal(locationA.templateRoot, templateA);
+  assert.equal(locationA.sourceRoot, templateA);
 
   await runRuntimeLocationCommand('configure', {
     configPath,
@@ -217,9 +246,12 @@ async function testConfigureSwitchAndAudit(root, fixtures) {
   }, { ...context, fallbackTemplateRoot: templateB });
   const locationB = await resolveRuntimeLocation({ configPath, env: {} });
   assert.equal(locationB.templateRoot, templateB, 'changing one locator must switch the active template');
+  assert.equal(locationB.sourceRoot, templateB);
 
   const shown = await runRuntimeLocationCommand('show', { configPath }, { env: {} });
   assert.equal(shown.templateRoot, templateB);
+  const source = await runRuntimeLocationCommand('source', { configPath }, { env: {} });
+  assert.equal(source.sourceRoot, templateB);
   const audited = await runRuntimeLocationCommand('audit', { configPath }, { env: {} });
   assert.equal(audited.status, 'fail', 'an offline workspace must be visible to audit');
   assert.equal(audited.checks.find((check) => check.path === offlineWorkspace)?.ok, false);
@@ -255,12 +287,46 @@ async function testLauncher(root, fixtures, configPath) {
   assert.equal(dryRun.status, 'dry-run');
   await assert.rejects(fs.access(launcherPath), /ENOENT/, 'launcher install must be a dry-run by default');
 
+  const hintless = await runRuntimeLocationCommand('install-launcher', { launcherPath, apply: true }, commandContext);
+  assert.equal(hintless.hint, undefined, 'a configured runtime must not receive the bootstrap hint');
+
+  const unconfiguredTemplate = path.join(root, "runtime with space and 'quote'");
+  const unconfigured = await runRuntimeLocationCommand('install-launcher', {
+    launcherPath: path.join(root, 'bin', 'devrules-unconfigured'),
+    apply: true,
+    runtimeLocation: {
+      configPath: path.join(root, 'absent-runtime.json'),
+      templateRoot: unconfiguredTemplate,
+      workspaceRoots: [],
+      source: 'fallback',
+    },
+  }, { env: {} });
+  assert.match(String(unconfigured.next || ''), /location configure --template-root/,
+    'an unconfigured host must receive the exact configure next-step');
+  const quotedTemplate = process.platform === 'win32'
+    ? `"${unconfiguredTemplate}"`
+    : `'${unconfiguredTemplate.replace(/'/g, `'"'"'`)}'`;
+  assert.equal(
+    unconfigured.next,
+    `devrules location configure --template-root ${quotedTemplate} --apply`,
+    'the configure next-step must preserve spaces and shell-significant path characters',
+  );
+  assert.match(String(unconfigured.hint || ''), /No runtime template root is configured/,
+    'the hint must explain the launcher failure mode without a runtime config');
+
   const installed = await runRuntimeLocationCommand('install-launcher', { launcherPath, apply: true }, commandContext);
   assert.equal(installed.status, 'pass');
   if (process.platform !== 'win32') assert.notEqual((await fs.stat(launcherPath)).mode & 0o111, 0, 'launcher must be executable');
+  const launcherEnvironment = {
+    PATH: path.dirname(process.execPath),
+    HOME: root,
+    USERPROFILE: root,
+    LOCALAPPDATA: path.join(root, 'LocalAppData'),
+    DEVRULES_RUNTIME_CONFIG: configPath,
+  };
   const first = await execFileAsync(process.execPath, [launcherPath, 'hello world', '中文'], {
     encoding: 'utf8',
-    env: { ...process.env, DEVRULES_RUNTIME_CONFIG: configPath },
+    env: launcherEnvironment,
   });
   assert.deepEqual(JSON.parse(first.stdout), {
     marker: 'A',
@@ -277,17 +343,20 @@ async function testLauncher(root, fixtures, configPath) {
     'configure',
     '--template-root',
     templateB,
+    '--source-root',
+    templateB,
     '--workspace-root',
     workspace,
     '--apply',
     '--json',
   ], {
     encoding: 'utf8',
-    env: { ...process.env, DEVRULES_RUNTIME_CONFIG: configPath },
+    env: launcherEnvironment,
   });
   const repairedResult = JSON.parse(repaired.stdout);
   assert.equal(repairedResult.status, 'pass');
   assert.equal(repairedResult.configuration.templateRoot, templateB);
+  assert.equal(repairedResult.configuration.sourceRoot, templateB);
   assert.equal(
     JSON.parse(await fs.readFile(configPath, 'utf8')).templateRoot,
     templateB,
@@ -295,7 +364,7 @@ async function testLauncher(root, fixtures, configPath) {
   );
   const second = await execFileAsync(process.execPath, [launcherPath, 'after-switch'], {
     encoding: 'utf8',
-    env: { ...process.env, DEVRULES_RUNTIME_CONFIG: configPath },
+    env: launcherEnvironment,
   });
   assert.deepEqual(JSON.parse(second.stdout), {
     marker: 'B',
@@ -304,10 +373,35 @@ async function testLauncher(root, fixtures, configPath) {
     runtimeConfig: configPath,
   });
 
+  const immutableRuntime = path.join(root, 'launcher-runtime', 'releases', 'v9.8.7');
+  await initializeTemplate(immutableRuntime, 'selftest/launcher-immutable-runtime');
+  const immutableAlias = path.join(root, 'launcher immutable alias');
+  await fs.symlink(immutableRuntime, immutableAlias, process.platform === 'win32' ? 'junction' : 'dir');
+  await assert.rejects(
+    execFileAsync(process.execPath, [
+      launcherPath,
+      'location',
+      'configure',
+      '--template-root',
+      templateB,
+      '--source-root',
+      immutableAlias,
+      '--apply',
+      '--json',
+    ], {
+      encoding: 'utf8',
+      env: launcherEnvironment,
+    }),
+    /cannot resolve to an immutable releases\/v<version> runtime/,
+    'the self-contained launcher must reject a source symlink into an immutable release',
+  );
+  assert.equal(JSON.parse(await fs.readFile(configPath, 'utf8')).sourceRoot, templateB,
+    'a rejected launcher repair must preserve the configured mutable source');
+
   const booleanFlags = ['workspace', 'sync-template', '--registered', '--current-only', '--fetch', '--recursive', '--help'];
   const passthrough = await execFileAsync(process.execPath, [launcherPath, ...booleanFlags], {
     encoding: 'utf8',
-    env: { ...process.env, DEVRULES_RUNTIME_CONFIG: configPath },
+    env: launcherEnvironment,
   });
   assert.deepEqual(
     JSON.parse(passthrough.stdout),
@@ -317,7 +411,7 @@ async function testLauncher(root, fixtures, configPath) {
 
   const isolatedHome = path.join(root, 'isolated launcher home');
   const customConfigEnvironment = {
-    ...process.env,
+    ...launcherEnvironment,
     HOME: isolatedHome,
     USERPROFILE: isolatedHome,
     LOCALAPPDATA: path.join(isolatedHome, 'LocalAppData'),

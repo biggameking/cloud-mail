@@ -3,6 +3,7 @@ ownership: shared
 version: alpha
 name: Ink Studio（墨间）
 description: 面向长时间创作场景的安静书房式 UI —— 暖纸底、墨色字、单一赭石点缀
+example_notice: This is an illustrative style pack, not the devrules house style; never copy its visual values without project-native design evidence.
 colors:
   # 基底
   background: "#FAF9F7"

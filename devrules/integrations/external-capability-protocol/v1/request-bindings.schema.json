@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/biggameking/devrules/integrations/external-capability-protocol/v1/request-bindings.schema.json",
+  "title": "devrules federated external capability requests and domain bindings v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/domainBindingCatalog"
+    }
+  ],
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,159}$"
+    },
+    "projectRef": {
+      "type": "string",
+      "pattern": "^project-[a-f0-9]{16}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stableId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "stableIds": {
+      "type": "array",
+      "maxItems": 60,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/stableId"
+      }
+    },
+    "nonEmptyStableIds": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/stableIds"
+        },
+        {
+          "minItems": 1
+        }
+      ]
+    },
+    "governedRef": {
+      "type": "string",
+      "pattern": "^(artifact|evidence|receipt|repo|test|workspace|input|output|request|binding|adapter|provider|adoption):[A-Za-z0-9._:/@#-]+$"
+    },
+    "governedRefs": {
+      "type": "array",
+      "maxItems": 60,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/governedRef"
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "dataEgress",
+        "secrets",
+        "projectRead",
+        "workspaceWrite",
+        "projectWrite",
+        "accountAccess",
+        "paidAction",
+        "publication",
+        "production"
+      ],
+      "properties": {
+        "network": {
+          "type": "boolean"
+        },
+        "dataEgress": {
+          "type": "boolean"
+        },
+        "secrets": {
+          "type": "boolean"
+        },
+        "projectRead": {
+          "type": "boolean"
+        },
+        "workspaceWrite": {
+          "type": "boolean"
+        },
+        "projectWrite": {
+          "type": "boolean"
+        },
+        "accountAccess": {
+          "type": "boolean"
+        },
+        "paidAction": {
+          "type": "boolean"
+        },
+        "publication": {
+          "type": "boolean"
+        },
+        "production": {
+          "type": "boolean"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxCostUsd",
+        "maxDurationSeconds",
+        "maxCpuSeconds",
+        "maxGpuSeconds",
+        "maxOutputBytes"
+      ],
+      "properties": {
+        "maxCostUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxDurationSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxCpuSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxGpuSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxOutputBytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "capability",
+        "note"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "internal",
+            "manual",
+            "block"
+          ]
+        },
+        "capability": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/capability"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^[^\\r\\n\\u0000]+$"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "projectRef",
+        "capability",
+        "scenario",
+        "host",
+        "platform",
+        "useCase",
+        "projectConstraints",
+        "inputKinds",
+        "outputKinds",
+        "permissions",
+        "budget",
+        "evidenceRequired",
+        "allowDegraded",
+        "fallback",
+        "createdAt",
+        "expiresAt",
+        "digest"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "recordType": {
+          "const": "devrules-capability-request"
+        },
+        "id": {
+          "$ref": "#/$defs/stableId"
+        },
+        "projectRef": {
+          "$ref": "#/$defs/projectRef"
+        },
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "scenario": {
+          "$ref": "#/$defs/stableId"
+        },
+        "host": {
+          "$ref": "#/$defs/stableId"
+        },
+        "platform": {
+          "$ref": "#/$defs/stableId"
+        },
+        "useCase": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/stableId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectConstraints": {
+          "$ref": "#/$defs/stableIds"
+        },
+        "inputKinds": {
+          "$ref": "#/$defs/nonEmptyStableIds"
+        },
+        "outputKinds": {
+          "$ref": "#/$defs/nonEmptyStableIds"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissions"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "evidenceRequired": {
+          "$ref": "#/$defs/governedRefs"
+        },
+        "allowDegraded": {
+          "type": "boolean"
+        },
+        "fallback": {
+          "$ref": "#/$defs/fallback"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "providerRef",
+        "capability",
+        "sourceDigest",
+        "offerDigest",
+        "state",
+        "scenarios",
+        "hosts",
+        "platforms",
+        "permissionsCeiling",
+        "budgetCeiling",
+        "outputAuthority",
+        "evidenceRefs",
+        "reviewedAt",
+        "expiresAt",
+        "fallback"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stableId"
+        },
+        "providerRef": {
+          "type": "string",
+          "pattern": "^provider:[a-z0-9][a-z0-9._:-]{0,150}$"
+        },
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "sourceDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "offerDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "state": {
+          "enum": [
+            "candidate",
+            "pilot",
+            "approved",
+            "suspended",
+            "retired"
+          ]
+        },
+        "scenarios": {
+          "$ref": "#/$defs/nonEmptyStableIds"
+        },
+        "hosts": {
+          "$ref": "#/$defs/nonEmptyStableIds"
+        },
+        "platforms": {
+          "$ref": "#/$defs/nonEmptyStableIds"
+        },
+        "permissionsCeiling": {
+          "$ref": "#/$defs/permissions"
+        },
+        "budgetCeiling": {
+          "$ref": "#/$defs/budget"
+        },
+        "outputAuthority": {
+          "const": "candidate-only"
+        },
+        "evidenceRefs": {
+          "$ref": "#/$defs/governedRefs"
+        },
+        "reviewedAt": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expiresAt": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fallback": {
+          "$ref": "#/$defs/fallback"
+        }
+      }
+    },
+    "domainBindingCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "protocolVersion",
+        "recordType",
+        "domain",
+        "updatedAt",
+        "bindings",
+        "digest"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "protocolVersion": {
+          "const": 1
+        },
+        "recordType": {
+          "const": "devrules-external-capability-domain-binding-catalog"
+        },
+        "domain": {
+          "$ref": "#/$defs/stableId"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "bindings": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,33 @@ This rule applies before adding any medium or larger feature, broad behavior cha
 
 Use it together with `modularity-and-dependencies.md` for dependency direction and public surfaces, and `change-health.md` for the no-new-debt ratchet. The ordinary implementation path remains `workflows/code-change.md`.
 
+## Advisory Boundary
+
+This rule is a thinking prompt, not a universal architecture gate. After a
+short review, the Agent chooses the best project-native approach and continues.
+This rule cannot block work because a file is large, a document or module
+manifest is absent, a change crosses modules, the repository uses a different
+directory or layering pattern, or the chosen design differs from a devrules
+example.
+
+Do not require a new architecture document, schema, manifest, ADR, approval,
+directory layout, layer count, service pattern, or framework convention.
+Existing project architecture, constraints, and native verification remain
+authoritative. Numeric size and complexity signals only prompt a check for
+mixed responsibilities or boundary pressure.
+
+Routing is a candidate signal, not the final classification. After reading the
+actual owner, callers, side effects, and tests, the Agent may downgrade a
+matched reminder to Local or upgrade an apparently local task to Structural.
+No waiver, approval, or applicability artifact is required. Reclassify again
+if implementation evidence changes the boundary.
+
+Only a separately applicable specialist workflow with `gate` or `hard`
+enforcement may pause its exact protected action, such as a material product
+decision, data migration, auth or permission boundary, public contract,
+Production mutation, or irreversible operation. The advisory architecture
+review cannot manufacture that blocker.
+
 ## Core Policy
 
 New features must be designed in relation to the existing system before implementation. Do not default to stacking local patches when the request exposes a structural problem.
@@ -51,9 +78,9 @@ visual, copy-only, test-only, or mechanical changes need not create one.
 
 Pure backend, infrastructure, protocol, or internal specifications that do not
 change user capabilities, entry points, journeys, ownership, or visible states
-record product-gate applicability as `not_required` and use the ordinary
-architecture path. Applicability and readiness are separate; `not_required` is
-not a readiness verdict.
+use the ordinary architecture path. They do not need to create or record a
+product-architecture artifact merely to declare the specialist gate
+inapplicable.
 
 Apply `first-principles-development.md` before choosing the architecture path. If the request starts from a failure, confusing behavior, or pressure to add a fallback, first identify the real problem and the boundary that should own the fix. A fallback or rollback is not an architecture solution unless the root cause is understood and explicit containment is the intended product or operational behavior.
 
@@ -76,26 +103,60 @@ Check whether the current architecture can support the feature:
 - Public contracts, migrations, and compatibility needs.
 - Test surface and verification cost.
 
+Reuse healthy project-native patterns by default, but do not copy the pattern
+that current evidence identifies as the source of mixed ownership, unsafe
+coupling, hidden side effects, or difficult verification. Choose the cheapest
+responsible move: keep the healthy boundary, isolate only the new
+responsibility, or perform the smallest prerequisite refactor.
+
 If the feature crosses multiple modules, increases coupling, duplicates a core concept, or makes an overloaded module heavier, propose the smallest architecture adjustment first and then implement the feature through that shape.
 
 If the product is already released and the change touches persistent state, public contracts, deployed clients, migrations, rollout, or recovery, also apply `production-change-governance.md` and `workflows/production-change.md`. Architecture fit does not by itself prove existing-user safety.
 
 Only implement locally without an architecture review when the change is small, the boundary is clear, and the implementation does not add structural debt.
 
-## Required Output For Medium+ Features
+## Compact Architecture Judgment
 
-Before editing, state briefly:
+Before editing, consider these dimensions internally:
 
-1. Goal.
-2. Constraints and existing boundaries.
-3. Relationship to current features: reuse, extend, replace, merge, isolate, or refactor.
-4. Minimal architecture approach.
-5. Done criteria and checks.
+1. Which existing module should own this behavior?
+2. Is the change reusing, extending, replacing, merging, isolating, or first
+   refactoring that boundary?
+3. Who owns the affected data, state, and side effects?
+4. Will the change add pressure to an already overloaded or
+   mixed-responsibility core?
+5. Which project-native test or check will prove the boundary is correct?
 
-For product-gated work, also state the gate artifact, product-readiness verdict,
-and affected requirement, capability, journey, and surface IDs.
+Do not answer them as a fixed questionnaire. Emit one compact architecture
+decision only when the judgment changes the implementation path—for example a
+new boundary, a prerequisite refactor, isolated side effects, rejection of an
+unhealthy existing pattern, a deliberately bounded debt choice, or escalation
+to a specialist workflow. Include the owner, the material choice, and its
+project-native proof in one short paragraph. If the established boundary stays
+correct, proceed without an architecture note.
 
-This can be short. The purpose is to force architectural thinking, not to create ceremony.
+Do not create an artifact for this judgment. If an independently routed
+specialist workflow applies, include only the additional evidence that
+workflow actually requires.
+
+## Boundary-led Execution Planning
+
+For a new product or major implementation phase, translate approved product
+inputs into work by current outcome and responsibility rather than by PRD
+section, screen count, frontend/backend/database buckets, or an anticipated
+file list. In the existing task plan or commentary, identify only what the
+current phase needs:
+
+- user or operational outcome;
+- current owner or justified new boundary;
+- data, state, side-effect, and external-integration ownership;
+- permitted dependency direction;
+- project-native acceptance evidence.
+
+Do not design future modules without present pressure, and do not create a new
+architecture document merely to hold this mapping. Update an existing
+project-native plan or technical decision only when the project already uses
+one and the durable architecture actually changes.
 
 ## Anti-Patterns
 

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-design-pack",
+  "tokenFormat": "dtcg-2025.10",
+  "id": "mono-tactile",
+  "name": "Mono Tactile / 单色触感",
+  "version": "2.0.0",
+  "status": "published",
+  "description": "A neutral-layered interface system with one signal accent, soft tactile depth, glass-compatible controls, and state-bound luminous effects.",
+  "tags": ["monochrome", "tactile", "mobile", "soft-depth", "state-effects"],
+  "suitableFor": [
+    "mobile productivity and personal tools",
+    "AI-assisted workflows with visible working states",
+    "calm media, wellness, and creator products"
+  ],
+  "notFor": [
+    "brand-saturated campaign pages",
+    "dense analytical consoles without a compact-density fork",
+    "safety-critical controls that cannot tolerate animated feedback"
+  ],
+  "rights": {
+    "mode": "original",
+    "assetPolicy": "no-external-assets; source screenshots, icons, product copy, names, and implementation bytes are excluded"
+  },
+  "sources": [
+    {
+      "name": "ChunUI",
+      "url": "https://github.com/liseami/ChunUI",
+      "revision": "65fcbf895f8dc8aba7161b85ad3ae30ac0929901",
+      "relationship": "reference-evidence-only"
+    },
+    {
+      "name": "devrules clean-room synthesis",
+      "revision": "mono-tactile-v2",
+      "relationship": "independently-authored"
+    }
+  ],
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "design.tokens.json",
+    "evidence": "evidence.json",
+    "application": "application.md",
+    "previewRecipe": "preview/recipe.json",
+    "previewSource": "preview/style.css",
+    "absorptionReport": "intake/absorption-report.json",
+    "absorptionSynthesis": "intake/SYNTHESIS.md",
+    "css": "dist/variables.css",
+    "resolvedTokens": "dist/resolved.tokens.json",
+    "previewCss": "dist/preview.css",
+    "preview": "dist/preview.html",
+    "previewDark": "dist/preview-dark.html",
+    "manifest": "dist/manifest.json"
+  }
+}

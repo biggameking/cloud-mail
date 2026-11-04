@@ -1,3 +1,5 @@
+import { parseSystemProxy } from './system-proxy.mjs';
+
 export const LABEL = 'com.devrules.codex-browser-network';
 export const AMBIENT_KEY = 'BROWSER_USE_DISABLE_AMBIENT_NETWORK';
 export const NODE_REPL_OVERRIDE_KEY = 'CODEX_NODE_REPL_PATH';
@@ -14,43 +16,17 @@ const LEGACY_KEYS = new Set([
 ]);
 export const DEFAULT_NODE_REPL = '/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl';
 
-function valueFor(raw, key) {
-  return raw.match(new RegExp('^\\s*' + key + '\\s*:\\s*(.+?)\\s*$', 'm'))?.[1] || '';
-}
-function makeProxyUrl(host, port) {
-  const normalizedHost = host.trim();
-  const normalizedPort = Number.parseInt(String(port), 10);
-  if (!normalizedHost || !Number.isInteger(normalizedPort) || normalizedPort < 1 || normalizedPort > 65535) return '';
-  const urlHost = normalizedHost.includes(':') ? '[' + normalizedHost + ']' : normalizedHost;
-  return 'http://' + urlHost + ':' + normalizedPort;
-}
+export { parseSystemProxy };
 
-function isLoopbackUrl(raw) {
-  try {
-    const parsed = new URL(raw);
-    return parsed.protocol === 'http:'
-      && !parsed.username
-      && !parsed.password
-      && (parsed.hostname === 'localhost'
-        || parsed.hostname === '::1'
-        || parsed.hostname === '[::1]'
-        || /^127(?:\.\d{1,3}){3}$/.test(parsed.hostname));
-  } catch {
-    return false;
-  }
-}
-
-export function parseSystemProxy(raw) {
-  const endpoints = {};
-  if (valueFor(raw, 'HTTPEnable') === '1') {
-    const http = makeProxyUrl(valueFor(raw, 'HTTPProxy'), valueFor(raw, 'HTTPPort'));
-    if (http && isLoopbackUrl(http)) endpoints.http = http;
-  }
-  if (valueFor(raw, 'HTTPSEnable') === '1') {
-    const https = makeProxyUrl(valueFor(raw, 'HTTPSProxy'), valueFor(raw, 'HTTPSPort'));
-    if (https && isLoopbackUrl(https)) endpoints.https = https;
-  }
-  return endpoints;
+export function selectBrowserRuntimeProcesses(inventory) {
+  const byPid = new Map(inventory.map((entry) => [entry.pid, entry]));
+  const isNodeRepl = (entry) => entry?.command.includes('/cua_node/bin/node_repl');
+  const parents = inventory.filter((entry) => entry.command.includes('/ChatGPT.app/Contents/Resources/codex')
+    && entry.command.includes('app-server')
+    && !isNodeRepl(byPid.get(entry.ppid)));
+  const parentIds = new Set(parents.map((entry) => entry.pid));
+  const helpers = inventory.filter((entry) => parentIds.has(entry.ppid) && isNodeRepl(entry));
+  return { parents, helpers };
 }
 
 function shellSingleQuote(value) {

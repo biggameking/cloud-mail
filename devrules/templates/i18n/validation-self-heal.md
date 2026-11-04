@@ -23,18 +23,27 @@ outputs:
   - CI gate plan
   - UI review checklist
 case_sources:
-  - magic-novel-forge/docs/templates early i18n automation experience
-  - DeGit/src/i18n/index.test.ts
-  - FrameCast/src/shared/i18n/i18n.test.ts
-  - planner-v0/lib/i18n
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
-last_reviewed: 2026-06-11
+last_reviewed: 2026-07-30
 ---
 
 # i18n Validation And Self-Heal
 
 Validation protects localization from silent drift. Self-heal can repair obvious gaps, but it should not hide broken source architecture.
+
+Canonical checks:
+
+```bash
+devrules i18n validate --repo <repo> --apply --json
+devrules i18n approve --repo <repo> --apply --json
+devrules i18n audit --repo <repo> --stage runtime --apply --json
+```
+
+Approval always rescans and rejects a stale generated inventory. Runtime audit
+also requires current inventory/surface-bound evidence for every required
+platform and locale.
 
 ## Validation Checks
 
@@ -47,16 +56,23 @@ Validation protects localization from silent drift. Self-heal can repair obvious
 - no empty translations in required namespaces
 - no untranslated source copy in target locale unless intentionally allowed
 - no duplicate key paths
+- no hardcoded user-facing source copy or referenced missing key
+- no unsupported/truncated/unreadable scan input
+- no unresolved product surface hierarchy
+- no catalog above the reviewed capacity
 
 ## Self-Heal Policy
 
 Safe automatic repairs:
 
-- copy source key as temporary fallback with a marker
 - fill missing target key via translation provider
 - remove stale key only in dry-run report first
 - normalize key ordering
 - format files consistently
+
+Copying source text into a target locale is not a passing repair. If a project
+allows a temporary marked fallback during migration, validation must continue
+to report it until real target content exists.
 
 Risky repairs needing review:
 
@@ -75,6 +91,7 @@ CI can enforce:
 - syntax validity
 - no missing required namespaces
 - no hardcoded string regression if scanner is stable
+- current product-surface and approval digests
 
 Keep AI translation out of normal CI unless explicitly designed for it. CI should validate, not unpredictably rewrite.
 
@@ -97,3 +114,4 @@ Validate important surfaces for:
 - Risky repairs require human review.
 - Locale tests cover missing keys and placeholders.
 - Dense UI screens are visually checked for supported locales.
+- Runtime evidence is fresh for affected platforms, locales, and leaf surfaces.

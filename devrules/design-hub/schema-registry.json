@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "id": "devrules-design-hub-contract-registry",
+  "implementedCapabilities": [
+    "design.hub-contract@1",
+    "design.intent@1"
+  ],
+  "contracts": [
+    "source-registry",
+    "source-atlas",
+    "storage-policy",
+    "design-brief",
+    "design-session",
+    "candidate-plan",
+    "direction-card",
+    "critique-bundle",
+    "pairwise-preference",
+    "design-decision-receipt",
+    "session-bundle-receipt",
+    "preference-context",
+    "surface-graph",
+    "content-state-fixtures",
+    "unresolved-decision-ledger",
+    "design-intent"
+  ],
+  "strictness": {
+    "unknownFields": "reject",
+    "unsafePaths": "reject",
+    "sensitiveValues": "reject",
+    "futureCapabilities": "blocked",
+    "writes": "dry-run-first",
+    "intentCompilation": "read-only-deterministic"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:itsmostafa/typesafe-mcp",
+  "repository": "https://github.com/itsmostafa/typesafe-mcp",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/itsmostafa/typesafe-mcp"
+  ],
+  "disposition": "candidate",
+  "reason": "精简原语可作为可选 MCP 边界；必须经现有 Provider/credential/domain-binding 适配。",
+  "reviews": [
+    {
+      "commit": "d4c110c7edd82127a4ca962c9d60fb96f748eb6e",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/itsmostafa/typesafe-mcp/blob/d4c110c7edd82127a4ca962c9d60fb96f748eb6e/README.md",
+        "https://github.com/itsmostafa/typesafe-mcp/blob/d4c110c7edd82127a4ca962c9d60fb96f748eb6e/cmd/evaluate/client.go",
+        "https://github.com/itsmostafa/typesafe-mcp/blob/d4c110c7edd82127a4ca962c9d60fb96f748eb6e/cmd/evaluate/tools.go",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "decision.primitive-mcp",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills",
+            "traderules"
+          ],
+          "platforms": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "useCases": [
+            "typed-decision.evaluate"
+          ],
+          "triggers": [
+            "typed decision primitive",
+            "单 evaluate 工具",
+            "精简判断 MCP"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "固定 state、问题及受信端点/模型配置，凭据不进入领域请求。",
+          "output": "经过宿主严格校验的候选判断，含实际调用/错误/费用状态。",
+          "entrypoint": "cmd/evaluate/tools.go 工具入口；client.go 传输需预算和脱敏适配。",
+          "mode": "bounded-adapter",
+          "steps": [
+            "按宿主现有机制决定是否需要 MCP。",
+            "固定构建产物与依赖，不运行全局 setup/update。",
+            "以受限工具注册验证超时、重试总预算、错误脱敏和版本。"
+          ],
+          "verification": "主机无越权配置改动、未知结果保持、累计费用/截止时间可追踪。",
+          "fallback": "回到原 Provider/直接调用路径；不可用不暗中安装或更新。",
+          "evidenceRefs": [
+            "https://github.com/itsmostafa/typesafe-mcp/blob/d4c110c7edd82127a4ca962c9d60fb96f748eb6e/README.md",
+            "https://github.com/itsmostafa/typesafe-mcp/blob/d4c110c7edd82127a4ca962c9d60fb96f748eb6e/cmd/evaluate/client.go",
+            "https://github.com/itsmostafa/typesafe-mcp/blob/d4c110c7edd82127a4ca962c9d60fb96f748eb6e/cmd/evaluate/tools.go"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:51.306Z",
+  "updatedAt": "2026-09-20T05:16:51.306Z",
+  "digest": "sha256:cf75890c468711d7d2bda11d6c41121d85c5b882a00098e3cb40049dba05b465"
+}

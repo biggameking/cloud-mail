@@ -23,9 +23,7 @@ outputs:
   - event stream plan
   - diagnostics checklist
 case_sources:
-  - SetMail localhost API and Python SDK
-  - DeGit CLI bridge and command manifest
-  - planner-v0 desktop runtime APIs
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

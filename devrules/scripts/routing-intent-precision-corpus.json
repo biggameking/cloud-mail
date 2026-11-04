@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "description": "Cross-domain intent-boundary incidents, exclusions, diagnostic quotations and paired positive controls.",
+  "cases": [
+    {
+      "id": "goal-incident",
+      "prompt": "找下项目里的 pi 对话，有个对话开了 devrules 的 goal 模式，但是总是自动中断。这和 goal 模式原本设计的长程任务自动化初衷冲突，请分析原因并修复，向 devrules 仓库提 PR。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "design-intelligence-hub",
+        "devrules-experience-intake"
+      ]
+    },
+    {
+      "id": "internal-transcript",
+      "prompt": "分析这段 pi 对话的中断问题，向 devrules 仓库提 PR。",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-experience-intake",
+        "design-intelligence-hub"
+      ]
+    },
+    {
+      "id": "internal-code-review",
+      "prompt": "Review the devrules repository code and fix the routing bug.",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "devrules-experience-intake",
+        "design-intelligence-hub"
+      ]
+    },
+    {
+      "id": "backend-schema-design",
+      "prompt": "修复 devrules 的数据库 schema 校验，不涉及 UI 设计。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "design-intelligence-hub",
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "state-machine-design",
+      "prompt": "分析 devrules 的状态机设计模式，修复中断。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "design-intelligence-hub"
+      ]
+    },
+    {
+      "id": "database-design-explanation",
+      "prompt": "Explain the database schema design in devrules; do not change UI.",
+      "mustInclude": [],
+      "mustExclude": [
+        "design-intelligence-hub",
+        "ui-design-standards",
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "backend-login-exclusion",
+      "prompt": "修复登录接口，不修改登录页面。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "backend-login-exclusion-en",
+      "prompt": "Fix the login API; do not redesign the login screen.",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards",
+        "design-direction-exploration"
+      ]
+    },
+    {
+      "id": "diagnostic-quote",
+      "prompt": "请解释错误信息“Design Hub schema missing”，只修复命令行参数解析。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "design-intelligence-hub"
+      ]
+    },
+    {
+      "id": "diagnostic-quote-en",
+      "prompt": "Fix the CLI argument parser. The error message is \"Design Hub schema missing\".",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "design-intelligence-hub"
+      ]
+    },
+    {
+      "id": "excluded-logo",
+      "prompt": "修复数据库连接池。不要生成应用图标或设计 Logo。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "logo-app-icon-generation"
+      ]
+    },
+    {
+      "id": "excluded-payment",
+      "prompt": "修复数据库连接池。不要添加信用卡支付能力。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "web-payment-integration"
+      ]
+    },
+    {
+      "id": "excluded-ui",
+      "prompt": "修复数据库连接池。不要改版页面视觉。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "excluded-direction",
+      "prompt": "修复数据库连接池。不要设计新产品主界面的多个设计方向。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "design-direction-exploration"
+      ]
+    },
+    {
+      "id": "excluded-store",
+      "prompt": "修复数据库连接池。不要制作 App Store 截图海报。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "apple-app-store-product-page-creative"
+      ]
+    },
+    {
+      "id": "positive-design-hub",
+      "prompt": "Implement and validate the Design Intelligence Hub source registry and Session contract.",
+      "mustInclude": [
+        "design-intelligence-hub"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-external",
+      "prompt": "分析 https://github.com/example/tool 这个外部仓库，提炼 devrules 可以吸收的能力。",
+      "mustInclude": [
+        "devrules-experience-intake"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-article",
+      "prompt": "总结这篇外部文章对 devrules 工作流的启发。",
+      "mustInclude": [
+        "devrules-experience-intake"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-ui",
+      "prompt": "修复登录接口，同时重新设计登录页面。",
+      "mustInclude": [
+        "ui-design-standards",
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-direction-zh",
+      "prompt": "为新产品主界面设计三种结构不同的候选方案。",
+      "mustInclude": [
+        "design-direction-exploration",
+        "ui-design-standards"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-direction-en",
+      "prompt": "Design a new product main interface with three structurally distinct design directions.",
+      "mustInclude": [
+        "design-direction-exploration",
+        "ui-design-standards"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-not-only",
+      "prompt": "不仅修复后端，也要重新设计登录页面。",
+      "mustInclude": [
+        "ui-design-standards",
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-but",
+      "prompt": "不要修改后端，但是需要重新设计登录页面。",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-quote-reference",
+      "prompt": "Use the \"Design Hub\" source registry to compile a Design Intent.",
+      "mustInclude": [
+        "design-intelligence-hub"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "positive-page-alternatives",
+      "prompt": "为页面设计三种风格不同的候选方案。",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "design-intelligence-hub"
+      ]
+    },
+    {
+      "id": "system-audit-document-write",
+      "prompt": "审计 devrules 工作系统，只写审计报告，不修改代码",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "system-audit-readonly",
+      "prompt": "审计 devrules 工作系统，不要改代码，也不要写任何文件",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "system-review-chinese",
+      "prompt": "仅审查 devrules 架构是否合理",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "system-audit-quoted-example",
+      "prompt": "示例：“审计 devrules 工作系统”。请解释这句话的中文语法。",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-system-change"
+      ]
+    },
+    {
+      "id": "system-audit-excluded",
+      "prompt": "不要审计 devrules 工作系统，本轮只检查商城页面。",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-system-change"
+      ]
+    },
+    {
+      "id": "development-system-audit",
+      "prompt": "整体审计这个开发系统，只写报告，不修改代码",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "development-system-audit-reversed",
+      "prompt": "对这个开发系统进行整体审计，只写报告，不修改代码",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "business-system-audit",
+      "prompt": "整体审计这个商城业务系统，只写报告，不修改代码",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-system-change"
+      ]
+    },
+    {
+      "id": "business-development-system-audit",
+      "prompt": "整体审计商城的开发系统，只写报告，不修改代码",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-system-change"
+      ]
+    }
+  ]
+}

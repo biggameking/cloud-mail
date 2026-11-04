@@ -70,6 +70,22 @@ plugin systems solely because future variation is imaginable. A little local
 duplication is often cheaper than the wrong shared abstraction. Revisit it when
 the repeated shape and variation axis are evidenced.
 
+## Contain Necessary Complexity
+
+Minimize distributed reasoning rather than local line count. Necessary
+fallback order, normalization, derivation, policy, and side-effect ownership
+should have one explicit home and one boring public contract. A cohesive owner
+may legitimately use more local lines when that prevents several callers from
+reconstructing the same policy or discovering behavior through custom protocol
+methods and hidden I/O.
+
+Before accepting a locally smaller shape, ask whether it reduces the total
+concepts, contracts, state transitions, and inspection locations, or merely
+moves them into callers. Prefer transparent composition of existing project,
+standard-library, platform, and installed-dependency capabilities. Do not hide
+necessary complexity behind inheritance or indirection solely to make the
+edited file or diff shorter.
+
 ## Boundary Smells
 
 - A feature requires unrelated edits across many modules.

@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "run-game-production",
+  "revision": 2,
+  "archetypes": [
+    "skill"
+  ],
+  "owner": "templates/global-skills/run-game-production",
+  "summary": "Managed operational game-production queue, dispatch, recovery, evidence-reconciliation, incident, cost, snapshot, and handoff Skill.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "skill-assets",
+      "kind": "skill",
+      "mode": "set",
+      "source": "templates/global-skills/run-game-production",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/provenance/agentic-game-production-library-v1.0.json",
+        "references/authority-and-handoff.md",
+        "references/evidence-cost-and-context.md",
+        "references/production-profiles-and-compilers.md",
+        "references/queue-recovery-and-incidents.md",
+        "references/runtime-contract.md",
+        "references/source-absorption.md",
+        "route-hints.json",
+        "schemas/change-request.schema.json",
+        "schemas/cost-entry.schema.json",
+        "schemas/document-registry.schema.json",
+        "schemas/evidence-manifest.schema.json",
+        "schemas/incident.schema.json",
+        "schemas/plan-handoff.schema.json",
+        "schemas/project-observation.schema.json",
+        "schemas/run-state.schema.json",
+        "schemas/runtime-config.schema.json",
+        "schemas/snapshot.schema.json",
+        "schemas/task-result.schema.json",
+        "schemas/telemetry-event-catalog.schema.json",
+        "schemas/template-schema-map.json",
+        "schemas/work-orders.schema.json",
+        "scripts/agp.py",
+        "scripts/agp_core.py",
+        "scripts/bootstrap_runtime.py",
+        "scripts/cost_manager.py",
+        "scripts/doc_governance.py",
+        "scripts/evidence_manager.py",
+        "scripts/governance_ops.py",
+        "scripts/reporting.py",
+        "scripts/runtime_engine.py",
+        "scripts/selftest.py",
+        "scripts/shadow_adoption.py",
+        "scripts/snapshot_manager.py",
+        "scripts/validate_package.py",
+        "scripts/validate_source_absorption.py",
+        "templates/INCIDENT.md",
+        "templates/change-request.json",
+        "templates/cost-entry.json",
+        "templates/cost-ledger.csv",
+        "templates/document-registry.json",
+        "templates/evidence-manifest.json",
+        "templates/incident.json",
+        "templates/plan-handoff.json",
+        "templates/project-observation.json",
+        "templates/run-state.json",
+        "templates/runtime-config.json",
+        "templates/snapshot.json",
+        "templates/task-result.json",
+        "templates/telemetry-event-catalog.json",
+        "templates/work-orders.json",
+        "tests/test_product_convergence.py",
+        "tests/test_runtime.py",
+        "tests/test_schemas.py",
+        "workflows/bootstrap-and-ingest.md",
+        "workflows/dispatch-and-reconcile.md",
+        "workflows/operate-production-wave.md",
+        "workflows/recover-and-handoff.md"
+      ]
+    }
+  ],
+  "projections": {
+    "codex": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "run-game-production"
+        }
+      ],
+      "limitations": []
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "run-game-production"
+        }
+      ],
+      "limitations": []
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "run-game-production"
+        }
+      ],
+      "limitations": [
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "run-game-production"
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "game-development"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:templates/global-skills/run-game-production/scripts/selftest.py",
+      "test:templates/global-skills/run-game-production/scripts/validate_source_absorption.py",
+      "test:templates/global-skills/run-game-production/tests/test_product_convergence.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "skill": {
+      "id": "run-game-production",
+      "resource": "skill-assets",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/provenance/agentic-game-production-library-v1.0.json",
+        "references/authority-and-handoff.md",
+        "references/evidence-cost-and-context.md",
+        "references/production-profiles-and-compilers.md",
+        "references/queue-recovery-and-incidents.md",
+        "references/runtime-contract.md",
+        "references/source-absorption.md",
+        "route-hints.json",
+        "schemas/change-request.schema.json",
+        "schemas/cost-entry.schema.json",
+        "schemas/document-registry.schema.json",
+        "schemas/evidence-manifest.schema.json",
+        "schemas/incident.schema.json",
+        "schemas/plan-handoff.schema.json",
+        "schemas/project-observation.schema.json",
+        "schemas/run-state.schema.json",
+        "schemas/runtime-config.schema.json",
+        "schemas/snapshot.schema.json",
+        "schemas/task-result.schema.json",
+        "schemas/telemetry-event-catalog.schema.json",
+        "schemas/template-schema-map.json",
+        "schemas/work-orders.schema.json",
+        "scripts/agp.py",
+        "scripts/agp_core.py",
+        "scripts/bootstrap_runtime.py",
+        "scripts/cost_manager.py",
+        "scripts/doc_governance.py",
+        "scripts/evidence_manager.py",
+        "scripts/governance_ops.py",
+        "scripts/reporting.py",
+        "scripts/runtime_engine.py",
+        "scripts/selftest.py",
+        "scripts/shadow_adoption.py",
+        "scripts/snapshot_manager.py",
+        "scripts/validate_package.py",
+        "scripts/validate_source_absorption.py",
+        "templates/INCIDENT.md",
+        "templates/change-request.json",
+        "templates/cost-entry.json",
+        "templates/cost-ledger.csv",
+        "templates/document-registry.json",
+        "templates/evidence-manifest.json",
+        "templates/incident.json",
+        "templates/plan-handoff.json",
+        "templates/project-observation.json",
+        "templates/run-state.json",
+        "templates/runtime-config.json",
+        "templates/snapshot.json",
+        "templates/task-result.json",
+        "templates/telemetry-event-catalog.json",
+        "templates/work-orders.json",
+        "tests/test_product_convergence.py",
+        "tests/test_runtime.py",
+        "tests/test_schemas.py",
+        "workflows/bootstrap-and-ingest.md",
+        "workflows/dispatch-and-reconcile.md",
+        "workflows/operate-production-wave.md",
+        "workflows/recover-and-handoff.md"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "f097b7498565bd60c97c854b5bbff3d15253868bc718bd7e394f2bc08174b27e"
+        ],
+        "schemas/change-request.schema.json": [
+          "b67c9e1dec6d3bc82463d4cd90898af933d8f29249acd79f61c71e588b0c4295"
+        ],
+        "schemas/cost-entry.schema.json": [
+          "7c1248098228c2648cc31639a3d496e97140f54c908b609d049153b6949952e1"
+        ],
+        "schemas/document-registry.schema.json": [
+          "870c2ee9193963266a0d8c07b6009f2c2b20620252a224dc971de54a802d9dcf"
+        ],
+        "schemas/evidence-manifest.schema.json": [
+          "3605a054632a25f7e6ef215f24860a70c05fc684ee2078bc59e6f1865399154d"
+        ],
+        "schemas/plan-handoff.schema.json": [
+          "b6d88725209a830b169687da34ba9384d02e5c3d07934e7c6b83b0e6aa941c99"
+        ],
+        "schemas/runtime-config.schema.json": [
+          "de00173bf42103e0f5b1767f5878a96fd1d3d52458e2a83c272230aae0d4ff7b"
+        ],
+        "schemas/snapshot.schema.json": [
+          "81780d08aa4a47c101e221bc2088441eb35326824028a5dd871bba4d32151be8"
+        ],
+        "schemas/task-result.schema.json": [
+          "ca699ee3125f3d67015c29fb362a3d0235e8b2e04af8d55fda34bf941c37988b"
+        ],
+        "schemas/template-schema-map.json": [
+          "7a4f3c8e74e336092de553c677c02552a4a521f4d53698ae1a9ed2066834f619"
+        ],
+        "schemas/work-orders.schema.json": [
+          "787ba407bb3cf4c9078ab9603610d0384b33d05653d050868166380fb3e2a6e8"
+        ],
+        "scripts/agp.py": [
+          "abe0c39dee5d4cdb525e07bc6546ba45a871a5a1b83a4bc5076645c617e8c105"
+        ],
+        "scripts/agp_core.py": [
+          "76dd5a5cec0671b7518d2862eb037ac6a40895901f879a5641f5a4c7f797f148"
+        ],
+        "scripts/bootstrap_runtime.py": [
+          "e2ce85f725ecd099b4a83a18b49b17e58e2f84d648bf11428f42402714900bf2"
+        ],
+        "scripts/cost_manager.py": [
+          "93c01d527d25eef3d3ba7e6560a231bbc62cc82905e09514c24e6abbdefc0a3c"
+        ],
+        "scripts/doc_governance.py": [
+          "4f0be59eac2f89ab524bb21699bdd5c4d7f37f18ec420ce24debd55d35f840ac"
+        ],
+        "scripts/evidence_manager.py": [
+          "60f000ddd84bbafa03e0de4633738f294bd19fb06e10db7cb9dec034aaa0962a"
+        ],
+        "scripts/governance_ops.py": [
+          "c132f4771c30777f2f70bb1072be0da5f0b80c890cf3cf82ff4738c1e1364588"
+        ],
+        "scripts/reporting.py": [
+          "ad7b3e27b6d7e177cc8aa15968af6fa73f579ef31fd2fef52b655edec398fa58"
+        ],
+        "scripts/runtime_engine.py": [
+          "0aa9e0b2938d4150856080cc0e2635d28f9088c4bd692cd9d95508091ba3cda2"
+        ],
+        "scripts/selftest.py": [
+          "4d2c3b1872aeb86baeafd6efd9c1916a0be8a21391037d79425b11f59ba678e1"
+        ],
+        "scripts/snapshot_manager.py": [
+          "1cc436a0fa608043da7665d22690ca4381b84dc57a3c5fc8fbaaf6c3225ac65c"
+        ],
+        "scripts/validate_package.py": [
+          "cd5801abab5afcc429e706ff7ebf8328577807d82d848f6b0d494a0158fb85a7"
+        ],
+        "templates/change-request.json": [
+          "1a548a1676d5391dec841d59cce50d00c5daea257eb19768cd4d1a5f66ca49d4"
+        ],
+        "templates/cost-entry.json": [
+          "ff3720abcd3fd954bcb372f85f436510234cd4e4a41ba6259eace2aac4ff1e84"
+        ],
+        "templates/cost-ledger.csv": [
+          "c878e814721c3634582b67eed1cb0e5219dd014bdb2e99652ca6e4f734dd9aa6"
+        ],
+        "templates/document-registry.json": [
+          "51d036078e9bd5da9c422d8e81f4f2a5cfac04a455dea47bfccca20277459175"
+        ],
+        "templates/evidence-manifest.json": [
+          "74ffa9dce7f8c65654b4b61186fb50dd19458732b9bdef8d32f52abd8808c7aa"
+        ],
+        "templates/plan-handoff.json": [
+          "38642612f1763884c291fa910e7939bbae921e3cd03b7ee492dbddd4123393d2"
+        ],
+        "templates/runtime-config.json": [
+          "b5f4b32be2d09c16daae8b7f6d2d9a36feaaf801447bfbdae0f2bacdb88bb9d3"
+        ],
+        "templates/snapshot.json": [
+          "4768a1d7eeeb6587560fe2e0be4df198687e90cb56b04c8073989e55e88e9c81"
+        ],
+        "templates/task-result.json": [
+          "a5b8a39ddcd17a00f7ed899284e6977289ce412d952154b7e0dfcfbb3c4a0644"
+        ],
+        "templates/work-orders.json": [
+          "374782930175446c594f77c7e1da06fecbead433510630d1acf6972ee0c9d409"
+        ],
+        "tests/test_runtime.py": [
+          "c53f18985c7ce638d0cc66fec3ed3188b717204504711a64a2b56ebc94bac57d"
+        ]
+      }
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:run-game-production",
+    "sourceRevision": "revision:2",
+    "reviewedAt": "2026-08-22",
+    "evidenceRefs": [
+      "test:templates/global-skills/run-game-production/scripts/selftest.py",
+      "test:templates/global-skills/run-game-production/scripts/validate_source_absorption.py",
+      "test:templates/global-skills/run-game-production/tests/test_product_convergence.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  }
+}

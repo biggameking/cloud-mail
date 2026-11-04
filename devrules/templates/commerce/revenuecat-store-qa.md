@@ -4,7 +4,7 @@ description: Conditional reference for real store products, environment lanes, p
 ownership: shared
 governs: release
 activation: conditional
-enforcement: gate
+enforcement: example
 decision_owner: user
 side_effects: external
 applies_to:
@@ -21,11 +21,12 @@ outputs:
   - purchase QA evidence
   - release blockers
 case_sources:
-  - devrules/workflows/revenuecat-integration.md
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/revenuecat-integration.md
+  - devrules/workflows/apple-developer-api-automation.md
   - devrules/workflows/apple-app-store-launch.md
-last_reviewed: 2026-07-17
+last_reviewed: 2026-07-23
 ---
 
 # RevenueCat Store Products And Purchase QA
@@ -62,12 +63,21 @@ cannot establish `purchase-qa-ready`.
 ## Store Product Gate
 
 - App record, bundle ID, capabilities, and platform topology match RevenueCat.
+- When a pure-local lifetime-first catalog is selected, its project policy
+  passes `devrules commerce pricing audit` and Apple configuration follows
+  `apple-pricing-operations.md`. Monthly and yearly are subscriptions; lifetime
+  is a non-consumable even when all three grant one entitlement.
+- The shared preset is only a reference. The exact catalog has current
+  competitor/function evidence, a volume-first recommendation, and explicit
+  user price approval before store or RevenueCat product configuration.
 - Agreements, banking, tax, and paid-app prerequisites allow product work.
 - Auto-renewable subscription group exists before its products.
 - Each product records byte-identical product ID, reference name, duration/type,
   price, availability, localization, review notes/screenshot, tax/category,
   family-sharing decision, and current store status.
-- Before mutation, read state and warnings; do not infer missing fields from a
+- Route Apple-side reads and mutations through
+  `apple-developer-api-automation.md`. Read product state and warnings through
+  the approved API profile before mutation; do not infer missing fields from a
   collapsed portal section or generic browser error.
 - After each pass, warnings are empty and territory pricing is complete. Use an
   explicitly approved base territory before equalizing prices.
@@ -107,6 +117,9 @@ cannot establish `purchase-qa-ready`.
 For trials or multiple plans, include fresh-account trial, cancellation during
 trial, trial expiry and data retention, trial-to-plan change, lifetime purchase
 during subscription, reinstall, restore, and effective entitlement timing.
+Verify the paywall's absolute launch-offer deadline and the post-deadline normal
+lifetime price. A lifetime purchase does not automatically cancel the active
+subscription; confirm both billing-state handling and customer guidance.
 
 ## Evidence Record
 

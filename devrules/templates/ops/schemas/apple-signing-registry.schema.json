@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/apple-signing-registry.schema.json",
+  "title": "Apple Signing Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "registryId",
+    "accountRef",
+    "teamId",
+    "displayName",
+    "observedAt",
+    "status",
+    "policy",
+    "devices",
+    "projects",
+    "allocationLanes",
+    "projectAssignments",
+    "quotaBuckets",
+    "certificates",
+    "profiles",
+    "pendingRequests",
+    "constraints",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "apple-signing-registry" },
+    "registryId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "accountRef": { "type": "string", "pattern": "^apple:[a-z0-9][a-z0-9._-]*$" },
+    "teamId": { "type": "string", "minLength": 1 },
+    "displayName": { "type": "string", "minLength": 1 },
+    "observedAt": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["audited", "migrating", "healthy", "blocked"] },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["developmentIdentityModel", "primaryDeviceLimit", "temporaryDeviceMode", "distributionMode", "manualCertificateCreation", "projectIsolation"],
+      "properties": {
+        "developmentIdentityModel": { "const": "per-primary-device" },
+        "primaryDeviceLimit": { "type": "integer", "minimum": 1 },
+        "temporaryDeviceMode": { "const": "reuse-only-no-persistent-certificate" },
+        "distributionMode": { "enum": ["cloud-managed-preferred", "manual-approved-only"] },
+        "manualCertificateCreation": { "const": "deny-unless-capacity-reserved" },
+        "projectIsolation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["deviceRef", "displayName", "platform", "role", "signingEligible", "persistentCertificateAllowed", "status", "notes"],
+        "properties": {
+          "deviceRef": { "type": "string", "minLength": 1 },
+          "displayName": { "type": "string", "minLength": 1 },
+          "platform": { "type": "string", "minLength": 1 },
+          "role": { "enum": ["primary", "secondary", "temporary", "non-signing"] },
+          "signingEligible": { "type": "boolean" },
+          "persistentCertificateAllowed": { "type": "boolean" },
+          "status": { "enum": ["verified", "reconciliation-required", "excluded"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["projectRef", "displayName", "repository", "locationStatus", "deviceRefs", "lifecycle", "teamBindingStatus", "bundleIds", "notes"],
+        "properties": {
+          "projectRef": { "type": "string", "minLength": 1 },
+          "displayName": { "type": "string", "minLength": 1 },
+          "repository": { "type": ["string", "null"] },
+          "locationStatus": { "enum": ["local-current-device", "other-device-unresolved"] },
+          "deviceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "lifecycle": { "enum": ["local-development", "app-review", "live", "unknown"] },
+          "teamBindingStatus": { "enum": ["verified", "unverified", "planned"] },
+          "bundleIds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["targetRef", "bundleId", "platform", "status"],
+              "properties": {
+                "targetRef": { "type": "string", "minLength": 1 },
+                "bundleId": { "type": "string", "minLength": 1 },
+                "platform": { "type": "string", "minLength": 1 },
+                "status": { "enum": ["verified", "unverified", "planned"] }
+              }
+            }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "allocationLanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["laneRef", "kind", "status", "newProjectEligible", "deviceRefs", "certificateIds", "automationProfileRefs", "description"],
+        "properties": {
+          "laneRef": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["account-automation", "development", "distribution-cloud", "distribution-manual"] },
+          "status": { "enum": ["active", "pending-verification", "frozen", "migration-only", "retiring"] },
+          "newProjectEligible": { "type": "boolean" },
+          "deviceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "certificateIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "automationProfileRefs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "projectAssignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["projectRef", "accountLaneRef", "developmentLaneRef", "distributionLaneRef", "releaseDeviceRef", "status", "notes"],
+        "properties": {
+          "projectRef": { "type": "string", "minLength": 1 },
+          "accountLaneRef": { "type": "string", "minLength": 1 },
+          "developmentLaneRef": { "type": "string", "minLength": 1 },
+          "distributionLaneRef": { "type": "string", "minLength": 1 },
+          "releaseDeviceRef": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["active", "planned", "reconciliation-required", "review-frozen"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "quotaBuckets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bucketId", "certificateTypes", "observedLimit", "activeCount", "status", "creationAllowed", "evidence"],
+        "properties": {
+          "bucketId": { "type": "string", "minLength": 1 },
+          "certificateTypes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "observedLimit": { "type": ["integer", "null"], "minimum": 1 },
+          "activeCount": { "type": "integer", "minimum": 0 },
+          "status": { "enum": ["available", "full", "provider-managed", "unknown"] },
+          "creationAllowed": { "type": "boolean" },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["certificateId", "type", "platform", "expiresAt", "createdByClass", "quotaBucket", "lifecycleStatus", "keyCustody", "consumerProfileRefs", "action", "reason"],
+        "properties": {
+          "certificateId": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "platform": { "type": "string", "minLength": 1 },
+          "expiresAt": { "type": "string", "format": "date-time" },
+          "createdByClass": { "enum": ["manual", "api", "cloud-managed", "unknown"] },
+          "quotaBucket": { "type": "string", "minLength": 1 },
+          "lifecycleStatus": { "enum": ["active", "expired", "revoked"] },
+          "projectRef": { "type": "string", "minLength": 1 },
+          "publicFingerprint": { "type": "string", "pattern": "^[0-9A-F]{40}$" },
+          "serialNumber": { "type": "string", "pattern": "^[0-9A-F]+$" },
+          "localEvidenceAt": { "type": "string", "format": "date-time" },
+          "keyCustody": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "deviceRefs", "keychainRefs"],
+            "properties": {
+              "mode": { "enum": ["unresolved", "device-keychain", "cloud-managed", "unavailable"] },
+              "deviceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+              "keychainRefs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+            }
+          },
+          "consumerProfileRefs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "action": { "enum": ["freeze", "keep", "migrate-consumers", "revoke-ready", "observe"] },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profileRef", "name", "type", "platform", "status", "certificateIds", "projectRef", "targetRef", "environment", "observedAt"],
+        "properties": {
+          "profileRef": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["app-store", "development", "ad-hoc", "enterprise"] },
+          "platform": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["active", "invalid", "expired", "deleted"] },
+          "certificateIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "projectRef": { "type": "string", "minLength": 1 },
+          "bundleId": { "type": "string", "minLength": 1 },
+          "applicationIdentifier": { "type": "string", "minLength": 1 },
+          "targetRef": { "type": "string", "minLength": 1 },
+          "environment": { "type": "string", "minLength": 1 },
+          "observedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "pendingRequests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requestId", "projectRef", "requestedCertificateType", "quotaBucket", "status", "deviceRef", "keyCustody", "reason"],
+        "properties": {
+          "requestId": { "type": "string", "minLength": 1 },
+          "projectRef": { "type": "string", "minLength": 1 },
+          "requestedCertificateType": { "type": "string", "minLength": 1 },
+          "quotaBucket": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["planned", "quota-blocked", "approved", "fulfilled", "cancelled", "superseded-by-shared-lane"] },
+          "deviceRef": { "type": "string", "minLength": 1 },
+          "keyCustody": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "keychainRef", "credentialRef"],
+            "properties": {
+              "mode": { "const": "dedicated-keychain" },
+              "keychainRef": { "type": "string", "minLength": 1 },
+              "credentialRef": { "type": "string", "minLength": 1 }
+            }
+          },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["constraintId", "type", "status", "certificateIds", "description"],
+        "properties": {
+          "constraintId": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["review-chain-freeze", "zero-consumer-before-revoke", "registry-before-create", "temporary-device-no-persistent-certificate", "forbidden-credential-retry"] },
+          "status": { "enum": ["active", "satisfied", "retired"] },
+          "projectRef": { "type": "string", "minLength": 1 },
+          "certificateIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["providerReadbackAt", "localInventoryAt", "activeCertificateCount", "activeProfileCount", "invalidProfileCount", "notes"],
+      "properties": {
+        "providerReadbackAt": { "type": "string", "format": "date-time" },
+        "localInventoryAt": { "type": "string", "format": "date-time" },
+        "activeCertificateCount": { "type": "integer", "minimum": 0 },
+        "activeProfileCount": { "type": "integer", "minimum": 0 },
+        "invalidProfileCount": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

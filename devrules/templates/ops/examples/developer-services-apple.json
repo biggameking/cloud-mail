@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "recordType": "developer-services-project",
+  "project": {
+    "id": "example-apple-app",
+    "repository": "ExampleAppleApp",
+    "displayName": "Example Apple App",
+    "status": "active"
+  },
+  "serviceBindings": [
+    {
+      "bindingId": "apple-app-store",
+      "provider": "apple",
+      "accountRef": "apple:account-holder-01",
+      "environment": "distribution",
+      "role": "primary",
+      "status": "draft",
+      "target": {
+        "kind": "apple-app",
+        "name": "Example Apple App",
+        "identifiers": [
+          {
+            "kind": "team-id",
+            "value": "<APPLE_TEAM_ID>"
+          },
+          {
+            "kind": "bundle-id",
+            "value": "com.example.appleapp"
+          },
+          {
+            "kind": "bundle-id-resource-id",
+            "value": "<APPLE_BUNDLE_ID_RESOURCE_ID>"
+          },
+          {
+            "kind": "app-store-connect-app-id",
+            "value": "<APP_STORE_CONNECT_APP_ID>"
+          }
+        ]
+      },
+      "dataAuthority": {
+        "mode": "none",
+        "notes": "Apple owns store and provisioning state; the project inventory owns intended target identity and automation references."
+      },
+      "resources": [
+        {
+          "resourceRef": "apple:example-apple-app:bundle-id",
+          "type": "bundle-id",
+          "name": "com.example.appleapp",
+          "id": "<APPLE_BUNDLE_ID_RESOURCE_ID>",
+          "consumers": [
+            "app-target",
+            "signing",
+            "app-store-connect"
+          ],
+          "status": "planned"
+        },
+        {
+          "resourceRef": "apple:example-apple-app:app-record",
+          "type": "app-store-connect-app",
+          "name": "Example Apple App",
+          "id": "<APP_STORE_CONNECT_APP_ID>",
+          "consumers": [
+            "metadata",
+            "testflight",
+            "review"
+          ],
+          "status": "planned"
+        },
+        {
+          "resourceRef": "apple:example-apple-app:testflight-internal",
+          "type": "testflight-group",
+          "name": "Internal Testing",
+          "id": "<TESTFLIGHT_GROUP_ID>",
+          "consumers": [
+            "release-automation"
+          ],
+          "status": "planned"
+        }
+      ],
+      "environmentContract": [
+        {
+          "name": "ASC_ISSUER_ID",
+          "classification": "identity",
+          "sourceRef": "account:apple:account-holder-01#identity.issuerId",
+          "consumers": [
+            "apple-api-adapter",
+            "transporter"
+          ],
+          "required": true,
+          "status": "planned"
+        },
+        {
+          "name": "ASC_KEY_ID",
+          "classification": "identity",
+          "sourceRef": "account:apple:account-holder-01#automationProfiles.asc-api.expectedIdentity.keyId",
+          "consumers": [
+            "apple-api-adapter",
+            "transporter"
+          ],
+          "required": true,
+          "status": "planned"
+        },
+        {
+          "name": "ASC_PRIVATE_KEY_P8",
+          "classification": "privileged-secret",
+          "sourceRef": "account:apple:account-holder-01#automationProfiles.asc-api.credentialRef",
+          "consumers": [
+            "apple-api-adapter",
+            "transporter"
+          ],
+          "required": true,
+          "status": "planned"
+        }
+      ],
+      "automation": [
+        {
+          "profileRef": "apple:account-holder-01:asc-api",
+          "priority": 10,
+          "scope": "team-and-bound-app",
+          "capabilities": [
+            "identity-readback",
+            "provisioning",
+            "app-metadata",
+            "testflight",
+            "iap-and-subscriptions",
+            "review-state",
+            "transporter-upload"
+          ],
+          "fallbackFor": [],
+          "defaultMode": "read-write",
+          "expectedIdentity": [
+            {
+              "kind": "team-id",
+              "value": "<APPLE_TEAM_ID>"
+            },
+            {
+              "kind": "bundle-id",
+              "value": "com.example.appleapp"
+            },
+            {
+              "kind": "app-store-connect-app-id",
+              "value": "<APP_STORE_CONNECT_APP_ID>"
+            }
+          ],
+          "status": "planned"
+        },
+        {
+          "profileRef": "apple:account-holder-01:browser-bootstrap",
+          "priority": 100,
+          "scope": "same-team-and-bound-app-only",
+          "capabilities": [
+            "api-access-bootstrap",
+            "api-key-create-and-download",
+            "app-record-create",
+            "interactive-account-readiness",
+            "verified-current-api-gap"
+          ],
+          "fallbackFor": [
+            "bootstrap",
+            "interactive-account-holder-action",
+            "website-only-operation",
+            "verified-current-api-gap"
+          ],
+          "defaultMode": "read-write",
+          "expectedIdentity": [
+            {
+              "kind": "team-id",
+              "value": "<APPLE_TEAM_ID>"
+            },
+            {
+              "kind": "bundle-id",
+              "value": "com.example.appleapp"
+            }
+          ],
+          "status": "planned"
+        }
+      ],
+      "lastVerified": null,
+      "notes": "Use API/CLI/Transporter first. Every browser action records a classified exception and provider readback."
+    }
+  ],
+  "lastReviewed": null
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "authorship": "Original devrules synthesis with no copied source bytes or external assets.",
+  "method": "Task-first synthesis around monitoring, comparison, intervention, and auditability.",
+  "sources": [{ "name": "devrules design principles", "revision": "industrial-signal-v1", "relationship": "internal-authority" }],
+  "portableDecisions": [
+    { "decision": "Use mono alignment and explicit units for operational data.", "reason": "Improves comparison and reduces ambiguity." },
+    { "decision": "Reserve luminous green for state and action.", "reason": "High visibility stays meaningful when scarce." },
+    { "decision": "Use borders before shadow or glow.", "reason": "Maintains dense structure without visual haze." }
+  ],
+  "excluded": ["brand-specific terminal treatments", "copied icons", "remote fonts", "product commands"]
+}

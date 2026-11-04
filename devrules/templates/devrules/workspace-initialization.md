@@ -77,7 +77,15 @@ devrules batch apply-ready --root <workspace> --apply
 | --- | --- | --- |
 | `alreadyReady` | Repository already satisfies the configured target or is already adopted. | Skip unless auditing or upgrading. |
 | `readyToApply` | Repository is not compliant yet but appears safe for automated initialization. | Apply with `apply-ready --apply` after reviewing dry-run output. |
-| `needsReview` | Repository needs manual inspection, config tuning, or reduced scope. | Do not batch apply. Audit or initialize individually. |
+| `needsReview` | Repository needs individual Agent inspection, config tuning, or reduced scope. | Do not batch apply. Audit or initialize individually; continue automatically when intent and ownership are provable. |
+
+On a device that explicitly opted into template auto-update, every run reads the
+global project maintenance registry and resolves only projects assigned to the
+current logical device. A registered `maintained` project with a missing
+instance may initialize once after its fetched Git and ownership gates pass;
+registered `paused` projects remain visible as `manual-only`. Unregistered
+repositories are never discovered or inferred into updater scope, and project
+activity markers do not participate in selection.
 
 ## Instance Writes
 

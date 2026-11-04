@@ -1,0 +1,9 @@
+{
+  "candidateId": "<candidate-id>",
+  "gate": "materials",
+  "authority": {
+    "confirmedBy": "user",
+    "confirmedAt": "<iso-8601-time>",
+    "evidenceRef": "<user-confirmation-reference>"
+  }
+}

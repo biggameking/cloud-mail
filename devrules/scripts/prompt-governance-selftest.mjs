@@ -35,9 +35,35 @@ for (const [name, content] of [
   assert.doesNotMatch(content, /reasoning\.mode|programmatic_tool_calling|allowed_callers|reasoning\.context/, `${name} must stay model-neutral`);
 }
 
-assert.match(modelBoundary, /model selected in Codex App/);
-assert.match(modelBoundary, /does not define a default model, preferred model/);
+assert.match(modelBoundary, /user and host retain final control/i);
+assert.match(modelBoundary, /Approved Delivery Profile/);
+assert.match(modelBoundary, /gpt-5\.6-sol[\s\S]*xhigh/);
+assert.match(modelBoundary, /gpt-5\.6-sol[\s\S]*medium/);
+assert.match(modelBoundary, /gpt-5\.6-luna[\s\S]*max/);
+assert.match(modelBoundary, /gpt-5\.6-luna[\s\S]*high/);
+assert.match(modelBoundary, /Detailed delivery owns most actual coding/i);
+assert.match(modelBoundary, /Luna `high` is allowed only when the task is deterministic/i);
+assert.match(modelBoundary, /lower effort never reduces\s+tests, review scope, or completion evidence/i);
+assert.match(modelBoundary, /technical skeleton plus the\s+minimum critical vertical slice/i);
+assert.match(modelBoundary, /dependency-ordered, acceptance-backed implementation plan/i);
+assert.match(modelBoundary, /fresh Sol `xhigh`[\s\S]*read-only audit/i);
+assert.match(modelBoundary, /Sol `medium` owns the remediation batch/i);
+assert.match(modelBoundary, /delegate only local mechanical P2\/P3 fixes\s+to Luna `high`/i);
+assert.match(modelBoundary, /not spend this audit cycle on every\s+commit/i);
+assert.match(modelBoundary, /Cost And Quality Observation Loop/);
+assert.match(modelBoundary, /30 days or 8–12 accepted major modules/i);
+assert.match(modelBoundary, /Any resulting model\/effort mapping change still requires\s+the explicit approval/i);
+assert.match(modelBoundary, /cost-quality rationale/i);
+assert.match(modelBoundary, /explicit user approval before changing the approved profile/i);
+assert.match(modelBoundary, /direct per-task user selection outranks/i);
 assert.match(modelBoundary, /product architecture decisions owned by that\s+project/);
+assert.match(alwaysReadme, /Do not invent scope or approval gates/i);
+assert.match(alwaysReadme, /Full access grants routine scoped execution, not new scope/i);
+assert.match(modelBoundary, /## Runtime Effort Calibration/);
+assert.match(modelBoundary, /Do not pause low-risk work merely because the selected\s+effort is higher/);
+assert.match(modelBoundary, /Pause only a protected high-risk mutation/);
+assert.match(modelBoundary, /do not\s+infer it or manufacture a mismatch warning/);
+assert.match(modelBoundary, /never chooses[\s\S]*inside the product being built/i);
 await assert.rejects(
   fs.access(path.join(root, 'templates', 'ai', 'model-overlays', 'openai-gpt-5.6.md')),
   /ENOENT/,

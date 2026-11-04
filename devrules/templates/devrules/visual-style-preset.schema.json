@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/visual-style-preset.schema.json",
+  "title": "devrules Visual Style Preset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "format", "profile", "id", "labels", "aliases", "description", "suitableFor", "avoidFor", "classifications", "portableStyle", "targetFit", "sourceBasis"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "format": { "const": "devrules-visual-style-preset" },
+    "profile": { "const": "devrules-visual-style-preset@1" },
+    "id": { "$ref": "#/$defs/slug" },
+    "labels": { "$ref": "#/$defs/labels" },
+    "aliases": { "$ref": "#/$defs/textList2" },
+    "description": { "$ref": "#/$defs/text" },
+    "suitableFor": { "$ref": "#/$defs/textList2" },
+    "avoidFor": { "$ref": "#/$defs/textList2" },
+    "classifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visualStyles", "techniques", "moodIntents", "keywordFamilies"],
+      "properties": {
+        "visualStyles": { "$ref": "#/$defs/slugList1" },
+        "techniques": { "$ref": "#/$defs/slugList" },
+        "moodIntents": { "$ref": "#/$defs/slugList" },
+        "keywordFamilies": { "$ref": "#/$defs/slugList" }
+      }
+    },
+    "portableStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "mechanisms", "exclusions"],
+      "properties": {
+        "summary": { "$ref": "#/$defs/text" },
+        "mechanisms": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/mechanism" }
+        },
+        "exclusions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "targetFit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "ui", "game-art"],
+      "properties": {
+        "image": { "$ref": "#/$defs/targetFit" },
+        "ui": { "$ref": "#/$defs/targetFit" },
+        "game-art": { "$ref": "#/$defs/targetFit" }
+      }
+    },
+    "sourceBasis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "reference"],
+      "properties": {
+        "kind": { "const": "original-preset" },
+        "reference": { "const": "devrules-visual-taxonomy@1" }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 2, "maxLength": 800 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": { "en": { "$ref": "#/$defs/text" }, "zh": { "$ref": "#/$defs/text" } }
+    },
+    "textList2": { "type": "array", "minItems": 2, "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "slugList": { "type": "array", "maxItems": 8, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+    "slugList1": { "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+    "targets": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["image", "ui", "game-art"] } },
+    "mechanism": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "axis", "instruction", "targets"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "axis": { "enum": ["composition", "color", "line-shape", "lighting", "depth", "texture-material", "typography", "density", "camera", "silhouette", "worldbuilding", "gameplay-readability", "asset-production", "rendering"] },
+        "instruction": { "$ref": "#/$defs/text" },
+        "targets": { "$ref": "#/$defs/targets" }
+      }
+    },
+    "targetFit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "rationale", "adaptations", "constraints", "acceptance", "preferredRecipes"],
+      "properties": {
+        "status": { "enum": ["supported", "conditional"] },
+        "rationale": { "$ref": "#/$defs/text" },
+        "adaptations": { "type": "array", "minItems": 2, "maxItems": 10, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "constraints": { "type": "array", "minItems": 2, "maxItems": 10, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "acceptance": { "type": "array", "minItems": 3, "maxItems": 10, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "preferredRecipes": { "type": "array", "minItems": 1, "maxItems": 6, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } }
+      }
+    }
+  }
+}

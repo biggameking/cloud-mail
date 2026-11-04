@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Quiet Productivity",
+  "sections": [
+    { "type": "hero", "eyebrow": "Today · Four priorities", "headline": "Make space for the work that matters.", "copy": "A calm system for capturing intent, shaping a plan, and finishing with confidence." },
+    "principles", "components", "dashboard", "form", "tokens"
+  ]
+}

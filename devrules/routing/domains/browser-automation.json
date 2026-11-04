@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "browser-automation",
+  "description": "In-app browser execution, exact-session Chrome exceptions, and browser-route repair.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 26,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Provides the mandatory browser execution lane used by product and service domains.",
+      "requires": [],
+      "id": "codex-browser-automation-health",
+      "invocation_policy": "default_standard",
+      "event": "codex_browser_automation_request_or_failure",
+      "when": "A Codex or ChatGPT Desktop task needs browser-backed navigation, login, testing, interaction, page allocation, or cleanup; external Chrome may be considered; multiple workers may contend for one page; or an in-app/browser helper route fails.",
+      "promptPatterns": [
+        "(Chrome|浏览器).*(automation|control|自动化|控制|操作|重试|失败|挂起|卡死|超时)",
+        "(automation|control|自动化|控制|操作|重试).*(Chrome|浏览器)",
+        "(open|navigate|visit|log ?in|sign ?in|打开|访问|登录|进入|操作).*(website|web ?page|site|URL|网页|网站|控制台)",
+        "(website|web ?page|site|URL|网页|网站|控制台).*(open|navigate|visit|log ?in|sign ?in|打开|访问|登录|进入|操作)",
+        "No (Codex|ChatGPT) browser route|tabID=undefined",
+        "(DOM|evaluate|screenshot|截图|页面读取).*(hang|timeout|SIGKILL|卡死|超时|系统终止)",
+        "(Chrome|浏览器|node_repl).*(proxy|network|Statsig|代理|外网|联网)"
+      ],
+      "commandPatterns": [
+        "agent\\.browsers|chrome\\.tabs|browser\\.tabs|codex-browser-network|devrules browser observation"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/browser-execution-lane.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/browser-automation-page-ownership.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/decision-threshold-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/codex-browser-automation-fix.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "(fail|error|hang|timeout|proxy|network|route|tabID|失败|报错|挂起|卡死|超时|代理|联网|路由)"
+          }
+        }
+      ],
+      "run": [
+        "node devrules/scripts/codex-browser-network.mjs status --json",
+        "node devrules/scripts/codex-browser-network.mjs ensure --apply --json after confirmed proxy-inheritance drift and local-write authorization"
+      ],
+      "workflows": [
+        {
+          "target": "codex-browser-automation-fix.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "(fail|error|hang|timeout|proxy|network|route|tabID|失败|报错|挂起|卡死|超时|代理|联网|路由)"
+          }
+        },
+        {
+          "target": "codex-browser-execution.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "hard",
+      "decision_owner": "devrules",
+      "side_effects": "local"
+    },
+    {
+      "order": 58,
+      "routingPriority": 120,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "outputs": [
+        "account-paired ChatGPT web Pro or Deep Research candidate with independent validation evidence",
+        "local Deep Research result artifact and bounded continuation state",
+        "deduplicated cloud-development conversation acceptance plan"
+      ],
+      "verification": [
+        "scripts/chatgpt-web-pro-delegation-selftest.mjs"
+      ],
+      "id": "chatgpt-web-pro-delegation",
+      "event": "explicit_chatgpt_web_pro_delegation",
+      "when": "The user explicitly asks the Agent to send, delegate, hand off, submit, ask, or use a task through ChatGPT web Pro or the ChatGPT web Deep Research mode; or to inspect, reconcile, inventory, accept, or continue existing ChatGPT Web cloud-development conversations for a repository; or explicitly invokes $delegate-to-chatgpt-web-pro.",
+      "promptPatterns": [
+        "\\$delegate-to-chatgpt-web-pro\\b",
+        "(?=[\\s\\S]*\\b(?:ChatGPT|GPT)\\b)(?=[\\s\\S]*\\b(?:web|browser|online)\\b)(?=[\\s\\S]*\\bPro\\b)(?:^\\s*(?:send|delegate|hand off|submit|forward|ask|open|use)\\b|\\b(?:please|kindly|can you|could you|would you|I want(?: you)? to|I need(?: you)? to|let(?: us|'s))\\s+(?:send|delegate|hand off|submit|forward|ask|open|use)\\b|\\b(?:send|delegate|hand off|submit|forward)\\s+(?:this|it|the task|the prompt|the question|these files?)\\b)",
+        "(?=[\\s\\S]*(?:网页(?:版|端)?|网页|浏览器))(?=[\\s\\S]*Pro)(?:^\\s*(?:请|帮我|麻烦)?\\s*(?:把|将)?[^。！？\\n]{0,32}(?:发到|发给|发送到|交给|委派给|提交给|转交给|用|使用|调用|打开)|(?:请|帮我|希望你|我要你|我需要你|麻烦你)[^。！？\\n]{0,32}(?:发到|发给|发送到|交给|委派给|提交给|转交给|用|使用|调用|打开))",
+        "(?=[\\s\\S]*(?:ChatGPT|GPT))(?=[\\s\\S]*(?:Web|web|网页(?:版|端)?))(?=[\\s\\S]*(?:conversation|history|对话|历史|需求))(?=[\\s\\S]*(?:repository|repo|PR|cloud development|云开发|devrules|AutoGrowth|jax-skills))(?=[\\s\\S]*(?:inspect|review|reconcile|accept|inventory|continue|检查|梳理|验收|清点|继续))",
+        "(?=[\\s\\S]*(?:ChatGPT|GPT))(?=[\\s\\S]*(?:Web|web|网页(?:版|端)?|浏览器))(?=[\\s\\S]*(?:Deep Research|deep research|深度研究|研究插件|研究模式))(?=[\\s\\S]*(?:send|delegate|hand off|submit|ask|use|return|read back|local|发送|发到|发给|提交|交给|回读|回本地|继续))"
+      ],
+      "commandPatterns": [],
+      "read": [
+        {
+          "target": "devrules/rules/browser-execution-lane.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/browser-automation-page-ownership.md",
+          "activation": "always"
+        }
+      ],
+      "workflows": [
+        {
+          "target": "chatgpt-web-pro-delegation.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    }
+  ]
+}

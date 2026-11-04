@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "description": "Stable root domain index for hierarchical devrules routing.",
+  "defaultInvocationPolicy": "evidence_triggered",
+  "invocationPolicySchema": {
+    "core_invariant": "Always surface after the lane matches; it is not skippable and must remain side-effect-free.",
+    "default_standard": "Consider on every matching task; skip only with a recorded not_applicable or superseded_by_project_authority reason.",
+    "evidence_triggered": "Activate from prompt, path, command, event, or resolved task facts.",
+    "suggested_asset": "Offer as a reusable template, example, profile, or style asset without requiring a skip receipt.",
+    "explicit_protected": "Discover automatically, but execute the protected mutation only with explicit authority."
+  },
+  "ownershipSchema": {
+    "shared": "Portable system owned by the canonical template. Ownership does not imply always-on activation.",
+    "seed": "Reusable starter system. Template seeds projects, then project edits stay local unless the user requests promotion.",
+    "local": "Project-owned system. Keep it in the project instance unless the user explicitly reclassifies it."
+  },
+  "domains": [
+    {
+      "id": "core-engineering",
+      "description": "Universal engineering changes, architecture, diagnosis, Git safety, and task feedback.",
+      "primaryTarget": "workflows/code-change.md",
+      "signals": {
+        "promptPatterns": [
+          "\\b(add|bugs?|build|change|code|create|debug|delete|develop|error|extend|fail|fix|implement|migrate|modify|optimi[sz]e|refactor|remove|rename|repair|replace|test|update|upgrade)\\b|\\b(?:HTTP\\s*)?[45]\\d{2}\\b(?=[^\\n]{0,24}(?:error|status|response))|(?:returns?|returned|returning|got|getting|responds? with)\\s+(?:an?\\s+|a\\s+status\\s+(?:of\\s+)?)?(?:HTTP\\s*)?[45]\\d{2}\\b|timed?\\s?out",
+          "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b|Gemini|gemini|Claude Opus|claude-opus|谷歌模型))(?=[\\s\\S]*(?:CLI|模型|账号|账户|登录|路由|调用|使用|生成|创作|novel|小说|external|外部))",
+          "代码|编码|开发|调试|实现|新增|增加|添加|更新.{0,6}(?:依赖|版本|包|库|SDK)|重命名|改名|删除|删掉|移除|替换|升级|降级|超时|挂了|(?:返回|报|出现|响应|状态码)\\s*(?:了\\s*)?[45]\\d{2}|[45]\\d{2}\\s*(?:错误|报错|了)|加(?:一个|个)?|补(?:一个|个)?|优化|调整|调到|调成|改动|修改|修正|修复|修了|修好|修一下|重构|搭建|接入|报错|出错|失败|故障|测试|架构|解耦|复现|根因|换.{0,10}设备|换机|设备同步|多设备|handoff|交接|(?=[\\s\\S]*(?:换|切换|迁移|搬|move|switch|transfer).{0,16}(?:设备|电脑|机器|Mac|device|machine|computer))(?=[\\s\\S]*(?:仓库|repo|开发|写代码|同步|sync|continue development))",
+          "(?=[\\s\\S]*(?:another|other|new|old|另一台|新设备|旧设备|新电脑|旧电脑|新 Mac|旧 Mac))(?=[\\s\\S]*(?:device|machine|computer|Mac|设备|机器|电脑))(?=[\\s\\S]*(?:continue|repo|develop|sync|handoff|move|transfer|继续|接着|开发|同步|交接|仓库|写代码))|(?:仓库|repo).{0,28}(?:落后|领先|不同步|交接|handoff|behind|ahead|diverged)",
+          "(?:问题|故障|bug).{0,16}(?:还在|还是|仍然|依旧|未解决|没解决|反复|复发|重现|复现)|(?:行为|结果|表现|输出|页面|功能|样式|位置).{0,12}(?:不对|错误|异常|偏了|偏移|不一致|与预期不符)",
+          "(?:code review|review|inspect).{0,24}(?:code changes?|diff|patch|pull request|\\bPR\\b|commit|staged|unstaged|working tree)|(?:diff|patch|pull request|\\bPR\\b|commit|staged|unstaged|working tree).{0,24}(?:review|inspect)",
+          "(?:代码审查|代码评审)|(?:审查|评审|检查|看看).{0,16}(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交)|(?:代码|改动|变更|差异|PR|未提交).{0,16}(?:审查|评审|检查|有没有问题|有无问题|遗漏)",
+          "(?:browser|Chrome|Chromium|Firefox|Edge|Safari|Web)[ -]?(?:extension|add-on|plugin)",
+          "(?:浏览器|Chrome|谷歌|Firefox|火狐|Edge|Safari|Web).{0,8}(?:插件|扩展)",
+          "(?:Android (?:app|application)|Jetpack Compose|Kotlin Multiplatform|\\bKMP\\b|Compose Multiplatform|Flutter (?:app|application)|React Native (?:app|application)|Expo (?:app|application)|cross[- ]platform (?:mobile )?app)",
+          "安卓应用|Android应用|安卓和苹果|苹果和安卓|跨平台App|全平台App|全平台应用|Kotlin Multiplatform|Compose Multiplatform|Flutter|React Native|Expo",
+          "(?=[\\s\\S]*(?:Android|安卓))(?=[\\s\\S]*(?:emulator|AVD|模拟器|adb|connectedAndroidTest|instrumentation))",
+          "(?:WeChat|Weixin|微信)[ -]?(?:Mini Program|Mini App|小程序)|微信小程序",
+          "\\b(security|privacy|secret|credential|permission|entitlement|threat)\\b|安全|隐私|密钥|凭证|凭据|权限|隐私清单|威胁",
+          "(?:网站|网页应用|Web应用|SaaS|管理后台|运营后台|AI系统|AI网关).*(?:搭建|启动|新建|创建|标准化|模板化|参考实现|脚手架|模块化)|(?:搭建|启动|新建|创建|标准化|模板化|参考实现|脚手架|模块化).*(?:网站|网页应用|Web应用|SaaS|管理后台|运营后台|AI系统|AI网关)",
+          "(?:operations|administration|moderation|support|back[ -]?office).*(?:control plane|admin console|operations console).*(?:standardize|standardise|template|modular|scalable|extensible)|(?:standardize|standardise|template|modular|scalable|extensible).*(?:operations|administration|moderation|support|back[ -]?office).*(?:control plane|admin console|operations console)",
+          "(?:运营后台|管理控制面|客服后台|审核后台|平台控制面).*(?:标准化|模板化|母版|模块化|可扩展|技术架构)|(?:标准化|模板化|母版|模块化|可扩展|技术架构).*(?:运营后台|管理控制面|客服后台|审核后台|平台控制面)",
+          "(?:调试|Debug|故障|排障).{0,12}(?:经验库|资料库|案例库|知识库|历史)|(?:经验库|资料库|案例库|知识库).{0,12}(?:调试|Debug|故障|排障)",
+          "(?=[\\s\\S]*(?:调研|调查|深挖|深度调研|查资料|找资料|查一下|搜资料|看文档|查文档|研究|了解一下|research|investigate|deep[ -]dive|look up))(?=[\\s\\S]*(?:资料|文档|官方|official|实现|用法|API|接口|SDK|方案|技术|方法|仓库|repo|documentation|docs|manual|reference))",
+          "(?:全网|联网|网上|互联网|web|internet|online).{0,24}(?:搜索|调研|查找|资料|查一下|research|search|look up)|(?:fetch|抓取|读取|打开).{0,24}(?:https?://|这个(?:页面|链接|网页)|this (?:URL|page|link))|(?:source check|claim verification|来源核验|主张核验)",
+          "(?=[\\s\\S]*(?:Agent )?(?:plugin|extension|MCP(?: server)?|Skill|connector|插件|外挂|扩展|技能|连接器))(?=[\\s\\S]*(?:adopt|introduce|observe|audit|abstract|decouple|引入|采用|观察|审计|抽象|解耦))",
+          "\\bpi(?: coding agent)?\\b.*(?:plugin|plugins?|extension|extensions?|package|packages|marketplace|插件|扩展|市场|包)",
+          "pi\\.dev/packages|\\.pi/(?:settings\\.json|extensions|skills|prompts|themes)",
+          "\\bpi (?:install|list|remove|update|config|uninstall)(?: -l| --local)?\\b",
+          "(?:安装|配置|管理|维护|删除|卸载|更新|检索|搜索|查看).{0,16}(?:pi )?(?:插件|扩展|插件包|插件市场|package|plugin|extension)",
+          "(?:为|给|帮).{0,12}(?:项目|仓库|repo|工程).{0,24}(?:动态|按需|安装|配置|部署|维护|管理|更新|删除|卸载).{0,20}(?:pi )?(?:插件|扩展|extension|plugin|package)",
+          "(?:安装|配置|维护|管理|检索|搜索|更新|删除|卸载|查看).{0,12}(?:pi )?(?:插件|扩展|plugin|extension|包|package).{0,24}(?:项目|仓库|repo|工程)?",
+          "\\bdevrules-side\\b|(?:^|\\s)/btw(?:\\s|$)|(?:side inquiry|side question|旁路询问|旁线讨论|侧路询问|不污染主线)",
+          "\\bdevrules-review\\b|\\bdevrules review\\b|(?:structured review exchange|plan annotation|digest-bound handoff|结构化计划评审|计划批注|评审交接)",
+          "(?=[\\s\\S]*(?:declarative|声明式|DAG|有向无环|pipeline|流水线))(?=[\\s\\S]*(?:agent|subagent|workflow|智能体|子代理|工作流))",
+          "(?=[\\s\\S]*(?:dynamic workflow|动态工作流))(?=[\\s\\S]*(?:Claude Code|Codex|native orchestration|host-native|宿主原生))(?=[\\s\\S]*(?:budget|resume|gap|duplicat|预算|恢复|缺口|重复))",
+          "(?:governed orchestration|ORCH-001|devrules_orchestration|pi-dynamic-workflows)",
+          "(?:现有|已有|存量).{0,12}(?:项目|仓库|工程).{0,24}(?:适配|目录整理|结构整理|资料归位)",
+          "(?:适配|整理).{0,16}(?:项目|仓库).{0,16}(?:devrules|目录|结构|Agent|记忆|进度)",
+          "(?:existing[- ]project adaptation|adapt (?:an? )?existing (?:project|repository)|repository structure adaptation)",
+          "devrules directory (?:inventory|adapt-plan|adapt-apply|adapt-rollback)",
+          "^(?![\\s\\S]*(?:不要|不使用|不用|do not use|don.t use).{0,30}(?:云开发|cloud (?:GitHub )?development|ChatGPT.{0,8}(?:网页|web)))(?=[\\s\\S]*(?:ChatGPT.{0,12}(?:网页|web)|网页端|云端|hosted agent|cloud connector|cloud GitHub development))(?=[\\s\\S]*(?:云开发|分阶段|续推|阶段恢复|Draft PR|pull request|cloud development|resume.{0,20}phase))",
+          "^(?![\\s\\S]*(?:不要|不使用|不用|do not use|don.t use).{0,30}(?:云开发|cloud (?:GitHub )?development|ChatGPT.{0,8}(?:网页|web)))(?=[\\s\\S]*(?:云开发|cloud GitHub development))(?=[\\s\\S]*(?:GitHub|仓库|repository|repo|PR|交付|吸收))",
+          "(?:帮我|请|继续)?(?:把|将)?(?:这个|整个|当前)?(?:项目|工程)(?:做完|完成剩余开发|继续做完)"
+        ],
+        "pathPatterns": [
+          "**/*.{c,cc,cpp,go,java,js,jsx,kt,m,mm,py,rs,swift,ts,tsx,wxml,wxss,wxs}",
+          "**/AndroidManifest.xml",
+          "**/project.config.json",
+          "**/project.private.config.json",
+          "**/pubspec.yaml",
+          "**/.pi/**",
+          "**/pi.dev/packages",
+          "**/scripts/devrules-lib/orchestration/**",
+          "**/scripts/devrules-lib/capability-lifecycle-*.mjs",
+          "**/references/capability-evolution.md",
+          "**/references/governed-orchestration.md",
+          "**/workflows/governed-orchestration.md"
+        ],
+        "commandPatterns": [
+          "\\b(git|node|npm|pnpm|yarn|cargo|swift|xcodebuild|gradlew|adb|flutter|expo|taro|miniprogram-ci)\\b",
+          "\\bpi (install|list|remove|update|config|uninstall)\\b",
+          "\\bdevrules pi-plugin\\b",
+          "\\bdevrules capability (?:adoption|lifecycle)\\b",
+          "(?:^|\\s)/devrules-side(?:\\s|$)|(?:^|\\s)/btw(?:\\s|$)",
+          "(?:^|\\s)/devrules-review(?:\\s|$)|\\bdevrules review\\b",
+          "\\bdevrules_(?:web_search|fetch_content|source_check|get_search_content)\\b",
+          "\\bdevrules_orchestration\\b|\\borchestration (?:start|resume|status|wait|abort|list)\\b",
+          "devrules directory (?:inventory|adapt-plan|adapt-apply|adapt-rollback)"
+        ],
+        "outcomeSignals": {
+          "modes": [
+            "executable"
+          ],
+          "promptPatterns": [
+            "\\b(?:devrules|code|repository|repo|module|component|API|database|config(?:uration)?|script|function|feature|sync|login|build|test)\\b|代码|仓库|模块|组件|接口|数据库|配置|脚本|函数|功能|同步|登录|构建|测试|丢数据|按钮|控件|\\b(?:button|control)\\b"
+          ],
+          "excludePromptPatterns": [
+            "(?:review|inspect|audit|check).{0,50}(?:code|diff|patch|commit|repository|\\bPR\\b)|(?:审查|审计|审核|评审|检查|看看).{0,28}(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交)|代码审查反馈|代码评审反馈",
+            "(?=[\\s\\S]*(?:full|comprehensive|repository-wide|全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:code|repository|repo|architecture|代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:audit|review|assessment|审计|审核|评审|检查))",
+            "\\b(?:production|deploy|publish)\\b|生产环境|线上环境|发布到|部署到"
+          ],
+          "phases": [
+            "diagnose"
+          ]
+        }
+      },
+      "manifest": "routing/domains/core-engineering.json"
+    },
+    {
+      "id": "long-horizon-coordination",
+      "description": "Cross-domain goal continuity, delegated project judgment, bounded phases, evidence gates, and resumable handoffs.",
+      "primaryTarget": "workflows/long-horizon-goal-continuity.md",
+      "signals": {
+        "promptPatterns": [
+          "^\\s*<codex_internal_context\\b[^>]*\\bsource=[\"\\x27]goal[\"\\x27]",
+          "/goal(?=\\s+(?!(?:pause|resume|clear)(?:\\s|$|[，。！？、,:;：；]))\\S)",
+          "(?=[\\s\\S]*(?:Codex(?:官方|原生)?\\s*Goal|官方\\s*Goal|原生\\s*Goal|official Codex Goal|native Codex Goal))(?=[\\s\\S]*(?:创建|设置|使用|启动|激活|桥接|工作流|规则|create|set|use|start|activate|bridge|workflow|rules?))",
+          "(?:设立|建立|设置|设定|制定).{0,20}目标\\s*(?:和|与|及|、)\\s*验收标准|\\b(?:set|establish|create)\\s+(?:a\\s+|the\\s+)?goals?\\s+and\\s+acceptance criteria\\b",
+          "(?=[\\s\\S]*(?:操作者代理|用户代理|决策中枢|决策主脑|主脑对话|主对话))(?=[\\s\\S]*(?:代我|替我|代表我|判断|做决定|决策|授权|批准|汇总|复核|子代理|跨设备))",
+          "(?=[\\s\\S]*(?:把|将|发送|交给).{0,24}(?:前因后果|上下文|问题|方案|意见))(?=[\\s\\S]*(?:主对话|主脑|决策中枢|操作者代理))",
+          "(?=[\\s\\S]*(?:operator proxy|user proxy|decision hub|primary reasoning thread|persistent decision thread))(?=[\\s\\S]*(?:decide|approve|authori[sz]e|delegate|synthesi[sz]e|subagents?|cross[- ]device|on my behalf))",
+          "<codex_delegation\\b[\\s\\S]*?(?:明确授权|明确允许|explicitly\\s+authori[sz]ed|user\\s+(?:has\\s+been\\s+)?authori[sz]ed)[\\s\\S]*?(?:创建|新建|新开|create|creating|open|opening|start|starting)[\\s\\S]{0,40}(?:任务|对话|线程|task|conversation|thread)",
+          "(?=[\\s\\S]*(?:研究|调研|迁移|重构|治理|审计|整改|创作|写作|制作|开发|交付|转换|整理))(?=[\\s\\S]*(?:多阶段|跨阶段|分阶段|多个阶段|多仓库|跨仓库|多个仓库|\\d+个仓库|全量|全部项目|所有模块|所有文档|所有章节|整个系列|整个主题|所有数据集|端到端|系统性))(?=[\\s\\S]*(?:持续|反复迭代|自主推进|自行推进|直至|直到).{0,80}(?:全部完成|完整完成|达到|可交付|可发表|可发布|可上线|生产可用|商用|验收通过|闭环))(?=[\\s\\S]*(?:整个产品|整个项目|整个系列|整个主题|全量|全部项目|所有模块|所有文档|所有章节|所有数据集|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长|多个仓库|\\d+个仓库|跨仓库))",
+          "(?=[\\s\\S]*(?:research|investigat|migrat|refactor|govern|audit|remediat|write|author|produce|develop|deliver|convert))(?=[\\s\\S]*(?:multi[- ]phase|cross[- ]phase|multiple (?:phases|repositories|modules|documents|chapters|datasets)|all (?:repositories|modules|documents|chapters|datasets)|entire (?:topic|series)|end[- ]to[- ]end|systematic))(?=[\\s\\S]*(?:continu(?:e|ously)|iterate|autonomously|keep going|until).{0,120}(?:complete|publishable|production[- ]ready|launch[- ]ready|delivery[- ]ready|accepted|closed))(?=[\\s\\S]*(?:whole (?:product|project|topic)|entire (?:product|project|topic|series)|full product|all (?:repositories|modules|documents|datasets)|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)))",
+          "(?=[\\s\\S]*(?:(?:自行|自主).{0,20})?(?:设立|建立|维护|保持).{0,12}(?:目标|验收标准|计划))(?=[\\s\\S]*(?:持续|逐阶段|分阶段).{0,40}(?:推进|开发|调研|迁移|创作|审计|整改))(?=[\\s\\S]*(?:直至|直到).{0,40}(?:完整|全部|完成|完美|预期效果|目标达成|上线|交付|发布|发表|验收|闭环))(?=[\\s\\S]*(?:整个产品|整个项目|全量|所有模块|端到端|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长))",
+          "(?=[\\s\\S]*(?:set|establish|maintain).{0,24}(?:goals?|acceptance criteria|plan))(?=[\\s\\S]*(?:autonomously|continu(?:e|ously)|phase by phase).{0,40}(?:develop|research|migrate|write|audit|remediate|deliver))(?=[\\s\\S]*(?:until|through to).{0,40}(?:complete|launch|delivery|publication|acceptance|closure))(?=[\\s\\S]*(?:whole (?:product|project)|entire (?:product|project|series)|full product|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)))",
+          "(?=[\\s\\S]*(?:长期|超长周期|大型任务|复杂任务|整个项目|整个系列))(?=[\\s\\S]*(?:分阶段|逐阶段|里程碑|任务交接|新任务|上下文压缩|持续推进|不中断))(?=[\\s\\S]*(?:目标主线|不偏移|不偏离|验收标准|直至完成))",
+          "(?=[\\s\\S]*(?:long[- ]horizon|long[- ]running|large[- ]scale|entire project|entire series))(?=[\\s\\S]*(?:phase|milestone|handoff|fresh task|context compaction|continue))(?=[\\s\\S]*(?:main goal|objective alignment|avoid drift|acceptance criteria|until complete))",
+          "^(?![\\s\\S]*(?:不需要|无需|不要|不用).{0,12}(?:跨会话|分阶段))(?=[\\s\\S]*(?:研究|调研))(?=[\\s\\S]*(?:对比|分析))(?=[\\s\\S]*(?:实施|交付))(?=[\\s\\S]*验收)(?=[\\s\\S]*(?:分阶段|多阶段))(?=[\\s\\S]*跨会话)(?=[\\s\\S]*(?:直到|直至)(?:全部|完整)?完成)",
+          "(?=[\\s\\S]*(?:常驻|保活|驻留|无人值守|自动续跑|自动接续|替(?:我|用户)(?:说|点)?(?:一声)?(?:继续|接续)))(?=[\\s\\S]*(?:代理|Agent|设备|会话|任务|Goal|目标))",
+          "(?=[\\s\\S]*(?:resident\\s*(?:operator|agent)|keep[- ]?alive|keep\\s+tasks?\\s+alive|auto[- ]?continu(?:e|ation)|unattended))(?=[\\s\\S]*(?:continu|advance|task|session|goal|agent|device))",
+          "\\bdevrules\\s+resident\\b",
+          "(?=[\\s\\S]*(?:代理|Agent|resident))(?=[\\s\\S]*(?:自主研究|主动思考.{0,12}(?:学习|研究)|模糊.{0,8}(?:意图|目标)|autonomous research|research mode))"
+        ],
+        "pathPatterns": [
+          "**/workflows/operator-proxy-decision-hub.md",
+          "**/rules/operator-proxy-decision-authority.md"
+        ],
+        "commandPatterns": []
+      },
+      "manifest": "routing/domains/long-horizon-coordination.json"
+    },
+    {
+      "id": "devrules-system",
+      "description": "devrules initialization, template evolution, synchronization, scripts, registries, and memory.",
+      "primaryTarget": "workflows/devrules-evolution-review.md",
+      "signals": {
+        "promptPatterns": [
+          "\\bdevrules\\b|template (sync|update|promotion)|workflow|routing|hook registry",
+          "devrules|模板同步|模板更新|工作流|规则|路由|钩子|值得吸收|吸收引擎|收尾|finalize|wrap up",
+          "(?=[\\s\\S]*(?:devrules|DevRules))(?=[\\s\\S]*(?:capability module|module engine|plugin|MCP|Skill|connector|外挂模块|能力模块|插件抽象|解耦))",
+          "(?=[\\s\\S]*(?:device|machine|设备|电脑))(?=[\\s\\S]*(?:baseline|system info|terminal|shell|proxy|VPN|speech correction|基线|系统信息|终端|代理|网络环境|语音纠错|识别纠错))",
+          "(?=[\\s\\S]*(?:global project|project portfolio|project table|全局项目|项目表|维护范围|项目归属))(?=[\\s\\S]*(?:device|machine|computer|设备|电脑|机器|绑定|注册|迁移|转到|换到|另一台))",
+          "(?=[\\s\\S]*(?:project|repo|repository|项目|仓库))(?=[\\s\\S]*(?:move|migrate|handoff|switch|迁移|转到|换到|另一台|其他设备))(?=[\\s\\S]*(?:device|machine|computer|设备|电脑|机器))",
+          "(?=[\\s\\S]*(?:main (?:thread|task)|主线程))(?=[\\s\\S]*(?:executor (?:thread|task)|执行线程|子线程))(?=[\\s\\S]*(?:queue|FIFO|non.?interrupt|队列|不打断|驻留))",
+          "(?=[\\s\\S]*(?:Codex|Cursor|Claude Code))(?=[\\s\\S]*(?:MCP|agent bridge|local Agent|本地))(?=[\\s\\S]*(?:communicat|orchestrat|queue|receipt|通信|协作|总控|队列|回执|验收))",
+          "(?:GitHub Actions?|\\.github/workflows|Actions 额度)",
+          "智能中枢|intelligence kernel",
+          "(?:整体|全面|系统性)(?:审计|审查|审核)(?:一下|下)?(?:这个|这套|当前的?|现有的?)(?:Agent\\s*)?(?:产品)?开发(?:工作)?系统|(?:这个|这套|当前的?|现有的?)(?:Agent\\s*)?(?:产品)?开发(?:工作)?系统[^\\n，。；;.!?]{0,20}(?:整体|全面|系统性)(?:审计|审查|审核)",
+          "device-daily-update|每日同步|每日更新任务|daily (?:device[ -]?)?update(?: task)?",
+          "Super Watcher|super-watcher|/watcher|无人值守模式|任务监督器",
+          "(?=[\\s\\S]*(?:GitHub|github\\.com/[^\\s/]+/[^\\s/]+))(?=[\\s\\S]*(?:吸收|absorb))",
+          "(?=[\\s\\S]*(?:对话|会话|这次|本次|刚才|conversation|session))(?=[\\s\\S]*(?:沉淀|吸收|迭代|改进|完善|提炼|融入|incorporat|fold|feed))(?=[\\s\\S]*(?:devrules|DevOps))"
+        ],
+        "pathPatterns": [
+          "devrules/**",
+          "always-readme.md",
+          "routing/**",
+          "modules/**",
+          "rules/**",
+          "workflows/**",
+          "hooks/**",
+          "scripts/devrules-lib/modules/**",
+          "scripts/devrules-lib/module-command.mjs",
+          "registry/device-profile-records/**",
+          "registry/project-records/**",
+          "registry/project-event-records/**",
+          "registry/project-imports/**",
+          "scripts/devrules*.mjs",
+          "scripts/devrules-lib/intelligence-kernel/**"
+        ],
+        "commandPatterns": [
+          "\\bdevrules\\b",
+          "\\bdevrules module (?:catalog|resolve|projection|audit|compile)\\b",
+          "\\bdevrules watcher\\b|(?:^|\\s)/watcher(?:\\s|$)"
+        ]
+      },
+      "manifest": "routing/domains/devrules-system.json"
+    },
+    {
+      "id": "product-design",
+      "description": "Product architecture, lifecycle, truth, user-facing surfaces, visual explanations, outbound product copy, landing pages, repository showcase pages, search, and design systems.",
+      "primaryTarget": "workflows/product-architecture-review.md",
+      "signals": {
+        "promptPatterns": [
+          "(?:克隆|复刻|重建|还原|复制).{0,32}(?:网站|网页|站点|https?://)|https?://\\S+[\\s\\S]{0,40}(?:克隆|复刻|重建)|(?:website|web page|https?://).{0,120}\\b(?:clone|rebuild|replicate|recreate|reproduce)\\b|\\b(?:clone|rebuild|replicate|recreate|reproduce)\\b.{0,64}(?:website|web page|site|https?://)",
+          "(?:为|给)[^。；\\n]{0,10}(?:页面|界面|屏幕)[^。；\\n]{0,8}(?:设计|改版)",
+          "(?:internal (?:development |product )?versions?|release trains?|requirement.to.build (?:trace|lineage)|product version (?:control|plan|history)|产品版本体系|版本控制体系|内部版本|发布列车|发布批次)",
+          "\\bPRD\\b|product architecture|product (?:brief|requirements?)|landing page|conversion page|\\b(?:Figma|mockup|screenshot|logo|wordmark|app icon|launcher icon|adaptive icon|SEO|AEO|GEO|organic search|site audit|crawl audit|AI visibility|citation monitoring|Search Console|Bing Webmaster|design system|visual design|UI execution|UI standard|interface contract|product surface graph)\\b|(?:design|style|theme|layout|visual).{0,24}\\b(?:UI|UX|component|page|screen|interface)\\b|\\b(?:UI|UX|component|page|screen|interface)\\b.{0,24}(?:design|style|theme|layout|visual)|(?:SwiftUI|iOS|iPhone|iPad).{0,32}(?:design|\\bUI\\b|screen|interface)|(?:design|\\bUI\\b|screen|interface).{0,32}(?:SwiftUI|iOS|iPhone|iPad)|\\b(?:overseas|global|international)\\s+(?:web app|web product|SaaS|website)\\b",
+          "PRD|产品简报|需求文档|产品需求|产品定义|产品架构|落地页|转化页|参考图|截图|复刻|高保真|Logo|品牌标志|品牌标识|标志设计|应用图标|启动器图标|自适应图标|生图模型|设计系统|设计规范|视觉设计|UI\\s*执行|UI\\s*标准|界面图谱|界面树|(?:App Store|苹果商店|苹果应用商店).*(?:截图海报|营销海报|商品页创意|产品页创意|App Preview|预览视频)|(?:设计|改版|美化|统一|调整|修改|新建|新增|建立|引入).{0,16}(?:界面|页面|样式|视觉|主题|布局|UI组件|UI规范|UI标准)|(?:界面|页面|UI组件|UI规范|UI标准).{0,12}(?:样式|视觉|布局|美化|改版|统一|执行|标准)|(?:SwiftUI|iOS|iPhone|iPad|苹果应用).{0,24}(?:设计|界面|页面|\\bUI\\b)|(?:设计|界面|页面|\\bUI\\b).{0,24}(?:SwiftUI|iOS|iPhone|iPad|苹果应用)|出海.*(?:网站|Web|SaaS|应用)|网站.*(?:SEO|AEO|GEO|海外)|搜索优化|自然流量|站点审计|爬取审计|AI可见性|AI 可见性|引用监测|搜索控制台|必应站长工具",
+          "guided tour|onboarding walkthrough|product tour|coach mark|spotlight|guided demo|walkthrough|新人导览|新手引导|引导流程|产品导览|引导弹窗|聚光框|圈选|引导点击|多步骤导览",
+          "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:build|create|develop|start)\\b[\\s\\S]{0,80}\\b(?:frontend|web page|website|SaaS (?:site|app)|product page|React (?:page|app))\\b",
+          "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?implement\\b[\\s\\S]{0,60}\\b(?:frontend|web page|product page|React page)\\b",
+          "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:开发|创建|新建|搭建|制作|启动)[\\s\\S]{0,80}(?:前端|网页|网站|SaaS(?:网站|应用)|产品页面|Web页面)",
+          "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?实现[\\s\\S]{0,60}(?:前端|网页|产品页面|Web页面)",
+          "(?=[\\s\\S]*(?:\\bPRD\\b|product requirements?|execution plan|roadmap|design (?:specification|spec|system)|visual (?:specification|spec|style)|architecture document))(?=[\\s\\S]*(?:conflict|contradict|inconsisten|unreasonable|unsupported|outdated|stale|cannot both|dependency mismatch))",
+          "(?=[\\s\\S]*(?:PRD|产品需求|执行规划|执行计划|开发规划|路线图|视觉规范|视觉风格|设计规范|架构文档))(?=[\\s\\S]*(?:冲突|矛盾|不一致|不合理|不现实|不可实现|过时|失配|依赖不同|相互打架))",
+          "(?=[\\s\\S]*(?:product|software|website|web app|SaaS|application|game|platform|service|developer tool))(?=[\\s\\S]*(?:full product|complete development lifecycle|all the way to launch|develop(?:ment)? and (?:release|launch)|build and (?:ship|launch)|continu(?:e|ously).{0,160}(?:launch[- ]ready|production[- ]ready|commercial[- ]grade|ready (?:to|for) (?:ship|launch))|whole product|entire product|zero[- ]to[- ]one|from scratch))(?=[\\s\\S]*(?:full product|complete development lifecycle|all the way to launch|whole product|entire product|launch[- ]ready|production[- ]ready|commercial[- ]grade|multi[- ]session|multi[- ]day|multi[- ]week|context (?:compaction|pressure|window|loss)|phase handoff|fresh task))",
+          "(?=[\\s\\S]*(?:product|software|website|web app|SaaS|application|game|platform|service|developer tool))(?=[\\s\\S]*(?:multi[- ]session|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)|long[- ]running))(?=[\\s\\S]*(?:phase|milestone|handoff|continue|iterate|develop|deliver|launch))",
+          "(?=[\\s\\S]*(?:产品|软件|网站|网页|Web|SaaS|应用|游戏|后台|平台|服务|工具))(?=[\\s\\S]*(?:全流程|完整开发|持续开发到上线|开发到上线|开发并(?:发布|上线)|持续(?:开发|迭代|推进).{0,32}(?:可上线|商用|商业发布|生产可用)|直至.{0,24}(?:可上线|商用|商业发布|生产可用)|整个产品|完整产品|全生命周期|从零到一|从零(?:开始|开发|搭建)))(?=[\\s\\S]*(?:整个产品|完整产品|全生命周期|可上线|商用|商业发布|生产可用|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长|阶段交接|大阶段))",
+          "(?=[\\s\\S]*(?:产品|软件|网站|网页|Web|SaaS|应用|游戏|后台|平台|服务|工具))(?=[\\s\\S]*(?:多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长))(?=[\\s\\S]*(?:阶段|里程碑|交接|持续|推进|开发|交付|上线))",
+          "(?=[\\s\\S]*(?:web app|web product|website|Web|SaaS|admin platform|网站|网页应用|管理后台))(?=[\\s\\S]*(?:whole lifecycle|complete development flow|end-to-end development|release candidate|launch readiness|full launch check|candidate readiness|全生命周期|完整开发流程|全流程开发|端到端开发|候选版本|上线前检查|发布前检查|上线验收|发布验收|上线准备|发布准备))",
+          "(?=[\\s\\S]*(?:product|development|delivery|产品|开发|交付))(?=[\\s\\S]*(?:current status|current phase|where.*(?:stuck|blocked)|overview|progress|当前状态|当前阶段|做到哪|卡在哪|为什么卡住|进度总览|证据和下一步))",
+          "(?=[\\s\\S]*(?:product|app|application|software|产品|应用|软件|App|iOS|苹果应用))(?=[\\s\\S]*(?:zero[- ]to[- ]one|from scratch|从零(?:开始|开发|搭建)|从零到一))(?=[\\s\\S]*(?:autonomously|automatically|自主完成|自动完成|全流程|研发|测试|上架准备|store|launch|release))",
+          "(?=[\\s\\S]*(?:product intent|product goal|phase goal|requirements?|roadmap))(?=[\\s\\S]*(?:recalibrat|refine|micro[- ]adjust|goal drift|lost direction|dead loop|stuck loop|continue across phases|same task|context compaction|tests? pass.{0,30}(?:gap|requirement).{0,12}(?:remain|unmet)))",
+          "(?=[\\s\\S]*(?:产品意图|产品目标|阶段目标|真实需求|核心需求|规划))(?=[\\s\\S]*(?:微调|校准|偏差|偏离|失向|迷失|死循环|循环恢复|持续推进|跨阶段|同一任务|上下文压缩|测试通过.{0,24}(?:缺口|需求).{0,12}(?:仍|未满足)))",
+          "(?:project|product).{0,20}(?:source of truth|truth source|truth ledger)|(?:source of truth|truth ledger).{0,24}(?:requirements?|preferences?|external facts?|conversation history)",
+          "(?=[\\s\\S]*(?:https?://|live (?:site|website|page)|existing website|URL))(?=[\\s\\S]*(?:clone|reproduce|replicate|restore|match|pixel[ -]?perfect|high[ -]?fidelity))(?=[\\s\\S]*(?:website|web page|frontend|UI|page|visual|desktop|mobile|viewport|responsive|exact(?:ly)?))",
+          "(?:项目|产品).{0,16}(?:真理源|事实源|真相源)|(?:真理源|事实源).{0,24}(?:需求|偏好|外部事实|实际情况|因果|对话)",
+          "(?=[\\s\\S]*(?:吸收|学习|借鉴|导入|沉淀|扩充|完善))(?=[\\s\\S]*(?:GitHub|github|开源|仓库|repo|repository))(?=[\\s\\S]*(?:设计|UI|界面|体验|模板|design|interface|experience|template))",
+          "(?=[\\s\\S]*(?:GitHub|github|开源|仓库|repo|repository))(?=[\\s\\S]*(?:吸收|学习|借鉴|导入|沉淀))(?=[\\s\\S]*(?:设计|UI|界面|体验|模板|design|interface|experience|template))",
+          "(?=[\\s\\S]*(?:Codrops|tympanus|设计网站|设计案例|设计教程))(?=[\\s\\S]*(?:吸收|学习|借鉴|沉淀|扩充|模板|pattern|template))",
+          "(?=[\\s\\S]*(?:图片|图像|截图|参考图|图片链接|图像链接|图片目录|图像目录))(?=[\\s\\S]*(?:反推|逆向|拆解|解析|分析|提取))(?=[\\s\\S]*(?:提示词|prompt|风格|样式|模板|生图|生成 ?UI))",
+          "(?=[\\s\\S]*(?:image|images|screenshot|reference image|image URL|image directory))(?=[\\s\\S]*(?:reverse prompt|reverse-engineer|decompose|extract|analy[sz]e))(?=[\\s\\S]*(?:prompt|style|template|visual language|Design Pack))",
+          "(?=[\\s\\S]*(?:游戏美术|游戏原画|游戏资产|game[- ]art|game[- ]asset))(?=[\\s\\S]*(?:反推|逆向|借鉴|模仿|提取|reverse|extract))(?=[\\s\\S]*(?:提示词|prompt|风格|style|生产资产|production asset))",
+          "(?:Experience Pack|UI Blueprint|体验模板|体验包).{0,32}(?:创建|新增|扩充|组合|应用|验证|create|add|compose|apply|validate)",
+          "(?=[\\s\\S]*(?:absorb|learn from|import|standardize|turn into))(?=[\\s\\S]*(?:repository|repo))(?=[\\s\\S]*(?:design|UI|interface|experience|template))",
+          "(?:^|[^A-Za-z0-9_:/.-])/(?:eli5|visual-explainer)(?:\\s|$)|\\b(?:eli5|explain visually|picture explainer|visual explainer)\\b|(?:用|做|生成).{0,16}(?:大图少字|图片式|图解|可视化).{0,24}(?:解释|说明|拆解)|(?:做成|转成|生成).{0,16}(?:单文件 ?HTML|HTML ?图解|HTML ?artifact|图解)|(?:解释|说明|拆解).{0,24}(?:单文件 ?HTML|HTML ?artifact|大图少字|图片式|图解)|(?=[\\s\\S]*(?:大图少字|图片式|图解|可视化))(?=[\\s\\S]*(?:单文件 ?HTML|HTML ?图解))",
+          "(?:设置页|页面|界面|视图|\\b(?:screen|page|view)\\b).{0,32}(?:开关|按钮|表单|空状态|引导文案|交互|层级|专业|清晰|易用|\\b(?:toggle|button|form|empty state|interaction|hierarchy|professional|clear|usable)\\b)",
+          "(?:空状态|引导文案|empty state).{0,32}(?:新增|增加|添加|实现|显示|设计|add|implement|show|design)",
+          "(?:新增|增加|添加|加(?:一个|个)?|实现|显示|add|implement|show).{0,16}(?:空状态|引导文案|empty state)",
+          "(?:优化|改进|美化|调整|polish|improve|refine).{0,20}(?:这个|该|现有|the|this|current)?.{0,8}(?:页面|界面|视图|screen|page|view)",
+          "(?=[\\s\\S]*\\b(?:add|create|implement|change|update|fix|refactor|replace|remove)\\b)(?=[\\s\\S]*\\b(?:modal|dialog|sheet|popover|drawer|sidebar|navbar|tabs?|toast|banner|toolbar|dropdown|empty state|confirmation|settings panel|data table|form|button|toggle)\\b)",
+          "(?![\\s\\S]*\\b(?:credit|debit|payment|business|playing)\\s+cards?\\b)(?=[\\s\\S]*\\b(?:add|create|implement|change|update|fix|refactor|replace|remove)\\b)(?=[\\s\\S]*\\bcards?\\b)",
+          "(?=[\\s\\S]*(?:新增|添加|实现|修改|调整|修复|重构|替换|删除|统一))(?=[\\s\\S]*(?:弹窗|对话框|确认框|抽屉|浮层|卡片|表格|侧栏|导航栏|标签页|表单|提示条|通知条|菜单|工具栏|按钮|开关|下拉|空状态))",
+          "(?=[\\s\\S]*(?:导航|底部导航|标签栏|导航栏|nav(?:igation)?|tab ?bar))(?=[\\s\\S]*(?:动效|动画|视觉方案|皮肤|主题|motion|animation|visual variant|skin|theme))",
+          "(?=[\\s\\S]*(?:动效|动画|视觉方案|皮肤|主题|motion|animation|visual variant|skin|theme))(?=[\\s\\S]*(?:明显不同|一眼区分|可感知差异|distinct|distinguishable|perceptual difference))",
+          "(?=[\\s\\S]*(?:产品|应用|功能|服务|开源项目|product|app|feature|service))(?=[\\s\\S]*(?:发布文案|宣传文案|推广文案|社交媒体(?:文案|帖子)|公众号(?:文案|文章)|小红书(?:文案|笔记)|launch copy|promotional copy|social (?:copy|post)))",
+          "(?:UI|界面|页面|视觉|设计语言).{0,32}(?:不满意|不好看|难看|丑|不统一|不一致|没设计感|没有设计感|缺乏设计感|没有效果|反复调整|总在调|不符合.*标准)",
+          "(?:不满意|不好看|难看|不统一|不一致).{0,24}(?:UI|界面|页面|视觉|设计语言)",
+          "\\b(?:UI|interface|screens?|pages?|visual design)\\b.{0,48}\\b(?:ugly|generic|inconsistent|unpolished|disappointing|unsatisfactory)\\b",
+          "\\b(?:unhappy|dissatisfied)\\b.{0,40}\\b(?:UI|interface|screens?|visual design)\\b",
+          "^(?![\\s\\S]*(?:只|仅|单个|这个|这一)(?:做|修复|完成|开发)?(?:功能|模块|阶段|页面))(?=[\\s\\S]*(?:产品|软件|网站|应用|游戏|平台|项目))(?=[\\s\\S]*(?:持续|继续|自主|迭代|跨多个阶段))(?=[\\s\\S]*(?:直到|直至|跨多个阶段)[\\s\\S]{0,40}(?:可以上线|可上线|上线可用|上线|商业化可用|商用|生产可用|发布|交付|验收通过))",
+          "(?=[\\s\\S]*(?:PRD|需求文档|产品需求文档|需求说明|产品需求))(?=[\\s\\S]*(?:产品|软件|网站|网页|应用|游戏|平台|项目|App))(?=[\\s\\S]*(?:持续|继续|自主|自行|迭代|推进|开发))(?=[\\s\\S]*(?:(?:直到|直至|到)[\\s\\S]{0,24}(?:上线|发布|交付|商用|商业化|验收)|不要停|不用等我|无需(?:人工)?干预|无人值守|我不在))",
+          "(?=[\\s\\S]*(?:PRD|product requirements? doc(?:ument)?|requirements? doc(?:ument)?|product spec))(?=[\\s\\S]*(?:draft|write|author|prepare|interview|review|approve))",
+          "(?=[\\s\\S]*(?:PRD|产品需求文档|需求文档|产品规格))(?=[\\s\\S]*(?:起草|撰写|编写|拟|评审|审阅|批准|过一遍|讨论.{0,8}需求))(?![\\s\\S]*根据.{0,20}(?:PRD|需求文档).{0,20}(?:开发|迭代))",
+          "(?=[\\s\\S]*(?:launched|live|in production|post-launch|after (?:the )?launch|store listing|production (?:metrics|health|data)))(?=[\\s\\S]*(?:operat(?:e|ing|ion)|review|health|metrics|analytics|crash|retention|ratings?|reviews?|growth|reflux|feedback loop))",
+          "(?=[\\s\\S]*(?:已上线|上线(?:后|之后|了|以来)|上线.{0,6}(?:天|周|个月|年)|发布(?:后|之后)|线上运营))(?=[\\s\\S]*(?:运营|复盘|回顾|数据|指标|分析|健康|崩溃|留存|评分|评价|增长|反馈|回流))(?![\\s\\S]*(?:还没上线|尚未上线|上线前|发布前))",
+          "(?:写|整理|梳理)(?:成|一份|个|一个|份|下)?[^，,。；;\\n]{0,12}(?:PRD|产品需求文档|需求文档|需求说明)",
+          "^(?![\\s\\S]*(?:只|仅|单个|这个|这一)(?:做|修复|完成|开发)?(?:功能|模块|阶段|页面))(?=[\\s\\S]*(?:产品|项目|App|应用|软件|网站|游戏|平台|PRD|功能))(?=[\\s\\S]*(?:做完|全部完成|做到|做成)[\\s\\S]{0,16}(?:上线|可以上线|能上线|可上线|发布|上架))",
+          "(?=[\\s\\S]*(?:产品|项目|App|应用|软件|网站|游戏))(?=[\\s\\S]*(?:接着|继续)[\\s\\S]{0,12}(?:做|干|开发|推进))(?=[\\s\\S]*(?:上次|之前|昨天|进度|剩下|剩余|没做完))",
+          "展示页|全景页|全景展示|展示网页|项目介绍页|系统全景|\\b(?:project|system|repository|repo) showcase\\b|showcase (?:page|site)|(?:投资(?:机构|人|方)|融资|路演|pitch|investor)[\\s\\S]{0,60}(?:架构|技术|architecture)"
+        ],
+        "pathPatterns": [
+          "**/{app,pages,screens,views,components,design}/**",
+          "**/{DESIGN.md,design.config.json,tailwind.config.*}",
+          "**/{brand,branding,logo,logos,icons}/**",
+          "**/Assets.xcassets/AppIcon.appiconset/**",
+          "**/res/mipmap*/**",
+          "**/*{View,Screen,Page,Component,Dialog,Modal,Sheet,Card,Form,Menu,Sidebar,Navigation,Toolbar}.{swift,tsx,jsx,vue,svelte,kt,dart}",
+          "**/{index,app,page,layout}.{html,astro}",
+          "**/*{page,Page,screen,Screen,view,View,layout,Layout,component,Component}.{html,astro}",
+          "**/*.{css,scss}"
+        ],
+        "commandPatterns": []
+      },
+      "manifest": "routing/domains/product-design.json"
+    },
+    {
+      "id": "apple-platform",
+      "description": "Apple application architecture, Swift/Xcode, Simulator, previews, accounts, and packaging diagnostics.",
+      "primaryTarget": "workflows/ios-build-error-triage.md",
+      "signals": {
+        "promptPatterns": [
+          "\\b(iOS|iPadOS|macOS|Swift|SwiftUI|UIKit|iPhone|iPad|Xcode|Simulator|TestFlight|App Store|RevenueCat)\\b",
+          "苹果应用|(?:苹果|iOS|iPhone|iPad)模拟器|^(?![\\s\\S]*(?:Android|安卓|AVD|adb|connectedAndroidTest|instrumentation))[\\s\\S]*模拟器|Xcode预览|^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览|HTML Canvas|Canvas API|游戏画布))(?=[\\s\\S]*(?:Canvas|画布))(?=[\\s\\S]*(?:Xcode|SwiftUI|UIKit|iOS|iPhone|iPad|预览|preview|界面|按钮|交互|视图|组件))|(?:代码)?签名|Keychain|钥匙串|^(?![\\s\\S]*(?:Windows|Android|安卓))(?=[\\s\\S]*(?:macOS|Mac|苹果系统|codesign|code sign|notari[sz](?:e|ation)|公证|打包|packag(?:e|ing)))(?=[\\s\\S]*(?:signing|签名|签署|Keychain|钥匙串|password|密码|凭证|授权|Allow|prompt|dialog|弹窗|对话框|提示框))|(?:iOS|iPadOS|macOS|Swift|Xcode|苹果).*(?:构建|编译)"
+        ],
+        "pathPatterns": [
+          "**/*.{swift,xcodeproj,xcworkspace}",
+          "**/*.{entitlements,pbxproj}",
+          "**/*.xcdatamodeld/**",
+          "**/{ios,macos}/**"
+        ],
+        "commandPatterns": [
+          "\\b(xcodebuild|simctl|swift|codesign)\\b"
+        ]
+      },
+      "manifest": "routing/domains/apple-platform.json"
+    },
+    {
+      "id": "developer-services",
+      "description": "External developer accounts, credentials, Google Cloud/Vertex AI, Supabase, Cloudflare, Apple APIs, software registration, Web payments, and subscriptions.",
+      "primaryTarget": "workflows/developer-service-configuration-governance.md",
+      "signals": {
+        "promptPatterns": [
+          "Supabase|Cloudflare|API ?(key|token)|credential|developer account|RevenueCat|App Store Connect",
+          "(?=[\\s\\S]*(?:Google Cloud|GCP|Vertex AI|Agent Platform API|google-vertex|google-cloud:[a-z0-9-]+))(?=[\\s\\S]*(?:ADC|Application Default Credentials|Gemini|project|项目|凭证|密钥|service account|服务账号|Pi|pi|OpenCode|open[- ]?code|CC ?Switch|cc-switch|新设备|new device|trial|赠金|usage|用量|配置|接入|enable|启用))",
+          "(?=[\\s\\S]*(?:Gemini|gemini))(?=[\\s\\S]*(?:Vertex(?: AI)?|google-vertex))(?=[\\s\\S]*(?:配置|配好|接入|开通|启用|设置|认证|调用|使用|服务|模型|API|configure|config|connect|integrat|enable|setup|provision|auth|service|model))",
+          "Apple Developer|Bundle ?ID|APNs|Key ?ID|provisioning profile|distribution certificate|TestFlight|notarytool|notari[sz](?:e|ation)",
+          "(?=[\\s\\S]*(?:Apple|iOS|iPadOS|macOS|苹果))(?=[\\s\\S]*(?:上架(?:审核)?流程|提交审核|上架审核))",
+          "(?=[\\s\\S]*(?:App Store|苹果商店|苹果应用商店))(?=[\\s\\S]*(?:launch|submission|submit|review|rejected|rejection|Resolution Center|Information Needed|metadata|listing|materials?|screenshots?|上架|提交审核|审核前|审核拒绝|审核被拒|被拒审|拒绝意见|审核意见|review ?意见|解决中心|信息补充|元数据|商店物料|商店素材|截图|发布))",
+          "(?=[\\s\\S]*(?:Apple|iOS|iPadOS|macOS|苹果))(?=[\\s\\S]*(?:Resolution Center|Information Needed|review ?意见|拒绝意见|审核意见|审核拒绝|审核被拒|被拒审|解决中心|信息补充))",
+          "(?:Apple|iOS|App Store|苹果).*(?:ASO|AEO)|(?:ASO|AEO).*(?:Apple|iOS|App Store|苹果)",
+          "(?=[\\s\\S]*(?:Apple|iOS|iPadOS|macOS|App Store|苹果商店|苹果应用商店))(?=[\\s\\S]*(?:search optimization|organic search|keyword|subtitle|product page optimization|搜索优化|自然搜索|自然流量|关键词|副标题|产品页优化|商店素材))",
+          "(?:Apple|iOS|App Store|苹果).*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk)|(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk).*(?:Apple|iOS|App Store|苹果)",
+          "软件著作权|软著|software copyright registration",
+          "Stripe|PayPal|Paddle|Lemon Squeezy|Creem|merchant of record|payment gateway|checkout|billing|payment webhook",
+          "开发者账号|密钥|凭证|令牌",
+          "(?=[\\s\\S]*(?:网站|网页|[Ww]eb|SaaS))(?=[\\s\\S]*(?:支付|付款|结算|订阅|计费|收款|退款|拒付|多币种|payment|billing|checkout|subscription|refund|callback|webhook))(?=[\\s\\S]*(?:接入|实现|配置|处理|集成|修复|修好|修一下|bug|问题|调试|排查|解决|报错|失败|出错|异常|故障|对账|回调|callback|[Ww]ebhook|integrat|implement|configur|fix|debug|fail|error))",
+          "^(?![\\s\\S]*(?:海外|出海|overseas|global|international))[\\s\\S]*(?:网站|Web|SaaS|网页应用).*(?:规划|考虑).*(?:订阅|支付|计费|收款|退款|拒付|支付回调)"
+        ],
+        "pathPatterns": [
+          "**/{supabase,cloudflare,wrangler}/**",
+          "**/wrangler.{json,jsonc,toml}"
+        ],
+        "commandPatterns": [
+          "\\b(supabase|wrangler|asc|transporter)\\b"
+        ]
+      },
+      "manifest": "routing/domains/developer-services.json"
+    },
+    {
+      "id": "operations-release",
+      "description": "Narrow destructive, financial, and device safety gates plus Production mutation, release readiness, backups, and resource maintenance.",
+      "primaryTarget": "workflows/production-change.md",
+      "signals": {
+        "promptPatterns": [
+          "(?:磁盘|硬盘|存储|空间).{0,12}(?:不足|不够|满了|告急|紧张)|(?:空间|磁盘|存储).{0,12}(?:清理|释放|回收)|设备维护|电脑维护|机器维护|设备环境|电脑环境|应用残留|代理残留|设备指纹记录|device maintenance|device environment hygiene|application residue|proxy residue",
+          "\\b(production|release|deploy|migration|rollback|backup|idle resource)\\b",
+          "生产环境|发布|发版|部署|迁移|回滚|备份|资源清理",
+          "(?=[\\s\\S]*(?:drop (?:database|schema|table)|truncate table|database reset|rm -[A-Za-z]*r[A-Za-z]*f|erase (?:disk|volume)|repartition|factory reset|disable (?:FileVault|SIP|Gatekeeper|firewall))|删除(?:生产|线上)?数据库|清空(?:生产|线上)?数据|格式化(?:磁盘|硬盘)|恢复出厂|关闭(?:文件保险箱|系统完整性保护|防火墙))",
+          "(?=[\\s\\S]*(?:erase|format|repartition|factory reset|disable|destroy|revoke|格式化|重新分区|恢复出厂|关闭|销毁|吊销))(?=[\\s\\S]*(?:disk|volume|device|home directory|workspace root|FileVault|SIP|Gatekeeper|firewall|sole credential|recovery key|磁盘|硬盘|设备|主目录|工作区根目录|文件保险箱|系统完整性保护|防火墙|唯一凭证|恢复密钥))",
+          "(?=[\\s\\S]*(?:transfer|withdraw|trade|swap|purchase|paid plan|billing price|转账|提现|交易|兑换|购买|付费计划|计费价格))(?=[\\s\\S]*(?:money|funds|cash|crypto|token|asset|real value|资金|现金|加密资产|代币|资产|真实价值))",
+          "(?=[\\s\\S]*(?:delete|remove|删除|移除))(?=[\\s\\S]*(?:important|irreplaceable|only copy|sole backup|recovery key|重要|不可恢复|唯一副本|唯一备份|恢复密钥))",
+          "EAGAIN|Resource temporarily unavailable|CreateProcess.*temporarily unavailable|进程槽位|进程上限|无法创建(子进程|新终端)",
+          "(?=[\\s\\S]*(?:local test|dev server|emulator|simulator))(?=[\\s\\S]*(?:device performance|resource|memory|pressure|freeze|crash|lag))",
+          "(?=[\\s\\S]*(?:本地测试|开发服务器|模拟器|仿真器))(?=[\\s\\S]*(?:设备性能|性能受限|资源不足|内存压力|卡死|崩溃|卡顿|无法启动))",
+          "(?=[\\s\\S]*(?:watchdog|看门狗|keep-?alive|保活|伴生进程|残留进程|companion process|后台进程堆积))(?=[\\s\\S]*(?:卡顿?|负载|load|swap|内存|memory|堆积|accumulat|泄漏|leak|孤儿|orphan|回收|审计|清理|开端口|端口))",
+          "(?=[\\s\\S]*(?:卡顿|很卡|变卡|卡死|laggy|unusable))(?=[\\s\\S]*(?:端口|port|进程|process))(?=[\\s\\S]*(?:清理|残留|泄漏|占用|cleanup|leak|leftover))",
+          "(临时|隔离|temporary|isolated).*(构建|测试|验证|副本|工作区|build|test|verification|workspace).*(清理|回收|生命周期|磁盘|cleanup|reclaim|lifecycle|disk)",
+          "(?=[\\s\\S]*(?:DerivedData|构建产物|测试沙箱|源码副本|临时目录|临时工作区|CI ?重试|重复构建|反复测试))(?=[\\s\\S]*(?:堆积|占满|磁盘|空间|清理|回收|取消|中断|残留|孤儿|生命周期))",
+          "(?=[\\s\\S]*(?:DerivedData|build artifacts?|编译产物|构建缓存|Simulator|模拟器|target\\s*(?:/|目录)|\\.build|dist|\\.next|coverage))(?=[\\s\\S]*(?:闲置|不用|太多|清理|清掉|删除|释放|回收|stale|unused|old|too many|clean|purge|free|reclaim))",
+          "(?=[\\s\\S]*(?:DerivedData|build artifacts?|test sandboxes?|source copies|temporary (?:directories|workspaces)|CI retries|repeated builds?|%TEMP%))(?=[\\s\\S]*(?:pile up|accumulat|abnormal growth|fill(?:ing)? (?:the )?disk|disk (?:space|pressure)|cleanup|reclaim|cancel|interrupt|orphan|lifecycle))",
+          "(?=[\\s\\S]*(?:迁移备份|迁移快照|migration (?:backup|snapshot)))(?=[\\s\\S]*(?:node_modules|venv|target|DerivedData|构建产物|依赖|build artifacts?|dependencies|retention|保留))",
+          "(?=[\\s\\S]*(?:node_modules|\\.venv|venv|依赖目录|dependency tree))(?=[\\s\\S]*(?:锁文件|lockfile|requirements|pyproject|可恢复|rehydrat|清理|cleanup))",
+          "(?=[\\s\\S]*(?:ExFAT|NTFS|APFS|文件系统|allocation unit|allocated size|物理占用))(?=[\\s\\S]*(?:小文件|small files|放大|amplif|磁盘|disk))"
+        ],
+        "pathPatterns": [
+          "**/{migrations,deploy,release,backups}/**",
+          "**/{DerivedData,CoreSimulator/Caches,target,.build,.next,dist,out,.turbo,coverage}/**",
+          "**/{Cargo.toml,Package.swift}"
+        ],
+        "commandPatterns": [
+          "\\b(deploy|release|migrate|rollback)\\b",
+          "simctl|idle-resource-maintenance|managed-processes\\.json|task-artifacts\\.json|artifact-(preflight|claim|heartbeat|release|plan|cleanup|audit|coverage|run)|mktemp|New-Item.*(?:TEMP|TMP)|-derivedDataPath"
+        ]
+      },
+      "manifest": "routing/domains/operations-release.json"
+    },
+    {
+      "id": "browser-automation",
+      "description": "In-app browser execution, exact-session Chrome exceptions, and browser-route repair.",
+      "primaryTarget": "workflows/codex-browser-execution.md",
+      "signals": {
+        "promptPatterns": [
+          "\\b(browser|Chrome|Safari|Firefox|login|authenticated session)\\b|\\b(?:open|visit|navigate|inspect|click)\\b.*\\b(?:website|web page|site)\\b",
+          "浏览器|Chrome|Safari|Firefox|登录|浏览器会话|(?:打开|访问|浏览|点击|操作).*(?:网站|网页)",
+          "\\$delegate-to-chatgpt-web-pro\\b|(?=[\\s\\S]*\\b(?:ChatGPT|GPT)\\b)(?=[\\s\\S]*\\bPro\\b)(?=[\\s\\S]*\\b(?:web|browser|online)\\b)|(?=[\\s\\S]*(?:ChatGPT|GPT|网页(?:版|端)?|网页))(?=[\\s\\S]*Pro)(?=[\\s\\S]*(?:网页(?:版|端)?|网页|浏览器))",
+          "(?=[\\s\\S]*(?:ChatGPT|GPT))(?=[\\s\\S]*(?:Web|web|网页(?:版|端)?))(?=[\\s\\S]*(?:conversation|history|对话|历史|需求))(?=[\\s\\S]*(?:repository|repo|PR|cloud development|云开发|devrules|AutoGrowth|jax-skills))",
+          "(?=[\\s\\S]*(?:ChatGPT|GPT))(?=[\\s\\S]*(?:Deep Research|deep research|深度研究|研究插件|研究模式))"
+        ],
+        "pathPatterns": [],
+        "commandPatterns": [
+          "agent\\.browsers|chrome\\.tabs|browser\\.tabs|codex-browser-network"
+        ]
+      },
+      "manifest": "routing/domains/browser-automation.json"
+    },
+    {
+      "id": "game-development",
+      "description": "Game production, Godot architecture, balance, playtests, saves, assets, export, and promotion preparation.",
+      "primaryTarget": "workflows/game-source-of-truth.md",
+      "signals": {
+        "promptPatterns": [
+          "\\b(game|Godot|playtest|gameplay)\\b",
+          "游戏|玩法|关卡|掉落|数值平衡"
+        ],
+        "pathPatterns": [
+          "**/*.godot",
+          "**/*.tscn",
+          "**/*.tres"
+        ],
+        "commandPatterns": [
+          "\\bgodot\\b"
+        ]
+      },
+      "manifest": "routing/domains/game-development.json"
+    },
+    {
+      "id": "content-localization",
+      "description": "Personal voice writing, internationalization, multilingual adaptation, and structured content document output.",
+      "primaryTarget": "workflows/i18n-multilingual-adaptation.md",
+      "signals": {
+        "promptPatterns": [
+          "\\b(i18n|internationalization|localization|translation|DOCX|Word|short story|short web novel|fiction manuscript)\\b",
+          "(?:做|规划|考虑|适配|实现|配置|扫描|补齐|改造|引入|支持|增加|新增|添加|启用).*(?:多语言|国际化|本地化|翻译)|(?:多语言|国际化|本地化|翻译).*(?:规划|考虑|适配|实现|配置|扫描|补齐|改造|引入|支持|增加|新增|添加|启用)|(?:翻译(?:这|该|以下|文档|文章|内容|文本|文件|成|为)|(?:把|将).*(?:翻译|译成|译为))|短篇|故事|小说|Word文档|word文档|(?:导出|输出).*(?:文档|docx|Word)",
+          "(?:我的|本人|用户本人).{0,10}(?:口吻|语气|文风|写作风格|语料|历史文章|写作样本).{0,20}(?:写|改写|润色|校准|保持|复刻|提取|建立|生成)|(?:模仿|保持|复刻|校准|还原).{0,12}(?:我的|本人|用户本人).{0,8}(?:口吻|语气|文风|写作风格)|(?:my|the user's).{0,12}(?:voice|tone|writing style).{0,16}(?:imitate|preserve|calibrate|profile|rewrite)|(?:imitate|preserve|calibrate|profile|rewrite).{0,16}(?:my|the user's).{0,12}(?:voice|tone|writing style)"
+        ],
+        "pathPatterns": [
+          "**/{locales,i18n,l10n,translations}/**",
+          "**/*.lproj/**",
+          "**/*.xcstrings",
+          "**/*.strings",
+          "**/*.stringsdict",
+          "**/values*/strings.xml"
+        ],
+        "commandPatterns": []
+      },
+      "manifest": "routing/domains/content-localization.json"
+    },
+    {
+      "id": "repeatable-automation",
+      "description": "Proven repeated actions, batch manifests, resumable execution, and reconciliation.",
+      "primaryTarget": "workflows/repeatable-task-automation.md",
+      "signals": {
+        "promptPatterns": [
+          "\\b(batch|repeatable|recurring|resume|resumable|recipe|many items|typing cadence|mouse trajectories?)\\b",
+          "\\b(automation opportunities?|automation audit|devops audit|developer productivity|manual development work|repeated manual work)\\b",
+          "批量|重复|反复|固化|复用|每次|断点续跑|断点.*继续|中断恢复|逐个|人工操作流程"
+        ],
+        "pathPatterns": [],
+        "commandPatterns": []
+      },
+      "manifest": "routing/domains/repeatable-automation.json"
+    },
+    {
+      "id": "network-operations",
+      "description": "Proxy, VPN, DNS, TUN, Mihomo/Clash, mobile tunnel, egress, AI provider eligibility, and network-performance troubleshooting.",
+      "primaryTarget": "workflows/network-troubleshooting.md",
+      "signals": {
+        "promptPatterns": [
+          "\\b(network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket|WireGuard|QUIC|egress|出口 IP)\\b",
+          "网络|代理|VPN|DNS|虚拟网卡|TUN|Clash|Mihomo|FlClash|小火箭|链式代理|机场|住宅 IP|出口 IP|分流|规则模式|上不了网|连不上|卡顿|超时|掉线|DNS 污染|网络问题",
+          "(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket))(?=[\\s\\S]*(?:fail|error|slow|timeout|connect|route|configure|repair|problem|失败|报错|慢|超时|连接|路由|配置|修复|问题))",
+          "(?=[\\s\\S]*(?:Antigravity|antigravity|Gemini|OpenAI|ChatGPT|Claude|OAuth|模型|创作|CLI))(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|location|eligibility|timeout|error|EOF|地区|位置|资格|超时|失败|报错|节点|出口|不可用))",
+          "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*\\b(?:Olares|LarePass|olares\\.local|olares\\.com)\\b)(?=[\\s\\S]*\\b(?:deploy|expose|access|reach|route|package|install|entrance|subdomain|service|port|URL)\\b)",
+          "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*(?:Olares|olares|拉雷斯|LarePass))(?=[\\s\\S]*(?:访问|部署|暴露|打包|安装|子域名|入口|端口|服务|URL))"
+        ],
+        "pathPatterns": [
+          "**/*{clash,mihomo,proxy,vpn,dns}*.{js,json,yaml,yml,conf,ini}",
+          "**/{clash,mihomo,flclash,shadowrocket,wireguard}/**",
+          "**/OlaresManifest.yaml",
+          "**/OlaresManifest.yml",
+          "**/workflows/olares-service-access.md"
+        ],
+        "commandPatterns": [
+          "\\b(curl|curl\\.exe|scutil|ifconfig|ipconfig|Get-NetAdapter|adb|dumpsys|wg|nmcli)\\b",
+          "\\b(mihomo|clash|flclash|shadowrocket|sing-box|wireguard)\\b",
+          "\\bolares-cli\\b",
+          "\\bkubectl\\s+get\\s+applications\\.app\\.bytetrade\\.io\\b"
+        ]
+      },
+      "manifest": "routing/domains/network-operations.json"
+    },
+    {
+      "id": "trading-domain",
+      "description": "Trading domain boundary: markets, venues, instruments, sources, research, execution, risk, reconciliation and monitoring. devrules keeps engineering practice and hands the domain rules off to the user's trading authority.",
+      "primaryTarget": "rules/trading-domain-boundary.md",
+      "signals": {
+        "promptPatterns": [
+          "(?=[\\s\\S]*(?:交易|量化|回测|行情|持仓|撮合|下单|风控|对账|资金费率|合约地址|代币|链上))(?=[\\s\\S]*(?:策略|系统|平台|产品|数据|监控|分析|执行|风险|收益|仓位|登记表|身份))",
+          "(?=[\\s\\S]*(?:trading|quant|backtest|market data|position|execution|reconciliation))(?=[\\s\\S]*(?:strateg|system|platform|product|monitor|risk|venue|instrument))",
+          "(?=[\\s\\S]*(?:加密|美股|证券|期货|现货|crypto|equit|securit|futures|spot))(?=[\\s\\S]*(?:价格|报价|行情|price|quote|venue|交易所|exchange))",
+          "(?=[\\s\\S]*(?:价差|基差|溢价|折价|basis|premium|discount))(?=[\\s\\S]*(?:代币|美股|标的|token|equity|instrument))"
+        ],
+        "pathPatterns": [],
+        "commandPatterns": []
+      },
+      "manifest": "routing/domains/trading-domain.json"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "denied",
+  "kind": "denied",
+  "title": "Agent Workspace: Denied",
+  "surface": "workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "awaiting-user",
+      "actor": "system",
+      "statusText": "Agent Workspace — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "denied",
+      "actor": "agent",
+      "statusText": "Agent Workspace — Denied",
+      "component": "plan-board",
+      "action": "deny"
+    }
+  ]
+}

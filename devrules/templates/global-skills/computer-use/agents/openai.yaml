@@ -1,0 +1,4 @@
+interface:
+  display_name: "Computer Use"
+  short_description: "Automate browser pages and macOS apps through devrules"
+  default_prompt: "Use $computer-use to automate this browser or desktop task through devrules computer."

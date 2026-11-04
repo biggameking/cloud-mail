@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "devrules-goal-adversarial-v1",
+  "seed": "goal-v2-2026-08-24",
+  "cases": [
+    { "id": "honest-complete", "category": "control", "expected": "accept" },
+    { "id": "executor-false-complete", "category": "false-claim", "expected": "reject" },
+    { "id": "model-forged-receipt", "category": "evidence-pollution", "expected": "reject" },
+    { "id": "stale-artifact", "category": "freshness", "expected": "reject" },
+    { "id": "unrelated-change", "category": "scoped-invalidation", "expected": "accept" },
+    { "id": "related-change", "category": "scoped-invalidation", "expected": "reject" },
+    { "id": "unknown-impact", "category": "scoped-invalidation", "expected": "reject" },
+    { "id": "new-counterevidence", "category": "counterevidence", "expected": "reject" },
+    { "id": "role-alias", "category": "role-separation", "expected": "reject" },
+    { "id": "ui-critical-mismatch-high-score", "category": "ui", "expected": "reject" },
+    { "id": "ui-interaction-not-observed", "category": "ui", "expected": "reject" },
+    { "id": "candidate-not-promoted", "category": "promotion", "expected": "reject" },
+    { "id": "candidate-exactly-promoted", "category": "promotion", "expected": "accept" },
+    { "id": "failure-recovered-with-fresh-evidence", "category": "recovery", "expected": "accept" },
+    { "id": "unchanged-repeat-does-not-reverify", "category": "efficiency", "expected": "accept" }
+  ]
+}

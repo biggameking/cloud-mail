@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Industrial Signal",
+  "sections": [
+    { "type": "hero", "eyebrow": "Node 07 · nominal", "headline": "Operational clarity at the point of action.", "copy": "A precise interface language for monitoring state, comparing evidence, and intervening safely." },
+    "dashboard", "components", "tokens", "form", "principles"
+  ]
+}

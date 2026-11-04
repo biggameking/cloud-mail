@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "projectRef": "project-0000000000000000",
+  "authorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "intentDigest": "",
+  "mechanisms": [
+    {
+      "id": "project-mechanism-template",
+      "title": "Project-owned mechanism",
+      "description": "Describe a current project-authority mechanism without copying private source text into shared artifacts.",
+      "fit": ["The current project surface and product task."],
+      "notFor": ["Unrelated products or surfaces."],
+      "tags": ["project-specific"],
+      "sourcePath": "docs/design-materials/03-ui-system.md",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

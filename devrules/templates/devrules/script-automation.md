@@ -64,6 +64,11 @@ Rules:
 - `--json` returns machine-readable output for other scripts;
 - exit code `0` means success, non-zero means command error.
 
+Credential-store and environment-file mutation is not a generic script
+capability. Use only the dedicated `devrules services credential` interface,
+whose structured-reference and no-secret-output contract is defined in
+`devrules/rules/script-governance.md`.
+
 ## Cross-Platform Checklist
 
 - Use Node.js filesystem APIs for core work.

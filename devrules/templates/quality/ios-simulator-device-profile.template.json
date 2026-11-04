@@ -1,11 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "projectId": "replace-with-stable-project-id",
   "simulator": {
-    "steadyState": "one-persistent-device",
-    "deviceSelector": {
-      "name": "replace-with-project-device-name",
-      "runtime": "replace-with-ios-runtime"
+    "steadyState": "one-persistent-device-per-family",
+    "deviceSelectors": {
+      "iphone": {
+        "enabled": true,
+        "name": "replace-with-project-iphone-name",
+        "runtime": "replace-with-ios-runtime"
+      },
+      "ipad": {
+        "enabled": false
+      }
     },
     "manualAcceptance": {
       "scheme": "replace-with-manual-scheme",
@@ -14,7 +20,7 @@
     },
     "automation": {
       "scheme": "replace-with-automation-scheme",
-      "appBundleId": "com.example.product.automation",
+      "appBundleId": "com.example.product.manual",
       "destination": "same-device",
       "mutationScope": "app-container-only",
       "parallelUiWorkers": 1,
@@ -22,14 +28,48 @@
         "com.example.product.automation-uitests.runner"
       ]
     },
+    "installationPolicy": {
+      "mode": "single-canonical-app-replace",
+      "canonicalBundleId": "com.example.product.manual",
+      "legacyBundleIds": [
+        "com.example.product.automation"
+      ],
+      "replaceExisting": true,
+      "preserveAppData": true
+    },
+    "authenticationState": {
+      "hostDeveloperAccount": {
+        "purpose": "xcode-signing-and-provider-administration-only",
+        "simulatorSignIn": "prohibited",
+        "credentialMaterial": "not-in-profile"
+      },
+      "appTestSession": {
+        "manualApp": "preserve-on-persistent-device",
+        "automationApp": "project-auth-bootstrap-or-bounded-ui-login",
+        "credentialMaterial": "secure-reference-only",
+        "expiredSession": "refresh-then-login",
+        "sessionPropagation": "never-copy-tokens-or-keychain"
+      },
+      "simulatorAppleAccount": {
+        "accountClass": "dedicated-standard-test-apple-account",
+        "role": "qa-primary",
+        "persistence": "exact-device",
+        "credentialMaterial": "not-in-profile",
+        "sessionPropagation": "never-export-or-clone",
+        "userPresence": "first-sign-in-2fa-consent-and-recovery"
+      },
+      "storeKitSandbox": {
+        "mode": "when-applicable",
+        "accountClass": "sandbox-apple-account",
+        "purpose": "storekit-and-apple-pay-sandbox-only",
+        "deviceICloudSignIn": "prohibited",
+        "credentialMaterial": "not-in-profile"
+      }
+    },
     "bundleAllowlist": [
       {
         "bundleId": "com.example.product.manual",
         "role": "manual-app"
-      },
-      {
-        "bundleId": "com.example.product.automation",
-        "role": "automation-app"
       },
       {
         "bundleId": "com.example.product.automation-uitests.runner",

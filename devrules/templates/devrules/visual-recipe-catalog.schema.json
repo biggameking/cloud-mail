@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/visual-recipe-catalog.schema.json",
+  "title": "devrules Visual Recipe Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "format", "profile", "rights", "targetContracts", "recipes"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "format": { "const": "devrules-visual-recipe-catalog" },
+    "profile": { "const": "devrules-visual-recipe@1" },
+    "rights": { "type": "object", "required": ["mode", "externalMaterial", "policy"] },
+    "targetContracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "ui", "game-art"],
+      "properties": {
+        "image": { "$ref": "#/$defs/targetContract" },
+        "ui": { "$ref": "#/$defs/targetContract" },
+        "game-art": { "$ref": "#/$defs/targetContract" }
+      }
+    },
+    "recipes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/recipe" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "snake": { "type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$" },
+    "textList": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "inputList": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/snake" } },
+    "targetList": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["image", "ui", "game-art"] } },
+    "labels": { "type": "object", "additionalProperties": false, "required": ["en", "zh"], "properties": { "en": { "type": "string", "minLength": 1 }, "zh": { "type": "string", "minLength": 1 } } },
+    "targetContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredInputs", "optionalInputs", "opening", "qualityContract"],
+      "properties": {
+        "requiredInputs": { "$ref": "#/$defs/inputList" },
+        "optionalInputs": { "$ref": "#/$defs/inputList" },
+        "opening": { "type": "string", "minLength": 1 },
+        "qualityContract": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "labels", "family", "targets", "outputCategories", "sceneContexts", "useWhen", "avoidWhen", "requiredInputs", "optionalInputs", "structure", "artDirection", "constraints", "acceptance", "sourceBasis"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "labels": { "$ref": "#/$defs/labels" },
+        "aliases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "family": { "type": "string", "minLength": 1 },
+        "targets": { "$ref": "#/$defs/targetList" },
+        "outputCategories": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+        "sceneContexts": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+        "useWhen": { "type": "string", "minLength": 1 },
+        "avoidWhen": { "type": "string", "minLength": 1 },
+        "requiredInputs": { "$ref": "#/$defs/inputList" },
+        "optionalInputs": { "$ref": "#/$defs/inputList" },
+        "structure": { "$ref": "#/$defs/textList" },
+        "artDirection": { "$ref": "#/$defs/textList" },
+        "constraints": { "$ref": "#/$defs/textList" },
+        "acceptance": { "$ref": "#/$defs/textList" },
+        "sourceBasis": { "type": "object", "required": ["kind"] }
+      }
+    }
+  }
+}

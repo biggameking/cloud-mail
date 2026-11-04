@@ -1,0 +1,37 @@
+{
+  "assessment_id": "assessment.opengame.c54307ef",
+  "assessment_status": "reviewed-with-rejected-components",
+  "integration_id": "github:leigest519/opengame",
+  "repository_url": "https://github.com/leigest519/OpenGame",
+  "reviewed_commit": "c54307efe1dab927e7fc52dbb92af6b3df1d1c66",
+  "tree_hash": "b0f2980952f02b1fd7b35d54f46ae9c0e54542d3",
+  "license_evidence_hash": "c6ce1b0645f8183e274ba7f642b23b81a99c1f9090ba535adb72a900d2385f71",
+  "reviewed_at": "2026-08-10",
+  "repository_roles": ["agent-cli", "web-game-tools", "method-reference"],
+  "license": {"spdx": "Apache-2.0", "status": "reviewed", "evidence": "LICENSE"},
+  "evidence": ["opengame CLI", "agent-test/docs/README.md", "classifier/GDD/assets/tilemap tools"],
+  "hard_gates": {
+    "license_clear": true,
+    "commercial_terms_compatible": true,
+    "platform_terms_compatible": true,
+    "redistribution_terms_compatible": true,
+    "notices_attribution_pass_through_trademark": true,
+    "safe_code_loading": true,
+    "safe_paths": true,
+    "no_credential_or_data_exfiltration": true,
+    "paid_calls_approved": true,
+    "trusted_serialization": true,
+    "implementation_evidence": true,
+    "no_upstream_drift": true
+  },
+  "scores": {"relevance": 5, "maturity": 2, "automation": 4, "integration_cost": 4, "governance_risk": 4},
+  "capabilities": [
+    {"capability_id": "opengame.dual-knowledge-gdd", "decision": "absorb_method", "status": "approved", "evidence": ["GDD + Template API"]},
+    {"capability_id": "opengame.game-tools", "decision": "adapt", "status": "pilot", "adapter_id": "opengame-bounded-tools.v1", "promotion_prerequisites": ["bounded execution proof", "restricted permission fixture"]},
+    {"capability_id": "opengame.debug-rules", "decision": "absorb_method", "status": "reference_only", "evidence": ["Debug Protocol"], "promotion_prerequisites": ["static rules only"]},
+    {"capability_id": "opengame.debug-repair", "decision": "reject", "status": "quarantined", "reasons": ["absolute/traversal/symlink write paths are not bounded", "repairer can create/delete files"], "hard_gates": {"safe_paths": false, "safe_code_loading": false}, "promotion_prerequisites": ["canonical-root, traversal, and symlink fixtures", "sandboxed diff review"]},
+    {"capability_id": "opengame.template-evolution", "decision": "reference_only", "status": "reference_only", "reasons": ["source collection can exfiltrate secrets/IP", "not a stable public interface"], "hard_gates": {"no_credential_or_data_exfiltration": false}, "promotion_prerequisites": ["secret/IP scrub and offline-only review"]},
+    {"capability_id": "opengame.bench", "decision": "reject", "status": "unavailable", "reasons": ["README claim has no executable implementation in audited commit", "no evidence of actual implementation"], "hard_gates": {"implementation_evidence": false}, "promotion_prerequisites": ["published implementation and reproducible tests"]},
+    {"capability_id": "opengame.ip-samples", "decision": "reject", "status": "rejected", "reasons": ["Marvel/Harry Potter/Star Wars/Squid Game samples do not convey third-party IP rights"], "hard_gates": {"notices_attribution_pass_through_trademark": false}, "promotion_prerequisites": ["replace with owned or licensed samples"]}
+  ]
+}

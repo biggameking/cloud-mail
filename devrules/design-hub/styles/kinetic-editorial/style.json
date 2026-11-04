@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-design-pack",
+  "tokenFormat": "dtcg-2025.10",
+  "id": "kinetic-editorial",
+  "name": "Kinetic Editorial / 动态编辑",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "A high-contrast editorial language with oversized serif hierarchy, crisp rules, coral actions, cyan annotation, and legibility-first motion checkpoints.",
+  "tags": ["editorial", "narrative", "kinetic-type", "high-contrast"],
+  "suitableFor": ["editorial features", "cultural portfolios", "narrative product stories"],
+  "notFor": ["dense administration", "safety-critical controls", "motion-dependent reading"],
+  "rights": { "mode": "original", "assetPolicy": "original-structure-and-synthetic-copy-only" },
+  "sources": [{ "name": "devrules original synthesis", "revision": "kinetic-editorial-v1", "relationship": "independently-authored" }],
+  "files": { "design": "DESIGN.md", "tokens": "design.tokens.json", "evidence": "evidence.json", "application": "application.md", "previewRecipe": "preview/recipe.json", "css": "dist/variables.css", "resolvedTokens": "dist/resolved.tokens.json", "previewCss": "dist/preview.css", "preview": "dist/preview.html", "manifest": "dist/manifest.json" }
+}

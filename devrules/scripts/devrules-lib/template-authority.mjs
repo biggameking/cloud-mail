@@ -40,9 +40,16 @@ async function readAuthorityText(templateRoot, managedFiles, relPath, options = 
   return fs.readFile(path.join(templateRoot, relPath), 'utf8').catch(() => '');
 }
 
-async function readToolVersion(templateRoot, managedFiles, options = {}) {
-  const content = await readAuthorityText(templateRoot, managedFiles, 'scripts/devrules.mjs', options);
-  return /\bconst\s+VERSION\s*=\s*['"]([^'"]+)['"]/.exec(content)?.[1] || '';
+async function readToolVersions(templateRoot, managedFiles, options = {}) {
+  const [primaryContent, legacyContent] = await Promise.all([
+    readAuthorityText(templateRoot, managedFiles, 'scripts/devrules.mjs', options),
+    readAuthorityText(templateRoot, managedFiles, 'scripts/devrules-legacy.mjs', options),
+  ]);
+  const extract = (content) => /\bconst\s+VERSION\s*=\s*['"]([^'"]+)['"]/.exec(content)?.[1] || '';
+  return {
+    toolVersion: extract(primaryContent),
+    legacyToolVersion: extract(legacyContent),
+  };
 }
 
 async function readChangelogVersion(templateRoot, managedFiles, options = {}) {
@@ -214,14 +221,17 @@ export async function readTemplateSource(templateRoot, managedFiles, options = {
     // The normalized invalid manifest is reported through the authority gate.
   }
   const manifest = normalizeManifest(parsedManifest);
-  const [git, toolVersion, changelogVersion] = await Promise.all([
+  const [git, toolVersions, changelogVersion] = await Promise.all([
     gitSourceMetadata(templateRoot, manifest.version, options),
-    readToolVersion(templateRoot, managedFiles, options),
+    readToolVersions(templateRoot, managedFiles, options),
     readChangelogVersion(templateRoot, managedFiles, options),
   ]);
+  const { toolVersion, legacyToolVersion } = toolVersions;
   const manifestHash = hash(Buffer.from(managedFiles.map((file) => `${file.relPath}\0${file.sourceHash}`).join('\n')));
   const manifestValid = Boolean(manifest.templateId && isSemanticVersion(manifest.version) && manifest.revision >= 0 && manifest.sourceRepository);
-  const versionMatchesTool = Boolean(toolVersion) && toolVersion === manifest.version;
+  const versionMatchesTool = Boolean(toolVersion)
+    && toolVersion === manifest.version
+    && (!legacyToolVersion || legacyToolVersion === manifest.version);
   const versionMatchesChangelog = Boolean(changelogVersion) && changelogVersion === manifest.version;
   const remote = git.remote;
   const configuredRemote = git.configuredRemote;
@@ -251,6 +261,7 @@ export async function readTemplateSource(templateRoot, managedFiles, options = {
     templateId: manifest.templateId,
     version: manifest.version,
     toolVersion,
+    legacyToolVersion,
     versionMatchesTool,
     changelogVersion,
     versionMatchesChangelog,
@@ -292,6 +303,70 @@ export async function readTemplateSource(templateRoot, managedFiles, options = {
   };
 }
 
+const VERIFIED_TEMPLATE_IDENTITY_FIELDS = [
+  'templateId',
+  'version',
+  'revision',
+  'manifestHash',
+  'commit',
+  'tagName',
+  'tagObject',
+  'tagCommit',
+  'managedCommit',
+];
+
+function verifiedTemplateAuthorityMismatch(source, verified) {
+  if (!verified || typeof verified !== 'object') return 'receipt is missing';
+  if (verified.remoteAuthoritative !== true
+    || verified.authoritative !== true
+    || verified.tagRemoteVerified !== true
+    || verified.tagPublished !== true) {
+    return 'receipt does not prove remote release authority';
+  }
+  if (source.authoritative !== true) return 'local release authority is invalid';
+  for (const field of VERIFIED_TEMPLATE_IDENTITY_FIELDS) {
+    if (String(source[field] ?? '') !== String(verified[field] ?? '')) {
+      return `${field} differs from the verified release`;
+    }
+  }
+  for (const field of ['declaredRemote', 'remote', 'configuredRemote', 'effectivePushRemote']) {
+    if (remoteIdentity(source[field]) !== remoteIdentity(verified[field])) {
+      return `${field} differs from the verified release`;
+    }
+  }
+  if (verified.remoteTagObject !== source.tagObject
+    || verified.remoteTagCommit !== source.commit) {
+    return 'remote tag objects differ from the verified release';
+  }
+  if (verified.remoteTopologyValid !== true
+    || verified.objectOverlayClean !== true
+    || verified.managedIntegrityValid !== true
+    || verified.managedCommitMatches !== true
+    || verified.dirty === true) {
+    return 'receipt contains an invalid source-integrity state';
+  }
+  return '';
+}
+
+export function reuseVerifiedTemplateAuthority(source, verified) {
+  const reason = verifiedTemplateAuthorityMismatch(source, verified);
+  if (reason) return { source, valid: false, reason };
+  return {
+    valid: true,
+    reason: '',
+    source: {
+      ...source,
+      remoteTagObject: verified.remoteTagObject,
+      remoteTagCommit: verified.remoteTagCommit,
+      remoteTagTransport: verified.remoteTagTransport,
+      tagRemoteVerified: true,
+      tagPublished: true,
+      remoteAuthoritative: true,
+      remoteAuthorityReceiptReused: true,
+    },
+  };
+}
+
 export function templateLocalAuditIssues(source) {
   const issues = [];
   if (!source.manifestValid) {
@@ -307,7 +382,7 @@ function templateSourceIntegrityIssues(source, options = {}) {
   const issues = [];
   if (options.fetchFailed) issues.push({ code: 'fetch', message: 'template fetch failed; remote authority was not verified' });
   if (!source.manifestValid) issues.push({ code: 'manifest', message: 'template.json must declare a templateId, semantic version, non-negative revision, and sourceRepository' });
-  if (!source.versionMatchesTool) issues.push({ code: 'tool-version', message: `template version ${source.version || '<missing>'} does not match CLI version ${source.toolVersion || '<missing>'}` });
+  if (!source.versionMatchesTool) issues.push({ code: 'tool-version', message: `template version ${source.version || '<missing>'} does not match CLI versions (primary ${source.toolVersion || '<missing>'}, legacy ${source.legacyToolVersion || '<absent>'})` });
   if (!source.versionMatchesChangelog) issues.push({ code: 'changelog-version', message: `template version ${source.version || '<missing>'} does not match changelog release ${source.changelogVersion || '<missing>'}` });
   if (!source.gitRepository) issues.push({ code: 'git-root', message: 'template root is not an independent Git repository' });
   if (!source.commit) issues.push({ code: 'commit', message: 'template has no commit' });
@@ -338,13 +413,18 @@ function templateManagedIntegrityIssues(source) {
   return issues;
 }
 
-export function templateReleaseAuditIssues(source, options = {}) {
+export function templatePrePublicationAuditIssues(source, options = {}) {
   const issues = templateSourceIntegrityIssues(source, options);
   if (!source.upstream) issues.push({ code: 'upstream', message: 'template branch has no upstream' });
   if (source.upstream && !source.upstreamIsOrigin) issues.push({ code: 'upstream-remote', message: 'template branch upstream is not configured on origin' });
+  issues.push(...templateManagedIntegrityIssues(source));
+  return issues;
+}
+
+export function templateReleaseAuditIssues(source, options = {}) {
+  const issues = templatePrePublicationAuditIssues(source, options);
   if (source.upstream && !source.published) issues.push({ code: 'branch-publish', message: 'template commit is not published to its upstream' });
   issues.push(...templateReleaseTagIssues(source, options));
-  issues.push(...templateManagedIntegrityIssues(source));
   return issues;
 }
 
@@ -361,6 +441,7 @@ export function templateRuntimeAuditIssues(source, options = {}) {
 }
 
 export function templateAuthorityIssues(source, options = {}) {
+  if (options.mode === 'pre-publication') return templatePrePublicationAuditIssues(source, options);
   return options.mode === 'local'
     ? templateLocalAuditIssues(source)
     : options.mode === 'runtime'

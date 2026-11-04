@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "pack_id": "godogen.asset-generate",
+  "pack_version": "1.0.0",
+  "capability_id": "godogen.asset-generate",
+  "lifecycle_status": "trusted",
+  "summary": "A provider-neutral game-asset candidate pipeline that separates accepted briefs, provider and spend approval, generation provenance, technical validation, engine integration, and project acceptance.",
+  "source": {
+    "integration_id": "github:htdt/godogen",
+    "repository_url": "https://github.com/htdt/godogen",
+    "reviewed_commit": "05cebffc8b10c5817e8a3db495b82e7b6004ab84",
+    "tree_hash": "fff34a233374d5cd4efcced3c3e76b3479d627fe",
+    "license_evidence_hash": "2a615e648f971a022d44d8aa4eb0f36123ff7adc82f62d5d276bee8b63e4ab1c",
+    "reviewed_at": "2026-08-10"
+  },
+  "inputs": ["Accepted asset contract and content identity", "Technical and in-context acceptance budgets", "Separately approved provider, credential custody, and spend ceiling when generation is external"],
+  "outputs": ["Candidate asset and editable/source lineage", "Provider/model/tool/cost/provenance record", "Technical, import, and representative-build evidence"],
+  "assumptions": ["The project owns art direction and asset acceptance", "External provider use is optional and separately authorized"],
+  "failure_modes": ["Generated output bypasses rights, provenance, or technical review", "Provider success is presented as an accepted game asset", "A runtime import cannot be reproduced from owned source"],
+  "required_approvals": ["provider", "credentials", "spend", "provenance"],
+  "downstream_uses": [
+    {"surface": "workflow", "effect": "Strengthens asset intake with provider preflight and candidate-evidence separation."},
+    {"surface": "template", "effect": "Supplies fields for generation, provenance, variants, rejection, and engine-context acceptance."},
+    {"surface": "execution", "effect": "Routes asset work through $develop-game without granting provider or acceptance authority."}
+  ],
+  "artifacts": [
+    {"path": "method.md", "role": "method-contract", "media_type": "text/markdown"},
+    {"path": "transformation-ledger.json", "role": "transformation-ledger", "media_type": "application/json"},
+    {"path": "lifecycle-ledger.json", "role": "lifecycle-ledger", "media_type": "application/json"}
+  ],
+  "pack_digest": "sha256:7b50dd5352a9bcc4fa0a98cd4be1e0c771d74768ee2fd6304ba6488de5249065"
+}

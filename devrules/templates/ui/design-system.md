@@ -24,11 +24,7 @@ outputs:
   - state checklist
   - accessibility checklist
 case_sources:
-  - structureUI/apps/web
-  - DeGit/src/components/business
-  - NovelEditor/src/components/ui
-  - NovelWiki/src/components/ui
-  - FrameCast/src/dashboard
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/browser-automation-fix.md
 last_reviewed: 2026-06-11

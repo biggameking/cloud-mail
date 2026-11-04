@@ -26,11 +26,7 @@ outputs:
   - data loading plan
   - measurement plan
 case_sources:
-  - magic-novel-forge/docs/templates early performance optimization experience
-  - structureUI/apps/web/lib
-  - DeGit/src/pages/FlowMode
-  - NovelEditor/src/services/ai
-  - FrameCast/src/projects
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/browser-automation-fix.md
   - devrules/workflows/debug-root-cause.md

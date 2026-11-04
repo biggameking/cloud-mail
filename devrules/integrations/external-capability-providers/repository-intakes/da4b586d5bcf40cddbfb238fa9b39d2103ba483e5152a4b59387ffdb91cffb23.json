@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:irfndi/prism-liquidity-agent",
+  "repository": "https://github.com/irfndi/prism-liquidity-agent",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/irfndi/prism-liquidity-agent"
+  ],
+  "disposition": "candidate",
+  "reason": "市场状态旁路研究有实际用途；限定研究素材，保留 traderules 独立准入和资金边界。",
+  "reviews": [
+    {
+      "commit": "22c67bdbe30bab608226832256a5013ad826b707",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/irfndi/prism-liquidity-agent/blob/22c67bdbe30bab608226832256a5013ad826b707/README.md",
+        "https://github.com/irfndi/prism-liquidity-agent/blob/22c67bdbe30bab608226832256a5013ad826b707/bench/jev-service.test.ts",
+        "https://github.com/irfndi/prism-liquidity-agent/blob/22c67bdbe30bab608226832256a5013ad826b707/engine/jev-service.ts",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "research.market-judgment-shadow",
+          "domains": [
+            "traderules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "trading-research.judgment-shadow"
+          ],
+          "triggers": [
+            "LP 研究特征",
+            "market regime shadow",
+            "市场状态影子判断"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "已准入的公开行情特征、来源时间与缺失标记、版本化基线判断。",
+          "output": "研究用标签、差异与影子记录，不生成有执行权的订单。",
+          "entrypoint": "engine/jev-service.ts 的窄判断与特征组织方法；调用影响须核对 program 和 bench。",
+          "mode": "method-absorption",
+          "steps": [
+            "先计算确定性金融数值并明确数据时点。",
+            "仅保存模型与原基线判断差异。",
+            "通过时间切分、费用滑点及纸面回放评测，另行审查任何 sizing 影响。"
+          ],
+          "verification": "无资金/凭据可达、无未来数据泄漏、缺失显式保留、原风险判定不被覆盖。",
+          "fallback": "原确定性研究/风险流程不变；模型不可用不改变交易授权。",
+          "evidenceRefs": [
+            "https://github.com/irfndi/prism-liquidity-agent/blob/22c67bdbe30bab608226832256a5013ad826b707/README.md",
+            "https://github.com/irfndi/prism-liquidity-agent/blob/22c67bdbe30bab608226832256a5013ad826b707/bench/jev-service.test.ts",
+            "https://github.com/irfndi/prism-liquidity-agent/blob/22c67bdbe30bab608226832256a5013ad826b707/engine/jev-service.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:50.489Z",
+  "updatedAt": "2026-09-20T05:16:50.489Z",
+  "digest": "sha256:dc58bfd9eb014979e29a1e564fff65a02b172a96f866e507b44d44302d7632b0"
+}

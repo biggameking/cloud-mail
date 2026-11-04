@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "authority": "scripts/devrules-lib/intelligence-kernel/contract.mjs",
+  "description": "Static schema projections for DevRules Intelligence Kernel exchange records. Executable contracts remain authoritative.",
+  "schemas": {
+    "feature-proposal": "intelligence-kernel/schemas/feature-proposal.schema.json",
+    "system-snapshot": "intelligence-kernel/schemas/system-snapshot.schema.json",
+    "decision-packet": "intelligence-kernel/schemas/decision-packet.schema.json",
+    "experience-episode": "intelligence-kernel/schemas/experience-episode.schema.json",
+    "activation-receipt": "intelligence-kernel/schemas/activation-receipt.schema.json",
+    "growth-signal": "intelligence-kernel/schemas/growth-signal.schema.json",
+    "growth-cycle": "intelligence-kernel/schemas/growth-cycle.schema.json",
+    "growth-migration-receipt": "intelligence-kernel/schemas/growth-migration-receipt.schema.json",
+    "growth-state": "intelligence-kernel/schemas/growth-state.schema.json",
+    "outcome-observation": "intelligence-kernel/schemas/outcome-observation.schema.json",
+    "learning-candidate": "intelligence-kernel/schemas/learning-candidate.schema.json",
+    "outcome-owner-verification": "intelligence-kernel/schemas/outcome-owner-verification.schema.json"
+  }
+}

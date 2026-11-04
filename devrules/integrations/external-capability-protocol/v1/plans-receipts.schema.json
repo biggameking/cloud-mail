@@ -1,0 +1,651 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/biggameking/devrules/integrations/external-capability-protocol/v1/plans-receipts.schema.json",
+  "title": "devrules federated external capability plans and receipts v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/matchPlan"
+    },
+    {
+      "$ref": "#/$defs/invocationPlan"
+    },
+    {
+      "$ref": "#/$defs/invocationReceipt"
+    }
+  ],
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,159}$"
+    },
+    "projectRef": {
+      "type": "string",
+      "pattern": "^project-[a-f0-9]{16}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stableId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "stableIds": {
+      "type": "array",
+      "maxItems": 60,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/stableId"
+      }
+    },
+    "governedRef": {
+      "type": "string",
+      "pattern": "^(artifact|evidence|receipt|repo|test|workspace|input|output|request|binding|adapter|provider|adoption):[A-Za-z0-9._:/@#-]+$"
+    },
+    "governedRefs": {
+      "type": "array",
+      "maxItems": 60,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/governedRef"
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "dataEgress",
+        "secrets",
+        "projectRead",
+        "workspaceWrite",
+        "projectWrite",
+        "accountAccess",
+        "paidAction",
+        "publication",
+        "production"
+      ],
+      "properties": {
+        "network": {
+          "type": "boolean"
+        },
+        "dataEgress": {
+          "type": "boolean"
+        },
+        "secrets": {
+          "type": "boolean"
+        },
+        "projectRead": {
+          "type": "boolean"
+        },
+        "workspaceWrite": {
+          "type": "boolean"
+        },
+        "projectWrite": {
+          "type": "boolean"
+        },
+        "accountAccess": {
+          "type": "boolean"
+        },
+        "paidAction": {
+          "type": "boolean"
+        },
+        "publication": {
+          "type": "boolean"
+        },
+        "production": {
+          "type": "boolean"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxCostUsd",
+        "maxDurationSeconds",
+        "maxCpuSeconds",
+        "maxGpuSeconds",
+        "maxOutputBytes"
+      ],
+      "properties": {
+        "maxCostUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxDurationSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxCpuSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxGpuSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxOutputBytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "capability",
+        "note"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "internal",
+            "manual",
+            "block"
+          ]
+        },
+        "capability": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/capability"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^[^\\r\\n\\u0000]+$"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "installAuthorized",
+        "executionAuthorized",
+        "routingAuthorized",
+        "credentialsAuthorized",
+        "networkAuthorized",
+        "globalMutationAuthorized",
+        "publicationAuthorized",
+        "productionAuthorized",
+        "financialAuthorized"
+      ],
+      "properties": {
+        "installAuthorized": {
+          "const": false
+        },
+        "executionAuthorized": {
+          "const": false
+        },
+        "routingAuthorized": {
+          "const": false
+        },
+        "credentialsAuthorized": {
+          "const": false
+        },
+        "networkAuthorized": {
+          "const": false
+        },
+        "globalMutationAuthorized": {
+          "const": false
+        },
+        "publicationAuthorized": {
+          "const": false
+        },
+        "productionAuthorized": {
+          "const": false
+        },
+        "financialAuthorized": {
+          "const": false
+        }
+      }
+    },
+    "matchCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "providerRef",
+        "adoptionId",
+        "adoptionDigest",
+        "bindingId",
+        "adapterId",
+        "sourceDigest",
+        "status",
+        "degraded",
+        "reasons"
+      ],
+      "properties": {
+        "providerRef": {
+          "$ref": "#/$defs/stableId"
+        },
+        "adoptionId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^adoption-[a-f0-9]{16}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adoptionDigest": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bindingId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/stableId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adapterId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/stableId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceDigest": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "READY_DEGRADED",
+            "NEEDS_REALIZATION",
+            "NEEDS_REVIEW",
+            "BLOCKED"
+          ]
+        },
+        "degraded": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "$ref": "#/$defs/stableIds"
+        }
+      }
+    },
+    "selected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "providerRef",
+        "adoptionId",
+        "adoptionDigest",
+        "bindingId",
+        "adapterId",
+        "sourceDigest"
+      ],
+      "properties": {
+        "providerRef": {
+          "$ref": "#/$defs/stableId"
+        },
+        "adoptionId": {
+          "type": "string",
+          "pattern": "^adoption-[a-f0-9]{16}$"
+        },
+        "adoptionDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bindingId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "adapterId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "sourceDigest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "matchPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "requestDigest",
+        "projectRef",
+        "adoptionRegistryDigest",
+        "status",
+        "selected",
+        "candidates",
+        "issues",
+        "authority",
+        "createdAt",
+        "digest"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "recordType": {
+          "const": "devrules-external-capability-match-plan"
+        },
+        "requestDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "projectRef": {
+          "$ref": "#/$defs/projectRef"
+        },
+        "adoptionRegistryDigest": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "READY_DEGRADED",
+            "NEEDS_REALIZATION",
+            "NEEDS_REVIEW",
+            "BLOCKED"
+          ]
+        },
+        "selected": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/selected"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "maxItems": 300,
+          "items": {
+            "$ref": "#/$defs/matchCandidate"
+          }
+        },
+        "issues": {
+          "$ref": "#/$defs/stableIds"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "invocationPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "requestDigest",
+        "projectRef",
+        "adoptionRegistryDigest",
+        "adoptionId",
+        "adoptionDigest",
+        "providerRef",
+        "sourceDigest",
+        "bindingId",
+        "bindingDigest",
+        "adapterId",
+        "adapterDigest",
+        "capability",
+        "inputRefs",
+        "outputWorkspaceRef",
+        "permissions",
+        "budget",
+        "evidenceRequired",
+        "authority",
+        "createdAt",
+        "expiresAt",
+        "digest"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "recordType": {
+          "const": "devrules-external-capability-invocation-plan"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^invocation-plan:[a-z0-9][a-z0-9._:-]{0,159}$"
+        },
+        "requestDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "projectRef": {
+          "$ref": "#/$defs/projectRef"
+        },
+        "adoptionRegistryDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "adoptionId": {
+          "type": "string",
+          "pattern": "^adoption-[a-f0-9]{16}$"
+        },
+        "adoptionDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "providerRef": {
+          "$ref": "#/$defs/stableId"
+        },
+        "sourceDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bindingId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "bindingDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "adapterId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "adapterDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "inputRefs": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/governedRefs"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "outputWorkspaceRef": {
+          "type": "string",
+          "pattern": "^workspace:[A-Za-z0-9._:/@#-]+$"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissions"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "evidenceRequired": {
+          "$ref": "#/$defs/governedRefs"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "outputArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifactRef",
+        "digest",
+        "kind",
+        "sizeBytes"
+      ],
+      "properties": {
+        "artifactRef": {
+          "$ref": "#/$defs/governedRef"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "kind": {
+          "$ref": "#/$defs/stableId"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "invocationReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "planDigest",
+        "status",
+        "startedAt",
+        "finishedAt",
+        "inputDigests",
+        "outputs",
+        "networkObserved",
+        "dataEgressObserved",
+        "credentialAccessObserved",
+        "projectMutationObserved",
+        "issues",
+        "evidenceRefs",
+        "digest"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "recordType": {
+          "const": "devrules-external-capability-invocation-receipt"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^invocation-receipt:[a-z0-9][a-z0-9._:-]{0,159}$"
+        },
+        "planDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "status": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "cancelled",
+            "result-unknown"
+          ]
+        },
+        "startedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "finishedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "inputDigests": {
+          "$ref": "#/$defs/governedRefs"
+        },
+        "outputs": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/outputArtifact"
+          }
+        },
+        "networkObserved": {
+          "type": "boolean"
+        },
+        "dataEgressObserved": {
+          "type": "boolean"
+        },
+        "credentialAccessObserved": {
+          "type": "boolean"
+        },
+        "projectMutationObserved": {
+          "type": "boolean"
+        },
+        "issues": {
+          "$ref": "#/$defs/stableIds"
+        },
+        "evidenceRefs": {
+          "$ref": "#/$defs/governedRefs"
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

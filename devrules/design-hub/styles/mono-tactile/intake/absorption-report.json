@@ -1,0 +1,1167 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "devrules design-style-library absorb",
+  "source": {
+    "label": "ChunUI",
+    "url": "https://github.com/liseami/ChunUI",
+    "revision": "65fcbf895f8dc8aba7161b85ad3ae30ac0929901",
+    "fingerprint": "661e1a54daf59941ed18e587dcbd7f6c2782fcd3ebab3ca7c6615c30575e2e67"
+  },
+  "rights": {
+    "requestedMode": "reference-only",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "reviewRequired": true,
+    "conclusion": "License discovery is evidence only. Human review is required before copying source bytes, assets, trademarks, or brand identity."
+  },
+  "safety": {
+    "sourceExecution": false,
+    "sourceMutation": false,
+    "symlinksFollowed": false,
+    "fileLimit": 10000,
+    "perFileByteLimit": 2000000
+  },
+  "metrics": {
+    "relevantFiles": 2615,
+    "designDocuments": 0,
+    "tokenDocuments": 0,
+    "cssFiles": 0,
+    "cssCustomProperties": 0,
+    "htmlPreviews": 0,
+    "htmlInlineStyleBlocks": 0,
+    "htmlScriptBlocks": 0,
+    "remoteReferences": 11,
+    "schemaReferences": 1230,
+    "rasterAssets": 6,
+    "vectorAssets": 1230,
+    "uiSourceFiles": 113,
+    "shaderFiles": 11,
+    "componentDeclarations": 153,
+    "previewDeclarations": 43,
+    "designSignalCategories": 12
+  },
+  "packageCandidates": [
+    {
+      "path": ".",
+      "files": [
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 1,
+      "sampleFiles": [
+        "Package.swift"
+      ]
+    },
+    {
+      "path": "skills/chunui",
+      "files": [
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 0,
+      "sampleFiles": []
+    },
+    {
+      "path": "skills/chunui/examples",
+      "files": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 5,
+      "sampleFiles": [
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift"
+      ]
+    },
+    {
+      "path": "skills/chunui/usage",
+      "files": [
+        "components",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 0,
+      "sampleFiles": []
+    },
+    {
+      "path": "Sources/ChunUI/Components",
+      "files": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 39,
+      "sampleFiles": [
+        "Sources/ChunUI/Components/CCAqiBubbleTail.swift",
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCCardDeck.swift",
+        "Sources/ChunUI/Components/CCChipFlow.swift",
+        "Sources/ChunUI/Components/CCCommon.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Components/Camera",
+      "files": [
+        "components",
+        "visual-effects"
+      ],
+      "sourceFiles": 4,
+      "sampleFiles": [
+        "Sources/ChunUI/Components/Camera/CameraFilter.swift",
+        "Sources/ChunUI/Components/Camera/CameraPreviewView.swift",
+        "Sources/ChunUI/Components/Camera/CameraViewModel.swift",
+        "Sources/ChunUI/Components/Camera/FilteredCameraPreview.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Core",
+      "files": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 5,
+      "sampleFiles": [
+        "Sources/ChunUI/Core/Blur.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Core/CCExports.swift",
+        "Sources/ChunUI/Core/CCStrings.swift",
+        "Sources/ChunUI/Core/ChunUI.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Effects",
+      "files": [
+        "components",
+        "preview-source",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 13,
+      "sampleFiles": [
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/CCAuroraLayer.swift",
+        "Sources/ChunUI/Effects/CCFractalFloor.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Markdown",
+      "files": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 2,
+      "sampleFiles": [
+        "Sources/ChunUI/Markdown/MarkdownText.swift",
+        "Sources/ChunUI/Markdown/MarkdownTextRenderer.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/ORB",
+      "files": [
+        "components",
+        "preview-source",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 7,
+      "sampleFiles": [
+        "Sources/ChunUI/ORB/Orb.swift",
+        "Sources/ChunUI/ORB/OrbConfiguration.swift",
+        "Sources/ChunUI/ORB/OrbView.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/ORB/RealisticShadows.swift",
+        "Sources/ChunUI/ORB/RotatingGlowView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Presentation",
+      "files": [
+        "components",
+        "preview-source"
+      ],
+      "sourceFiles": 3,
+      "sampleFiles": [
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/CCNav.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Shaders",
+      "files": [
+        "shader-effects",
+        "visual-effects"
+      ],
+      "sourceFiles": 1,
+      "sampleFiles": [
+        "Sources/ChunUI/Shaders/CCShaders.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Theme",
+      "files": [
+        "components",
+        "preview-source",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 10,
+      "sampleFiles": [
+        "Sources/ChunUI/Theme/CCColorAccessor+YUI.swift",
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "Sources/ChunUI/Theme/CCModifiers.swift",
+        "Sources/ChunUI/Theme/CCMotion.swift",
+        "Sources/ChunUI/Theme/CCSheetChrome.swift",
+        "Sources/ChunUI/Theme/CCTokens.swift",
+        "Sources/ChunUI/Theme/CCTypography.swift",
+        "Sources/ChunUI/Theme/Color+Hash.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUIDemo",
+      "files": [
+        "components",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 3,
+      "sampleFiles": [
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryPagesFoundation.swift",
+        "Sources/ChunUIDemo/GalleryRoot.swift"
+      ]
+    }
+  ],
+  "evidenceSurfaces": [
+    {
+      "path": ".",
+      "roles": [
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 1,
+      "sampleFiles": [
+        "Package.swift"
+      ]
+    },
+    {
+      "path": "skills/chunui",
+      "roles": [
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 0,
+      "sampleFiles": []
+    },
+    {
+      "path": "skills/chunui/components",
+      "roles": [
+        "theme-source"
+      ],
+      "sourceFiles": 0,
+      "sampleFiles": []
+    },
+    {
+      "path": "skills/chunui/examples",
+      "roles": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 5,
+      "sampleFiles": [
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift"
+      ]
+    },
+    {
+      "path": "skills/chunui/usage",
+      "roles": [
+        "components",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 0,
+      "sampleFiles": []
+    },
+    {
+      "path": "Sources/ChunUI/Components",
+      "roles": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 39,
+      "sampleFiles": [
+        "Sources/ChunUI/Components/CCAqiBubbleTail.swift",
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCCardDeck.swift",
+        "Sources/ChunUI/Components/CCChipFlow.swift",
+        "Sources/ChunUI/Components/CCCommon.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Components/Camera",
+      "roles": [
+        "components",
+        "visual-effects"
+      ],
+      "sourceFiles": 4,
+      "sampleFiles": [
+        "Sources/ChunUI/Components/Camera/CameraFilter.swift",
+        "Sources/ChunUI/Components/Camera/CameraPreviewView.swift",
+        "Sources/ChunUI/Components/Camera/CameraViewModel.swift",
+        "Sources/ChunUI/Components/Camera/FilteredCameraPreview.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Core",
+      "roles": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 5,
+      "sampleFiles": [
+        "Sources/ChunUI/Core/Blur.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Core/CCExports.swift",
+        "Sources/ChunUI/Core/CCStrings.swift",
+        "Sources/ChunUI/Core/ChunUI.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Effects",
+      "roles": [
+        "components",
+        "preview-source",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 13,
+      "sampleFiles": [
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/CCAuroraLayer.swift",
+        "Sources/ChunUI/Effects/CCFractalFloor.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/FluidGradient",
+      "roles": [
+        "components"
+      ],
+      "sourceFiles": 5,
+      "sampleFiles": [
+        "Sources/ChunUI/FluidGradient/BlobLayer.swift",
+        "Sources/ChunUI/FluidGradient/CGPoint+Extensions.swift",
+        "Sources/ChunUI/FluidGradient/FluidGradient.swift",
+        "Sources/ChunUI/FluidGradient/FluidGradientView.swift",
+        "Sources/ChunUI/FluidGradient/ResizableLayer.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Icons",
+      "roles": [
+        "components"
+      ],
+      "sourceFiles": 1,
+      "sampleFiles": [
+        "Sources/ChunUI/Icons/PikaIcon.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Markdown",
+      "roles": [
+        "components",
+        "preview-source",
+        "theme-source"
+      ],
+      "sourceFiles": 2,
+      "sampleFiles": [
+        "Sources/ChunUI/Markdown/MarkdownText.swift",
+        "Sources/ChunUI/Markdown/MarkdownTextRenderer.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/ORB",
+      "roles": [
+        "components",
+        "preview-source",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 7,
+      "sampleFiles": [
+        "Sources/ChunUI/ORB/Orb.swift",
+        "Sources/ChunUI/ORB/OrbConfiguration.swift",
+        "Sources/ChunUI/ORB/OrbView.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/ORB/RealisticShadows.swift",
+        "Sources/ChunUI/ORB/RotatingGlowView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Presentation",
+      "roles": [
+        "components",
+        "preview-source"
+      ],
+      "sourceFiles": 3,
+      "sampleFiles": [
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/CCNav.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Shaders",
+      "roles": [
+        "shader-effects",
+        "visual-effects"
+      ],
+      "sourceFiles": 1,
+      "sampleFiles": [
+        "Sources/ChunUI/Shaders/CCShaders.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUI/Theme",
+      "roles": [
+        "components",
+        "preview-source",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 10,
+      "sampleFiles": [
+        "Sources/ChunUI/Theme/CCColorAccessor+YUI.swift",
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "Sources/ChunUI/Theme/CCModifiers.swift",
+        "Sources/ChunUI/Theme/CCMotion.swift",
+        "Sources/ChunUI/Theme/CCSheetChrome.swift",
+        "Sources/ChunUI/Theme/CCTokens.swift",
+        "Sources/ChunUI/Theme/CCTypography.swift",
+        "Sources/ChunUI/Theme/Color+Hash.swift"
+      ]
+    },
+    {
+      "path": "Sources/ChunUIDemo",
+      "roles": [
+        "components",
+        "theme-source",
+        "visual-effects"
+      ],
+      "sourceFiles": 3,
+      "sampleFiles": [
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryPagesFoundation.swift",
+        "Sources/ChunUIDemo/GalleryRoot.swift"
+      ]
+    }
+  ],
+  "designSignals": [
+    {
+      "id": "accessibility",
+      "occurrences": 8,
+      "fileCount": 8,
+      "files": [
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Effects/ParticleDissolve.swift",
+        "Sources/ChunUI/FluidGradient/FluidGradient.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift"
+      ]
+    },
+    {
+      "id": "adaptive-appearance",
+      "occurrences": 28,
+      "fileCount": 3,
+      "files": [
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryPagesFoundation.swift"
+      ]
+    },
+    {
+      "id": "component-catalog",
+      "occurrences": 153,
+      "fileCount": 69,
+      "files": [
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCCardDeck.swift",
+        "Sources/ChunUI/Components/CCChipFlow.swift",
+        "Sources/ChunUI/Components/CCCommon.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCFloatingChrome.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCIllustrationTile.swift",
+        "Sources/ChunUI/Components/CCImages.swift",
+        "Sources/ChunUI/Components/CCLayout.swift",
+        "Sources/ChunUI/Components/CCLeatherStyle.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPageHeader.swift",
+        "Sources/ChunUI/Components/CCRainbowBar.swift",
+        "Sources/ChunUI/Components/CCSettingRow.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCTexts.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CCUploadToast.swift",
+        "Sources/ChunUI/Components/CCZoomTransition.swift",
+        "Sources/ChunUI/Components/Camera/CameraPreviewView.swift",
+        "Sources/ChunUI/Components/DisplayLinkView.swift",
+        "Sources/ChunUI/Components/GridBackground.swift",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/PhotoSlector.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Components/ThinLine.swift",
+        "Sources/ChunUI/Components/VideoBackground.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/CCAuroraLayer.swift",
+        "Sources/ChunUI/Effects/CCFractalFloor.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Effects/RainbowLineView.swift",
+        "Sources/ChunUI/Effects/RandomNoiseShader.swift",
+        "Sources/ChunUI/Effects/SilkView.swift",
+        "Sources/ChunUI/FluidGradient/FluidGradient.swift",
+        "Sources/ChunUI/Icons/PikaIcon.swift",
+        "Sources/ChunUI/Markdown/MarkdownText.swift",
+        "Sources/ChunUI/ORB/OrbView.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/ORB/RealisticShadows.swift",
+        "Sources/ChunUI/ORB/RotatingGlowView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift",
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift",
+        "skills/chunui/usage/presentation.md"
+      ]
+    },
+    {
+      "id": "interaction-feedback",
+      "occurrences": 48,
+      "fileCount": 13,
+      "files": [
+        "README.md",
+        "Sources/ChunUI/Components/CCCardDeck.swift",
+        "Sources/ChunUI/Components/CCIllustrationTile.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CLAUDE.md",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/usage/setup.md"
+      ]
+    },
+    {
+      "id": "motion-system",
+      "occurrences": 196,
+      "fileCount": 47,
+      "files": [
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCCardDeck.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCImages.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCRainbowBar.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCTexts.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CCUploadToast.swift",
+        "Sources/ChunUI/Components/CCZoomTransition.swift",
+        "Sources/ChunUI/Components/CLAUDE.md",
+        "Sources/ChunUI/Components/Camera/CameraPreviewView.swift",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/CCAuroraLayer.swift",
+        "Sources/ChunUI/Effects/CCFractalFloor.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Effects/RainbowLineView.swift",
+        "Sources/ChunUI/Effects/RandomNoiseShader.swift",
+        "Sources/ChunUI/Effects/SilkView.swift",
+        "Sources/ChunUI/FluidGradient/BlobLayer.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/ORB/RotatingGlowView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Shaders/Sinebow.metal",
+        "Sources/ChunUI/Theme/CCModifiers.swift",
+        "Sources/ChunUI/Theme/CCMotion.swift",
+        "Sources/ChunUI/Theme/CCTokens.swift",
+        "Sources/ChunUI/Theme/ViewFunc.swift",
+        "skills/chunui/SKILL.md",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift",
+        "skills/chunui/usage/effects-motion.md"
+      ]
+    },
+    {
+      "id": "presentation-and-feedback",
+      "occurrences": 193,
+      "fileCount": 36,
+      "files": [
+        "CLAUDE.md",
+        "README.md",
+        "Sources/ChunUI/Components/CCAqiBubbleTail.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPHPicker.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CLAUDE.md",
+        "Sources/ChunUI/Components/Camera/CameraViewModel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/PhotoSlector.swift",
+        "Sources/ChunUI/Core/CCStrings.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/CLAUDE.md",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift",
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "Sources/ChunUI/Theme/CCSheetChrome.swift",
+        "Sources/ChunUI/Theme/CLAUDE.md",
+        "Sources/ChunUI/Theme/ViewFunc.swift",
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryRoot.swift",
+        "skills/chunui/SKILL.md",
+        "skills/chunui/components/reference.md",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/README.md",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift",
+        "skills/chunui/usage/presentation.md",
+        "skills/chunui/usage/setup.md"
+      ]
+    },
+    {
+      "id": "preview-fixtures",
+      "occurrences": 43,
+      "fileCount": 38,
+      "files": [
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCFloatingChrome.swift",
+        "Sources/ChunUI/Components/CCLeatherStyle.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPageHeader.swift",
+        "Sources/ChunUI/Components/CCRainbowBar.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/DisplayLinkView.swift",
+        "Sources/ChunUI/Components/GridBackground.swift",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Components/ThinLine.swift",
+        "Sources/ChunUI/Components/VideoBackground.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Effects/RainbowLineView.swift",
+        "Sources/ChunUI/Effects/SilkView.swift",
+        "Sources/ChunUI/Markdown/MarkdownText.swift",
+        "Sources/ChunUI/ORB/OrbView.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/ORB/RotatingGlowView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift",
+        "Sources/ChunUI/Theme/ViewFunc.swift",
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/VipBuyView.swift"
+      ]
+    },
+    {
+      "id": "procedural-effects",
+      "occurrences": 109,
+      "fileCount": 37,
+      "files": [
+        "CLAUDE.md",
+        "README.md",
+        "Sources/ChunUI/Components/Camera/CameraPreviewView.swift",
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/CCAuroraLayer.swift",
+        "Sources/ChunUI/Effects/CCFractalFloor.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Effects/CLAUDE.md",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Effects/ParticleDissolve.swift",
+        "Sources/ChunUI/Effects/RainbowLineView.swift",
+        "Sources/ChunUI/Effects/RandomNoiseShader.swift",
+        "Sources/ChunUI/Effects/SilkView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift",
+        "Sources/ChunUI/Shaders/Aurora.metal",
+        "Sources/ChunUI/Shaders/Beams.metal",
+        "Sources/ChunUI/Shaders/CCShaders.swift",
+        "Sources/ChunUI/Shaders/CLAUDE.md",
+        "Sources/ChunUI/Shaders/ColorBendsAurora.metal",
+        "Sources/ChunUI/Shaders/DustDissolve.metal",
+        "Sources/ChunUI/Shaders/FractalTextures.metal",
+        "Sources/ChunUI/Shaders/GlimmSweep.metal",
+        "Sources/ChunUI/Shaders/MetaBalls.metal",
+        "Sources/ChunUI/Shaders/Noise.metal",
+        "Sources/ChunUI/Shaders/Silk.metal",
+        "Sources/ChunUI/Shaders/Sinebow.metal",
+        "Sources/ChunUI/Shaders/card.metal",
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "Sources/ChunUI/Theme/CLAUDE.md",
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryRoot.swift",
+        "skills/chunui/SKILL.md",
+        "skills/chunui/usage/effects-motion.md"
+      ]
+    },
+    {
+      "id": "semantic-theme",
+      "occurrences": 478,
+      "fileCount": 70,
+      "files": [
+        "CLAUDE.md",
+        "README.md",
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCFloatingChrome.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCIllustrationTile.swift",
+        "Sources/ChunUI/Components/CCImages.swift",
+        "Sources/ChunUI/Components/CCLeatherStyle.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPageHeader.swift",
+        "Sources/ChunUI/Components/CCRainbowBar.swift",
+        "Sources/ChunUI/Components/CCSettingRow.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CCUploadToast.swift",
+        "Sources/ChunUI/Components/CCVideo.swift",
+        "Sources/ChunUI/Components/DisplayLinkView.swift",
+        "Sources/ChunUI/Components/GridBackground.swift",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/PhotoSlector.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Components/ThinLine.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Core/ChunUI.swift",
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/CCAuroraLayer.swift",
+        "Sources/ChunUI/Effects/CCFractalFloor.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Effects/SilkView.swift",
+        "Sources/ChunUI/Markdown/MarkdownText.swift",
+        "Sources/ChunUI/ORB/Orb.swift",
+        "Sources/ChunUI/ORB/OrbConfiguration.swift",
+        "Sources/ChunUI/ORB/OrbView.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/ORB/RotatingGlowView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift",
+        "Sources/ChunUI/Theme/CCColorAccessor+YUI.swift",
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "Sources/ChunUI/Theme/CCModifiers.swift",
+        "Sources/ChunUI/Theme/CCMotion.swift",
+        "Sources/ChunUI/Theme/CCSheetChrome.swift",
+        "Sources/ChunUI/Theme/CCTokens.swift",
+        "Sources/ChunUI/Theme/CCTypography.swift",
+        "Sources/ChunUI/Theme/CLAUDE.md",
+        "skills/chunui/SKILL.md",
+        "skills/chunui/components/reference.md",
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift",
+        "skills/chunui/usage/effects-motion.md",
+        "skills/chunui/usage/setup.md"
+      ]
+    },
+    {
+      "id": "spacing-and-shape",
+      "occurrences": 641,
+      "fileCount": 53,
+      "files": [
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCChipFlow.swift",
+        "Sources/ChunUI/Components/CCCommon.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCFloatingChrome.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCIllustrationTile.swift",
+        "Sources/ChunUI/Components/CCImages.swift",
+        "Sources/ChunUI/Components/CCLayout.swift",
+        "Sources/ChunUI/Components/CCLeatherStyle.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPageHeader.swift",
+        "Sources/ChunUI/Components/CCRainbowBar.swift",
+        "Sources/ChunUI/Components/CCSettingRow.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CCUploadToast.swift",
+        "Sources/ChunUI/Components/CCVideo.swift",
+        "Sources/ChunUI/Components/DisplayLinkView.swift",
+        "Sources/ChunUI/Components/GridBackground.swift",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Effects/SilkView.swift",
+        "Sources/ChunUI/Extensions/UIScreen+Extensions.swift",
+        "Sources/ChunUI/Markdown/MarkdownText.swift",
+        "Sources/ChunUI/ORB/OrbView.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift",
+        "Sources/ChunUI/Theme/CCModifiers.swift",
+        "Sources/ChunUI/Theme/CCSheetChrome.swift",
+        "Sources/ChunUI/Theme/CCTokens.swift",
+        "Sources/ChunUI/Theme/ViewFunc.swift",
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryPagesFoundation.swift",
+        "Sources/ChunUIDemo/GalleryRoot.swift",
+        "skills/chunui/components/reference.md",
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift"
+      ]
+    },
+    {
+      "id": "surface-and-depth",
+      "occurrences": 247,
+      "fileCount": 48,
+      "files": [
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCFloatingChrome.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCIllustrationTile.swift",
+        "Sources/ChunUI/Components/CCLeatherStyle.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPageHeader.swift",
+        "Sources/ChunUI/Components/CCRainbowBar.swift",
+        "Sources/ChunUI/Components/CCSettingRow.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CCUploadToast.swift",
+        "Sources/ChunUI/Components/CCZoomTransition.swift",
+        "Sources/ChunUI/Components/DisplayLinkView.swift",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/FluidGradient/FluidGradient.swift",
+        "Sources/ChunUI/ORB/OrbView.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/ORB/RealisticShadows.swift",
+        "Sources/ChunUI/ORB/RotatingGlowView.swift",
+        "Sources/ChunUI/ORB/WavyBlobView.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift",
+        "Sources/ChunUI/Theme/CCModifiers.swift",
+        "Sources/ChunUI/Theme/CCTokens.swift",
+        "Sources/ChunUI/Theme/CLAUDE.md",
+        "Sources/ChunUI/Theme/ViewFunc.swift",
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryPagesFoundation.swift",
+        "Sources/ChunUIDemo/GalleryRoot.swift",
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift"
+      ]
+    },
+    {
+      "id": "typography-system",
+      "occurrences": 362,
+      "fileCount": 42,
+      "files": [
+        "README.md",
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCCommon.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCIllustrationTile.swift",
+        "Sources/ChunUI/Components/CCImages.swift",
+        "Sources/ChunUI/Components/CCLayout.swift",
+        "Sources/ChunUI/Components/CCLeatherStyle.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPageHeader.swift",
+        "Sources/ChunUI/Components/CCSettingRow.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCTexts.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CCUploadToast.swift",
+        "Sources/ChunUI/Components/DisplayLinkView.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Markdown/MarkdownText.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift",
+        "Sources/ChunUI/Theme/CCTypography.swift",
+        "Sources/ChunUI/Theme/CLAUDE.md",
+        "Sources/ChunUI/Theme/ViewFunc.swift",
+        "Sources/ChunUIDemo/GalleryPagesEffects.swift",
+        "Sources/ChunUIDemo/GalleryPagesFoundation.swift",
+        "Sources/ChunUIDemo/GalleryRoot.swift",
+        "skills/chunui/SKILL.md",
+        "skills/chunui/components/reference.md",
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift"
+      ]
+    }
+  ],
+  "frameworks": [
+    {
+      "id": "metal-shaders",
+      "occurrences": 11,
+      "fileCount": 11,
+      "files": [
+        "Sources/ChunUI/Shaders/Aurora.metal",
+        "Sources/ChunUI/Shaders/Beams.metal",
+        "Sources/ChunUI/Shaders/ColorBendsAurora.metal",
+        "Sources/ChunUI/Shaders/DustDissolve.metal",
+        "Sources/ChunUI/Shaders/FractalTextures.metal",
+        "Sources/ChunUI/Shaders/GlimmSweep.metal",
+        "Sources/ChunUI/Shaders/MetaBalls.metal",
+        "Sources/ChunUI/Shaders/Noise.metal",
+        "Sources/ChunUI/Shaders/Silk.metal",
+        "Sources/ChunUI/Shaders/Sinebow.metal",
+        "Sources/ChunUI/Shaders/card.metal"
+      ]
+    },
+    {
+      "id": "swiftui",
+      "occurrences": 81,
+      "fileCount": 79,
+      "files": [
+        "Example/App/GalleryApp.swift",
+        "Sources/ChunUI/Components/CCAqiBubbleTail.swift",
+        "Sources/ChunUI/Components/CCBannerLine.swift",
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCButtons.swift",
+        "Sources/ChunUI/Components/CCCamera.swift",
+        "Sources/ChunUI/Components/CCCardDeck.swift",
+        "Sources/ChunUI/Components/CCChipFlow.swift",
+        "Sources/ChunUI/Components/CCCommon.swift",
+        "Sources/ChunUI/Components/CCEditSheetChrome.swift",
+        "Sources/ChunUI/Components/CCEmptyState.swift",
+        "Sources/ChunUI/Components/CCFloatingChrome.swift",
+        "Sources/ChunUI/Components/CCForms.swift",
+        "Sources/ChunUI/Components/CCIllustrationTile.swift",
+        "Sources/ChunUI/Components/CCImages.swift",
+        "Sources/ChunUI/Components/CCLayout.swift",
+        "Sources/ChunUI/Components/CCLeatherStyle.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCNeoButton.swift",
+        "Sources/ChunUI/Components/CCNeoCards.swift",
+        "Sources/ChunUI/Components/CCPageHeader.swift",
+        "Sources/ChunUI/Components/CCRainbowBar.swift",
+        "Sources/ChunUI/Components/CCSettingRow.swift",
+        "Sources/ChunUI/Components/CCSkeleton.swift",
+        "Sources/ChunUI/Components/CCTexts.swift",
+        "Sources/ChunUI/Components/CCToast.swift",
+        "Sources/ChunUI/Components/CCTrackSeam.swift",
+        "Sources/ChunUI/Components/CCUploadToast.swift",
+        "Sources/ChunUI/Components/CCVideo.swift",
+        "Sources/ChunUI/Components/CCZoomTransition.swift",
+        "Sources/ChunUI/Components/Camera/CameraFilter.swift",
+        "Sources/ChunUI/Components/Camera/CameraPreviewView.swift",
+        "Sources/ChunUI/Components/Camera/CameraViewModel.swift",
+        "Sources/ChunUI/Components/Camera/FilteredCameraPreview.swift",
+        "Sources/ChunUI/Components/GridBackground.swift",
+        "Sources/ChunUI/Components/ImageStackCarousel.swift",
+        "Sources/ChunUI/Components/InAppBrowser.swift",
+        "Sources/ChunUI/Components/PhotoSlector.swift",
+        "Sources/ChunUI/Components/SquareCropPicker.swift",
+        "Sources/ChunUI/Components/StreamingText.swift",
+        "Sources/ChunUI/Components/VideoBackground.swift",
+        "Sources/ChunUI/Core/CCDesign.swift",
+        "Sources/ChunUI/Core/CCExports.swift",
+        "Sources/ChunUI/Core/ChunUI.swift",
+        "Sources/ChunUI/Effects/AurorabackGround.swift",
+        "Sources/ChunUI/Effects/BeamsView.swift",
+        "Sources/ChunUI/Effects/CCAuroraLayer.swift",
+        "Sources/ChunUI/Effects/CCFractalFloor.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Effects/ColorBendsView.swift",
+        "Sources/ChunUI/Effects/GeneratingCover.swift",
+        "Sources/ChunUI/Effects/HolographicCardEffects.swift",
+        "Sources/ChunUI/Effects/MetaBallsBackground.swift",
+        "Sources/ChunUI/Effects/ParticleDissolve.swift",
+        "Sources/ChunUI/Effects/RandomNoiseShader.swift",
+        "Sources/ChunUI/Effects/SilkView.swift",
+        "Sources/ChunUI/Icons/PikaIcon.swift",
+        "Sources/ChunUI/ORB/ParticlesView.swift",
+        "Sources/ChunUI/Presentation/Apphelper.swift",
+        "skills/chunui/examples/DatesView.swift",
+        "skills/chunui/examples/MainTabbar.swift",
+        "skills/chunui/examples/ProfileView.swift",
+        "skills/chunui/examples/ScreenshotAnalysisCard.swift",
+        "skills/chunui/examples/VipBuyView.swift"
+      ]
+    },
+    {
+      "id": "uikit",
+      "occurrences": 17,
+      "fileCount": 17,
+      "files": [
+        "Sources/ChunUI/Components/CCBottomAlert.swift",
+        "Sources/ChunUI/Components/CCNativeSheet.swift",
+        "Sources/ChunUI/Components/CCPHPicker.swift",
+        "Sources/ChunUI/Components/CCVideo.swift",
+        "Sources/ChunUI/Components/CCZoomTransition.swift",
+        "Sources/ChunUI/Components/SquareCropPicker.swift",
+        "Sources/ChunUI/Core/CCExports.swift",
+        "Sources/ChunUI/Effects/CCSweepLight.swift",
+        "Sources/ChunUI/Effects/ParticleDissolve.swift",
+        "Sources/ChunUI/Extensions/Then.swift",
+        "Sources/ChunUI/Extensions/UIImage+.swift",
+        "Sources/ChunUI/Extensions/UIScreen+.swift",
+        "Sources/ChunUI/Presentation/CCNav.swift",
+        "Sources/ChunUI/Presentation/TopCardPresenter.swift",
+        "Sources/ChunUI/Theme/CCColors.swift",
+        "Sources/ChunUI/Theme/CCSheetChrome.swift",
+        "Sources/ChunUI/Theme/Color+Mix.swift"
+      ]
+    }
+  ],
+  "remoteHosts": [
+    "github.com",
+    "www.apple.com",
+    "www.github.com",
+    "zinnerapp.com"
+  ],
+  "synthesis": {
+    "mode": "independent-authorship",
+    "requiredOutputs": [
+      "style.json",
+      "DESIGN.md",
+      "design.tokens.json",
+      "evidence.json",
+      "application.md",
+      "preview/recipe.json"
+    ],
+    "prohibited": [
+      "source asset copying without explicit rights",
+      "brand impersonation",
+      "product copy or customer data",
+      "executing source scripts"
+    ]
+  }
+}

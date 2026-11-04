@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "title": "Mono Tactile system preview",
+  "language": "en",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "Neutral structure · vivid state",
+      "headline": "Quiet surfaces. One unmistakable signal.",
+      "copy": "A tactile interface language for focused mobile products, with luminous effects reserved for moments that are genuinely alive."
+    },
+    { "type": "principles", "title": "Five texture rules" },
+    { "type": "tokens", "title": "Neutral layers and signal color" },
+    { "type": "components", "title": "Tactile components in context" },
+    { "type": "form", "title": "Controls and focus states" },
+    { "type": "dashboard", "title": "Progress without visual noise" }
+  ]
+}

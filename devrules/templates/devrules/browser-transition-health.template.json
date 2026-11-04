@@ -1,0 +1,9 @@
+{
+  "lane": "in-app-browser",
+  "baselineState": "authenticated-target",
+  "currentState": "authenticated-target",
+  "storageProbe": "not-run",
+  "signals": [],
+  "repeatCount": 0,
+  "stateChangedSinceLastRead": false
+}

@@ -1,9 +1,134 @@
 {
   "schemaVersion": 1,
   "templateId": "jojonax/devrules",
-  "version": "4.0.7",
-  "revision": 43,
+  "version": "5.96.0",
+  "revision": 361,
   "sourceRepository": "https://github.com/biggameking/devrules",
+  "genericity": {
+    "scopedIdentifierExemptions": [
+      {
+        "identifier": "deepseek-harness",
+        "reason": "Approved global third-party integration identity; project-specific reuse remains forbidden outside this owned integration surface.",
+        "paths": [
+          "template.json",
+          "integrations/README.md",
+          "scripts/devrules-lib/dsh-compatibility.mjs",
+          "scripts/devrules-lib/global-dsh.mjs",
+          "scripts/dsh-baseline-capture.mjs",
+          "scripts/dsh-build.mjs",
+          "scripts/dsh-integration-selftest.mjs",
+          "scripts/goal-orchestrator-boundary-selftest.mjs",
+          "scripts/goal-progress-circuit-breaker-selftest.mjs",
+          "scripts/goal-proof-boundary-selftest.mjs",
+          "scripts/repository-self-model/model.mjs",
+          "scripts/repository-self-model/selftest.mjs"
+        ],
+        "pathPrefixes": [
+          "integrations/deepseek-harness/"
+        ]
+      },
+      {
+        "identifier": "AutoGrowth",
+        "reason": "Approved cross-repository integration identity; these exact routing, provider, sidecar, workflow, and selftest paths are an explicit integration surface, while all other managed paths remain subject to genericity scanning.",
+        "paths": [
+          "hooks/hooks.json",
+          "routing/domains/browser-automation.json",
+          "routing/recovery-index.json",
+          "routing/root.json",
+          "scripts/chatgpt-cloud-development-selftest.mjs",
+          "scripts/chatgpt-web-pro-delegation-selftest.mjs",
+          "scripts/devrules-lib/external-capability-repository-intake.mjs",
+          "scripts/devrules-lib/skills-route-judgment.mjs",
+          "scripts/external-capability-repository-selftest.mjs",
+          "template.json",
+          "workflows/cloud-github-development.md",
+          "workflows/repository-sidecar-intake.md",
+          "workflows/website-reconstruction.md"
+        ],
+        "pathPrefixes": [
+          "integrations/blender-mcp/",
+          "integrations/external-capability-providers/",
+          "integrations/external-capability-sidecars/",
+          "integrations/hermes-host/"
+        ]
+      },
+      {
+        "identifier": "jax-skills",
+        "reason": "Approved shared Skill bundle and cross-repository authority identity; exemption is limited to its exact documentation, integration, routing, code, and test references.",
+        "paths": [
+          "integrations/external-capability-providers/repository-intakes/8ad6c49bacc68497c54a28fc2d29587b20f7f3fd5558b7823a5c7960e349ecd1.json",
+          "CHANGELOG.md",
+          "always-readme.md",
+          "template.json",
+          "hooks/hooks.json",
+          "integrations/blender-mcp/README.md",
+          "integrations/book-to-skill/README.md",
+          "integrations/external-capability-providers/repository-intakes/1bff8037bc3f5837b1adc0b88a6238a3d1f51fbb0199bbca53a5e5832274bd9b.json",
+          "integrations/external-capability-providers/repository-intakes/264faf83c0bb8c38d129b2757d8220275dd363901b38b777ee2082657d30cf59.json",
+          "integrations/external-capability-providers/repository-intakes/2a5bc55202684cc30711ed52dcf8d7f25e54458604af0692a8d72d1d92e319e1.json",
+          "integrations/external-capability-providers/repository-intakes/4205e4abd113707efb59a7aef80e089f89c4e3cd14727fcaf5983de481dd6685.json",
+          "integrations/external-capability-providers/repository-intakes/58f5653c0c2c03185a00c3338886fd0bfda6b69e3cf8b1ff589523bdc2369281.json",
+          "integrations/external-capability-providers/repository-intakes/7b7cc90877fd9e1266724752b7cbd3c2d45a27ff7e571d1705844c7713eefc08.json",
+          "integrations/external-capability-providers/repository-intakes/7d028f55eb1ea3488cf4b8abebdeec5ab5dc5b1c90063b446eb5f3b4a1d4d330.json",
+          "integrations/external-capability-providers/repository-intakes/7e52604b05ab9b0e3a8c1f37d647ff70c07627a729a26ea165b1b9896ed4d241.json",
+          "integrations/external-capability-providers/repository-intakes/8800e6d87d13546e0c5bf326c8baf6992f9ec8405f954fd5597cbf6c4d8c485c.json",
+          "integrations/external-capability-providers/repository-intakes/c4d864e62f7a22e88b88074fc0ff4d0725e48c04f74a99344876970baff3ca16.json",
+          "integrations/external-capability-providers/repository-intakes/db98c4a925ebe4095929e357cdd5f1ac0e9988f7d8e7254fa856923765610cdc.json",
+          "integrations/external-capability-providers/repository-intakes/ed5e5cfda42c3d7b9e31d6993bc433e6757bbe8ef7652df640ba42ba31c6ea21.json",
+          "integrations/external-capability-providers/repository-intakes/fc2b497a54849ebae510ff381a47e8791555f649b2a418444577f787d8193f66.json",
+          "integrations/external-capability-providers/spark.md",
+          "integrations/external-capability-sidecars/3d-production.md",
+          "integrations/external-capability-sidecars/portless.md",
+          "integrations/hermes-host/README.md",
+          "integrations/hermes-host/plugin/skills/entry/SKILL.md",
+          "modules/knowledge-compiler/README.md",
+          "routing/domains/browser-automation.json",
+          "routing/recovery-index.json",
+          "routing/root.json",
+          "rules/update-convention.md",
+          "scripts/README.md",
+          "scripts/authority-convergence-selftest.mjs",
+          "scripts/device-commit-intake-selftest.mjs",
+          "scripts/device-daily-update.mjs",
+          "scripts/devrules-lib/README.md",
+          "scripts/devrules-lib/device-commit-intake.mjs",
+          "scripts/devrules-lib/external-capability-repository-intake.mjs",
+          "scripts/devrules-lib/global-managed-entry.mjs",
+          "scripts/devrules-lib/global-pi.mjs",
+          "scripts/devrules-lib/knowledge-compiler/README.md",
+          "scripts/devrules-lib/knowledge-compiler/candidate-materializer.mjs",
+          "scripts/devrules-lib/knowledge-compiler/p4-macos-local-acceptance.mjs",
+          "scripts/devrules-lib/skills-bundle-bootstrap.mjs",
+          "scripts/skills-bundle-adopt-authority-selftest.mjs",
+          "scripts/skills-bundle-authority-selftest.mjs",
+          "scripts/skills-maintained-governance-selftest.mjs",
+          "scripts/workrules-office-routing-selftest.mjs",
+          "templates/global-skills/README.md",
+          "workflows/cloud-github-development.md",
+          "workflows/git-multi-device-sync.md",
+          "workflows/repository-sidecar-intake.md",
+          "workflows/skills-bundle-authority.md",
+          "workflows/template-auto-update.md",
+          "workflows/visual-explainer.md",
+          "workflows/git-multi-device-sync/runtime-commit-retention.md"
+        ]
+      },
+      {
+        "identifier": "traderules",
+        "reason": "Approved trading-domain authority identity; these exact boundary, routing, intake and test paths are the explicit cross-repository integration surface for the trading domain, while every other managed path stays subject to genericity scanning.",
+        "paths": [
+          "template.json",
+          "rules/trading-domain-boundary.md",
+          "scripts/devrules-lib/external-capability-repository-intake.mjs",
+          "scripts/external-capability-repository-selftest.mjs",
+          "workflows/repository-sidecar-intake.md"
+        ],
+        "pathPrefixes": [
+          "integrations/external-capability-providers/repository-intakes/"
+        ]
+      }
+    ]
+  },
   "gitHosting": {
     "provider": "github",
     "accountRef": "github:biggameking",

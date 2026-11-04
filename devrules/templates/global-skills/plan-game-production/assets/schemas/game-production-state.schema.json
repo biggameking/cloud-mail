@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Game production state",
+  "type": "object",
+  "required": ["schema_version", "project_id", "project_name", "current_stage", "gate_status", "canonical_registry", "work_items", "next_actions", "updated_at"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "project_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "project_name": { "type": "string", "minLength": 1 },
+    "current_stage": { "type": "string", "minLength": 1 },
+    "gate_status": { "enum": ["not_ready", "candidate", "accepted", "blocked"] },
+    "canonical_registry": { "type": "string", "minLength": 1 },
+    "work_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "lane", "status", "goal", "scope", "out_of_scope", "acceptance", "evidence", "dependencies", "owner"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "lane": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["proposed", "ready", "in_progress", "review", "accepted", "blocked", "rejected", "superseded"] },
+          "goal": { "type": "string" },
+          "scope": { "type": "array", "items": { "type": "string" } },
+          "out_of_scope": { "type": "array", "items": { "type": "string" } },
+          "acceptance": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "dependencies": { "type": "array", "items": { "type": "string" } },
+          "execution_package_refs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "owner": { "type": "string" },
+          "blocked_reason": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "next_actions": { "type": "array", "items": { "type": "string" } },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}

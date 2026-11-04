@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "pairId": "pair-template",
+  "contextDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "left": "candidate-a",
+  "right": "candidate-b",
+  "presentationOrder": "randomized",
+  "choice": "tie",
+  "reasons": [
+    "Replace with a concrete, evidence-bound comparison reason."
+  ],
+  "rejectedTraits": [],
+  "scope": {
+    "user": "user-000000000000",
+    "project": "project-0000000000000000",
+    "surfaceFamily": "surface-template"
+  },
+  "confidence": 0,
+  "observedAt": "2026-08-27T00:00:00Z",
+  "reviewAfter": "2027-02-27",
+  "promotion": "observation"
+}

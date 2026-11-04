@@ -42,8 +42,16 @@ Treat categories 1-3 and 6-7 as likely roots. Treat categories 4-5 as likely cas
 
 ## Execution Steps
 
-1. Stop duplicate package resolves/builds for the same project before running new commands. Parallel SwiftPM/Xcode resolves often make cache diagnosis noisy.
+1. Inventory package resolves/builds for the same project before running a new
+   command. Reuse or wait for a healthy existing lane. Coordinate with another
+   owner instead of stopping it. Terminate only an exact current-task duplicate
+   after ownership is proven, the command has no credible progress under
+   `decision-threshold-governance.md`, and one final process/log/prompt check
+   confirms it is safe; parallel SwiftPM/Xcode resolves can make diagnosis noisy,
+   but duplication alone is not termination authority.
 2. Capture a fresh build log for the user's active lane. Prefer the real active Xcode DerivedData when the issue is visible in Xcode or Canvas; an isolated temporary DerivedData build is useful for comparison but is not sufficient proof by itself.
+   A host wait/yield expiry is not a build failure: reconnect to the same process
+   or session and distinguish a poll window from process exit or a true deadline.
 3. Extract high-signal errors in order. Useful patterns:
    - `Missing package product`
    - `Resolve Package Graph`
@@ -76,6 +84,13 @@ Treat categories 1-3 and 6-7 as likely roots. Treat categories 4-5 as likely cas
 
 ## Release Signing Preflight
 
+When the lane signs a device or distributable artifact, load
+`../templates/ops/apple-local-signing.md`. Keep the local certificate/private
+key project-scoped even when the Apple Developer account and App Store Connect
+API `.p8` profile are account-scoped. Resolve the project's dedicated keychain
+and password credential reference before running Xcode; do not use a login or
+another project's signing identity as a fallback.
+
 For device archives, distinguish portal-side registration from local signing
 readiness. Do not call an Apple login or portal issue the root cause until the
 following local gates have been checked:
@@ -100,6 +115,11 @@ following local gates have been checked:
 6. After success, inspect the archived app with `codesign -d --verbose=4` and
    decode its embedded profile. The signer, team identifier, bundle identifier,
    and `get-task-allow` value must match the intended release lane.
+
+If provider-side signing state must be read or changed after these local gates,
+follow `apple-developer-api-automation.md`: inspect certificates, Bundle IDs,
+capabilities, and profiles through the provisioning API first. Do not open the
+developer portal merely because Xcode reports no signed-in Apple account.
 
 Never record profile contents, private keys, certificate exports, account
 credentials, or API tokens in diagnostics or devrules memory.
@@ -147,4 +167,4 @@ Add to `devrules/memory/lessons.md` when a specific package/cache/toolchain fail
 - Backend/web-only build failures: use the stack's own build/debug workflow plus `debug-root-cause.md`.
 - Release/archive signing flows where credential prompts are the known main issue: start with `macos-credential-prompts.md`, then return here if build errors remain.
 
-Last updated: 2026-07-07
+Last updated: 2026-07-23

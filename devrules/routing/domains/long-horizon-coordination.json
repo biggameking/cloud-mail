@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "id": "long-horizon-coordination",
+  "description": "Cross-domain initiative continuity, delegated project judgment, goal alignment, bounded phases, evidence gates, and resumable handoffs for genuinely long-horizon work.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "cross-domain",
+    "requires": [],
+    "outputs": [
+      "initiative anchor, delegated decision, active phase card, alignment receipts, acceptance evidence, and continuation snapshot"
+    ],
+    "verification": [
+      "scripts/long-horizon-goal-continuity-selftest.mjs",
+      "scripts/operator-proxy-decision-hub-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 100,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Provides one durable cross-device operator-proxy role for bounded project-internal judgment while preserving the human user's real external authority and reusing existing orchestration owners.",
+      "requires": [],
+      "id": "operator-proxy-decision-hub",
+      "routingPriority": 780,
+      "event": "delegated_project_decision_or_operator_proxy_handoff",
+      "when": "The user explicitly designates or invokes an operator proxy, user proxy, decision hub, main reasoning conversation, or equivalent role to decide a project-internal question on the user's behalf, synthesize specialist advice, or determine whether zero, one, or multiple child agents are useful. Ordinary implementation, generic discussion of authority, and a request for real legal, financial, identity, credential, third-party, or destructive external authorization do not by themselves grant proxy authority.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:操作者代理|用户代理|决策中枢|决策主脑|主脑对话|主对话))(?=[\\s\\S]*(?:代我|替我|代表我|判断|做决定|决策|授权|批准|汇总|复核|子代理|跨设备))",
+        "(?=[\\s\\S]*(?:把|将|发送|交给).{0,24}(?:前因后果|上下文|问题|方案|意见))(?=[\\s\\S]*(?:主对话|主脑|决策中枢|操作者代理))",
+        "(?=[\\s\\S]*(?:operator proxy|user proxy|decision hub|primary reasoning thread|persistent decision thread))(?=[\\s\\S]*(?:decide|approve|authori[sz]e|delegate|synthesi[sz]e|subagents?|cross[- ]device|on my behalf))"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/operator-proxy-decision-authority.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/operator-proxy-decision-hub.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always",
+          "note": "technical access, project authority, and retained external boundaries remain separate"
+        },
+        {
+          "target": "devrules/workflows/governed-orchestration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.operator-proxy-decision-hub.bounded-graph",
+            "equals": true
+          },
+          "note": "only when a bounded fanout, DAG, schema, budget, resume, isolation, or background-control slice adds value"
+        },
+        {
+          "target": "devrules/workflows/managed-agent-thread-orchestration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.operator-proxy-decision-hub.resident-threads",
+            "equals": true
+          },
+          "note": "only for one to three recurring themed executor queues"
+        }
+      ],
+      "run": [
+        "inherit the exact user and project scope, then classify the unresolved item as bounded project judgment, missing evidence, ceremonial formalism, or real human-only authority",
+        "decide directly or delegate to zero, one, or multiple bounded children according to independent decision value rather than mandatory fanout",
+        "synthesize one executable decision with decisive rationale, retained uncertainty, next action, and at most one compact human escalation packet"
+      ],
+      "workflows": [
+        {
+          "target": "operator-proxy-decision-hub.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "governed-orchestration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.operator-proxy-decision-hub.bounded-graph",
+            "equals": true
+          }
+        },
+        {
+          "target": "managed-agent-thread-orchestration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.operator-proxy-decision-hub.resident-threads",
+            "equals": true
+          }
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "none"
+    },
+    {
+      "order": 98,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates durable objective alignment and bounded continuation across specialist domains without replacing their implementation, research, creative, migration, audit, or release authority.",
+      "requires": [],
+      "id": "long-horizon-goal-continuity",
+      "routingPriority": 650,
+      "event": "cross_domain_long_horizon_terminal_outcome_or_autonomous_continuation",
+      "when": "A request combines a durable terminal outcome with material breadth and a credible multi-session/context-discontinuity signal, such as multiple material phases plus expected multi-day or multi-week work, context compaction, or sustained autonomous continuation. An explicit request to create or use a Codex native Goal also activates this same policy overlay because durable host continuation is being requested; it does not infer product scope, acceptance, or mutation authority. A phase label or explicit task creation alone does not activate this overlay.",
+      "promptPatterns": [
+        "^\\s*<codex_internal_context\\b[^>]*\\bsource=[\"\\x27]goal[\"\\x27]",
+        "/goal(?=\\s+(?!(?:pause|resume|clear)(?:\\s|$|[，。！？、,:;：；]))\\S)",
+        "(?=[\\s\\S]*(?:Codex(?:官方|原生)?\\s*Goal|官方\\s*Goal|原生\\s*Goal|official Codex Goal|native Codex Goal))(?=[\\s\\S]*(?:创建|设置|使用|启动|激活|桥接|工作流|规则|create|set|use|start|activate|bridge|workflow|rules?))",
+        "(?:设立|建立|设置|设定|制定).{0,20}目标\\s*(?:和|与|及|、)\\s*验收标准|\\b(?:set|establish|create)\\s+(?:a\\s+|the\\s+)?goals?\\s+and\\s+acceptance criteria\\b",
+        "(?=[\\s\\S]*(?:研究|调研|迁移|重构|治理|审计|整改|创作|写作|制作|开发|交付|转换|整理))(?=[\\s\\S]*(?:多阶段|跨阶段|分阶段|多个阶段|多仓库|跨仓库|多个仓库|\\d+个仓库|全量|全部项目|所有模块|所有文档|所有章节|整个系列|整个主题|所有数据集|端到端|系统性))(?=[\\s\\S]*(?:持续|反复迭代|自主推进|自行推进|直至|直到).{0,80}(?:全部完成|完整完成|达到|可交付|可发表|可发布|可上线|生产可用|商用|验收通过|闭环))(?=[\\s\\S]*(?:整个产品|整个项目|整个系列|整个主题|全量|全部项目|所有模块|所有文档|所有章节|所有数据集|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长|多个仓库|\\d+个仓库|跨仓库))",
+        "(?=[\\s\\S]*(?:research|investigat|migrat|refactor|govern|audit|remediat|write|author|produce|develop|deliver|convert))(?=[\\s\\S]*(?:multi[- ]phase|cross[- ]phase|multiple (?:phases|repositories|modules|documents|chapters|datasets)|all (?:repositories|modules|documents|chapters|datasets)|entire (?:topic|series)|end[- ]to[- ]end|systematic))(?=[\\s\\S]*(?:continu(?:e|ously)|iterate|autonomously|keep going|until).{0,120}(?:complete|publishable|production[- ]ready|launch[- ]ready|delivery[- ]ready|accepted|closed))(?=[\\s\\S]*(?:whole (?:product|project|topic)|entire (?:product|project|topic|series)|full product|all (?:repositories|modules|documents|datasets)|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)))",
+        "(?=[\\s\\S]*(?:(?:自行|自主).{0,20})?(?:设立|建立|维护|保持).{0,12}(?:目标|验收标准|计划))(?=[\\s\\S]*(?:持续|逐阶段|分阶段).{0,40}(?:推进|开发|调研|迁移|创作|审计|整改))(?=[\\s\\S]*(?:直至|直到).{0,40}(?:完整|全部|完成|完美|预期效果|目标达成|上线|交付|发布|发表|验收|闭环))(?=[\\s\\S]*(?:整个产品|整个项目|全量|所有模块|端到端|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长))",
+        "(?=[\\s\\S]*(?:set|establish|maintain).{0,24}(?:goals?|acceptance criteria|plan))(?=[\\s\\S]*(?:autonomously|continu(?:e|ously)|phase by phase).{0,40}(?:develop|research|migrate|write|audit|remediate|deliver))(?=[\\s\\S]*(?:until|through to).{0,40}(?:complete|launch|delivery|publication|acceptance|closure))(?=[\\s\\S]*(?:whole (?:product|project)|entire (?:product|project|series)|full product|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)))",
+        "(?=[\\s\\S]*(?:长期|超长周期|大型任务|复杂任务|整个项目|整个系列))(?=[\\s\\S]*(?:分阶段|逐阶段|里程碑|任务交接|新任务|上下文压缩|持续推进|不中断))(?=[\\s\\S]*(?:目标主线|不偏移|不偏离|验收标准|直至完成))",
+        "(?=[\\s\\S]*(?:long[- ]horizon|long[- ]running|large[- ]scale|entire project|entire series))(?=[\\s\\S]*(?:phase|milestone|handoff|fresh task|context compaction|continue))(?=[\\s\\S]*(?:main goal|objective alignment|avoid drift|acceptance criteria|until complete))",
+        "^(?![\\s\\S]*(?:不需要|无需|不要|不用).{0,12}(?:跨会话|分阶段))(?=[\\s\\S]*(?:研究|调研))(?=[\\s\\S]*(?:对比|分析))(?=[\\s\\S]*(?:实施|交付))(?=[\\s\\S]*验收)(?=[\\s\\S]*(?:分阶段|多阶段))(?=[\\s\\S]*跨会话)(?=[\\s\\S]*(?:直到|直至)(?:全部|完整)?完成)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/long-horizon-goal-continuity.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/project-truth-continuity.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.long-horizon-goal-continuity.project-truth",
+            "equals": true
+          },
+          "note": "when the initiative has project-native truth sources or user corrections that must persist across phases"
+        },
+        {
+          "target": "devrules/rules/outcome-evidence-governance.md",
+          "activation": "always",
+          "note": "criterion completion requires claim-appropriate current evidence and counterevidence reconciliation"
+        },
+        {
+          "target": "devrules/workflows/error-continue.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.long-horizon-goal-continuity.handoff",
+            "equals": true
+          },
+          "note": "for context recovery or an accepted macro-phase handoff when task creation is authorized"
+        }
+      ],
+      "run": [
+        "Treat a direct request to establish a goal and acceptance criteria as explicit native Goal authority in Codex; inspect get_goal and create_goal or reuse the aligned Goal, without requiring slash-command wording. Quoted, negated, hypothetical and discussion-only mentions are not creation requests.",
+        "when a Codex native Goal is requested or visibly active, keep the host Goal as the persistence and scheduling carrier, activate this workflow in the exact Codex session, and do not create a second devrules Goal state machine",
+        "recover the initiative anchor and active Phase Goal Card before material execution",
+        "record an alignment receipt before each material tranche and after resume, compaction, handoff, correction, or source revision",
+        "run specialist verification and criterion-by-criterion acceptance before phase or initiative completion",
+        "At every accepted phase exit, reconcile the initiative terminal target, current project-native work mapping, dependencies, gates and fresh evidence before completing a native Goal; phase acceptance, Goal completion and task handoff are separate decisions."
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredCapabilities": [
+          {
+            "id": "goal.persistence",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requirement": "recommended",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "goal.continuation",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requirement": "recommended",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "goal.proof-gate",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requirement": "recommended",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "target": "long-horizon-goal-continuity.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "error-continue.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.long-horizon-goal-continuity.handoff",
+            "equals": true
+          }
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 99,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Turns an explicit Codex delegation envelope into one bounded create-ready-enter transition without duplicating task state or granting protected authority.",
+      "requires": [],
+      "id": "codex-task-transition",
+      "routingPriority": 720,
+      "event": "explicit_codex_delegation_task_transition",
+      "when": "A valid Codex delegation envelope explicitly authorizes creating a fresh task and beginning the delegated work. This transport boundary is independent of the long-horizon overlay: the source task remains the stable initiative anchor and the recipient is one bounded child task.",
+      "promptPatterns": [
+        "<codex_delegation\\b[\\s\\S]*?(?:明确授权|明确允许|explicitly\\s+authori[sz]ed|user\\s+(?:has\\s+been\\s+)?authori[sz]ed)[\\s\\S]*?(?:创建|新建|新开|create|creating|open|opening|start|starting)[\\s\\S]{0,40}(?:任务|对话|线程|task|conversation|thread)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/codex-task-transition.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/error-continue.md",
+          "activation": "always",
+          "note": "the source lifecycle handoff remains the authority for accepted phase continuity"
+        }
+      ],
+      "run": [
+        "validate the delegation envelope, preserve the source task as the stable initiative anchor, and mark the recipient as one bounded child without recursively opening another phase task",
+        "resolve one exact project and create one host task only after explicit authorization",
+        "wait for a real thread identity, navigate into it, and send the compact payload once",
+        "fail closed on malformed, ambiguous, duplicate, or unavailable host transitions"
+      ],
+      "workflows": [
+        {
+          "target": "codex-task-transition.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "error-continue.md",
+          "activation": "always"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 113,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Keeps a user's own durable goals advancing on an unattended device through the existing Goal runner, with deterministic presence, budget, repository-policy and cooldown gates, without widening authority or duplicating continuation owners.",
+      "requires": [],
+      "id": "resident-operator-supervision",
+      "routingPriority": 760,
+      "event": "device_resident_unattended_continuation_or_operator_residency",
+      "when": "The user asks to keep their own long-running Agent work alive on a device, to continue or advance stalled sessions without repeatedly typing 'continue', to have a device-resident proxy push tasks forward, or invokes the resident operator commands or its device scheduler. A single stalled turn, an ordinary bounded task, a live session whose active Goal is already owned by the in-session kernel, and read-only repositories do not by themselves activate unattended adoption.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:常驻|保活|驻留|无人值守|自动续跑|自动接续|替(?:我|用户)(?:说|点)?(?:一声)?(?:继续|接续)))(?=[\\s\\S]*(?:代理|Agent|设备|会话|任务|Goal|目标))",
+        "(?=[\\s\\S]*(?:resident\\s*(?:operator|agent)|keep[- ]?alive|keep\\s+tasks?\\s+alive|auto[- ]?continu(?:e|ation)|unattended))(?=[\\s\\S]*(?:continu|advance|task|session|goal|agent|device))",
+        "\\bdevrules\\s+resident\\b",
+        "(?=[\\s\\S]*(?:代理|Agent|resident))(?=[\\s\\S]*(?:自主研究|主动思考.{0,12}(?:学习|研究)|模糊.{0,8}(?:意图|目标)|autonomous research|research mode))",
+        "(?=[\\s\\S]*(?:会话|任务|对话).{0,24}(?:停了|停下来|停滞|中断|挂起))(?=[\\s\\S]*(?:继续|推进|唤醒|接续|恢复))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/resident-operator-supervision.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/goal-first-autonomous-continuation.md",
+          "activation": "always",
+          "note": "adoption stays inside the existing continuation admission and never invents blocking conditions"
+        },
+        {
+          "target": "devrules/rules/safety-bottom-line.md",
+          "activation": "always",
+          "note": "the device scheduler runs under the host's retained safety gates"
+        }
+      ],
+      "run": [
+        "decide with the deterministic eligibility contract: active durable goal or due wait, writable repository policy, ownerless presence, remaining budget, no cooldown, no competing runner lease",
+        "adopt only through the existing Goal runner with a bounded run time; never write session bytes, never pass --approve, never spawn Pi over a live owner",
+        "keep metadata-only audit entries and report stable skip reasons instead of widening scope",
+        "treat scheduler installation as an explicit device opt-in and keep policy and state device-local"
+      ],
+      "workflows": [
+        {
+          "target": "resident-operator-supervision.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "local"
+    }
+  ]
+}

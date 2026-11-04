@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "positive": [
+    "(?:开发|实现|编码|修复|重构|接入|制作).{0,24}(?:游戏|玩法|关卡|战斗|角色|游戏资产|游戏功能)",
+    "(?:游戏|玩法|关卡|战斗|角色|游戏资产|游戏功能).{0,24}(?:开发|实现|编码|修复|重构|接入|制作)",
+    "\\b(?:implement|develop|fix|repair|refactor|integrate)\\b.{0,32}\\b(?:game|gameplay|level|combat|game asset)\\b",
+    "\\b(?:game|gameplay|level|combat|game asset)\\b.{0,32}\\b(?:implement|develop|fix|repair|refactor|integrate)\\b"
+  ],
+  "fallback": [
+    "(?:Godot|Unity|Unreal).{0,24}(?:实现|修复|开发|接入|implement|fix|develop|integrate)",
+    "(?:实现|修复|开发|接入|implement|fix|develop|integrate).{0,24}(?:Godot|Unity|Unreal)"
+  ],
+  "negative": [
+    "(?:规划|策划|总纲|生产系统|完整方案)",
+    "(?:持续|逐阶段|跨会话|跨设备).{0,24}(?:推进|运行|接管|恢复).{0,24}(?:游戏生产|制作里程碑|执行队列)",
+    "(?:吸收|评估|审计|引入|integrate).{0,30}(?:GitHub|仓库|repo|repository)",
+    "(?:GitHub|仓库|repo|repository).{0,30}(?:吸收|评估|审计|引入|integrate)"
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.08.1",
+  "runtimeRoot": "devrules/runtime",
+  "categories": [
+    "source",
+    "tests",
+    "docs",
+    "assets",
+    "tooling",
+    "config",
+    "generated",
+    "build",
+    "reports",
+    "logs",
+    "cache",
+    "temp"
+  ],
+  "profiles": {
+    "generic": {
+      "label": "Generic repository",
+      "priority": 0,
+      "signals": [],
+      "roots": {
+        "source": ["src"],
+        "tests": ["tests"],
+        "docs": ["docs"],
+        "assets": ["assets"],
+        "tooling": ["scripts"],
+        "config": ["config"],
+        "generated": ["generated"],
+        "build": ["devrules/runtime/build"],
+        "reports": ["devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": ["devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      },
+      "rootFiles": [
+        "README.md", "LICENSE", "AGENTS.md", "CLAUDE.md", ".gitignore", ".gitattributes",
+        ".editorconfig", "Makefile", "Dockerfile", "compose.yaml", "docker-compose.yml",
+        "package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lockb",
+        "pyproject.toml", "requirements.txt", "uv.lock", "poetry.lock", "Pipfile", "Pipfile.lock",
+        "Cargo.toml", "Cargo.lock", "go.mod", "go.sum", "Package.swift",
+        "pubspec.yaml", "pubspec.lock", "project.godot"
+      ]
+    },
+    "apple-swift": {
+      "extends": ["generic"],
+      "label": "Apple native Swift",
+      "priority": 120,
+      "signals": [
+        { "type": "file", "path": "Package.swift", "weight": 70 },
+        { "type": "suffix", "suffix": ".xcodeproj/project.pbxproj", "maxDepth": 3, "weight": 120 },
+        { "type": "suffix", "suffix": ".xcworkspace/contents.xcworkspacedata", "maxDepth": 3, "weight": 110 }
+      ],
+      "roots": {
+        "source": ["Sources", "App"],
+        "tests": ["Tests", "UITests"],
+        "docs": ["docs"],
+        "assets": ["Resources", "Assets.xcassets"],
+        "tooling": ["Scripts"],
+        "config": ["Config"],
+        "generated": ["Generated"],
+        "build": ["devrules/runtime/build", ".build", "DerivedData"],
+        "reports": ["devrules/runtime/reports", "TestResults"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": ["devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      },
+      "rootFiles": ["Podfile", "Podfile.lock", "Cartfile", "Cartfile.resolved"]
+    },
+    "flutter": {
+      "extends": ["generic"],
+      "label": "Flutter application",
+      "priority": 130,
+      "signals": [
+        { "type": "file", "path": "pubspec.yaml", "weight": 130 },
+        { "type": "directory", "path": "lib", "weight": 20 }
+      ],
+      "roots": {
+        "source": ["lib"],
+        "tests": ["test", "integration_test"],
+        "docs": ["docs"],
+        "assets": ["assets"],
+        "tooling": ["tool", "scripts"],
+        "config": ["config"],
+        "generated": ["lib/generated", ".dart_tool"],
+        "build": ["build", "devrules/runtime/build"],
+        "reports": ["coverage", "devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": ["devrules/runtime/cache", ".dart_tool"],
+        "temp": ["devrules/runtime/temp"]
+      }
+    },
+    "web-typescript": {
+      "extends": ["generic"],
+      "label": "Web JavaScript or TypeScript",
+      "priority": 90,
+      "signals": [
+        { "type": "file", "path": "package.json", "weight": 80 },
+        { "type": "file", "path": "tsconfig.json", "weight": 35 },
+        { "type": "file", "path": "vite.config.ts", "weight": 30 },
+        { "type": "file", "path": "next.config.js", "weight": 30 },
+        { "type": "file", "path": "next.config.mjs", "weight": 30 }
+      ],
+      "roots": {
+        "source": ["src", "app"],
+        "tests": ["tests", "test", "e2e"],
+        "docs": ["docs"],
+        "assets": ["public", "assets"],
+        "tooling": ["scripts", "tools"],
+        "config": ["config"],
+        "generated": ["generated", "src/generated"],
+        "build": ["dist", "build", ".next", "devrules/runtime/build"],
+        "reports": ["coverage", "playwright-report", "devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": ["node_modules/.cache", ".turbo", "devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      },
+      "rootFiles": ["tsconfig.json", "vite.config.ts", "vite.config.js", "next.config.js", "next.config.mjs", "eslint.config.js", "eslint.config.mjs"]
+    },
+    "wechat-miniprogram": {
+      "extends": ["web-typescript"],
+      "label": "WeChat Mini Program",
+      "priority": 160,
+      "signals": [
+        { "type": "file", "path": "project.config.json", "weight": 130 },
+        { "type": "directory", "path": "miniprogram", "weight": 50 }
+      ],
+      "roots": {
+        "source": ["miniprogram", "src"],
+        "tests": ["tests"],
+        "assets": ["miniprogram/assets", "assets"],
+        "tooling": ["scripts", "tools"],
+        "generated": ["miniprogram/generated", "generated"],
+        "build": ["dist", "devrules/runtime/build"]
+      },
+      "rootFiles": ["project.config.json", "project.private.config.json", "sitemap.json"]
+    },
+    "python": {
+      "extends": ["generic"],
+      "label": "Python project",
+      "priority": 80,
+      "signals": [
+        { "type": "file", "path": "pyproject.toml", "weight": 90 },
+        { "type": "file", "path": "requirements.txt", "weight": 55 },
+        { "type": "file", "path": "setup.py", "weight": 55 }
+      ],
+      "roots": {
+        "source": ["src"],
+        "tests": ["tests"],
+        "docs": ["docs"],
+        "assets": ["assets"],
+        "tooling": ["scripts", "tools"],
+        "config": ["config"],
+        "generated": ["generated"],
+        "build": ["build", "dist", "devrules/runtime/build"],
+        "reports": ["htmlcov", "devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": [".pytest_cache", ".mypy_cache", ".ruff_cache", "devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      },
+      "rootFiles": ["setup.py", "setup.cfg", "tox.ini", "pytest.ini", ".python-version"]
+    },
+    "rust": {
+      "extends": ["generic"],
+      "label": "Rust project",
+      "priority": 80,
+      "signals": [{ "type": "file", "path": "Cargo.toml", "weight": 120 }],
+      "roots": {
+        "source": ["src", "crates"],
+        "tests": ["tests", "benches"],
+        "docs": ["docs"],
+        "assets": ["assets"],
+        "tooling": ["scripts", "xtask"],
+        "config": ["config"],
+        "generated": ["generated"],
+        "build": ["target", "devrules/runtime/build"],
+        "reports": ["devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": ["devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      }
+    },
+    "go": {
+      "extends": ["generic"],
+      "label": "Go project",
+      "priority": 80,
+      "signals": [{ "type": "file", "path": "go.mod", "weight": 120 }],
+      "roots": {
+        "source": ["cmd", "internal", "pkg"],
+        "tests": ["tests"],
+        "docs": ["docs"],
+        "assets": ["assets"],
+        "tooling": ["scripts", "tools"],
+        "config": ["config"],
+        "generated": ["generated"],
+        "build": ["bin", "devrules/runtime/build"],
+        "reports": ["devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": ["devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      }
+    },
+    "android-kotlin": {
+      "extends": ["generic"],
+      "label": "Android Kotlin or Java",
+      "priority": 110,
+      "signals": [
+        { "type": "file", "path": "settings.gradle.kts", "weight": 90 },
+        { "type": "file", "path": "settings.gradle", "weight": 90 },
+        { "type": "file", "path": "gradlew", "weight": 25 },
+        { "type": "directory", "path": "app/src/main", "weight": 70 }
+      ],
+      "roots": {
+        "source": ["app/src/main", "src/main"],
+        "tests": ["app/src/test", "app/src/androidTest", "src/test"],
+        "docs": ["docs"],
+        "assets": ["app/src/main/res", "app/src/main/assets"],
+        "tooling": ["scripts", "buildSrc"],
+        "config": ["config", "gradle"],
+        "generated": ["generated"],
+        "build": ["build", "app/build", "devrules/runtime/build"],
+        "reports": ["build/reports", "devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": [".gradle", "devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      },
+      "rootFiles": ["settings.gradle", "settings.gradle.kts", "build.gradle", "build.gradle.kts", "gradlew", "gradlew.bat", "gradle.properties"]
+    },
+    "react-native": {
+      "extends": ["web-typescript"],
+      "label": "React Native",
+      "priority": 125,
+      "signals": [
+        { "type": "directory", "path": "android", "weight": 35 },
+        { "type": "directory", "path": "ios", "weight": 35 },
+        { "type": "file", "path": "metro.config.js", "weight": 90 }
+      ],
+      "roots": {
+        "source": ["src", "app"],
+        "tests": ["__tests__", "tests", "e2e"],
+        "assets": ["assets"],
+        "tooling": ["scripts"],
+        "build": ["android/app/build", "ios/build", "devrules/runtime/build"]
+      },
+      "rootFiles": ["metro.config.js", "babel.config.js", "app.json"]
+    },
+    "godot": {
+      "extends": ["generic"],
+      "label": "Godot game",
+      "priority": 120,
+      "signals": [{ "type": "file", "path": "project.godot", "weight": 150 }],
+      "roots": {
+        "source": ["src", "scripts", "scenes"],
+        "tests": ["tests"],
+        "docs": ["docs"],
+        "assets": ["assets"],
+        "tooling": ["tools", "addons"],
+        "config": ["config"],
+        "generated": ["generated"],
+        "build": ["build", "exports", "devrules/runtime/build"],
+        "reports": ["devrules/runtime/reports"],
+        "logs": ["devrules/runtime/logs"],
+        "cache": [".godot", "devrules/runtime/cache"],
+        "temp": ["devrules/runtime/temp"]
+      },
+      "rootFiles": ["export_presets.cfg"]
+    },
+    "unity": {
+      "extends": ["generic"],
+      "label": "Unity game",
+      "priority": 120,
+      "signals": [
+        { "type": "directory", "path": "Assets", "weight": 60 },
+        { "type": "directory", "path": "ProjectSettings", "weight": 80 },
+        { "type": "directory", "path": "Packages", "weight": 50 }
+      ],
+      "roots": {
+        "source": ["Assets/Scripts"],
+        "tests": ["Assets/Tests", "Tests"],
+        "docs": ["docs"],
+        "assets": ["Assets"],
+        "tooling": ["Tools"],
+        "config": ["ProjectSettings", "Packages"],
+        "generated": ["Assets/Generated"],
+        "build": ["Builds", "devrules/runtime/build"],
+        "reports": ["devrules/runtime/reports"],
+        "logs": ["Logs", "devrules/runtime/logs"],
+        "cache": ["Library", "Temp", "devrules/runtime/cache"],
+        "temp": ["Temp", "devrules/runtime/temp"]
+      }
+    },
+    "tauri": {
+      "extends": ["web-typescript"],
+      "label": "Tauri desktop application",
+      "priority": 140,
+      "signals": [
+        { "type": "directory", "path": "src-tauri", "weight": 120 },
+        { "type": "file", "path": "src-tauri/tauri.conf.json", "weight": 60 }
+      ],
+      "roots": {
+        "source": ["src", "src-tauri/src"],
+        "tests": ["tests", "src-tauri/tests"],
+        "assets": ["public", "src-tauri/icons"],
+        "tooling": ["scripts"],
+        "generated": ["src/generated", "src-tauri/gen"],
+        "build": ["dist", "src-tauri/target", "devrules/runtime/build"]
+      }
+    }
+  }
+}

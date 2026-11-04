@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "replace-with-catalog-id",
+  "provider": "apple-or-stripe",
+  "accountRef": "replace-with-non-secret-account-ref",
+  "environment": "sandbox-test-or-production",
+  "checkedAt": "replace-with-iso-timestamp",
+  "policyFingerprint": "replace-with-sha256",
+  "products": [
+    {
+      "providerProductId": "replace-with-product-id",
+      "kind": "monthly-yearly-or-lifetime",
+      "currency": "USD",
+      "customerAmount": 0,
+      "proceedsAmount": null,
+      "recurrence": "month-year-or-one-time",
+      "active": false,
+      "territories": [],
+      "offerStartsAt": null,
+      "offerEndsAt": null
+    }
+  ],
+  "warnings": [],
+  "readbackStatus": "pending",
+  "evidenceRefs": []
+}

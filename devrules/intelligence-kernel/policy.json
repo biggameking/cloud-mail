@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-intelligence-kernel-policy",
+  "revision": 4,
+  "defaultAutonomyMode": "advisory",
+  "activationLevels": {
+    "L0": "Local implementation with no system-level capability or owner change.",
+    "L1": "Fast necessity, overlap, owner, and observability review for every proposed DevRules feature.",
+    "L2": "Full deliberation for new capabilities, rules, workflows, persistent state, or cross-owner changes.",
+    "L3": "Strategic review for core architecture, self-growth, global control planes, autonomy, or irreversible migrations."
+  },
+  "reuseOrder": [
+    "NO_ACTION",
+    "CLARIFY_OR_REFRAME",
+    "REUSE_EXISTING",
+    "MERGE_INTO_EXISTING",
+    "EXTEND_EXISTING",
+    "RUN_EXPERIMENT",
+    "CREATE_NEW_CAPABILITY",
+    "SYSTEMIC_UPGRADE"
+  ],
+  "hardGates": [
+    "problem-evidence",
+    "owner-uniqueness",
+    "authority-provenance",
+    "outcome-observability",
+    "rollback-boundedness",
+    "security-and-cost",
+    "unknowns-and-conflicts"
+  ],
+  "normativeMutation": "forbidden",
+  "experiencePromotion": "candidate-only",
+  "failureMode": "fail-closed-for-systemic-change; degrade-to-existing-governance-for-local-work",
+  "implementedCapabilities": [
+    "intelligence.contract@1",
+    "intelligence.feature-assessment@1",
+    "intelligence.system-snapshot@1",
+    "intelligence.activation-gate@1",
+    "intelligence.self-growth@1",
+    "intelligence.outcome-learning@1"
+  ],
+  "readOnlyCommands": [
+    "assess",
+    "snapshot",
+    "replay",
+    "gate",
+    "growth-status",
+    "growth-audit",
+    "growth-inventory",
+    "growth-feedback"
+  ],
+  "governedWriteCommands": [
+    "growth-signal",
+    "growth-open",
+    "growth-abandon",
+    "growth-import-evolution",
+    "growth-observe",
+    "growth-candidate"
+  ],
+  "growthState": {
+    "path": ".devrules/intelligence-kernel/growth/state.json",
+    "singleWriter": "scripts/devrules-lib/intelligence-kernel/growth-store.mjs",
+    "candidateOnly": true,
+    "dryRunDefault": true,
+    "canonicalPromotion": "forbidden"
+  },
+  "outcomeLearning": {
+    "realEvidenceRequiredForSuccess": true,
+    "mergeIsSuccess": false,
+    "minimumIndependentContexts": 2,
+    "maximumSnapshotFeedbackItems": 8,
+    "promotionOwners": [
+      "memory-governance",
+      "retrospective-evidence-governance"
+    ]
+  },
+  "repositoryAuthority": "modules/contract.mjs plus authored module, rule, workflow, system-map, always-readme, and project-local candidate-state digests",
+  "newCapabilityThreshold": "explicit stableCapabilityGap and newOwner, no relevant canonical owner, all hard gates pass"
+}

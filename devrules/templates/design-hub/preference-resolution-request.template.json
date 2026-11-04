@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "requestId": "preference-resolution-example",
+  "userRef": "user-1111111111111111",
+  "context": {
+    "userRef": "user-1111111111111111",
+    "projectRef": "project-1111111111111111",
+    "authority": {
+      "projectAuthorityDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "productAuthorityDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "designAuthorityDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "intentDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "contentLockDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "surfaceIds": ["surface-home"],
+    "productDomain": "mobile-consumer",
+    "surfaceType": "primary-workflow",
+    "taskType": "direction-selection",
+    "platform": "mobile",
+    "locale": "en-US",
+    "appearance": "light",
+    "sessionId": "preference-session-example"
+  },
+  "recordDigests": [
+    "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+  ],
+  "explicitInstructionDigest": "",
+  "projectAuthorityDirectiveDigest": "",
+  "asOf": "2026-08-30",
+  "status": "requested"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "observationSetId": "observation-set-template",
+  "requestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "candidateSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "evidenceBundleDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "observations": [
+    {
+      "role": "product-ia",
+      "candidateId": "candidate-a",
+      "evaluatorActorId": "independent-critic",
+      "verdict": "pass",
+      "findings": [
+        {
+          "id": "product-task-preserved",
+          "dimension": "product-fit",
+          "region": "primary task",
+          "polarity": "support",
+          "severity": "info",
+          "status": "observed",
+          "evidenceRefs": ["candidate-a-default-390"],
+          "finding": "The current product task remains the visible first priority.",
+          "repairHypothesis": "",
+          "vetoClass": ""
+        }
+      ],
+      "largestResidualFamily": "",
+      "limitations": []
+    }
+  ],
+  "status": "submitted"
+}

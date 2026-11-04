@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-hub-storage-policy",
+  "projectReports": {
+    "root": "devrules/reports/design-hub",
+    "mode": "create-only",
+    "fileMode": "0600",
+    "allowedFiles": [
+      "design-brief.json",
+      "design-session.json",
+      "candidate-plan.json",
+      "session-bundle-receipt.json"
+    ],
+    "forbiddenAuthorityRoots": [
+      "docs/design-materials",
+      "DESIGN.md",
+      "docs/design-system",
+      "docs/design"
+    ]
+  },
+  "sharedGit": {
+    "allowedRoots": [
+      "design-hub",
+      "docs/design-hub",
+      "hooks/hooks.module.json",
+      "modules/design-intelligence-hub",
+      "rules/design-intelligence-hub.md",
+      "scripts/devrules-lib/design-hub",
+      "templates/design-hub",
+      "workflows/design-hub-session.md"
+    ],
+    "prohibitedKinds": [
+      "raw-reference",
+      "private-project-ui",
+      "candidate-render",
+      "preference-history",
+      "model-observation",
+      "source-byte-copy",
+      "credential-value"
+    ]
+  },
+  "devicePrivate": {
+    "rootHint": "<device-private>/design-hub",
+    "requiredKinds": [
+      "sources",
+      "embeddings",
+      "references",
+      "candidates",
+      "preferences",
+      "model-observations",
+      "evaluation-cache"
+    ],
+    "gitDisposition": "forbidden"
+  },
+  "writes": {
+    "defaultMode": "dry-run",
+    "applyFlag": "--apply",
+    "overwrite": "forbidden",
+    "symlinkTraversal": "forbidden",
+    "background": "forbidden",
+    "lockFile": "devrules/reports/design-hub/.design-hub.lock"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "3.0.0",
+  "authority": "operational_projection_only",
+  "project_id": "example-game",
+  "handoff_id": "",
+  "plan_baseline_hash": "",
+  "milestone_id": "",
+  "queue_revision": 0,
+  "work_orders": [],
+  "updated_at": "2026-08-21T00:00:00Z"
+}

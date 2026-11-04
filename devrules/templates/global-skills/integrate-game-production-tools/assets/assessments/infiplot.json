@@ -1,0 +1,32 @@
+{
+  "assessment_id": "assessment.infiplot.a60e18bc",
+  "assessment_status": "reviewed-method-only",
+  "integration_id": "github:zonghaoyuan/infiplot",
+  "repository_url": "https://github.com/zonghaoyuan/infiplot",
+  "reviewed_commit": "a60e18bc663caaa134d9323a2b89159b7cc9bd05",
+  "tree_hash": "4ab6e3e67ddc91b7dbfff1226d125165d755870b",
+  "license_evidence_hash": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+  "reviewed_at": "2026-08-10",
+  "repository_roles": ["narrative-runtime", "product-reference"],
+  "license": {"spdx": "AGPL-3.0-only", "status": "reviewed", "evidence": "LICENSE", "network_use": "review-required"},
+  "evidence": ["directScene", "Beat/Scene/StoryState", "WorldBook", "SSE events", "fallback scene"],
+  "hard_gates": {
+    "license_clear": true,
+    "commercial_terms_compatible": false,
+    "platform_terms_compatible": true,
+    "redistribution_terms_compatible": false,
+    "notices_attribution_pass_through_trademark": false,
+    "safe_code_loading": true,
+    "safe_paths": true,
+    "no_credential_or_data_exfiltration": false,
+    "paid_calls_approved": false,
+    "trusted_serialization": true,
+    "implementation_evidence": true,
+    "no_upstream_drift": true
+  },
+  "scores": {"relevance": 3, "maturity": 3, "automation": 4, "integration_cost": 4, "governance_risk": 4},
+  "capabilities": [
+    {"capability_id": "infiplot.state-and-fallback-patterns", "decision": "absorb_method", "status": "approved", "hard_gates": {"commercial_terms_compatible": true, "redistribution_terms_compatible": true, "notices_attribution_pass_through_trademark": true, "no_credential_or_data_exfiltration": true, "paid_calls_approved": true}, "evidence": ["directScene", "StoryState", "fallback scene"], "promotion_prerequisites": ["reimplement without copying AGPL code; legal review for any network runtime"]},
+    {"capability_id": "infiplot.story-runtime", "decision": "conditional_target", "status": "rejected", "reasons": ["AGPL/provider/credential and spend boundaries are not a stable general SDK"], "promotion_prerequisites": ["AI visual-novel project profile, AGPL review, provider budget gate"]}
+  ]
+}

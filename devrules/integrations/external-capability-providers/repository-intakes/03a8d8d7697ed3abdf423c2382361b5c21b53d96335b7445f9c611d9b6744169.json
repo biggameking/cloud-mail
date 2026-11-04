@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:typesafe-ai/skills",
+  "repository": "https://github.com/typesafe-ai/skills",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/typesafe-ai/skills"
+  ],
+  "disposition": "pending",
+  "reason": "官方问题设计 Skill 参考；尚未完成固定提交与本地 Skill 来源/注册规则核查，不加入核心内容名单。",
+  "reviews": [],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:51.586Z",
+  "updatedAt": "2026-09-20T05:16:51.586Z",
+  "digest": "sha256:3775a73c85320ccc1aedc49d224983ab46d1eda7b2ac165f797c5354e9408b31"
+}

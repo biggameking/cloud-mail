@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:ghalebdweikat/winnow",
+  "repository": "https://github.com/ghalebdweikat/winnow",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/GhalebDweikat/winnow"
+  ],
+  "disposition": "candidate",
+  "reason": "可恢复选读能补充现有 evidenceId 机制，但不替换用户原始约束或证据权威。",
+  "reviews": [
+    {
+      "commit": "51d80b945c74c8384bc47fa817179f668289afd8",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/GhalebDweikat/winnow/blob/51d80b945c74c8384bc47fa817179f668289afd8/README.md",
+        "https://github.com/GhalebDweikat/winnow/blob/51d80b945c74c8384bc47fa817179f668289afd8/hooks/winnow.ts",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "context.recoverable-evidence-selection",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills",
+            "traderules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "context.evidence-selection"
+          ],
+          "triggers": [
+            "recoverable context selection",
+            "可恢复证据压缩",
+            "工具结果选读"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "完整保留于原 owner 的工具证据、任务摘要、强制保留清单和引用。",
+          "output": "可撤销的上下文视图、原文恢复 ID、过滤决策与覆盖说明。",
+          "entrypoint": "hooks/winnow.ts 的工具结果视图方法；实现落回 devrules 原证据 owner。",
+          "mode": "method-absorption",
+          "steps": [
+            "先原样保存证据及摘要引用。",
+            "强制保留指令、授权、失败、否定结论及关键约束。",
+            "仅旁路比较可恢复视图，观察遗漏和任务结果。"
+          ],
+          "verification": "关键证据保留、原文恢复成功、失败透传、完整任务质量与全部服务成本。",
+          "fallback": "原文透传；不得删除证据或把筛选结果当不存在。",
+          "evidenceRefs": [
+            "https://github.com/GhalebDweikat/winnow/blob/51d80b945c74c8384bc47fa817179f668289afd8/README.md",
+            "https://github.com/GhalebDweikat/winnow/blob/51d80b945c74c8384bc47fa817179f668289afd8/hooks/winnow.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:51.137Z",
+  "updatedAt": "2026-09-20T05:16:51.137Z",
+  "digest": "sha256:77abd7dea74e32737e59daf51a30b6174ff5b5c9bc4c114a3522a9c65feb9f76"
+}

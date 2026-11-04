@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/integrate-game-production-tools/project-binding.schema.json",
+  "title": "Project capability binding (plan-game-production external overlay contract)",
+  "type": "object",
+  "required": ["BindingID", "ToolID", "StateWorkItemID", "ExecutionPackageID", "WriteBoundary", "EvidenceDestination", "BindingDecision"],
+  "properties": {
+    "BindingID": {"type": "string"},
+    "ToolID": {"type": "string"},
+    "StateWorkItemID": {"type": "string"},
+    "ExecutionPackageID": {"type": "string"},
+    "WriteBoundary": {"type": "string"},
+    "EvidenceDestination": {"type": "string"},
+    "ApprovalBoundary": {"type": "string"},
+    "BindingDecision": {"enum": ["allowed", "pilot"]},
+    "Notes": {"type": "string"}
+  }
+}

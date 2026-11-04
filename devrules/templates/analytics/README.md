@@ -26,13 +26,7 @@ outputs:
   - dashboard checklist
   - governance notes
 case_sources:
-  - OpsHub analytics surfaces
-  - planner-v0 analytics pages and actions
-  - structureUI ops telemetry
-  - html-to-image telemetry and insights
-  - AutoMarketing analytics pages
-  - HumanSphere reporting modules
-  - NovelWiki prompt A/B tests and novel metrics
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
   - devrules/workflows/release.md

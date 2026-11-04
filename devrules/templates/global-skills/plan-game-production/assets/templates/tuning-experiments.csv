@@ -1,0 +1,1 @@
+ExperimentID,Hypothesis,BaselineVersion,ParameterSetHash,FormulaSchemaVersion,Seed,IndependentParameterFamily,ControlledFamilyRefs,Scenarios,PlayerSegments,MetricRefs,SuccessGuardrails,RegressionTolerance,StopConditions,RollbackTrigger,RollbackValues,ScriptPath,InputPath,OutputPath,TelemetryRefs,TestRefs,OwnerHat,Status,EvidenceRefs,Limitations

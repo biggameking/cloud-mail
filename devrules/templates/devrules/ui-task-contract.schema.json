@@ -1,0 +1,728 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/ui-task-contract.schema.json",
+  "title": "devrules UI task intent, work-product, surface-policy, and feedback contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "objective",
+    "userRole",
+    "primaryTask",
+    "scope",
+    "constraints",
+    "informationArchitecture",
+    "motion",
+    "interactionContracts",
+    "targets",
+    "acceptanceCriteria",
+    "regressionRisks",
+    "feedbackLedger",
+    "variants",
+    "review",
+    "visualProduction"
+  ],
+  "dependentRequired": {
+    "workProduct": ["surfacePolicies", "completionClaim"],
+    "surfacePolicies": ["workProduct", "completionClaim"],
+    "completionClaim": ["workProduct", "surfacePolicies"]
+  },
+  "properties": {
+    "uiRefinement": { "$ref": "#/$defs/uiRefinement" },
+    "visualProduction": { "$ref": "#/$defs/visualProduction" },
+    "schemaVersion": { "const": 1 },
+    "taskId": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["active", "accepted", "superseded", "needs-alignment"] },
+    "objective": { "type": "string", "minLength": 1 },
+    "userRole": { "type": "string", "minLength": 1 },
+    "primaryTask": { "type": "string", "minLength": 1 },
+    "workProduct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "prototypeFocus", "maturity", "exposure", "dataMode", "classificationBasis"],
+      "properties": {
+        "kind": { "enum": ["prototype", "product_increment"] },
+        "prototypeFocus": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["role", "look_and_feel", "implementation"] }
+        },
+        "maturity": { "enum": ["exploratory", "evaluable", "release_candidate", "production"] },
+        "exposure": { "$ref": "#/$defs/exposure" },
+        "dataMode": { "$ref": "#/$defs/dataMode" },
+        "classificationBasis": { "$ref": "#/$defs/classificationBasis" },
+        "revisionReason": { "type": "string" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surfaceIds", "sourcePaths"],
+      "properties": {
+        "surfaceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "sourcePaths": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/relativePath" } }
+      }
+    },
+    "surfacePolicies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "surfaceId",
+          "lane",
+          "audiences",
+          "technicalDetailPolicy",
+          "exposure",
+          "dataMode",
+          "visibleProductObjects",
+          "hiddenImplementationConcepts",
+          "classificationBasis"
+        ],
+        "properties": {
+          "surfaceId": { "type": "string", "minLength": 1 },
+          "lane": { "enum": ["product", "operations", "developer_tooling", "support", "marketing"] },
+          "audiences": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["consumer", "business_user", "operator", "developer", "support_agent"] }
+          },
+          "technicalDetailPolicy": { "enum": ["hidden", "progressive_disclosure", "primary"] },
+          "exposure": { "$ref": "#/$defs/exposure" },
+          "dataMode": { "$ref": "#/$defs/dataMode" },
+          "visibleProductObjects": { "$ref": "#/$defs/strings" },
+          "hiddenImplementationConcepts": { "$ref": "#/$defs/strings" },
+          "classificationBasis": { "$ref": "#/$defs/classificationBasis" },
+          "revisionReason": { "type": "string" }
+        }
+      }
+    },
+    "completionClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested"],
+      "properties": {
+        "requested": {
+          "enum": [
+            "implementation_progress",
+            "technical_prototype_validated",
+            "product_prototype_evaluable",
+            "affected_surface_implemented",
+            "affected_surface_runtime_verified",
+            "release_candidate_surface_verified",
+            "production_surface_verified"
+          ]
+        },
+        "rationale": { "type": "string" }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mustPreserve", "mustRemove", "mustAdd", "mustNot", "mustChange", "locked", "terminology", "productFacts"],
+      "properties": {
+        "mustPreserve": { "$ref": "#/$defs/constraints" },
+        "mustRemove": { "$ref": "#/$defs/constraints" },
+        "mustAdd": { "$ref": "#/$defs/constraints" },
+        "mustNot": { "$ref": "#/$defs/constraints" },
+        "mustChange": { "$ref": "#/$defs/constraints" },
+        "locked": { "$ref": "#/$defs/constraints" },
+        "terminology": { "$ref": "#/$defs/constraints" },
+        "productFacts": { "$ref": "#/$defs/constraints" }
+      }
+    },
+    "informationArchitecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose", "hierarchy", "primaryActions", "secondaryActions"],
+      "properties": {
+        "purpose": { "type": "string" },
+        "hierarchy": { "$ref": "#/$defs/strings" },
+        "primaryActions": { "$ref": "#/$defs/strings" },
+        "secondaryActions": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "visualDirection": { "type": "string" },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material", "requirements", "reducedMotion"],
+      "properties": {
+        "material": { "type": "boolean" },
+        "requirements": { "$ref": "#/$defs/strings" },
+        "reducedMotion": { "type": "string" }
+      }
+    },
+    "interactionContracts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/interactionContract" }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "viewportOrDevice", "states", "fullContentRangeRequired", "runtimeIdentityRequired"],
+        "properties": {
+          "platform": { "type": "string", "minLength": 1 },
+          "viewportOrDevice": { "type": "string", "minLength": 1 },
+          "states": { "$ref": "#/$defs/strings" },
+          "fullContentRangeRequired": { "type": "boolean" },
+          "runtimeIdentityRequired": { "type": "boolean" }
+        }
+      }
+    },
+    "acceptanceCriteria": { "$ref": "#/$defs/criteria" },
+    "regressionRisks": { "$ref": "#/$defs/criteria" },
+    "feedbackLedger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "disposition", "constraintRefs", "regressionCheckRequired", "supersedes"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "statement": { "type": "string", "minLength": 1 },
+          "disposition": { "enum": ["active", "resolved", "superseded", "rejected"] },
+          "constraintRefs": { "$ref": "#/$defs/ids" },
+          "regressionCheckRequired": { "type": "boolean" },
+          "supersedes": { "$ref": "#/$defs/ids" }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "minimumCount", "requiredDifferentiationAxes", "normalSpeedRequired"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "minimumCount": { "type": "integer", "minimum": 0 },
+        "requiredDifferentiationAxes": { "$ref": "#/$defs/strings" },
+        "normalSpeedRequired": { "type": "boolean" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["independentReviewRequired"],
+      "properties": { "independentReviewRequired": { "type": "boolean" } }
+    }
+  },
+  "$defs": {
+    "uiRefinement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "scope",
+        "trigger",
+        "reflection",
+        "standard",
+        "standardDecision",
+        "direction",
+        "axes",
+        "findings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "scope": {
+          "enum": [
+            "affected",
+            "product"
+          ]
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reflection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "standard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            }
+          }
+        },
+        "standardDecision": {
+          "enum": [
+            "retain",
+            "refine",
+            "establish"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "axes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "consistency",
+            "aesthetics"
+          ],
+          "properties": {
+            "consistency": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "observation",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "issue",
+                    "sound"
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^sha256:[a-f0-9]{64}$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "aesthetics": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "observation",
+                "evidence"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "issue",
+                    "sound"
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^sha256:[a-f0-9]{64}$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "axis",
+              "surfaceIds",
+              "ownerPaths",
+              "cause",
+              "remedy",
+              "action",
+              "regressionCheck",
+              "criterionRefs"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "axis": {
+                "enum": [
+                  "consistency",
+                  "aesthetics"
+                ]
+              },
+              "surfaceIds": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "ownerPaths": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1
+              },
+              "remedy": {
+                "enum": [
+                  "standard",
+                  "shared-owner",
+                  "composition",
+                  "asset-production",
+                  "interaction",
+                  "platform"
+                ]
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "regressionCheck": {
+                "type": "string",
+                "minLength": 1
+              },
+              "criterionRefs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "revisionReason": {
+          "type": "string"
+        },
+        "noChangeReason": {
+          "type": "string"
+        }
+      }
+    },
+    "visualProduction": {
+      "title": "UI visual production decision; semantic and artifact checks are enforced by the UI owner",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "stage",
+        "intent",
+        "brief",
+        "regions"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "stage": {
+          "enum": [
+            "sample",
+            "integration"
+          ]
+        },
+        "intent": {
+          "enum": [
+            "delivery",
+            "technical-prototype"
+          ]
+        },
+        "brief": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prototypeAuthority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prototypeExit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revisionReason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "surfaceId",
+              "role",
+              "visualDemand",
+              "appearance",
+              "behavior",
+              "route",
+              "reason",
+              "tool",
+              "capability",
+              "provenance",
+              "placeholder",
+              "acceptance"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "surfaceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "core-asset",
+                  "interface"
+                ]
+              },
+              "visualDemand": {
+                "enum": [
+                  "simple",
+                  "complex"
+                ]
+              },
+              "appearance": {
+                "type": "string",
+                "minLength": 1
+              },
+              "behavior": {
+                "enum": [
+                  "static",
+                  "timeline",
+                  "spatial-interactive"
+                ]
+              },
+              "route": {
+                "enum": [
+                  "existing-asset",
+                  "generated-image",
+                  "offline-3d",
+                  "realtime-3d",
+                  "native-geometry"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tool": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capability": {
+                "enum": [
+                  "available",
+                  "unavailable",
+                  "unverified"
+                ]
+              },
+              "provenance": {
+                "type": "string",
+                "minLength": 1
+              },
+              "placeholder": {
+                "type": "boolean"
+              },
+              "acceptance": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "sample": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^sha256:[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "strings": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "relativePath": { "type": "string", "minLength": 1, "not": { "pattern": "(^/|(^|/)\\.\\.(/|$)|^[A-Za-z]:[\\\\/])" } },
+    "exposure": { "enum": ["local_only", "internal", "restricted_external", "public"] },
+    "dataMode": { "enum": ["synthetic", "fixture", "sandbox", "live"] },
+    "classificationBasis": { "enum": ["explicit", "inherited", "inferred", "unresolved"] },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "target", "targetType", "source", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "statement": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 },
+        "targetType": { "enum": ["surface", "component", "content", "asset", "behavior", "global"] },
+        "source": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["active", "resolved", "superseded"] }
+      }
+    },
+    "constraints": { "type": "array", "items": { "$ref": "#/$defs/constraint" } },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "evidenceDimensions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "statement": { "type": "string", "minLength": 1 },
+        "constraintRefs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "evidenceDimensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["visual", "interaction", "semantic", "motion", "accessibility", "performance"] }
+        }
+      }
+    },
+    "criteria": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/criterion" } },
+    "interactionContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "surfaceIds",
+        "owner",
+        "anchorSource",
+        "coordinateSpace",
+        "coordinateConversion",
+        "invalidAnchorBehavior",
+        "motionOrigin",
+        "placement",
+        "widthPolicy",
+        "maxContentWidth",
+        "attachmentPolicy",
+        "motionModel",
+        "reducedMotionBehavior",
+        "noReflow",
+        "spatialTolerance",
+        "maxAttachmentGap",
+        "maxReflow",
+        "requiredPositions"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["direct-control", "navigation", "native-presentation", "anchored-overlay"] },
+        "surfaceIds": { "$ref": "#/$defs/idsOrWildcard" },
+        "owner": { "type": "string", "minLength": 1 },
+        "anchorSource": { "type": "string" },
+        "coordinateSpace": { "type": "string" },
+        "coordinateConversion": { "type": "string" },
+        "invalidAnchorBehavior": { "type": "string" },
+        "motionOrigin": { "type": "string" },
+        "placement": { "type": "string" },
+        "widthPolicy": { "enum": ["content-fit-with-trigger-floor"] },
+        "maxContentWidth": { "type": "number", "minimum": 0 },
+        "attachmentPolicy": { "enum": ["connector-or-flush-edge"] },
+        "motionModel": { "enum": ["final-rect-edge-reveal", "none"] },
+        "reducedMotionBehavior": { "enum": ["no-spatial-transform", "not-applicable"] },
+        "noReflow": { "type": "boolean" },
+        "spatialTolerance": { "type": "number", "minimum": 0 },
+        "maxAttachmentGap": { "type": "number", "minimum": 0 },
+        "maxReflow": { "type": "number", "minimum": 0 },
+        "requiredPositions": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "idsOrWildcard": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "anyOf": [{ "$ref": "#/$defs/id" }, { "const": "*" }] }
+    }
+  }
+}

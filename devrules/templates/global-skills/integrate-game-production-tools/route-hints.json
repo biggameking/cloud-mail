@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "positive": [
+    "(?:游戏|game).{0,30}(?:GitHub|仓库|repo|repository|开源).{0,30}(?:吸收|评估|审计|引入|集成|能力)",
+    "(?:吸收|评估|审计|引入|集成).{0,30}(?:游戏|game).{0,30}(?:GitHub|仓库|repo|repository|开源)",
+    "(?:3D|三维|模型|Blender).{0,30}(?:GitHub|仓库|repo|repository|开源).{0,30}(?:吸收|评估|引入|工作流|模板)",
+    "\\b(?:assess|absorb|audit|integrate)\\b.{0,40}\\b(?:game|3d)\\b.{0,30}\\b(?:repo|repository|tool|pipeline)\\b"
+  ],
+  "fallback": [
+    "(?:Capability Pack|能力包|外部能力绑定|游戏工具集成)",
+    "(?:game production|游戏制作).{0,24}(?:tool|工具|pipeline|管线|repository|仓库)"
+  ],
+  "negative": [
+    "(?:实现|修复|编码).{0,20}(?:已接受|现有|当前).{0,20}(?:工作包|执行包)",
+    "(?:规划|策划).{0,20}(?:完整游戏|游戏制作项目)"
+  ]
+}

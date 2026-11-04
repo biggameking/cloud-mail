@@ -13,10 +13,18 @@ import {
   writeDeveloperServicesCatalog,
 } from './devrules-lib/developer-services-registry.mjs';
 import {
+  testCredentialAutomationContract,
+} from './devrules-lib/developer-service-credential-contract-selftest.mjs';
+import {
+  testDeveloperServicesBootstrapContract,
+} from './devrules-lib/developer-services-bootstrap-selftest-support.mjs';
+import {
   scanForSecretMaterial,
+  validateDeveloperServiceAccount,
   validateDeveloperServicesProject,
 } from './devrules-lib/developer-services-validation.mjs';
 import { writeJson } from './devrules-lib/selftest-utils.mjs';
+import { account, sampleAppInventory, createFixture } from './developer-services-catalog-test-support.mjs';
 
 const execFileAsync = promisify(execFile);
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -24,175 +32,73 @@ const TEMPLATE_ROOT = path.resolve(SCRIPT_DIR, '..');
 const CLI = path.join(SCRIPT_DIR, 'developer-services-registry.mjs');
 const MAIN_CLI = path.join(SCRIPT_DIR, 'devrules.mjs');
 
-function automationProfile(accountRef, provider) {
-  return {
-    profileId: `${accountRef}:mcp-readonly`,
-    method: 'mcp-oauth',
-    toolName: provider,
-    endpoint: provider === 'supabase' ? 'https://mcp.supabase.com/mcp' : 'https://mcp.cloudflare.com/mcp',
-    credentialRef: `Test credential profile: ${accountRef}`,
-    defaultMode: 'read-only',
-    writesRequireExplicitApproval: true,
-    expectedIdentity: { landmark: `${accountRef}-identity` },
-    status: 'verified',
-    lastVerified: '2026-07-14T00:00:00.000Z',
+async function testAccountAssignmentValidation(root) {
+  const isolatedRoot = path.join(root, 'assignment-workspace');
+  const accountsDir = path.join(isolatedRoot, 'assignment-accounts');
+  await fs.mkdir(accountsDir, { recursive: true });
+  const daily = account('github:daily-dev');
+  daily.assignment = {
+    role: 'daily-development',
+    defaultForProvider: true,
+    requiresExplicitUserDesignation: false,
+    notes: 'Selftest default account.',
   };
-}
-
-function account(accountRef) {
-  const provider = accountRef.split(':')[0];
-  return {
-    schemaVersion: 1,
-    recordType: 'developer-service-account',
-    accountRef,
-    provider,
-    displayName: accountRef,
-    owner: 'selftest',
-    plan: { name: 'test', quotaPolicy: 'Selftest fixture only.' },
-    identity: { landmark: `${accountRef}-identity` },
-    login: { profileRef: `Selftest profile: ${accountRef}`, notes: 'No credential values.' },
-    automationProfiles: [automationProfile(accountRef, provider)],
-    status: 'active',
-    lastVerified: '2026-07-14T00:00:00.000Z',
+  const openSource = account('github:open-source-release');
+  openSource.assignment = {
+    role: 'open-source-publication',
+    defaultForProvider: false,
+    requiresExplicitUserDesignation: true,
+    notes: 'Selftest open-source publication account.',
   };
-}
+  await writeJson(path.join(accountsDir, 'github-daily-dev.json'), daily);
+  await writeJson(path.join(accountsDir, 'github-open-source-release.json'), openSource);
+  const validCatalog = await loadDeveloperServicesCatalog({ root: isolatedRoot, accountsDir });
+  assert.equal(validCatalog.validation.valid, true, JSON.stringify(validCatalog.validation.errors, null, 2));
+  assert.equal(validCatalog.defaults.accountsByProvider.github, 'github:daily-dev');
 
-function supabaseBinding(profileId, accountRef, isDefault) {
-  return {
-    bindingId: `supabase-profile-${profileId.toLowerCase()}`,
-    provider: 'supabase',
-    accountRef,
-    environment: 'production',
-    role: 'alternative',
-    status: 'active',
-    target: {
-      kind: 'supabase-project',
-      name: `Profile ${profileId}`,
-      identifiers: [
-        { kind: 'project-ref', sourceRef: `.env.local:PROFILE_${profileId}_PROJECT_REF` },
-        { kind: 'api-url', sourceRef: `.env.local:PROFILE_${profileId}_SUPABASE_URL` },
-      ],
-    },
-    selection: {
-      group: 'application-database',
-      mode: 'operator-selected',
-      selector: { type: 'environment-variable', name: 'ACTIVE_SUPABASE_PROFILE', value: profileId },
-      default: isDefault,
-      dataRelationship: 'independent',
-      switchProcedure: `node scripts/apply-supabase-profile.mjs --active=${profileId}`,
-      compatibilityRequirements: ['Both profiles run compatible migrations before switching.'],
-    },
-    dataAuthority: {
-      mode: 'authoritative-when-selected',
-      migrationSource: 'supabase/migrations',
-      notes: `Profile ${profileId} owns writes while selected.`,
-    },
-    resources: [],
-    environmentContract: [
-      {
-        name: `PROFILE_${profileId}_PROJECT_REF`,
-        classification: 'identity',
-        sourceRef: `.env.local:PROFILE_${profileId}_PROJECT_REF`,
-        consumers: ['profile-adapter', 'release-guard'],
-        required: true,
-        status: 'verified',
-      },
-      {
-        name: `PROFILE_${profileId}_SUPABASE_SECRET_KEY`,
-        classification: 'privileged-secret',
-        sourceRef: `.env.local:PROFILE_${profileId}_SUPABASE_SECRET_KEY`,
-        consumers: ['profile-adapter'],
-        required: true,
-        status: 'verified',
-      },
-    ],
-    automation: [
-      {
-        profileRef: `${accountRef}:mcp-readonly`,
-        scope: 'project',
-        defaultMode: 'read-only',
-        expectedIdentity: [{ kind: 'project-ref', sourceRef: `.env.local:PROFILE_${profileId}_PROJECT_REF` }],
-        status: 'verified',
-      },
-    ],
-    lastVerified: '2026-07-14T00:00:00.000Z',
+  const otherDefault = account('github:second-default');
+  otherDefault.assignment = {
+    role: 'daily-development',
+    defaultForProvider: true,
+    requiresExplicitUserDesignation: false,
   };
-}
-
-function degitInventory() {
-  return {
-    schemaVersion: 1,
-    recordType: 'developer-services-project',
-    project: { id: 'degit', repository: 'DeGit', displayName: 'DeGit', status: 'active' },
-    serviceBindings: [
-      supabaseBinding('A', 'supabase:owner-free-01', true),
-      supabaseBinding('B', 'supabase:owner-free-02', false),
-    ],
-    lastReviewed: '2026-07-14',
-  };
-}
-
-function cloudflareInventory() {
-  return {
-    schemaVersion: 1,
-    recordType: 'developer-services-project',
-    project: { id: 'web-app', repository: 'WebApp', displayName: 'Web App', status: 'active' },
-    serviceBindings: [
-      {
-        bindingId: 'cloudflare-production',
-        provider: 'cloudflare',
-        accountRef: 'cloudflare:owner-free-01',
-        environment: 'production',
-        role: 'primary',
-        status: 'active',
-        target: {
-          kind: 'cloudflare-worker',
-          name: 'web-app',
-          identifiers: [{ kind: 'worker-name', value: 'web-app' }],
-        },
-        dataAuthority: { mode: 'none', notes: 'Stateless Worker.' },
-        resources: [],
-        environmentContract: [
-          {
-            name: 'CLOUDFLARE_ACCOUNT_ID',
-            classification: 'identity',
-            sourceRef: '.env.local:CLOUDFLARE_ACCOUNT_ID',
-            consumers: ['wrangler'],
-            required: true,
-            status: 'verified',
-          },
-        ],
-        automation: [
-          {
-            profileRef: 'cloudflare:owner-free-01:mcp-readonly',
-            scope: 'account',
-            defaultMode: 'read-only',
-            expectedIdentity: [{ kind: 'worker-name', value: 'web-app' }],
-            status: 'verified',
-          },
-        ],
-        lastVerified: '2026-07-14T00:00:00.000Z',
-      },
-    ],
-    lastReviewed: '2026-07-14',
-  };
-}
-
-async function createFixture(root) {
-  const accountsDir = path.join(root, 'devrules', 'registry', 'developer-account-records');
-  await writeJson(path.join(accountsDir, 'supabase-a.json'), account('supabase:owner-free-01'));
-  await writeJson(path.join(accountsDir, 'supabase-b.json'), account('supabase:owner-free-02'));
-  await writeJson(path.join(accountsDir, 'supabase-spare.json'), account('supabase:spare-free-03'));
-  await writeJson(path.join(accountsDir, 'cloudflare.json'), account('cloudflare:owner-free-01'));
-  await writeJson(
-    path.join(root, 'DeGit', 'devrules', 'memory', 'developer-services-inventory.json'),
-    degitInventory(),
+  await writeJson(path.join(accountsDir, 'github-second-default.json'), otherDefault);
+  const duplicateDefault = await loadDeveloperServicesCatalog({ root: isolatedRoot, accountsDir });
+  assert.equal(duplicateDefault.validation.valid, false);
+  assert.match(
+    duplicateDefault.validation.errors.map((error) => `${error.code}: ${error.message}`).join('\n'),
+    /DUPLICATE_PROVIDER_DEFAULT_ACCOUNT: provider github already declares github:daily-dev as the default account/,
   );
-  await writeJson(
-    path.join(root, 'WebApp', 'devrules', 'memory', 'developer-services-inventory.json'),
-    cloudflareInventory(),
-  );
-  return accountsDir;
+  await fs.rm(path.join(accountsDir, 'github-second-default.json'));
+
+  const invalidAssignment = account('github:broken-assignment');
+  invalidAssignment.assignment = {
+    role: '',
+    defaultForProvider: 'yes',
+    requiresExplicitUserDesignation: false,
+  };
+  await writeJson(path.join(accountsDir, 'github-broken-assignment.json'), invalidAssignment);
+  const broken = await loadDeveloperServicesCatalog({ root: isolatedRoot, accountsDir });
+  const brokenMessages = broken.validation.errors.map((error) => `${error.code} ${error.field}: ${error.message}`).join('\n');
+  assert.match(brokenMessages, /REQUIRED_TEXT assignment\.role: assignment\.role must be a non-empty string/);
+  assert.match(brokenMessages, /ASSIGNMENT_FIELD_INVALID assignment\.defaultForProvider: assignment\.defaultForProvider must be a boolean/);
+  await fs.rm(path.join(accountsDir, 'github-broken-assignment.json'));
+
+  const restored = await loadDeveloperServicesCatalog({ root: isolatedRoot, accountsDir });
+  assert.equal(restored.validation.valid, true, JSON.stringify(restored.validation.errors, null, 2));
+
+  const creativeRoute = account('antigravity:creative-route');
+  creativeRoute.assignment = {
+    role: 'creative-model-route',
+    defaultForProvider: false,
+    requiresExplicitUserDesignation: true,
+    notes: 'Selftest device-local creative route.',
+  };
+  const creativeValidation = validateDeveloperServiceAccount(creativeRoute, {
+    filePath: 'antigravity-creative-route.json',
+  });
+  assert.equal(creativeValidation.valid, true, JSON.stringify(creativeValidation.errors, null, 2));
+  assert.equal(creativeValidation.warnings.some((warning) => warning.code === 'ASSIGNMENT_ROLE_UNKNOWN'), false);
 }
 
 async function testValidMultiBindingCatalog(root, accountsDir) {
@@ -208,7 +114,7 @@ async function testValidMultiBindingCatalog(root, accountsDir) {
     ['A', 'B'],
   );
 
-  const filtered = filterDeveloperServicesCatalog(catalog, { project: 'degit', provider: 'supabase' });
+  const filtered = filterDeveloperServicesCatalog(catalog, { project: 'sample-app', provider: 'supabase' });
   assert.equal(filtered.summary.projects, 1);
   assert.equal(filtered.summary.bindings, 2);
   assert.equal(filtered.accounts.length, 2);
@@ -227,7 +133,7 @@ async function testValidMultiBindingCatalog(root, accountsDir) {
   assert.equal(await fs.access(files.jsonPath).then(() => true), true);
   assert.equal(await fs.access(files.markdownPath).then(() => true), true);
   const markdown = await fs.readFile(files.markdownPath, 'utf8');
-  assert.match(markdown, /degit \/ application-database/);
+  assert.match(markdown, /sample-app \/ application-database/);
   assert.match(markdown, /ACTIVE_SUPABASE_PROFILE=A/);
   assert.match(markdown, /ACTIVE_SUPABASE_PROFILE=B/);
 }
@@ -243,19 +149,19 @@ function testValidationFailures(accountsDir) {
     true,
   );
 
-  const record = degitInventory();
+  const record = sampleAppInventory();
   record.serviceBindings[1].selection.selector.value = 'A';
   const accountsByRef = new Map([
     ['supabase:owner-free-01', account('supabase:owner-free-01')],
     ['supabase:owner-free-02', account('supabase:owner-free-02')],
   ]);
-  const duplicateSelector = validateDeveloperServicesProject(record, { accountsByRef, filePath: 'DeGit.json' });
+  const duplicateSelector = validateDeveloperServicesProject(record, { accountsByRef, filePath: 'SampleApp.json' });
   assert.equal(
     duplicateSelector.errors.some((entry) => entry.code === 'DUPLICATE_SELECTION_SELECTOR'),
     true,
   );
 
-  const missingAccount = degitInventory();
+  const missingAccount = sampleAppInventory();
   missingAccount.serviceBindings[1].accountRef = 'supabase:missing';
   const missingResult = validateDeveloperServicesProject(missingAccount, { accountsByRef, filePath: accountsDir });
   assert.equal(missingResult.errors.some((entry) => entry.code === 'ACCOUNT_REF_UNRESOLVED'), true);
@@ -289,6 +195,15 @@ async function testCli(root, accountsDir) {
   const dryRun = await execFileAsync(process.execPath, [MAIN_CLI, 'services', 'init', '--project', initProject, '--json']);
   const dryRunResult = JSON.parse(dryRun.stdout);
   assert.equal(dryRunResult.action, 'planned');
+  assert.equal(dryRunResult.inventory.bootstrap.status, 'not-started');
+  assert.deepEqual(dryRunResult.inventory.bootstrap.discoveryOrder, [
+    'project-local-evidence',
+    'recorded-api-or-cli',
+    'in-app-browser',
+    'exact-chrome-profile',
+    'manual-account-holder',
+  ]);
+  assert.deepEqual(dryRunResult.inventory.bootstrap.pendingProviders, []);
   const inventoryPath = path.join(initProject, 'devrules', 'memory', 'developer-services-inventory.json');
   assert.equal(await fs.access(inventoryPath).then(() => true).catch(() => false), false);
   await execFileAsync(process.execPath, [MAIN_CLI, 'services', 'init', '--project', initProject, '--apply', '--json']);
@@ -345,6 +260,8 @@ async function testSchemasParse() {
     path.join(TEMPLATE_ROOT, 'templates', 'ops', 'schemas', 'developer-services-inventory.schema.json'),
     path.join(TEMPLATE_ROOT, 'templates', 'ops', 'developer-service-account-record.json'),
     path.join(TEMPLATE_ROOT, 'templates', 'ops', 'developer-services-inventory.json'),
+    path.join(TEMPLATE_ROOT, 'templates', 'ops', 'examples', 'developer-service-account-apple.json'),
+    path.join(TEMPLATE_ROOT, 'templates', 'ops', 'examples', 'developer-services-apple.json'),
     path.join(TEMPLATE_ROOT, 'templates', 'ops', 'examples', 'developer-services-multi-supabase.json'),
     path.join(TEMPLATE_ROOT, 'hooks', 'hooks.json'),
   ];
@@ -373,18 +290,30 @@ async function testGovernanceProfiles() {
   );
   assert.equal(
     config.automation.githubActionsPolicy,
-    'inherit',
-    'existing hosted CI must be preserved unless the project explicitly denies it',
+    'deny',
+    'GitHub Actions must remain universally denied',
   );
 
   const workflow = await fs.readFile(
     path.join(TEMPLATE_ROOT, 'workflows', 'developer-service-configuration-governance.md'),
     'utf8',
   );
+  const registryRule = await fs.readFile(
+    path.join(TEMPLATE_ROOT, 'rules', 'developer-service-registry-governance.md'),
+    'utf8',
+  );
   assert.match(workflow, /`safety-only` \(default\)/);
   assert.match(workflow, /`managed-registry` \(explicit profile\)/);
   assert.match(workflow, /Load a provider adapter only after the project or task has selected that\s+provider/);
-  assert.match(workflow, /No devrules Markdown or JSON registry is required/);
+  assert.match(workflow, /No detailed devrules Markdown or JSON service inventory is required/);
+  assert.match(workflow, /Apple\s+Developer\/App Store Connect API automation/);
+  assert.match(workflow, /automatic reconciliation sequence/i);
+  assert.match(workflow, /逻辑项目 \+ provider \+ 逻辑设备/);
+  assert.match(workflow, /projects service-account set --apply/);
+  assert.match(workflow, /needs-review`\/`unobserved/);
+  assert.match(registryRule, /bounded automatic reconciliation sequence/i);
+  assert.match(registryRule, /global account record alone is not enough/i);
+  assert.match(registryRule, /Ask the\s+user once only for the genuinely missing/i);
 
   const inventoryTemplate = JSON.parse(await fs.readFile(
     path.join(TEMPLATE_ROOT, 'templates', 'ops', 'developer-services-inventory.json'),
@@ -395,6 +324,7 @@ async function testGovernanceProfiles() {
     [],
     'the generic managed-registry template must not preselect a provider',
   );
+  assert.equal(inventoryTemplate.bootstrap.status, 'not-started');
 }
 
 async function main() {
@@ -402,10 +332,13 @@ async function main() {
   try {
     const accountsDir = await createFixture(root);
     await testValidMultiBindingCatalog(root, accountsDir);
+    await testAccountAssignmentValidation(root);
     testValidationFailures(accountsDir);
     await testCli(root, accountsDir);
     await testLocatorTemplateWithoutWorkspaceDevrules(root);
     await testSchemasParse();
+    await testCredentialAutomationContract(TEMPLATE_ROOT);
+    await testDeveloperServicesBootstrapContract(TEMPLATE_ROOT);
     await testGovernanceProfiles();
     process.stdout.write('developer services registry selftest: PASS\n');
   } finally {

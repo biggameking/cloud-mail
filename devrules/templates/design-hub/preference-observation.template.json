@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "observationId": "preference-observation-11111111111111111111111111111111",
+  "capability": "design.preference-learning@1",
+  "decisionProof": {
+    "candidateSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "critiqueBundleDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "pairwiseRequestDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "blindBoardDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "decisionReceiptDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "projectAuthorityDigest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "intentDigest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "contentLockDigest": "sha256:8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  "decision": {
+    "outcome": "candidate",
+    "selectedCandidateId": "focused-stage",
+    "selectionOwner": "user",
+    "observedAt": "2026-08-30T09:00:00Z"
+  },
+  "context": {
+    "userRef": "user-1111111111111111",
+    "projectRef": "project-1111111111111111",
+    "authority": {
+      "projectAuthorityDigest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "productAuthorityDigest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+      "designAuthorityDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "intentDigest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "contentLockDigest": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+    "surfaceIds": ["surface-home"],
+    "productDomain": "mobile-consumer",
+    "surfaceType": "primary-workflow",
+    "taskType": "direction-selection",
+    "platform": "mobile",
+    "locale": "en-US",
+    "appearance": "light",
+    "sessionId": "preference-session-example"
+  },
+  "attribution": {
+    "actorType": "user",
+    "explicitness": "explicit",
+    "scopeSuggestion": "project"
+  },
+  "attributionDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "mechanismCandidates": [
+    {
+      "mechanismKey": "axis-macrostructure-example",
+      "candidateId": "focused-stage",
+      "dimension": "macrostructure",
+      "axisId": "macrostructure-example",
+      "mechanism": "A focused primary stage places the main task ahead of secondary navigation.",
+      "evidence": "The direction card explicitly describes one primary stage and restrained secondary access.",
+      "candidateRole": "selected"
+    }
+  ],
+  "signals": [
+    {
+      "mechanismKey": "axis-macrostructure-example",
+      "polarity": "prefer",
+      "sourceKind": "explicit-user",
+      "confidenceSeed": 0.62,
+      "reason": "The user explicitly attributed the selection to the focused primary stage."
+    }
+  ],
+  "promotion": "candidate-only",
+  "persistence": "device-private-only",
+  "status": "observed"
+}

@@ -36,7 +36,8 @@ portable defaults:
     "excludePaths": [
       "devrules/**"
     ],
-    "largeFileAllowlist": []
+    "largeFileAllowlist": [],
+    "reviewedLargeFileBaselines": {}
   }
 }
 ```
@@ -44,6 +45,12 @@ portable defaults:
 Project instances exclude `devrules/**` because those files are synchronized
 template-controlled copies whose authoritative checks run in the shared
 template. Product-local source, tests, scripts, and build logic remain in scope.
+
+When a cohesive legacy file has been reviewed but cannot yet be split safely,
+record its exact current line count in `reviewedLargeFileBaselines`. This
+suppresses only the repeated review prompt at or below that size; the no-growth
+ratchet still applies, and any growth beyond the reviewed count reopens the
+warning. Use `largeFileAllowlist` only when neither size signal is meaningful.
 
 ## Exception Contract
 

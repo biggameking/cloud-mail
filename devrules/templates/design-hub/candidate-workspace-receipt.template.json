@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "workspaceId": "direction-set-template",
+  "workspaceRootDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "candidateSetId": "direction-set-template",
+  "candidateSetDigest": "sha256:ffc7ce03d8058aafb9f2f9876414f580995dabb83912c02761d7d643381f0955",
+  "createdAt": "2026-08-28T12:00:00Z",
+  "rootPolicy": "<device-private>/design-hub/candidates",
+  "files": [
+    {
+      "path": "candidate-set.json",
+      "digest": "sha256:32c6328390ddd3453dd87297f78e062eda83b6dee634d744215b53c2975aaaba",
+      "bytes": 15485
+    },
+    {
+      "path": "README.md",
+      "digest": "sha256:257a9fd3cc72fec103b2c0489898de5f2244db8ca2a646c308d28ba8f7837f42",
+      "bytes": 353
+    },
+    {
+      "path": "review-board.html",
+      "digest": "sha256:f12b216aad32eec80ddcf2254dacdc1933bfa7a30e411cc62140ce478e8dd3ac",
+      "bytes": 9851
+    }
+  ],
+  "writeMode": "dry-run",
+  "projectWriteCount": 0,
+  "authorityPromotion": "forbidden",
+  "status": "planned"
+}

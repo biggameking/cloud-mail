@@ -23,11 +23,9 @@ outputs:
   - retention policy
   - privacy checklist
 case_sources:
-  - SetMail security modules
-  - planner-v0 desktop BYOK policy
-  - DeGit encrypted sync
-  - NovelWiki storage and prompt services
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
+  - devrules/workflows/developer-service-api-credential-automation.md
   - devrules/workflows/release.md
 last_reviewed: 2026-06-11
 ---
@@ -48,8 +46,36 @@ List:
 - local encryption keys
 - user BYOK keys
 - signing keys
+- signing-keychain passwords
 
 For each secret define storage, access boundary, rotation, logging policy, and deletion path.
+
+## Developer Automation Credentials
+
+For developer-service API tokens, keys, OAuth credentials, and private keys:
+
+- keep the long-lived value in one approved encrypted secret authority;
+- keep each project signing-keychain password as its own credential, separate
+  from the project's Apple `.p8`; related credentials may be grouped in the
+  same encrypted vault/profile but must not be stored as plaintext sibling
+  files;
+- distinguish provider login account, project/resource boundary, environment,
+  purpose, and consumers through non-secret references;
+- use controlled browser automation only for login, consent, first credential
+  bootstrap, one-time download, or a verified current API gap;
+- move a newly revealed value directly into the encrypted store without
+  returning it through logs, screenshots, clipboard reads, or the Agent
+  transcript;
+- inject only the required variable into one child process or use a protected
+  temporary file, then clear it;
+- treat an ignored plaintext `.env.local` file as a compatibility surface, not
+  the preferred durable store for a privileged management credential.
+
+Follow
+`devrules/workflows/developer-service-api-credential-automation.md` for the
+secure capture/storage/activation leaf only after the existing registry,
+configuration, and provider owners have selected the exact account, target,
+scope, consumers, and lifecycle action.
 
 ## Private Data Handling
 

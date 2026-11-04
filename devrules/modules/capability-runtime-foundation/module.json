@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "capability-runtime-foundation",
+  "revision": 1,
+  "archetypes": [
+    "foundation"
+  ],
+  "owner": "scripts/devrules-lib",
+  "summary": "Shared safe-file and progress primitives used by projected capability kernels.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "pi-foundation",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib",
+      "files": [
+        "progress-convergence.mjs",
+        "safe-files.mjs",
+        "retrospective-privacy.mjs"
+      ]
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "resource",
+      "channel": "pi-extension",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "pi-foundation",
+          "target": ""
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "activation": {
+    "mode": "explicit",
+    "routes": [],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/goal-kernel-selftest.mjs",
+      "test:scripts/review-exchange-kernel-selftest.mjs",
+      "test:scripts/web-acquisition-selftest.mjs",
+      "test:scripts/orchestration-contract-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:capability-runtime-foundation",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/devrules-capability-module-engine-plan.md#mde-1"
+    ]
+  }
+}

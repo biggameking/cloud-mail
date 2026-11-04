@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "workspaceId": "review-workspace-template",
+  "workspaceRootDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "candidateSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "evidenceVerificationDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "critiqueBundleDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "boardDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "decisionReceiptDigest": "",
+  "createdAt": "2026-08-28T12:00:00Z",
+  "rootPolicy": "<device-private>/design-hub/reviews",
+  "files": [
+    {"path":"candidate-set.json","digest":"sha256:5555555555555555555555555555555555555555555555555555555555555555","bytes":100},
+    {"path":"evidence-bundle.json","digest":"sha256:6666666666666666666666666666666666666666666666666666666666666666","bytes":100},
+    {"path":"evidence-verification.json","digest":"sha256:7777777777777777777777777777777777777777777777777777777777777777","bytes":100},
+    {"path":"critique-bundle.json","digest":"sha256:8888888888888888888888888888888888888888888888888888888888888888","bytes":100},
+    {"path":"pairwise-board.json","digest":"sha256:9999999999999999999999999999999999999999999999999999999999999999","bytes":100},
+    {"path":"pairwise-board.html","digest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bytes":100},
+    {"path":"README.md","digest":"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","bytes":100}
+  ],
+  "writeMode": "dry-run",
+  "projectWriteCount": 0,
+  "authorityPromotion": "forbidden",
+  "preferencePersistence": "forbidden-phase-4",
+  "status": "planned"
+}

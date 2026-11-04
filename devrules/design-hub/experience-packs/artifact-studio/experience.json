@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pack",
+  "id": "artifact-studio",
+  "name": "Artifact Studio",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "A design and artifact workflow from brief through direction, system, production, critique, refinement, evidence, and handoff.",
+  "layout": "studio",
+  "tags": [
+    "artifact",
+    "design-workflow",
+    "critique",
+    "handoff"
+  ],
+  "suitableFor": [
+    "design systems",
+    "documents and decks",
+    "creative production"
+  ],
+  "notFor": [
+    "one-shot unreviewed generation",
+    "fabricated product evidence"
+  ],
+  "platforms": [
+    "web",
+    "native"
+  ],
+  "rights": {
+    "mode": "original",
+    "assetPolicy": "original-structure-and-synthetic-data-only"
+  },
+  "sources": [
+    {
+      "name": "Open Design",
+      "revision": "dceac12f70df2b9eb0fae9c90aff1fe75da309c0"
+    },
+    {
+      "name": "LobeHub",
+      "revision": "098d08b84b9a09f19067835211835910da1c0429"
+    }
+  ],
+  "files": {
+    "catalog": "catalog.json",
+    "evidence": "evidence.json",
+    "application": "application.md",
+    "scenarios": "scenarios",
+    "manifest": "dist/manifest.json",
+    "blueprint": "dist/blueprint.json",
+    "css": "dist/experience.css",
+    "variables": "dist/variables.css",
+    "previews": "dist/scenarios"
+  },
+  "surfaceContract": {
+    "entrySurface": "studio",
+    "surfaces": [
+      {
+        "id": "studio",
+        "role": "artifact production studio",
+        "regions": [
+          "brief",
+          "direction",
+          "system",
+          "artifact",
+          "critique"
+        ],
+        "primaryActions": [
+          "create-direction",
+          "refine"
+        ]
+      },
+      {
+        "id": "handoff",
+        "role": "validated handoff package",
+        "regions": [
+          "preview",
+          "provenance",
+          "evidence",
+          "exports"
+        ],
+        "primaryActions": [
+          "inspect-export"
+        ]
+      }
+    ]
+  },
+  "stateModel": {
+    "states": [
+      {
+        "id": "idle",
+        "phase": "idle",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "queued",
+        "phase": "queued",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "connecting",
+        "phase": "connecting",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "streaming",
+        "phase": "streaming",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "executing",
+        "phase": "executing",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "awaiting-user",
+        "phase": "awaiting-user",
+        "terminal": false,
+        "requiresResolution": true
+      },
+      {
+        "id": "approved",
+        "phase": "recovery",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "denied",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "succeeded",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "failed",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "canceled",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "restored",
+        "phase": "recovery",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "reconnecting",
+        "phase": "connecting",
+        "terminal": false,
+        "requiresResolution": false
+      }
+    ],
+    "transitions": [
+      {
+        "from": "idle",
+        "event": "start",
+        "to": "queued"
+      },
+      {
+        "from": "queued",
+        "event": "connect",
+        "to": "connecting"
+      },
+      {
+        "from": "connecting",
+        "event": "receive",
+        "to": "streaming"
+      },
+      {
+        "from": "streaming",
+        "event": "arguments-complete",
+        "to": "executing"
+      },
+      {
+        "from": "executing",
+        "event": "request-approval",
+        "to": "awaiting-user"
+      },
+      {
+        "from": "awaiting-user",
+        "event": "approve",
+        "to": "approved"
+      },
+      {
+        "from": "awaiting-user",
+        "event": "deny",
+        "to": "denied"
+      },
+      {
+        "from": "approved",
+        "event": "continue",
+        "to": "executing"
+      },
+      {
+        "from": "executing",
+        "event": "complete",
+        "to": "succeeded"
+      },
+      {
+        "from": "executing",
+        "event": "error",
+        "to": "failed"
+      },
+      {
+        "from": "executing",
+        "event": "cancel",
+        "to": "canceled"
+      },
+      {
+        "from": "failed",
+        "event": "retry",
+        "to": "queued"
+      },
+      {
+        "from": "connecting",
+        "event": "disconnect",
+        "to": "reconnecting"
+      },
+      {
+        "from": "reconnecting",
+        "event": "restore",
+        "to": "restored"
+      },
+      {
+        "from": "restored",
+        "event": "continue",
+        "to": "executing"
+      }
+    ],
+    "coverage": {
+      "idle": "idle",
+      "queued": "queued",
+      "connecting": "connecting",
+      "streaming": "streaming",
+      "executing": "executing",
+      "awaiting-user": "awaiting-user",
+      "approved": "approved",
+      "denied": "denied",
+      "succeeded": "succeeded",
+      "failed": "failed",
+      "canceled": "canceled",
+      "restored": "restored",
+      "reconnecting": "reconnecting"
+    }
+  }
+}

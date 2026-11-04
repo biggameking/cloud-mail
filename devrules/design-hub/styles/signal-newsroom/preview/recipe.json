@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "title": "Signal Newsroom",
+  "language": "en",
+  "sections": [
+    { "type": "hero", "eyebrow": "Field notes · 08:42", "headline": "The systems shaping tomorrow are already visible today.", "copy": "An editorial preview built for scanning the signal, then settling into careful reading." },
+    "principles",
+    "tokens",
+    "components",
+    "article",
+    "form"
+  ]
+}

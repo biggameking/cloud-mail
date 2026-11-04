@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "design-knowledge-retrieval",
+  "revision": 3,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/design-hub",
+  "summary": "Deterministic, project-authority-first, rights-aware, freshness-aware design mechanism retrieval across existing Design Hub knowledge owners.",
+  "provides": {
+    "capabilities": [
+      "design.knowledge-retrieval@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "design-intelligence-hub",
+      "design-intent-compiler"
+    ],
+    "capabilities": [
+      "design.hub-contract@1",
+      "design.intent@1"
+    ],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "knowledge-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/design-hub",
+      "files": [
+        "knowledge-contract.mjs",
+        "knowledge-registry.mjs",
+        "retrieval.mjs",
+        "retrieval-catalog.mjs",
+        "source-governance.mjs",
+        "clean-room.mjs"
+      ]
+    },
+    {
+      "id": "knowledge-data",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "design-hub",
+      "files": [
+        "knowledge-registry.json",
+        "knowledge-schema-registry.json",
+        "ontology-crosswalk.json"
+      ]
+    },
+    {
+      "id": "knowledge-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/design-knowledge-retrieval.md"
+    },
+    {
+      "id": "knowledge-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/design-knowledge-retrieval.md"
+    },
+    {
+      "id": "knowledge-templates",
+      "kind": "template",
+      "mode": "set",
+      "source": "templates/design-hub",
+      "files": [
+        "knowledge-query.template.json",
+        "project-knowledge-context.template.json",
+        "knowledge-retrieval-receipt.template.json",
+        "source-freshness-report.template.json",
+        "clean-room-observation.template.json",
+        "clean-room-author-brief.template.json"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "design-intelligence-hub",
+      "design-direction-exploration"
+    ],
+    "commands": [
+      "design-hub"
+    ],
+    "capabilities": [
+      "design.knowledge-retrieval@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/design-hub-knowledge-contract-selftest.mjs",
+      "test:scripts/design-hub-knowledge-retrieval-selftest.mjs",
+      "test:scripts/design-hub-knowledge-real-catalog-selftest.mjs",
+      "test:scripts/design-hub-source-governance-selftest.mjs",
+      "test:scripts/design-hub-clean-room-selftest.mjs",
+      "test:scripts/design-hub-knowledge-cli-selftest.mjs",
+      "test:scripts/design-hub-host-capability-selftest.mjs",
+      "test:scripts/design-hub-knowledge-module-selftest.mjs",
+      "test:scripts/design-hub-knowledge-routing-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:design-intelligence-hub-phase-2",
+    "sourceRevision": "revision:3",
+    "reviewedAt": "2026-08-27",
+    "evidenceRefs": [
+      "test:scripts/design-hub-knowledge-contract-selftest.mjs",
+      "test:scripts/design-hub-knowledge-retrieval-selftest.mjs",
+      "test:scripts/design-hub-knowledge-real-catalog-selftest.mjs",
+      "test:scripts/design-hub-source-governance-selftest.mjs",
+      "test:scripts/design-hub-clean-room-selftest.mjs",
+      "test:scripts/design-hub-knowledge-cli-selftest.mjs",
+      "test:scripts/design-hub-host-capability-selftest.mjs",
+      "test:scripts/design-hub-knowledge-module-selftest.mjs",
+      "test:scripts/design-hub-knowledge-routing-selftest.mjs"
+    ]
+  }
+}

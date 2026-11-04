@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "authorship": "clean-room-original",
+  "sources": [
+    {
+      "name": "ChunUI",
+      "url": "https://github.com/liseami/ChunUI",
+      "revision": "65fcbf895f8dc8aba7161b85ad3ae30ac0929901",
+      "fingerprint": "661e1a54daf59941ed18e587dcbd7f6c2782fcd3ebab3ca7c6615c30575e2e67",
+      "license": "MIT at repository root",
+      "relationship": "reference-evidence-only",
+      "inspectedSurfaces": [
+        "README.md and root LICENSE",
+        "Theme color, typography, spacing, shape, depth, modifier, and motion sources",
+        "button, form, card, tag, feedback, presentation, loading, and chrome components",
+        "SwiftUI effect consumers and Metal shader source inventory",
+        "six gallery screenshots and public demo sources",
+        "the repository's Agent skill, usage guides, and component reference"
+      ]
+    },
+    {
+      "name": "devrules clean-room synthesis",
+      "revision": "mono-tactile-v2",
+      "relationship": "independently-authored"
+    }
+  ],
+  "intake": {
+    "report": "intake/absorption-report.json",
+    "relevantFiles": 2615,
+    "uiSourceFiles": 113,
+    "shaderFiles": 11,
+    "componentDeclarations": 153,
+    "previewDeclarations": 43,
+    "designSignalCategories": 12,
+    "frameworks": ["SwiftUI", "UIKit", "Metal"],
+    "determinism": "two dry-run reports produced identical SHA-256 output"
+  },
+  "rights": {
+    "rootLicenseObserved": "MIT",
+    "subtreeLicensesObserved": [],
+    "dependencyNotes": [
+      "Pow is declared as an external MIT dependency and is not vendored or reused by this pack.",
+      "The icon catalog and gallery screenshots are excluded even though the root license is permissive; the pack needs no source assets."
+    ],
+    "trademarkAndIdentity": "ChunUI, Zinner, product-specific copy, component names, and distinctive identity are evidence only and do not appear in the executable preview.",
+    "privacy": "No customer data, credentials, or private source was observed or retained.",
+    "sourceBytesCopied": false,
+    "externalAssetsCopied": false
+  },
+  "editorialDecisions": [
+    {
+      "capability": "neutral surface hierarchy plus one signal accent",
+      "disposition": "adapt",
+      "evidence": ["README.md", "Sources/ChunUI/Theme/CCColors.swift", "docs/screenshots/gallery-home.jpg", "docs/screenshots/buttons.jpg"],
+      "decision": "Retain the hierarchy mechanism, re-author the palette, and permit functional colors only for semantic feedback."
+    },
+    {
+      "capability": "three-step type economy",
+      "disposition": "adapt",
+      "evidence": ["Sources/ChunUI/Theme/CCTypography.swift", "skills/chunui/SKILL.md"],
+      "decision": "Use compact, body, and title jobs as the default product rhythm; display and data typography remain explicit exceptions."
+    },
+    {
+      "capability": "continuous shapes, hairline borders, and stacked soft shadows",
+      "disposition": "adapt",
+      "evidence": ["Sources/ChunUI/Theme/CCTokens.swift", "Sources/ChunUI/Theme/CCModifiers.swift", "Sources/ChunUI/Components/CCNeoCards.swift", "docs/screenshots/cards-tags.jpg"],
+      "decision": "Keep the tactile grammar but author new semantic values and avoid platform-specific component code."
+    },
+    {
+      "capability": "glass controls with capability fallback",
+      "disposition": "abstract",
+      "evidence": ["Sources/ChunUI/Theme/CCModifiers.swift", "Sources/ChunUI/Components/CCButtons.swift"],
+      "decision": "Define one geometry and interaction contract; native material is optional and the fallback preserves shape, hierarchy, contrast, and feedback."
+    },
+    {
+      "capability": "state-bound aurora, dot-field, sweep, skeleton, and monochrome shader roles",
+      "disposition": "abstract",
+      "evidence": ["Sources/ChunUI/Effects", "Sources/ChunUI/Shaders", "docs/screenshots/ai-effects.jpg", "docs/screenshots/ambient.jpg", "docs/screenshots/shader-zoo.jpg"],
+      "decision": "Retain effect roles and performance constraints, but author CSS-only preview effects with no source shader or asset reuse."
+    },
+    {
+      "capability": "presentation architecture, navigation, analytics hooks, image loading, camera, and browser utilities",
+      "disposition": "reject-from-design-pack",
+      "evidence": ["Sources/ChunUI/Presentation", "skills/chunui/usage/presentation.md", "skills/chunui/usage/setup.md"],
+      "decision": "These are platform or product-adapter concerns, not visual tokens; application guidance preserves only their visible contracts."
+    },
+    {
+      "capability": "icon library, screenshots, product examples, and source component APIs",
+      "disposition": "reject",
+      "evidence": ["Sources/ChunUI/Icons", "docs/screenshots", "skills/chunui/examples"],
+      "decision": "Do not publish external assets, branded copy, routes, or implementation bytes."
+    }
+  ],
+  "sourceDivergences": [
+    {
+      "signal": "The guidance forbids repeatForever loops, while CCGeneratingCover uses repeatForever.",
+      "resolution": "The pack selects time-derived or bounded loops and requires a static reduced-motion state."
+    },
+    {
+      "signal": "The general rule says one accent, while chart, rainbow, fluid-gradient, and aurora examples use multiple hues.",
+      "resolution": "Multiple hues are quarantined to data encoding or named procedural-effect regions; product chrome remains neutral plus one accent."
+    },
+    {
+      "signal": "The source combines a design system with command-style sheet, alert, toast, and window architecture.",
+      "resolution": "The Design Pack owns visual and state appearance only; product behavior and platform presentation remain target-native."
+    }
+  ],
+  "experienceBoundary": {
+    "classification": "design-system",
+    "confidence": "high",
+    "recommendedArtifact": "design-pack-and-platform-adapter",
+    "experiencePackAuthored": false,
+    "reason": "No Agent event, HITL, renderer-registry, or replay/trace orchestration cluster was present."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "3.0.0",
+  "runtime_version": "3.0.0",
+  "project": {"id": "example-game", "name": "Example Game", "root": ".", "engine": "unknown", "engine_version": "", "platforms": ["unknown"]},
+  "paths": {"runtime": "docs/production-runtime", "evidence": "docs/production-evidence", "canonical_game": "docs/game", "execution_plan": "docs/execution-plan", "design_materials": "docs/design-materials"},
+  "authority": {"plan_skill": "plan-game-production", "runner_skill": "run-game-production", "executor_skill": "develop-game", "integration_skill": "integrate-game-production-tools", "plan_handoff_path": "docs/production-runtime/plan-handoff.json", "project_gate_owner": "", "authorization_scope": null},
+  "dispatch": {"profile": "UNBOUND", "max_concurrency": 1, "snapshot_triggers": [], "profile_evidence_requirements": [], "write_overlap_action": "block_before_parallel_claim"},
+  "lease": {"duration_seconds": 1800, "heartbeat_seconds": 120, "stale_grace_seconds": 300},
+  "evidence": {"independent_reconciliation_required": true, "experiential_claims_require_player_evidence": true},
+  "policies": {"atomic_writes": true, "no_project_acceptance": true, "no_external_execution": true, "no_skill_mutation": true, "no_git_or_release_authority": true},
+  "created_at": "2026-08-21T00:00:00Z",
+  "updated_at": "2026-08-21T00:00:00Z"
+}

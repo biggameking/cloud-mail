@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:browser-use/jev-ultrafast",
+  "repository": "https://github.com/browser-use/jev-ultrafast",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/browser-use/jev-ultrafast"
+  ],
+  "disposition": "candidate",
+  "reason": "研究显示受限候选和完成验证可迁移到既有浏览器 owner；候选登记不启用运行。",
+  "reviews": [
+    {
+      "commit": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/browser-use/jev-ultrafast/blob/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/README.md",
+        "https://github.com/browser-use/jev-ultrafast/blob/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/docs/performance.md",
+        "https://github.com/browser-use/jev-ultrafast/blob/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/model.py",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "automation.bounded-action-choice",
+          "domains": [
+            "autogrowth",
+            "devrules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "browser.action-choice",
+            "browser.goal-verification"
+          ],
+          "triggers": [
+            "browser action candidates",
+            "浏览器受限动作选择",
+            "重复表单操作"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "已授权目标、同一观察快照、合法操作与目标候选、固定字段值或独立文本助手输出。",
+          "output": "候选操作/目标、证据摘要与独立任务验证结果，不授予发布或付款权限。",
+          "entrypoint": "jev_ultrafast/model.py: choose / action_space；迁移位置为现有浏览器候选与执行器 owner。",
+          "mode": "method-absorption",
+          "steps": [
+            "固定观察与候选全集。",
+            "保持现有授权和执行器，只适配候选选择。",
+            "在同一目标 oracle 上比较原流程、仅执行器优化和不同判断模型。"
+          ],
+          "verification": "完整目标通过率、错误动作、失效目标拒绝、未知提交恢复及总耗时/费用；演示成功不等于完整业务验证。",
+          "fallback": "回到原浏览器判断流程；已尝试执行后的未知结果进入原 reconciliation，不重复提交。",
+          "evidenceRefs": [
+            "https://github.com/browser-use/jev-ultrafast/blob/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/README.md",
+            "https://github.com/browser-use/jev-ultrafast/blob/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/docs/performance.md",
+            "https://github.com/browser-use/jev-ultrafast/blob/1231850a0bf1a0c0341fe408ef1668dbbfdfac46/jev_ultrafast/model.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:49.800Z",
+  "updatedAt": "2026-09-20T05:16:49.800Z",
+  "digest": "sha256:69e8ad6ce5d526cd5ff5fb6c2871c331927918801d0de3a1ae086b592f4ce98e"
+}

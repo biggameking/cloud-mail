@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "retryable-error", "kind": "retryable-error", "title": "Checkpoint recovery", "surface": "story", "synthetic": true,
+  "viewport": { "width": 390, "height": 844 }, "reducedMotion": false,
+  "steps": [
+    { "state": "executing", "actor": "system", "statusText": "Current checkpoint remains visible", "component": "checkpoint-panel" },
+    { "state": "failed", "actor": "system", "statusText": "Progress stopped without losing reading position", "component": "recovery-notice" },
+    { "state": "queued", "actor": "user", "statusText": "Retry begins from the stable checkpoint", "component": "recovery-notice", "action": "retry" }
+  ]
+}

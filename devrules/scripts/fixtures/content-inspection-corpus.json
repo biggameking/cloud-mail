@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "devrules-content-inspection-corpus",
+  "acceptance": {
+    "semanticReadMedianRenderedUnits": 0,
+    "minimumTokenReductionRatioAfterBaseline": 0.7,
+    "sourceLocatorCoverage": 1,
+    "silentOmissionCount": 0,
+    "remoteRequestCount": 0
+  },
+  "scenarios": [
+    { "id": "plain-unicode", "format": "txt", "features": ["unicode", "mixed-newlines", "empty-sections"] },
+    { "id": "markdown-structure", "format": "md", "features": ["headings", "lists", "tables", "code"] },
+    { "id": "html-semantic", "format": "html", "features": ["headings", "lists", "tables", "links", "hidden-content"] },
+    { "id": "docx-review", "format": "docx", "features": ["headings", "lists", "tables", "comments", "footnotes", "tracked-changes", "images"] },
+    { "id": "pdf-digital", "format": "pdf", "features": ["pages", "multi-column", "tables", "links"] },
+    { "id": "pdf-scanned", "format": "pdf", "features": ["image-only", "ocr-required", "targeted-visual-fallback"] },
+    { "id": "pptx-notes", "format": "pptx", "features": ["slides", "speaker-notes", "tables", "charts", "images"] },
+    { "id": "xlsx-formulas", "format": "xlsx", "features": ["sheets", "ranges", "formulas", "cached-values", "merged-cells", "charts"] },
+    { "id": "epub-spine", "format": "epub", "features": ["spine-order", "chapters", "links", "images"] },
+    { "id": "legacy-office", "format": "doc", "features": ["local-conversion", "macro-disabled", "conversion-warning"] },
+    { "id": "hostile-archive", "format": "docx", "features": ["path-traversal", "entry-limit", "expanded-size-limit", "compression-ratio-limit"] },
+    { "id": "malformed-input", "format": "unknown", "features": ["magic-mismatch", "truncated-data", "unsupported-warning"] }
+  ]
+}

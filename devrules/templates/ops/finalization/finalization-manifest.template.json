@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-finalization-manifest",
+  "taskId": "current-task",
+  "objective": "Close every implemented feature in the current task",
+  "atomicBatch": true,
+  "repository": {
+    "expectedBranch": "main",
+    "expectedHead": "0123456789abcdef0123456789abcdef01234567",
+    "expectedUpstream": "origin/main"
+  },
+  "excludedPaths": [],
+  "excludedHunks": [],
+  "release": {
+    "mode": "checkpoint",
+    "version": "",
+    "tagMessage": ""
+  },
+  "features": [
+    {
+      "id": "example-feature",
+      "title": "Example feature",
+      "objective": "Deliver one independently reversible outcome",
+      "impact": "feature",
+      "commitMessage": "feat(example): deliver example feature",
+      "dependencies": [],
+      "releaseTrain": "default",
+      "paths": [
+        "src/example.js",
+        "test/example.test.js"
+      ],
+      "hunks": [],
+      "acceptance": [
+        {
+          "id": "example-behavior",
+          "text": "The example behavior is observable",
+          "evidence": [
+            {
+              "command": "project-native focused test",
+              "status": "pass",
+              "summary": "Observed the expected behavior",
+              "observedAt": "2026-08-24T00:00:00.000Z",
+              "workspaceFingerprint": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+              "artifact": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

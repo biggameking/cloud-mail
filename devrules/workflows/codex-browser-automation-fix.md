@@ -16,6 +16,46 @@ node_repl/browser-client launch boundary. Use `browser-automation-fix.md` for
 ordinary Playwright, WebDriver, dev-server, or rendered-frontend failures
 outside Codex.app.
 
+This workflow repairs a failed route; it does not select the default browser
+lane. Apply `../rules/browser-execution-lane.md` first. ChatGPT web work uses
+the Chrome profile paired with the current Codex login directly. For other
+sites, when the Desktop in-app browser is healthy and satisfies the task, do
+not open external Chrome or repair its bridge. For either the direct route or
+an allowed fallback, resolve the exact recorded profile instead of a generic
+or ambient profile.
+
+## ChatGPT Attachment Downloads
+
+When a generated attachment fails with `ERR_BLOCKED_BY_CLIENT` in a managed
+Chrome tab, distinguish the download path from account, proxy and source
+availability. A successful manual click in the same profile is useful evidence;
+it does not identify a particular extension as the cause.
+
+Use native Chrome through the supported computer-use API for this bounded
+recovery:
+
+1. Verify the paired Chrome profile and visible ChatGPT account, and remember
+   the user's selected tab. Preserve drafts and active work.
+2. Open one task-owned ordinary Chrome tab through native UI, navigate to the
+   exact original conversation, and read its attachment label. Keep this tab
+   outside managed browser/CDP attachment for the download attempt.
+3. Click the original attachment button through native UI. Do not extract or
+   replay a signed URL, read cookies, change extensions, or weaken browser
+   protections. Browser security interstitials retain their normal handoff gate.
+4. Verify a newly completed local file: exact expected filename/type, nonzero
+   size and content digest; compare against known source/package evidence when
+   available. A “download started” toast alone is not completion.
+5. Close only the task-owned tab and restore the user's original selected tab.
+   Record the result and limits without private conversation content or signed
+   download URLs. If this path also fails, retain the concrete failure and stop
+   unchanged attempts; do not label the file downloaded.
+
+On 2026-09-09 the managed-tab attempts failed, while the native-only tab downloaded
+the same 480,748-byte ZIP with an identical SHA-256 to the user's manual copy.
+No account, extension, security, proxy or browser setting changed. This verifies
+the recovery procedure; the exact internal Chrome/CDP/extension cause remains
+unresolved. Do not turn this observation into a universal browser defect claim.
+
 ## Fix The Actual Launch Boundary First
 
 Chrome honors the macOS system proxy, but Node/Rust clients do not automatically
@@ -56,7 +96,10 @@ unrelated keys, defaults to dry-run, and is idempotent.
 After an applied launch-environment change, fully quit and restart
 ChatGPT/Codex Desktop. Killing only a child helper cannot update the desktop
 parent's process environment. A 120-second outer timeout is allowed for one
-pre-fix diagnostic probe only; it is not the repair or steady-state contract.
+pre-fix diagnostic probe only; it is a wait window under
+`decision-threshold-governance.md`, not the repair or steady-state contract.
+Its expiry returns control for inspection and does not by itself authorize a
+Desktop restart, route reset, or a second probe.
 
 ## Failure Signatures
 
@@ -68,9 +111,33 @@ pre-fix diagnostic probe only; it is not the repair or steady-state contract.
 | New helper contains ambient/proxy variables while the desktop parent contains only ambient/wrapper variables | Correct scoping. |
 | Page evaluate succeeds in about 30 seconds with Statsig timeouts | Old ambient-network backpressure is still active. |
 | `No Codex browser route`, `No ChatGPT browser route`, or `tabID=undefined` | Route failure, often a consequence of an earlier forced timeout. |
+| `Browser request-header policy requires caller identity`, or the extension side panel loads but reports no chat in progress | Per-task managed-browser identity binding is absent. This is not extension-installation, site-permission, account-login, or page-health evidence. |
 | Extension/native-host selection fails before a browser can be selected | Static Chrome bridge problem; use packaged Chrome troubleshooting. |
 
 The UI phrase “extension not available” is not root-cause evidence by itself.
+
+## Missing Caller-Identity Binding
+
+Treat a caller-identity rejection as a task-binding condition before running
+network, extension-reinstall, or application-restart recovery:
+
+1. Confirm non-destructively whether the extension is installed, the intended
+   site is permitted, and its side panel can load. Do not inspect browsing
+   history, cookies, credentials, or unrelated tabs.
+2. Check whether the task already carries an explicit browser/tab mention or a
+   healthy authorized binding. Reuse it without asking the user again.
+3. If no managed binding exists, apply the intent-led ladder in
+   `../rules/browser-execution-lane.md`. Continue through the in-app browser or
+   exact native UI control when the required session and capability survive.
+   ChatGPT remains on its verified paired Chrome profile; never use an in-app
+   ChatGPT fallback or substitute another profile for a missing binding.
+4. Ask once for the exact `@browser` or `@tab` only when the remaining action
+   requires managed Chrome enumeration/debugging or another extension-only
+   capability. Preserve the current page and finish unaffected work first.
+
+Opening the extension side panel, reinstalling a healthy extension, restarting
+Chrome/Desktop, or creating a new chat does not by itself bind the current task.
+Do not repeat those actions when the caller-identity evidence is unchanged.
 
 ## Architecture
 
@@ -102,11 +169,26 @@ the Unix-socket page-control path.
    the loopback proxy. A prompt proxied HTTP response proves reachability even
    when its status is 4xx.
 4. Run `ensure --apply`, then fully restart Desktop once if reported.
-5. Initialize Chrome once, reuse one binding/tab, and run a small read-only
-   evaluate. Record elapsed time and whether Statsig timeout messages remain.
+5. Apply `rules/browser-automation-page-ownership.md`. Initialize Chrome once;
+   a single worker reuses one primary binding/tab, while concurrent workers get
+   distinct page targets. Run a small read-only evaluate and record elapsed
+   time and whether Statsig timeout messages remain.
 
 Do not repeat deep page probes with the default timeout. Forced termination
 creates route churn and obscures the first cause.
+
+## Page Ownership And Cleanup
+
+This recovery workflow does not grant global tab-cleanup authority. Before
+creating, reusing, or closing a page, follow
+`rules/browser-automation-page-ownership.md`: preserve the user's pre-existing
+pages, give each active worker a distinct primary target, and use temporary
+auxiliary pages only when the product flow requires them.
+
+After all workers finish, close only pages proven to be owned by the current
+task and converge that owned set to one useful handoff page. If ownership is
+uncertain, leave the page open and report it. A stale route may require a fresh
+owned page; it is not evidence that an unrelated page is safe to close.
 
 ## Recovery After A Forced Timeout
 
@@ -150,7 +232,9 @@ After the required desktop restart:
    approximately 30-second delay or Statsig timeout sequence.
 6. A follow-up locator/read succeeds in the same browser process.
 7. No new route or `tabID=undefined` error appears.
-8. Finalize tabs as the final browser action.
+8. As the final browser action, finalize only task-owned tabs, leave at most one
+   owned handoff page after all workers finish, and verify that user-owned or
+   unknown pages were not changed.
 
 Success requires prompt returned page state plus continued same-session control.
 
@@ -186,4 +270,4 @@ When evidence supersedes an earlier diagnosis, correct it explicitly. Store only
 the reusable signature and verified fix; never store page names, credentials,
 cookies, raw logs, or private paths.
 
-Last updated: 2026-07-19
+Last updated: 2026-09-19

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.invalid/run-game-production/runtime-config.schema.json",
+  "title": "Game production operational runtime configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "runtime_version", "project", "paths", "authority", "dispatch", "lease", "evidence", "policies", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": {"const": "3.0.0"},
+    "runtime_version": {"const": "3.0.0"},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "root", "engine", "engine_version", "platforms"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "root": {"const": "."},
+        "engine": {"type": "string", "minLength": 1},
+        "engine_version": {"type": "string"},
+        "platforms": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime", "evidence", "canonical_game", "execution_plan", "design_materials"],
+      "properties": {
+        "runtime": {"const": "docs/production-runtime"},
+        "evidence": {"const": "docs/production-evidence"},
+        "canonical_game": {"$ref": "#/$defs/path"},
+        "execution_plan": {"$ref": "#/$defs/path"},
+        "design_materials": {"$ref": "#/$defs/path"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plan_skill", "runner_skill", "executor_skill", "integration_skill", "plan_handoff_path", "project_gate_owner", "authorization_scope"],
+      "properties": {
+        "plan_skill": {"const": "plan-game-production"},
+        "runner_skill": {"const": "run-game-production"},
+        "executor_skill": {"const": "develop-game"},
+        "integration_skill": {"const": "integrate-game-production-tools"},
+        "plan_handoff_path": {"const": "docs/production-runtime/plan-handoff.json"},
+        "project_gate_owner": {"type": "string"},
+        "authorization_scope": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["scope_id", "source", "digest", "delegated_actions", "protected_actions", "expires_at"],
+              "properties": {
+                "scope_id": {"$ref": "#/$defs/id"}, "source": {"$ref": "#/$defs/path"},
+                "digest": {"$ref": "#/$defs/digest"},
+                "delegated_actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+                "protected_actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+                "expires_at": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dispatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "max_concurrency", "snapshot_triggers", "profile_evidence_requirements", "write_overlap_action"],
+      "properties": {
+        "profile": {"enum": ["UNBOUND", "FAST_DEMO", "DIRECTED_SLICE", "INDUSTRIAL_PRODUCTION"]},
+        "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 64},
+        "snapshot_triggers": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "profile_evidence_requirements": {"type": "array", "items": {"type": "object"}},
+        "write_overlap_action": {"const": "block_before_parallel_claim"}
+      }
+    },
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration_seconds", "heartbeat_seconds", "stale_grace_seconds"],
+      "properties": {
+        "duration_seconds": {"type": "integer", "minimum": 1},
+        "heartbeat_seconds": {"type": "integer", "minimum": 1},
+        "stale_grace_seconds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["independent_reconciliation_required", "experiential_claims_require_player_evidence"],
+      "properties": {
+        "independent_reconciliation_required": {"type": "boolean"},
+        "experiential_claims_require_player_evidence": {"const": true}
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atomic_writes", "no_project_acceptance", "no_external_execution", "no_skill_mutation", "no_git_or_release_authority"],
+      "properties": {
+        "atomic_writes": {"const": true},
+        "no_project_acceptance": {"const": true},
+        "no_external_execution": {"const": true},
+        "no_skill_mutation": {"const": true},
+        "no_git_or_release_authority": {"const": true}
+      }
+    },
+    "created_at": {"$ref": "#/$defs/timestamp"},
+    "updated_at": {"$ref": "#/$defs/timestamp"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+  }
+}

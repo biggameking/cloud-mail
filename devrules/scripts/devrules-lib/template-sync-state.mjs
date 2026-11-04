@@ -156,7 +156,8 @@ export function normalizeTemplateSyncState(parsed, directoryNames = [], rootFile
       || !['present', 'absent'].includes(targetPresence)
       || targetPresence === 'present' && !validHash(syncedHash)
       || targetPresence === 'absent' && syncedHash !== ''
-      || sourceOwnership !== 'shared' && ownership !== 'project') {
+      || sourceOwnership !== 'shared' && ownership !== 'project'
+        && !(sourceOwnership === 'seed' && ownership === 'template' && targetPresence === 'absent')) {
       errors.push(`template sync state removed-file provenance is invalid: ${relPath}`);
       continue;
     }
@@ -335,7 +336,7 @@ export async function validateTemplateSyncStateProvenance(options) {
   const manifests = new Map([[previousCommit, committed]]);
   const entries = [...Object.entries(state.files), ...Object.entries(state.removedFiles)];
   const commits = new Set(entries.map(([, entry]) => entry.sourceCommit));
-  for (const module of Object.values(state.modules)) commits.add(String(module.source.commit || ''));
+  for (const moduleState of Object.values(state.modules)) commits.add(String(moduleState.source.commit || ''));
   for (const sourceCommit of commits) {
     if (!validCommit(sourceCommit)) continue;
     const ancestor = await runGit(templateRoot, ['merge-base', '--is-ancestor', sourceCommit, currentSource.commit], { allowFailure: true });

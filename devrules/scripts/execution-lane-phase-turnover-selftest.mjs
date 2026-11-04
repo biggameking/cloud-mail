@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { emptyExecutionLaneRegistry, readExecutionLaneRegistry, runExecutionLaneCommand } from './devrules-lib/execution-lane-registry.mjs';
+import { executionLanePhaseObservations, executionLaneEntryOccupancy } from './devrules-lib/execution-lane-queue.mjs';
+const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'phase-turnover-'));
+const at = s => new Date(`2026-09-05T10:00:${String(s).padStart(2, '0')}.000Z`);
+const active = { lane: 'ios-heavy', projectId: 'A', taskId: 'controller', attemptKey: 'A:1', state: 'active', sequence: 1, requestedAt: at(0).toISOString(), activatedAt: at(0).toISOString(), readyAt: '', lastHeartbeatAt: at(0).toISOString(), resourceWeight: 2, processIdentity: { pid: 100, processGroupId: 100, executable: '/usr/bin/node', boundAt: at(0).toISOString() } };
+try {
+  const filePath = path.join(dir, 'lane.json'), priorityFile = path.join(dir, 'priority.json');
+  const initial = { ...emptyExecutionLaneRegistry(), nextSequence: 2, capacities: { 'ios-heavy': 2 }, entries: [active] };
+  await fs.writeFile(filePath, JSON.stringify(initial));
+  const sample = (cpu, birth = 'Sat Sep 5 18:00:00 2026') => ({ available: true, processes: [{ pid: 100, pgid: 100, name: 'node', cpuPercent: cpu, startTime: birth, cpuTimeSeconds: cpu ? 2 : 1, activity: cpu ? 'active' : 'residual', rssBytes: 1024 }] });
+  const reconcile = async (second, inventory) => {
+    const state = (await readExecutionLaneRegistry({ filePath })).registry;
+    const phaseObservations = executionLanePhaseObservations(state, 'ios-heavy', inventory, at(second).toISOString());
+    await runExecutionLaneCommand({ command: 'lane-reconcile', lane: 'ios-heavy', filePath, priorityFile, apply: true, now: at(second), resourceAdmission: { capacity: 2, startAllowed: true, phaseObservations } });
+    return (await readExecutionLaneRegistry({ filePath })).registry.entries[0];
+  };
+  assert.equal((await reconcile(11, sample(20))).resourcePhase.state, 'active');
+  assert.equal((await reconcile(12, sample(0))).resourcePhase.state, 'active');
+  assert.equal((await reconcile(15, sample(0))).resourcePhase.state, 'idle');
+  const state = (await readExecutionLaneRegistry({ filePath })).registry;
+  assert.equal(state.entries[0].state, 'active', 'controller ownership remains active');
+  assert.equal(executionLaneEntryOccupancy(state.entries[0]), 0, 'idle heavy phase no longer reserves launch weight');
+  const next = await runExecutionLaneCommand({ command: 'lane-claim', filePath, priorityFile, apply: true, now: at(16), lane: 'ios-heavy', projectId: 'B', taskId: 'next-build', attemptKey: 'B:1', resourceWeight: 2, resourceAdmission: { capacity: 2, startAllowed: true } });
+  assert.equal(next.startAllowed, true, JSON.stringify(next));
+  assert.equal((await reconcile(17, sample(30))).resourcePhase.state, 'active', 'hot reload reacquires observed occupancy');
+  assert.equal((await reconcile(18, sample(0, 'Sat Sep 5 18:00:18 2026'))).resourcePhase.state, 'released', 'same executable with reused PID cannot retain the old heavy phase');
+  assert.deepEqual(executionLanePhaseObservations(state, 'ios-heavy', { available: false, processes: [] }, at(20).toISOString()), [], 'failed inventory cannot prove idle');
+  const quietEntry = { ...active, resourcePhase: { state: 'idle', observedAt: at(15).toISOString(), quietSince: at(12).toISOString(), samples: 4, cpuTimeSeconds: 1, startTime: 'birth' } };
+  const quietRegistry = { ...initial, entries: [quietEntry] };
+  const keepalive = { available: true, processes: [{ pid: 100, ppid: 1, pgid: 100, name: 'node', startTime: 'birth', cpuTimeSeconds: 1.01, cpuPercent: 40 }] };
+  assert.equal(executionLanePhaseObservations(quietRegistry, 'ios-heavy', keepalive, at(16).toISOString())[0].phase.state, 'idle', 'one accounting tick cannot turn a resident keepalive into a heavy phase');
+  const windowsEntry = { ...quietEntry, processIdentity: { ...active.processIdentity, processGroupId: 0 } };
+  const windowsProcesses = { available: true, processes: [keepalive.processes[0], { pid: 101, ppid: 100, pgid: 0, name: 'java', activity: 'active', cpuTimeSeconds: 3, cpuPercent: 70 }] };
+  assert.equal(executionLanePhaseObservations({ ...initial, entries: [windowsEntry] }, 'ios-heavy', windowsProcesses, at(16).toISOString())[0].phase.state, 'active', 'Windows descendants are owned even without a POSIX group');
+  console.log('PASS phase turnover: persisted active/idle/active, live controller retained, next task admitted, birth identity reuse rejected');
+} finally { await fs.rm(dir, { recursive: true, force: true }); }

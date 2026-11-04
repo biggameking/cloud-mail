@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "restored-session",
+  "kind": "restored-session",
+  "title": "Agent Workspace: Restored Session",
+  "surface": "workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": true,
+  "steps": [
+    {
+      "state": "reconnecting",
+      "actor": "system",
+      "statusText": "Agent Workspace — Reconnecting",
+      "component": "plan-board"
+    },
+    {
+      "state": "restored",
+      "actor": "agent",
+      "statusText": "Agent Workspace — Restored",
+      "component": "plan-board"
+    }
+  ]
+}

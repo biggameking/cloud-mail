@@ -16,7 +16,8 @@ health drift is not accepted silently.
 
 ## Change Classification
 
-Before editing, classify the change as one or more of:
+For a non-local change or an evidenced health-pressure review, identify whether
+the change will:
 
 - reuse an existing responsibility;
 - extend an existing public boundary;
@@ -25,13 +26,22 @@ Before editing, classify the change as one or more of:
 - isolate a provider, platform, or side effect;
 - refactor a pressured boundary before adding behavior.
 
-Tiny local changes can proceed without ceremony when the responsibility is
-clear and no structural debt is added.
+A clear local change proceeds without this classification when the
+responsibility is evident and no structural debt is added.
+
+## Supporting Change Admission
+
+The canonical admission and safety boundary for fallbacks, guards, retries,
+configuration, abstraction, compatibility, tests, and gates lives in
+`workflows/code-change.md`. Health review must reject a supporting change that
+cannot name one of those current admission facts. It must also reject
+"simplification" that removes contract-required validation, trust-boundary
+checks, authorization, data-integrity protection, or visible crash/error
+handling.
 
 ## No-Patch Ratchet
 
 - Reproduce failures and identify the root cause before changing behavior.
-- Add or update a focused regression test when practical.
 - Do not stack a new condition, fallback, retry, flag, cache, or duplicate state
   on top of an unexplained design problem.
 - When another special case appears for the same concept, reconsider the data
@@ -42,6 +52,10 @@ clear and no structural debt is added.
   combined diff would hide either one.
 - Keep changes self-contained and reviewable. Line count is not the goal; one
   coherent intent is.
+- Treat the smallest root-cause repair needed to clear an applicable task gate
+  as part of the coherent change. Do not use “unrelated cleanup” as a reason to
+  abandon a repairable blocker; keep that repair bounded to the failed
+  prerequisite or behavior owner.
 - Treat numeric size and complexity budgets as review signals, not automatic
   refactor orders. Prefer a documented cohesive exception over artificial
   splitting, compressed readability, duplicated glue, or lost behavior.
@@ -65,10 +79,12 @@ Before declaring completion:
 
 1. Review the final diff for accidental scope and dead paths.
 2. Run the closest relevant checks and read fresh output.
-3. Run the repository's code-health audit when available.
-4. Confirm comments, tests, contracts, and README anchors match the new shape.
-5. Report health improvements, accepted exceptions, unverified surfaces, and
-   any explicit follow-up.
+3. Run the repository's code-health audit only when it is an applicable project
+   gate or current evidence shows touched-file health pressure.
+4. Confirm changed comments, tests, contracts, and README anchors match the new
+   shape; do not inventory untouched surfaces.
+5. Report material accepted exceptions, unverified affected surfaces, and any
+   explicit follow-up.
 
 An emergency containment may temporarily violate the normal shape only when
 the user impact requires it, the root cause is understood, the containment is

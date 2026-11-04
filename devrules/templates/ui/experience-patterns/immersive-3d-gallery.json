@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pattern",
+  "id": "immersive-3d-gallery",
+  "name": "Immersive 3D Gallery",
+  "level": "experimental",
+  "maturity": "experimental",
+  "source": { "url": "https://tympanus.net/codrops/2026/07/07/building-a-scroll-driven-3d-gallery-using-a-blender-camera-path-with-three-js-and-gsap/", "role": "tutorial", "observedAt": "2026-08-14", "rightsMode": "demo-mit-default", "disposition": "reference" },
+  "fit": ["bounded exhibition experiments with a real 3D art direction and performance budget", "optional immersive views paired with a complete 2D collection"],
+  "notFor": ["default product navigation", "content without a complete non-3D route", "devices that have not passed runtime capability checks"],
+  "contract": {
+    "outcome": "An optional camera path adds spatial exploration without owning content discovery or route authority.",
+    "surfaces": ["2D collection authority", "3D scene", "selected item detail"],
+    "states": ["2D ready", "capability accepted", "3D loading", "3D active", "3D failed", "2D restored"],
+    "triggers": ["enter immersive view", "scroll or drag", "select item", "exit", "renderer failure"],
+    "invariants": ["The 2D collection is complete and available first.", "Scene entry is explicit and reversible.", "Asset, memory, frame-time, and thermal budgets are measured on target devices."]
+  },
+  "implementation": { "families": ["progressively enhanced 3D scene"], "optionalDependencies": ["Three.js", "GSAP", "Blender-authored camera data"] },
+  "fallbacks": { "reducedMotion": "Do not move the camera; keep the 2D collection or use explicit scene steps.", "narrow": "Default to the 2D collection unless target-device evidence accepts the scene.", "capability": "On any load, context, memory, or performance failure, restore the 2D collection and selected route." }
+}

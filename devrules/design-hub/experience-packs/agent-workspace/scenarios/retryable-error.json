@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "retryable-error",
+  "kind": "retryable-error",
+  "title": "Agent Workspace: Retryable Error",
+  "surface": "workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Agent Workspace — Executing",
+      "component": "plan-board"
+    },
+    {
+      "state": "failed",
+      "actor": "agent",
+      "statusText": "Agent Workspace — Failed",
+      "component": "plan-board",
+      "action": "retry"
+    },
+    {
+      "state": "queued",
+      "actor": "system",
+      "statusText": "Agent Workspace — Queued",
+      "component": "plan-board"
+    }
+  ]
+}

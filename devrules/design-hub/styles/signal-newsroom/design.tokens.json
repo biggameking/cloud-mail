@@ -1,0 +1,48 @@
+{
+  "colors": {
+    "background": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.980, 0.976, 0.965] } },
+    "foreground": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.075, 0.078, 0.090] } },
+    "card": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [1, 1, 1] } },
+    "card-foreground": { "$type": "color", "$value": "{colors.foreground}" },
+    "primary": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.071, 0.086, 0.165] } },
+    "primary-foreground": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.980, 0.980, 0.980] } },
+    "secondary": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.922, 0.914, 0.890] } },
+    "secondary-foreground": { "$type": "color", "$value": "{colors.foreground}" },
+    "muted": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.945, 0.937, 0.914] } },
+    "muted-foreground": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.365, 0.349, 0.322] } },
+    "accent": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.780, 0.075, 0.075] } },
+    "accent-foreground": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [1, 1, 1] } },
+    "border": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.816, 0.796, 0.753] } },
+    "input": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.690, 0.663, 0.608] } },
+    "ring": { "$type": "color", "$value": "{colors.accent}" }
+  },
+  "spacing": { "$type": "dimension", "none": { "$value": { "value": 0, "unit": "px" } }, "xs": { "$value": { "value": 4, "unit": "px" } }, "sm": { "$value": { "value": 8, "unit": "px" } }, "md": { "$value": { "value": 16, "unit": "px" } }, "lg": { "$value": { "value": 24, "unit": "px" } }, "xl": { "$value": { "value": 36, "unit": "px" } }, "2xl": { "$value": { "value": 72, "unit": "px" } } },
+  "rounded": { "$type": "dimension", "md": { "$value": { "value": 4, "unit": "px" } }, "lg": { "$value": { "value": 8, "unit": "px" } }, "full": { "$value": { "value": 9999, "unit": "px" } } },
+  "typography": {
+    "display": { "$type": "typography", "$value": { "fontFamily": ["Georgia", "serif"], "fontSize": { "value": 58, "unit": "px" }, "fontWeight": 700, "lineHeight": 1.02, "letterSpacing": { "value": -1.2, "unit": "px" } } },
+    "h2": { "$type": "typography", "$value": { "fontFamily": ["Georgia", "serif"], "fontSize": { "value": 34, "unit": "px" }, "fontWeight": 700, "lineHeight": 1.16 } },
+    "h3": { "$type": "typography", "$value": { "fontFamily": ["Georgia", "serif"], "fontSize": { "value": 22, "unit": "px" }, "fontWeight": 700, "lineHeight": 1.25 } },
+    "body-md": { "$type": "typography", "$value": { "fontFamily": ["Georgia", "serif"], "fontSize": { "value": 17, "unit": "px" }, "fontWeight": 400, "lineHeight": 1.72 } },
+    "label-md": { "$type": "typography", "$value": { "fontFamily": ["Arial", "sans-serif"], "fontSize": { "value": 11, "unit": "px" }, "fontWeight": 700, "lineHeight": 1.25, "letterSpacing": { "value": 1.3, "unit": "px" } } }
+  },
+  "layout": { "content": { "$type": "dimension", "$value": { "value": 1180, "unit": "px" } }, "reading": { "$type": "dimension", "$value": { "value": 690, "unit": "px" } }, "hero-min": { "$type": "dimension", "$value": { "value": 560, "unit": "px" } }, "form": { "$type": "dimension", "$value": { "value": 620, "unit": "px" } }, "feature-columns": { "$type": "string", "$value": "2fr 1fr" } },
+  "border": { "$type": "dimension", "thin": { "$value": { "value": 1, "unit": "px" } }, "focus": { "$value": { "value": 2, "unit": "px" } }, "emphasis": { "$value": { "value": 4, "unit": "px" } } },
+  "control": { "height": { "$type": "dimension", "$value": { "value": 42, "unit": "px" } } },
+  "swatch": { "height": { "$type": "dimension", "$value": { "value": 170, "unit": "px" } } },
+  "progress": { "height": { "$type": "dimension", "$value": { "value": 6, "unit": "px" } } },
+  "check": { "size": { "$type": "dimension", "$value": { "value": 18, "unit": "px" } } },
+  "status": { "size": { "$type": "dimension", "$value": { "value": 9, "unit": "px" } } },
+  "motion": { "fast": { "$type": "duration", "$value": { "value": 150, "unit": "ms" } }, "none": { "$type": "duration", "$value": { "value": 0, "unit": "ms" } }, "ease": { "$type": "cubicBezier", "$value": [0.2, 0.75, 0.25, 1] }, "lift": { "$type": "dimension", "$value": { "value": -2, "unit": "px" } } },
+  "elevation": { "card": { "$type": "shadow", "$value": { "color": { "colorSpace": "srgb", "components": [0.07, 0.08, 0.16], "alpha": 0.10 }, "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 8, "unit": "px" }, "blur": { "value": 28, "unit": "px" }, "spread": { "value": -8, "unit": "px" } } } },
+  "components": {
+    "button-primary": { "backgroundColor": { "$type": "color", "$value": "{colors.primary}" }, "textColor": { "$type": "color", "$value": "{colors.primary-foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.md}" }, "height": { "$type": "dimension", "$value": "{control.height}" } },
+    "button-secondary": { "backgroundColor": { "$type": "color", "$value": "{colors.secondary}" }, "textColor": { "$type": "color", "$value": "{colors.secondary-foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.md}" }, "height": { "$type": "dimension", "$value": "{control.height}" } },
+    "button-ghost": { "backgroundColor": { "$type": "color", "$value": "{colors.background}" }, "textColor": { "$type": "color", "$value": "{colors.foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.md}" }, "height": { "$type": "dimension", "$value": "{control.height}" } },
+    "button-destructive": { "backgroundColor": { "$type": "color", "$value": "{colors.accent}" }, "textColor": { "$type": "color", "$value": "{colors.accent-foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.md}" }, "height": { "$type": "dimension", "$value": "{control.height}" } },
+    "input-field": { "backgroundColor": { "$type": "color", "$value": "{colors.background}" }, "textColor": { "$type": "color", "$value": "{colors.foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.md}" }, "height": { "$type": "dimension", "$value": "{control.height}" } },
+    "dialog": { "backgroundColor": { "$type": "color", "$value": "{colors.card}" }, "textColor": { "$type": "color", "$value": "{colors.card-foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.lg}" } },
+    "badge": { "backgroundColor": { "$type": "color", "$value": "{colors.muted}" }, "textColor": { "$type": "color", "$value": "{colors.muted-foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.full}" } },
+    "card": { "backgroundColor": { "$type": "color", "$value": "{colors.card}" }, "textColor": { "$type": "color", "$value": "{colors.card-foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.lg}" } },
+    "input": { "backgroundColor": { "$type": "color", "$value": "{colors.background}" }, "textColor": { "$type": "color", "$value": "{colors.foreground}" }, "rounded": { "$type": "dimension", "$value": "{rounded.md}" }, "height": { "$type": "dimension", "$value": "{control.height}" } }
+  }
+}

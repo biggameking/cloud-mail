@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pattern",
+  "id": "semantic-webgl-text",
+  "name": "Semantic WebGL Text",
+  "level": "primitive",
+  "maturity": "reusable",
+  "source": { "url": "https://tympanus.net/codrops/2025/06/05/how-to-create-responsive-and-seo-friendly-webgl-text/", "role": "tutorial", "observedAt": "2026-08-14", "rightsMode": "demo-mit-default", "disposition": "abstract" },
+  "fit": ["display text that benefits from shader or depth treatment", "decorative hero typography with semantic content"],
+  "notFor": ["body copy", "controls", "text that cannot tolerate delayed font metrics"],
+  "contract": {
+    "outcome": "A renderer mirrors semantic DOM text without becoming the content or accessibility authority.",
+    "surfaces": ["semantic text", "visual mirror"],
+    "states": ["DOM authoritative", "metrics synchronized", "visual mirror active", "fallback restored"],
+    "triggers": ["font ready", "layout", "resize", "visibility change", "renderer failure"],
+    "invariants": ["DOM text remains selectable, searchable, and addressable.", "The visual mirror is aria-hidden.", "DOM visibility changes only after metrics and renderer output agree."]
+  },
+  "implementation": { "families": ["semantic HTML", "Canvas or WebGL mirror"], "optionalDependencies": ["Three.js"] },
+  "fallbacks": { "reducedMotion": "Keep the synchronized visual treatment static or show DOM text only.", "narrow": "Recompute wrapping from actual DOM line boxes.", "capability": "Keep DOM text fully visible when fonts, canvas, GPU, or synchronization fail." }
+}

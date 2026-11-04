@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-design-pack",
+  "tokenFormat": "dtcg-2025.10",
+  "id": "industrial-signal",
+  "name": "Industrial Signal / 工业信号",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "A dense operational system with charcoal surfaces, precise mono hierarchy, square geometry, and high-visibility signal color.",
+  "tags": ["operations", "industrial", "monitoring", "dark"],
+  "suitableFor": ["operational dashboards", "technical control rooms", "developer and infrastructure tools"],
+  "notFor": ["long-form lifestyle reading", "children's learning", "soft wellness experiences"],
+  "rights": { "mode": "original", "assetPolicy": "no-external-assets" },
+  "sources": [{ "name": "devrules original synthesis", "revision": "industrial-signal-v1", "relationship": "independently-authored" }],
+  "files": { "design": "DESIGN.md", "tokens": "design.tokens.json", "evidence": "evidence.json", "application": "application.md", "previewRecipe": "preview/recipe.json", "css": "dist/variables.css", "resolvedTokens": "dist/resolved.tokens.json", "previewCss": "dist/preview.css", "preview": "dist/preview.html", "manifest": "dist/manifest.json" }
+}

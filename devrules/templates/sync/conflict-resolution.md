@@ -22,10 +22,7 @@ outputs:
   - conflict UI plan
   - verification matrix
 case_sources:
-  - planner-v0 sync-v2 conflict and CAS verification scripts
-  - DeGit sync conflict modal
-  - structureUI domain model tests
-  - NovelEditor review queue patterns
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/apple-app-review-risk-receipt.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "catalogVersion",
+    "project",
+    "release",
+    "stage",
+    "status",
+    "auditedAt",
+    "validUntil",
+    "fingerprint",
+    "summary",
+    "findings"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "apple-app-review-risk-receipt" },
+    "catalogVersion": { "type": "string", "minLength": 1 },
+    "project": {
+      "type": "object",
+      "required": ["id", "displayName"],
+      "properties": {
+        "id": { "type": "string" },
+        "displayName": { "type": "string" }
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": ["candidateId", "sourceCommit"],
+      "properties": {
+        "candidateId": { "type": "string" },
+        "sourceCommit": { "type": "string" }
+      }
+    },
+    "stage": { "enum": ["baseline", "candidate", "submission"] },
+    "status": {
+      "enum": ["passed", "blocked", "awaiting_decision", "stale", "draft"]
+    },
+    "auditedAt": { "type": "string" },
+    "validUntil": { "type": "string" },
+    "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "summary": {
+      "type": "object",
+      "required": ["total", "applicable", "passed", "blocked", "unresolved", "notApplicable"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "applicable": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 },
+        "unresolved": { "type": "integer", "minimum": 0 },
+        "notApplicable": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["controlId", "gate", "severity", "status", "title", "reason"],
+        "properties": {
+          "controlId": { "type": "string" },
+          "gate": { "type": "string" },
+          "severity": { "enum": ["high", "medium"] },
+          "status": {
+            "enum": [
+              "passed",
+              "blocked",
+              "awaiting_decision",
+              "stale",
+              "draft",
+              "not_applicable"
+            ]
+          },
+          "title": { "type": "string" },
+          "reason": { "type": "string" },
+          "evidenceRefs": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

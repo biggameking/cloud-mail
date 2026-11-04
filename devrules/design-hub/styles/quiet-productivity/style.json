@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-design-pack",
+  "tokenFormat": "dtcg-2025.10",
+  "id": "quiet-productivity",
+  "name": "Quiet Productivity / 静谧效率",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "A calm, spacious productivity system with cool neutral surfaces, clear blue actions, and low-noise depth.",
+  "tags": ["productivity", "calm", "workspace", "accessible"],
+  "suitableFor": ["personal productivity", "knowledge tools", "focused collaborative work"],
+  "notFor": ["urgent live operations", "children's entertainment", "luxury editorial storytelling"],
+  "rights": { "mode": "original", "assetPolicy": "no-external-assets" },
+  "sources": [{ "name": "devrules original synthesis", "revision": "quiet-productivity-v1", "relationship": "independently-authored" }],
+  "files": { "design": "DESIGN.md", "tokens": "design.tokens.json", "evidence": "evidence.json", "application": "application.md", "previewRecipe": "preview/recipe.json", "css": "dist/variables.css", "resolvedTokens": "dist/resolved.tokens.json", "previewCss": "dist/preview.css", "preview": "dist/preview.html", "manifest": "dist/manifest.json" }
+}

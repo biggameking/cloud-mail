@@ -56,6 +56,25 @@ Do not use it for purely backend work, store setup, signing, release, analytics 
    disposable destination.
 9. Treat CoreSimulator device ownership and Simulator foreground ownership as separate resources. Before visible simulator control or handoff, follow `ios-simulator-handoff.md`; a different UDID isolates data but does not stop another UI test from taking the shared macOS foreground window.
 
+## Feedback Checkpoint And Completion Checkpoint
+
+Keep two checkpoints:
+
+- **Feedback checkpoint:** After a visual edit, refresh only the selected
+  preview, hot-reload, catalog, or assigned Simulator route needed to inspect
+  that state. Do not run the full app test suite, device matrix, archive, or a
+  new clean build after every edit.
+- **Completion checkpoint:** Once the coherent UI change is ready to hand off,
+  run one proportional native proof. An executable product-code change normally
+  needs one current incremental build or equivalent compile lane. Add focused
+  tests only when state, navigation, interaction logic, fixtures, view models,
+  accessibility behavior, or another testable contract changed. Add
+  Simulator/device coverage only for behavior the preview cannot prove.
+
+Several feedback checkpoints may share one completion checkpoint. Reuse the
+same valid preview/runtime/build state; rebuild only when the toolchain or
+changed input requires it.
+
 ## Entitlement Test State
 
 Apply this section only when the changed product actually has entitlement or
@@ -118,9 +137,14 @@ actually supports. The table lists candidates, not required tools or defaults.
    - iPad regular width/split behavior when the app supports iPad;
    - dynamic type or accessibility size when text density/layout is affected;
    - dark/light mode when colors or contrast changed.
-8. Verify the selected visual lane, then add runtime verification when relevant:
+   Select only the variants that can change the result; do not repeat the whole
+   matrix for an unrelated local adjustment.
+8. At each feedback checkpoint, verify that the selected visual lane renders
+   fresh production code. At the completion checkpoint, add only the
+   proportional native proof:
    - preview/story/catalog compiles or renders when selected;
-   - app build passes;
+   - one current incremental app build or equivalent compile lane passes when
+     executable product inputs changed;
    - focused tests pass where state, navigation, fixtures, or view models changed;
    - simulator/device smoke covers behavior the preview cannot prove, or serves
      as the primary visual lane when no credible preview exists.
@@ -203,23 +227,29 @@ Separate UDIDs isolate device data but still share the macOS Simulator
 foreground.
 
 The project/device profile owns fleet policy. The shared default is one
-persistent project device with the manual-acceptance App and a distinct
-automation App installed together. This avoids another always-booted test
-device while protecting the user's manual state from automation bundle
-replacement. Valid exceptions include:
+persistent project device with one canonical formal App. Automation uses that
+same Bundle ID and the installation policy replaces it in place while
+preserving app data; UI-test runners and extensions remain separate allowed
+secondary bundles. Valid exceptions include:
 
 | Profile pattern | Device lifetime and naming | Appropriate when |
 | --- | --- | --- |
-| Persistent isolated | One stable project-named device with distinct manual and automation App bundle IDs. | Normal development, user click-through acceptance, and single-worker app-container-safe automation. |
+| Persistent isolated | One stable project-named device with one canonical formal App Bundle ID plus runner/extension bundles. | Normal development, user click-through acceptance, and single-worker app-container-safe automation. |
 | Explicit shared | An existing device is assigned exactly for a task, with coordinated app/state ownership. | The project intentionally shares a device and does not require persistent isolation. |
 | Disposable | A task or worker creates/receives a temporary exact UDID and tears it down under the same scope. | Tests reset state, parallel workers need isolation, or clean-state verification is required. |
 
 Record the default contract in
 `devrules/memory/ios-simulator-device-profile.json` and validate it with
 `scripts/ios-simulator-profile.mjs`. The profile must record the exact device
-selector, both App identities, runner/extension allowlist, single UI worker,
-and disposable-device exception reasons. It does not prescribe an iPhone model
-or runtime.
+selector, canonical App identity, known legacy aliases, runner/extension
+allowlist, single UI worker, and disposable-device exception reasons. It does
+not prescribe an iPhone model or runtime.
+
+If the profile or exact local device is absent, run
+`node devrules/scripts/ios-simulator-profile.mjs ensure --repo . --apply
+--json`. With uniquely inferred project identities this routine Development
+setup is autonomous; only a real identity or duplicate-destination ambiguity
+requires a project decision.
 
 Regardless of profile:
 
@@ -230,6 +260,9 @@ Regardless of profile:
   the assigned device is meant to preserve;
 - inspect active UI-test/build destinations before controlling the visible
   Simulator window and do not disrupt another owner;
+- install a locally built `.app` through `devrules apple app install` with the
+  exact UDID; use its dry-run/apply pair so the canonical formal App replaces
+  the prior build and known legacy aliases do not accumulate;
 - clean up disposable devices created by the current task, but do not delete,
   rename, or normalize persistent devices to conform to shared examples.
 - do not create a separate persistent automation device for ordinary tests;

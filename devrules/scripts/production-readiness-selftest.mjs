@@ -260,13 +260,12 @@ async function testCliJsonOutput() {
 }
 
 async function testTemplateIntegration() {
-  const [hooksText, cliText, ruleText, workflowText, manifestText, repoInitAuditText] = await Promise.all([
+  const [hooksText, ruleText, workflowText, manifestText, repoInitAssetsText] = await Promise.all([
     fs.readFile(path.join(TEMPLATE_ROOT, 'hooks', 'hooks.json'), 'utf8'),
-    fs.readFile(path.join(TEMPLATE_ROOT, 'scripts', 'devrules.mjs'), 'utf8'),
     fs.readFile(path.join(TEMPLATE_ROOT, 'rules', 'production-change-governance.md'), 'utf8'),
     fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'production-change.md'), 'utf8'),
     fs.readFile(path.join(TEMPLATE_ROOT, 'template.json'), 'utf8'),
-    fs.readFile(path.join(TEMPLATE_ROOT, 'scripts', 'devrules-lib', 'repo-init-audit.mjs'), 'utf8'),
+    fs.readFile(path.join(TEMPLATE_ROOT, 'scripts', 'devrules-lib', 'repo-init-assets.mjs'), 'utf8'),
   ]);
   const hooks = JSON.parse(hooksText);
   const manifest = JSON.parse(manifestText);
@@ -298,7 +297,7 @@ async function testTemplateIntegration() {
       `production hook must route the ${stage} gate`,
     );
   }
-  assert.match(`${cliText}\n${repoInitAuditText}`, /'production-change-governance\.md'/, 'the production rule must be a required rule');
+  assert.match(repoInitAssetsText, /'production-change-governance\.md'/, 'the production rule must be a required rule');
   for (const section of [
     'Compatibility Contract',
     'Data Migration Contract',

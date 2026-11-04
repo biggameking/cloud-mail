@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "happy-path",
+  "kind": "happy-path",
+  "title": "Approval Operations: Happy Path",
+  "surface": "review-queue",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "idle",
+      "actor": "system",
+      "statusText": "Approval Operations — Idle",
+      "component": "review-queue"
+    },
+    {
+      "state": "queued",
+      "actor": "agent",
+      "statusText": "Approval Operations — Queued",
+      "component": "review-queue"
+    },
+    {
+      "state": "connecting",
+      "actor": "system",
+      "statusText": "Approval Operations — Connecting",
+      "component": "review-queue"
+    },
+    {
+      "state": "streaming",
+      "actor": "agent",
+      "statusText": "Approval Operations — Streaming",
+      "component": "review-queue"
+    },
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Approval Operations — Executing",
+      "component": "review-queue",
+      "action": "inspect"
+    },
+    {
+      "state": "succeeded",
+      "actor": "agent",
+      "statusText": "Approval Operations — Succeeded",
+      "component": "review-queue",
+      "renderer": "evidence-card"
+    }
+  ]
+}

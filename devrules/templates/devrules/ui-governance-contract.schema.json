@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/ui-governance-contract.schema.json",
+  "title": "devrules project UI governance contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "policyVersion",
+    "status",
+    "repository",
+    "designSystemMode",
+    "authority",
+    "coverage",
+    "componentOwners",
+    "antiAi"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "policyVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "accepted", "deprecated"]
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "name"],
+      "properties": {
+        "owner": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "designSystemMode": {
+      "type": "string",
+      "enum": ["project_native", "devrules_managed", "adoption_task"]
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paths", "digest"],
+      "properties": {
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "not": { "pattern": "(^/|(^|/)\\.\\.(/|$)|^[A-Za-z]:[\\\\/])" }
+          }
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "surfaceIds", "categories"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["affected-ready", "product-complete"]
+        },
+        "surfaceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "categories": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "product-and-content-hierarchy",
+            "visual-foundations-and-semantic-tokens",
+            "component-pattern-owners-and-states",
+            "responsive-platform-and-localization",
+            "accessibility-motion-and-performance",
+            "enforcement-exceptions-migrations-and-evidence"
+          ],
+          "properties": {
+            "product-and-content-hierarchy": { "$ref": "#/$defs/coverageStatus" },
+            "visual-foundations-and-semantic-tokens": { "$ref": "#/$defs/coverageStatus" },
+            "component-pattern-owners-and-states": { "$ref": "#/$defs/coverageStatus" },
+            "responsive-platform-and-localization": { "$ref": "#/$defs/coverageStatus" },
+            "accessibility-motion-and-performance": { "$ref": "#/$defs/coverageStatus" },
+            "enforcement-exceptions-migrations-and-evidence": { "$ref": "#/$defs/coverageStatus" }
+          }
+        }
+      }
+    },
+    "componentOwners": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source", "purpose", "states"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "not": { "pattern": "(^/|(^|/)\\.\\.(/|$)|^[A-Za-z]:[\\\\/])" }
+          },
+          "purpose": { "type": "string", "minLength": 1 },
+          "states": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "variants": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "tokenDependencies": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "exceptions": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/exception" }
+          }
+        }
+      }
+    },
+    "antiAi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "exceptions"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["strict", "guidance"] },
+        "exceptions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/exception" }
+        }
+      }
+    },
+    "acceptedAt": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "acceptedBy": {
+      "type": ["string", "null"]
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "coverageStatus": {
+      "type": "string",
+      "enum": ["incomplete", "complete"]
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "scope", "owner", "reason", "reviewAfter"],
+      "properties": {
+        "rule": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "reviewAfter": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "happy-path",
+  "kind": "happy-path",
+  "title": "Copilot Canvas: Happy Path",
+  "surface": "product-canvas",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "idle",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Idle",
+      "component": "shared-canvas"
+    },
+    {
+      "state": "queued",
+      "actor": "agent",
+      "statusText": "Copilot Canvas — Queued",
+      "component": "shared-canvas"
+    },
+    {
+      "state": "connecting",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Connecting",
+      "component": "shared-canvas"
+    },
+    {
+      "state": "streaming",
+      "actor": "agent",
+      "statusText": "Copilot Canvas — Streaming",
+      "component": "shared-canvas"
+    },
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Executing",
+      "component": "shared-canvas",
+      "action": "apply-suggestion"
+    },
+    {
+      "state": "succeeded",
+      "actor": "agent",
+      "statusText": "Copilot Canvas — Succeeded",
+      "component": "shared-canvas",
+      "renderer": "proposal-card"
+    }
+  ]
+}

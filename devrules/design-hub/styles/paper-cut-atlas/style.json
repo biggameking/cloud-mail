@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-design-pack",
+  "tokenFormat": "dtcg-2025.10",
+  "id": "paper-cut-atlas",
+  "name": "Paper-cut Atlas / 纸雕图谱",
+  "version": "1.1.0",
+  "status": "published",
+  "description": "Layered paper relief, cartographic linework, mineral colors, and asymmetrical editorial composition for imagery, usable interfaces, and readable game-art systems.",
+  "tags": [
+    "paper-cut",
+    "editorial",
+    "cartographic",
+    "tactile",
+    "museum",
+    "纸雕",
+    "图谱"
+  ],
+  "suitableFor": [
+    "editorial illustration",
+    "cultural and research products",
+    "story-led product pages",
+    "calm dashboards",
+    "generative image direction",
+    "game key art and stylized production assets"
+  ],
+  "notFor": [
+    "dense financial terminals",
+    "photoreal commerce",
+    "high-gloss luxury",
+    "neon entertainment interfaces"
+  ],
+  "rights": {
+    "mode": "original",
+    "assetPolicy": "no-external-assets"
+  },
+  "sources": [
+    {
+      "name": "OpenAI-generated original reference set",
+      "revision": "sha256:fc910ab1a749a49ed89d7b9573360275d2fe79a1dd2c28210fa5c470c4431663",
+      "relationship": "independently-authored-reference-evidence"
+    },
+    {
+      "name": "devrules clean-room UI translation",
+      "revision": "paper-cut-atlas-v1",
+      "relationship": "independently-authored"
+    }
+  ],
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "design.tokens.json",
+    "evidence": "evidence.json",
+    "application": "application.md",
+    "previewRecipe": "preview/recipe.json",
+    "previewSource": "preview/style.css",
+    "css": "dist/variables.css",
+    "resolvedTokens": "dist/resolved.tokens.json",
+    "previewCss": "dist/preview.css",
+    "preview": "dist/preview.html",
+    "manifest": "dist/manifest.json",
+    "imageSourceManifest": "intake/image-source-manifest.public.json",
+    "imageAnalysis": "intake/image-style-analysis.json",
+    "semanticProfile": "intake/visual-semantic-profile.json",
+    "styleDna": "style-dna.json",
+    "imagePromptRecipe": "prompts/image-generation.json",
+    "uiPromptRecipe": "prompts/ui-generation.json",
+    "gamePromptRecipe": "prompts/game-art-generation.json",
+    "promptImage": "dist/prompts/image.md",
+    "promptUi": "dist/prompts/ui.md",
+    "promptGame": "dist/prompts/game-art.md"
+  },
+  "capabilities": {
+    "imageStyleReconstruction": "devrules-style-dna@2",
+    "visualSemanticProfile": "devrules-visual-semantic-profile@1",
+    "imageGeneration": "devrules-style-prompt@2",
+    "uiGeneration": "devrules-style-prompt@2",
+    "gameArtGeneration": "devrules-style-prompt@2"
+  }
+}

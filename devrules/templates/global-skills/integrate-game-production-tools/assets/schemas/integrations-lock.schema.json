@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/integrate-game-production-tools/integrations-lock.schema.json",
+  "title": "Project integration lock (plan-game-production external overlay contract)",
+  "type": "object",
+  "required": ["schema_version", "project_id", "catalog_digest", "generated_at", "integrations"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "catalog_digest": {"type": "string"},
+    "generated_at": {"type": "string", "minLength": 1},
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tool_id", "capability_id", "capability_mode", "capability_version", "capability_digest", "integration_id", "repository_url", "reviewed_commit", "adapter_id", "pack_id", "pack_version", "pack_digest", "pack_path", "pack_lifecycle_status", "constraints", "binding", "lock_fingerprint"],
+        "properties": {
+          "tool_id": {"type": "string"},
+          "capability_id": {"type": "string"},
+          "capability_mode": {"enum": ["method", "adapter", "reference", "conditional"]},
+          "capability_version": {"type": "string", "minLength": 1},
+          "capability_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+          "integration_id": {"type": "string"},
+          "repository_url": {"type": "string"},
+          "reviewed_commit": {"type": "string", "pattern": "^[0-9a-fA-F]{40}$"},
+          "tree_hash": {"type": "string", "pattern": "^[0-9a-fA-F]{40}$"},
+          "license_evidence_hash": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+          "adapter_id": {"type": "string"},
+          "adapter_version": {"type": "string"},
+          "adapter_digest": {"type": ["string", "null"]},
+          "pack_id": {"type": ["string", "null"]},
+          "pack_version": {"type": ["string", "null"]},
+          "pack_digest": {"type": ["string", "null"]},
+          "pack_path": {"type": ["string", "null"]},
+          "pack_lifecycle_status": {"enum": ["draft", "validated", "pilot", "trusted", "needs_review", "retired", null]},
+          "policy_hash": {"type": "string"},
+          "schema_hash": {"type": "string"},
+          "lock_fingerprint": {"type": "string"},
+          "constraints": {"type": "object"},
+          "binding": {
+            "type": "object",
+            "required": ["binding_id", "project_id", "state_work_item_id", "execution_package_id", "purpose", "write_boundary", "evidence_destination", "fallback", "approval_boundary", "status"],
+            "properties": {
+              "binding_id": {"type": "string"},
+              "project_id": {"type": "string"},
+              "state_work_item_id": {"type": "string"},
+              "execution_package_id": {"type": "string"},
+              "purpose": {"type": "string"},
+              "write_boundary": {"type": "string"},
+              "evidence_destination": {"type": "string"},
+              "fallback": {"type": "string"},
+              "approval_boundary": {"type": "string"},
+              "status": {"enum": ["authorized", "suspended", "retired"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

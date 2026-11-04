@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "develop-game",
+  "revision": 2,
+  "archetypes": [
+    "skill"
+  ],
+  "owner": "templates/global-skills/develop-game",
+  "summary": "Managed evidence-bounded implementation Skill for one accepted game execution package.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "skill-assets",
+      "kind": "skill",
+      "mode": "set",
+      "source": "templates/global-skills/develop-game",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/schemas/game-execution-receipt.schema.json",
+        "references/deterministic-production-evidence.md",
+        "references/evidence-and-gates.md",
+        "references/execution-contract.md",
+        "references/three-dimensional-production.md",
+        "route-hints.json",
+        "scripts/selftest.py",
+        "scripts/validate_execution_receipt.py"
+      ]
+    }
+  ],
+  "projections": {
+    "codex": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "develop-game"
+        }
+      ],
+      "limitations": []
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "develop-game"
+        }
+      ],
+      "limitations": []
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "develop-game"
+        }
+      ],
+      "limitations": [
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "develop-game"
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "game-development"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:templates/global-skills/develop-game/scripts/selftest.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "skill": {
+      "id": "develop-game",
+      "resource": "skill-assets",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/schemas/game-execution-receipt.schema.json",
+        "references/deterministic-production-evidence.md",
+        "references/evidence-and-gates.md",
+        "references/execution-contract.md",
+        "references/three-dimensional-production.md",
+        "route-hints.json",
+        "scripts/selftest.py",
+        "scripts/validate_execution_receipt.py"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "aaa84d3e1070b9dbbeb91a7045ff4f38374c4719bf7180c99f55ed8ec7bd546e"
+        ],
+        "assets/schemas/game-execution-receipt.schema.json": [
+          "ca900538a49a1b3c23b392853c37c159f7cc143c379016130203092e8aa6022d"
+        ],
+        "references/evidence-and-gates.md": [
+          "48010a7a7720d65fdc165f3da525712168c9f5a3619fb00f76a763c4c9245f0a"
+        ],
+        "references/execution-contract.md": [
+          "ec0e069ddf18bcc4d4bf6eb380463fca122b36167cbaf736fc1c1f5342dfab47"
+        ],
+        "route-hints.json": [
+          "7d7ca9e785c5158b0e0e7ad2f110c8d9e9dc047ae79b6dbafb15215a26458ea1"
+        ],
+        "scripts/selftest.py": [
+          "e62d0161618ab99f32dab8a7ba438dd45e7fbe70197b74a48275eda357a15175"
+        ],
+        "scripts/validate_execution_receipt.py": [
+          "0a9e5200b8caf59eeb57d3e5b029abddea217fe0ceaeec002568752c026d135e"
+        ]
+      }
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:develop-game",
+    "sourceRevision": "revision:2",
+    "reviewedAt": "2026-08-22",
+    "evidenceRefs": [
+      "test:templates/global-skills/develop-game/scripts/selftest.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  }
+}

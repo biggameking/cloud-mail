@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "session-template",
+  "briefDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "projectRef": "project-0000000000000000",
+  "authority": {
+    "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "mode": "open",
+  "risk": "high",
+  "surfaceIds": ["surface-home"],
+  "states": ["default"],
+  "viewports": ["390x844"],
+  "createdAt": "2026-08-27T00:00:00Z",
+  "status": "contract-ready",
+  "implementedCapabilities": ["design.hub-contract@1"],
+  "plannedCapabilities": [
+    "design.intent@1",
+    "design.knowledge-retrieval@1",
+    "design.direction-synthesis@1",
+    "design.critique@1",
+    "design.pairwise-preference@1",
+    "design.project-compilation@1",
+    "design.portfolio-evolution@1"
+  ]
+}

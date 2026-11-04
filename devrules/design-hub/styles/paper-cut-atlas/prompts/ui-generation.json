@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-style-prompt-recipe",
+  "profile": "devrules-style-prompt@2",
+  "target": "ui",
+  "style": {
+    "id": "paper-cut-atlas",
+    "name": "Paper-cut Atlas / 纸雕图谱",
+    "description": "Layered paper relief with cartographic linework, restrained mineral colors, and asymmetrical editorial composition.",
+    "dnaDigest": "c22cf4888990ccdf6cbeb8349c36c45650fa7099d4a52de2a3cdcbd4dc459b28",
+    "evidenceClass": "multi-image-consensus",
+    "independenceClass": "multi-family"
+  },
+  "variables": [
+    {
+      "name": "product",
+      "required": true,
+      "description": "The product or service being designed."
+    },
+    {
+      "name": "surface",
+      "required": true,
+      "description": "The page, screen, component, or flow to create."
+    },
+    {
+      "name": "user_goal",
+      "required": true,
+      "description": "The primary user outcome."
+    },
+    {
+      "name": "platform",
+      "required": false,
+      "description": "Web, mobile, desktop, or another target."
+    },
+    {
+      "name": "viewport",
+      "required": false,
+      "description": "Representative wide and narrow viewport constraints."
+    },
+    {
+      "name": "content_density",
+      "required": false,
+      "description": "Sparse, standard, or dense content expectations."
+    },
+    {
+      "name": "brand_constraints",
+      "required": false,
+      "description": "Existing brand tokens or assets that must be preserved."
+    }
+  ],
+  "opening": "Design and implement {{surface}} for {{product}} so the user can {{user_goal}} on {{platform}}. Apply the named visual language as a usable, responsive interface system.",
+  "core": [
+    {
+      "axis": "composition",
+      "key": "asymmetric-lower-left-anchor",
+      "instruction": "Place one dominant visual anchor in the lower-left half and counterbalance it with a much quieter open region.",
+      "observation": "Most visual mass sits left of center and low in the frame, balanced by an open field.",
+      "evidence": {
+        "confidence": 0.94,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "composition",
+      "key": "quiet-upper-right-field",
+      "instruction": "Reserve roughly one third of the canvas as breathing room; allow at most one focal accent and a few low-contrast guide marks there.",
+      "observation": "A broad upper-right field carries only one focal accent and sparse marks.",
+      "evidence": {
+        "confidence": 0.94,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "color",
+      "key": "mineral-ink-coral-palette",
+      "instruction": "Build the palette from warm parchment, deep blue-black ink, desaturated mineral teal, and one limited burnt-coral focal accent.",
+      "observation": "Deep midnight ink and muted mineral teal carry structure while burnt coral is used sparingly for focus.",
+      "evidence": {
+        "confidence": 0.97,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "color",
+      "key": "warm-parchment-ground",
+      "instruction": "Use a warm fibrous parchment neutral for the dominant background and the largest quiet surfaces.",
+      "observation": "Warm parchment is the dominant field and unifies all other colors.",
+      "evidence": {
+        "confidence": 0.9833,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "lineShape",
+      "key": "broad-cut-silhouettes",
+      "instruction": "Reduce subjects to a few recognizable cut silhouettes; reserve fine marks for structure and never fill every surface with detail.",
+      "observation": "Primary forms use broad simplified silhouettes with restrained internal detail.",
+      "evidence": {
+        "confidence": 0.92,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "lineShape",
+      "key": "cartographic-contours",
+      "instruction": "Add a small number of thin topographic curves, route-like lines, and measured ticks without turning them into readable labels.",
+      "observation": "Fine contour lines and sparse ticks overlay the broad material shapes like an atlas.",
+      "evidence": {
+        "confidence": 0.9567,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "lighting",
+      "key": "shallow-down-right-shadows",
+      "instruction": "Use one soft directional light and short low-opacity shadows offset down-right; keep shadow depth shallow and consistent.",
+      "observation": "Thin cast shadows consistently separate the layers and fall down-right.",
+      "evidence": {
+        "confidence": 0.94,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "depth",
+      "key": "flat-fields-shallow-relief",
+      "instruction": "Create depth with overlapping flat fields, small scale shifts, and shallow relief; avoid dramatic perspective and volumetric rendering.",
+      "observation": "Depth comes from overlap and short shadows, not deep perspective or glossy volume.",
+      "evidence": {
+        "confidence": 0.9667,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "textureMaterial",
+      "key": "matte-material",
+      "instruction": "Keep all materials matte with restrained local contrast and no glossy reflections, bloom, or glass effects.",
+      "observation": "Every surface is matte and tactile with no specular highlights.",
+      "evidence": {
+        "confidence": 0.9733,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "textureMaterial",
+      "key": "visible-paper-fiber",
+      "instruction": "Apply subtle fine organic fiber grain to large decorative fields, but remove it behind small text and precision controls.",
+      "observation": "Low-contrast paper fiber is visible across large flat areas.",
+      "evidence": {
+        "confidence": 0.97,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "imagery",
+      "key": "museum-atlas-editorial",
+      "instruction": "Frame imagery as a quiet editorial atlas plate: one clear subject cluster, generous negative space, and sparse diagrammatic marks.",
+      "observation": "The image combines a calm museum-display restraint with atlas-like explanatory marks.",
+      "evidence": {
+        "confidence": 0.9267,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    }
+  ],
+  "conditional": [
+    {
+      "axis": "lineShape",
+      "key": "deckled-edge-language",
+      "instruction": "Use crisp boundaries with slight deckled irregularity on decorative edges while keeping controls and readable content geometrically stable.",
+      "observation": "Outer and overlapping paper edges are crisp but subtly irregular rather than digitally perfect.",
+      "evidence": {
+        "confidence": 0.91,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "uiLayout",
+      "key": "asymmetric-editorial-grid",
+      "instruction": "For interfaces, use an asymmetric grid with a compact high-information workbench on one side and a spacious contextual field on the other; stack these regions on narrow screens.",
+      "observation": "The composition can translate to a wide quiet field balanced against one dense working cluster.",
+      "evidence": {
+        "confidence": 0.84,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    },
+    {
+      "axis": "uiComponents",
+      "key": "layered-paper-surfaces",
+      "instruction": "Translate relief into two or three semantic surface elevations using thin ink borders and short down-right shadows; keep interactive states clearer than decorative texture.",
+      "observation": "Overlapping material planes suggest a restrained system of nested surfaces.",
+      "evidence": {
+        "confidence": 0.87,
+        "supportCount": 3,
+        "supportTotal": 3,
+        "supportRatio": 1,
+        "supportUnit": "evidence-family"
+      }
+    }
+  ],
+  "negative": [
+    {
+      "key": "avoid-glossy-depth",
+      "description": "Avoid glossy plastic, chrome, glassmorphism, photoreal lighting, deep cinematic perspective, and inflated 3D rendering."
+    },
+    {
+      "key": "avoid-neon-noise",
+      "description": "Avoid neon color, bloom, dense micro-detail, decorative clutter, and high-frequency texture behind text."
+    },
+    {
+      "key": "avoid-source-content-copy",
+      "description": "Do not reproduce source subjects, object arrangements, landmarks, scene layouts, or other content-bound elements."
+    },
+    {
+      "key": "avoid-source-identity-copy",
+      "description": "Do not reproduce people, artists, brands, logos, characters, products, signatures, or other identity-bound elements."
+    },
+    {
+      "key": "avoid-unrequested-copy",
+      "description": "Do not invent words, labels, signatures, watermarks, logos, or interface copy that the request does not require."
+    }
+  ],
+  "guardrails": [
+    "Translate visual mechanisms into semantic tokens, layout rules, component states, and asset direction; do not reproduce source logos, copy, trademarks, or page structure.",
+    "Keep information hierarchy, readability, keyboard focus, contrast, reduced motion, and responsive behavior intact.",
+    "Use conditional directives only when compatible with product content, interaction state, and platform conventions."
+  ],
+  "outputContract": "Return an implementation-ready UI brief covering layout, semantic colors, typography, shape, depth, imagery, component states, responsiveness, accessibility, and explicit anti-patterns.",
+  "semantic": {
+    "profileDigest": "7322baad357cca3fe6e9e48df2ed3d4725c47bf28e20bbf888001ba4bcfa8aaa",
+    "artifactClass": "image-artwork",
+    "classifications": {
+      "outputCategories": [
+        "illustration"
+      ],
+      "visualStyles": [
+        "paper-cut",
+        "editorial"
+      ],
+      "techniques": [
+        "layered-relief",
+        "line-art",
+        "asymmetric-layout"
+      ],
+      "sceneContexts": [
+        "creative",
+        "education"
+      ],
+      "moodIntents": [
+        "calm"
+      ],
+      "artifactClasses": [
+        "image-artwork"
+      ],
+      "gameAssetTypes": [],
+      "keywordFamilies": [
+        "composition-asymmetric",
+        "material-paper",
+        "lighting-soft",
+        "game-readability",
+        "asset-consistency"
+      ]
+    },
+    "portableStyleName": "Paper-cut Atlas / 纸雕图谱",
+    "portableSummary": "A calm tactile atlas language built from asymmetric scene anchors, stacked matte paper relief, restrained mineral color, broad readable silhouettes, sparse cartographic linework, and short directional shadows.",
+    "signatureMechanisms": [
+      "Balance one dense off-center subject cluster against a broad quiet field with at most one small focal accent.",
+      "Construct depth from five to seven matte overlapping planes, crisp-to-deckled edges, and short down-right shadows.",
+      "Use warm parchment as the dominant field, deep ink for structure, mineral teal for mid-tone roles, and burnt coral only for focus.",
+      "Reduce primary forms to broad silhouettes before adding sparse contour curves, route lines, and measurement-like ticks.",
+      "Keep perspective shallow and camera-stable so hierarchy survives image, responsive interface, and gameplay scales."
+    ],
+    "exclusions": [
+      "Exclude source-specific people, places, objects, arrangements, brands, logos, copy, signatures, and identity.",
+      "Exclude glossy plastic, chrome, glass, neon bloom, photoreal volumetrics, deep cinematic perspective, and dense micro-detail.",
+      "Do not infer factual labels, typeface identity, motion timing, or engine specifications from still-image evidence."
+    ],
+    "targetFit": {
+      "status": "supported",
+      "rationale": "Density hierarchy, material layers, palette roles, and line notation translate to semantic UI tokens and responsive editorial composition without copying a source layout.",
+      "portableMechanisms": [
+        "Map paper relief to two or three semantic elevations, mineral colors to accessible token roles, and the dense/quiet composition to a responsive asymmetric grid."
+      ],
+      "constraints": [
+        "Keep texture outside precision text and controls; preserve content hierarchy, contrast, focus, keyboard order, reduced motion, responsive stacking, and platform conventions."
+      ]
+    },
+    "selectedRecipes": [
+      "production-ui-surface"
+    ]
+  }
+}

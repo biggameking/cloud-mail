@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "evidenceBundleDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "evidenceRootDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "rootPolicy": "<device-private>/design-hub/evidence",
+  "records": [
+    {
+      "id": "candidate-a-default-390",
+      "candidateId": "candidate-a",
+      "kind": "screenshot",
+      "path": "captures/candidate-a/default-390.png",
+      "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "bytes": 100,
+      "format": "png-verified"
+    }
+  ],
+  "status": "verified"
+}

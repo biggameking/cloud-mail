@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "denied",
+  "kind": "denied",
+  "title": "Guardrailed Generative Dashboard: Denied",
+  "surface": "dashboard",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "awaiting-user",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "denied",
+      "actor": "agent",
+      "statusText": "Guardrailed Generative Dashboard — Denied",
+      "component": "metric-grid",
+      "action": "deny-action"
+    }
+  ]
+}

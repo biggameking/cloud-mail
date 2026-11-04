@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kind": "external-gemini-route",
+  "accountLabel": "<ask-user-before-provisioning>",
+  "state": "missing",
+  "provisioningRequired": true,
+  "binaryPath": "<absolute-path-to-official-agy>",
+  "dedicatedHome": "<new-dedicated-cli-home>",
+  "wrapperPath": "<absolute-path-to-wrapper>",
+  "target": {
+    "provider": "antigravity",
+    "model": "gemini-3.8-flash-high",
+    "effort": "high",
+    "authPolicy": "existing_device_login_only"
+  },
+  "frontendSubagent": {
+    "enabled": false,
+    "laneId": "frontend-gemini",
+    "profile": "antigravity_gemini_3_8_flash_high",
+    "requiresBakeoffAcceptance": true
+  }
+}

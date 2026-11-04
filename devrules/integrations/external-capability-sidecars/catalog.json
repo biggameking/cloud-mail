@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-sidecar-catalog",
+  "defaultDistribution": "universal",
+  "updatedAt": "2026-09-29T12:53:11.276Z",
+  "sidecars": [
+    {
+      "id": "blender-mcp",
+      "displayName": "Blender MCP",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/ahujasid/blender-mcp.git#c5f35d9cc54451d785ac4c00c48bf9e98a2e8db9",
+        "identity": "git:sha256:3c413ae27bb81cca266dbb61024013377c4fc77e09f03a69301916083f36fccb",
+        "type": "git",
+        "version": null,
+        "ref": "c5f35d9cc54451d785ac4c00c48bf9e98a2e8db9",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "creative.3d.scene-authoring"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T13:15:00.000Z",
+      "updatedAt": "2026-09-06T13:15:00.000Z"
+    },
+    {
+      "id": "comfyui",
+      "displayName": "ComfyUI source-media candidate",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/comfy-org/comfyui.git#250b2e9551a7bc7a8ebb5beb07e0fecd2983e04a",
+        "identity": "git:sha256:caa05b3e2be29641a671a8eba5812de470332e22673874a63d77620de93bbc01",
+        "type": "git",
+        "version": null,
+        "ref": "250b2e9551a7bc7a8ebb5beb07e0fecd2983e04a",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "media.source.image-generation",
+        "media.source.video-generation"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-05T13:03:27.395Z",
+      "updatedAt": "2026-09-05T13:03:27.395Z"
+    },
+    {
+      "id": "emilkowalski-skills",
+      "displayName": "Emil design-engineering skills",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/emilkowalski/skills.git#d23d7f88a2e21c9e4b1418c7abe420f5c1052ba7",
+        "identity": "git:sha256:e6b87bbfb6b3721570bba91eb40472b834839912e16748ae24bcdf1eaf109caf",
+        "type": "git",
+        "version": null,
+        "ref": "d23d7f88a2e21c9e4b1418c7abe420f5c1052ba7",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "frontend.motion.repair-plan",
+        "frontend.motion.review",
+        "frontend.motion.vocabulary",
+        "frontend.ui.prototype"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-05T13:03:42.793Z",
+      "updatedAt": "2026-09-05T13:03:42.793Z"
+    },
+    {
+      "id": "hermes-agent",
+      "displayName": "Hermes Agent",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/nousresearch/hermes-agent.git#96ed0e71ea2d75d325cc05c3e6468d213de2408d",
+        "identity": "git:sha256:e52e705f25f32917abf3fcf18360eb5cb0aa5270b368bc6c74a3ee6f6e6f8ade",
+        "type": "git",
+        "version": null,
+        "ref": "96ed0e71ea2d75d325cc05c3e6468d213de2408d",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "routing.context-injection",
+        "routing.prompt"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T16:08:41.317Z",
+      "updatedAt": "2026-09-06T16:08:41.317Z"
+    },
+    {
+      "id": "hunyuan3d-2-1",
+      "displayName": "Hunyuan3D-2.1",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/tencent-hunyuan/hunyuan3d-2.1.git#82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "identity": "git:sha256:f9da0584db787b74c7b3a7a0b511714a7affd3d0ab9fd6b85dffd64f0bd07c78",
+        "type": "git",
+        "version": null,
+        "ref": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "creative.3d.shape-pbr-generation"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T13:15:00.000Z",
+      "updatedAt": "2026-09-06T13:15:00.000Z"
+    },
+    {
+      "id": "image-blaster",
+      "displayName": "image-blaster",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/neilsonnn/image-blaster.git#4acb43ba126a12358f71838d1b1a05e856b10eaf",
+        "identity": "git:sha256:f0ced09670c4ccc4778f2313b1e4a4bb3db54cb9b072afc1a4c99393e83c2194",
+        "type": "git",
+        "version": null,
+        "ref": "4acb43ba126a12358f71838d1b1a05e856b10eaf",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "asset.image-to-3d-candidate",
+        "audio.scene-sfx-candidate",
+        "scene.image-to-world-previsualization"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-05T16:12:00.000Z",
+      "updatedAt": "2026-09-05T16:12:00.000Z"
+    },
+    {
+      "id": "img2threejs",
+      "displayName": "img2threejs",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/img2threejs/img2threejs.git#9fbd0ca5bbcc3b13bebe712745d6784d33db0b85",
+        "identity": "git:sha256:df715b34123b9033a01be492cdbe8fffc456a0ab19161af328d636c0ae84763f",
+        "type": "git",
+        "version": null,
+        "ref": "9fbd0ca5bbcc3b13bebe712745d6784d33db0b85",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "frontend.visual.procedural-asset"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-03T02:55:00.000Z",
+      "updatedAt": "2026-09-03T02:55:00.000Z"
+    },
+    {
+      "id": "infinigen",
+      "displayName": "Infinigen",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/princeton-vl/infinigen.git#3f58bb886bb1bda681d41240344fe3126ac0e9bd",
+        "identity": "git:sha256:422a2b1e191669f9914eb2d5c9757fb76c3d05241f9a4addccc777f63904c5fe",
+        "type": "git",
+        "version": null,
+        "ref": "3f58bb886bb1bda681d41240344fe3126ac0e9bd",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "creative.3d.procedural-environment"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T13:15:00.000Z",
+      "updatedAt": "2026-09-06T13:15:00.000Z"
+    },
+    {
+      "id": "lyra2",
+      "displayName": "Lyra 2.0 (research candidate)",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/nv-tlabs/lyra.git#9fffc9adc37004091ecf26ef03abfb3abdf4d59a",
+        "identity": "git:sha256:ce9598c37a034eca00b74d0a039a34f9abcf40dc7c7c8e85d15aa1f6a3cfd2af",
+        "type": "git",
+        "version": null,
+        "ref": "9fffc9adc37004091ecf26ef03abfb3abdf4d59a",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "media.scene.camera-video",
+        "media.scene.gaussian-reconstruct"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T03:10:00.000Z",
+      "updatedAt": "2026-09-06T03:10:00.000Z"
+    },
+    {
+      "id": "portless",
+      "displayName": "Portless (optional named-preview pilot)",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/vercel-labs/portless.git#713f84dec04b5328c02ffc62d1937b27a80fbc5f",
+        "identity": "git:sha256:631d76843411ac97bce0fadf025c376ec3f888d8440dbb0ccc3188446dcf2f99",
+        "type": "git",
+        "version": null,
+        "ref": "713f84dec04b5328c02ffc62d1937b27a80fbc5f",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "frontend.preview.named-origin"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-09T04:41:55.101Z",
+      "updatedAt": "2026-09-09T04:41:55.101Z"
+    },
+    {
+      "id": "recast",
+      "displayName": "Recast Navigation",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/recastnavigation/recastnavigation.git#9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+        "identity": "git:sha256:009f0c41c62f554e967a681fb3047b84546f880d1a70ab6224191ca7cc8489da",
+        "type": "git",
+        "version": null,
+        "ref": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "game.navigation.navmesh"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T13:15:00.000Z",
+      "updatedAt": "2026-09-06T13:15:00.000Z"
+    },
+    {
+      "id": "repository-01457deacfd6f05bd1685d1a749f6eea8f8029077e5172fd07d2b3ed7a87c91d",
+      "displayName": "yikangy873-gif/jev-desktop",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/yikangy873-gif/jev-desktop.git#9b02783ed96a81f2529827492de708ca1956c265",
+        "identity": "git:sha256:42a68dd87b0d991a489db438ee9f66f57afd3e1bbf8c39a7c604006fada117f7",
+        "type": "git",
+        "version": null,
+        "ref": "9b02783ed96a81f2529827492de708ca1956c265",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "automation.native-action-choice"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:49.985Z",
+      "updatedAt": "2026-09-20T05:16:49.985Z"
+    },
+    {
+      "id": "repository-0bcd291d79845f1836de55298d5ab96a434728a6ddda63c4ff72445779a9c8ad",
+      "displayName": "elvisun/newsjack",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/elvisun/newsjack.git#092d882fc69912622f620c50eb493afe625f99dc",
+        "identity": "git:sha256:10c3a23060164f20cafc74fc2f32ea41e6d654ac93a2f62b9ba399c05c9de5cc",
+        "type": "git",
+        "version": null,
+        "ref": "092d882fc69912622f620c50eb493afe625f99dc",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "content.news.opportunity-triage",
+        "research.ai-visibility.prompt-panel"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-23T08:15:39.204Z",
+      "updatedAt": "2026-09-23T08:15:39.204Z"
+    },
+    {
+      "id": "repository-264faf83c0bb8c38d129b2757d8220275dd363901b38b777ee2082657d30cf59",
+      "displayName": "jexp/neo4jev",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/jexp/neo4jev.git#d157bbe496eb91813475156942bef1c6badfb342",
+        "identity": "git:sha256:4a903294d10a90689063589b62b0d65cc3090fe546f737a44b32de15d1d570d3",
+        "type": "git",
+        "version": null,
+        "ref": "d157bbe496eb91813475156942bef1c6badfb342",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "retrieval.bounded-graph-navigation"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:50.847Z",
+      "updatedAt": "2026-09-20T05:16:50.847Z"
+    },
+    {
+      "id": "repository-2a5bc55202684cc30711ed52dcf8d7f25e54458604af0692a8d72d1d92e319e1",
+      "displayName": "nandhakishorm/laya",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/nandhakishorm/laya.git#42626c348753fbb17572a813127df2278a1ec527",
+        "identity": "git:sha256:2651f46b48e0cab99d526bf818737750133de3dab2f1a56cef90ab29efba8a96",
+        "type": "git",
+        "version": null,
+        "ref": "42626c348753fbb17572a813127df2278a1ec527",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "model.decision.local-classification"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-21T01:15:19.049Z",
+      "updatedAt": "2026-09-21T01:15:19.049Z"
+    },
+    {
+      "id": "repository-58f5653c0c2c03185a00c3338886fd0bfda6b69e3cf8b1ff589523bdc2369281",
+      "displayName": "epicgames/lore",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/epicgames/lore.git#b1debb249efb99c80478adcef3a928ce7b2c8630",
+        "identity": "git:sha256:d159060ecd7c39b4af7c963119f9979f7bb297a22d95e2cf6ef5f860f198160f",
+        "type": "git",
+        "version": null,
+        "ref": "b1debb249efb99c80478adcef3a928ce7b2c8630",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "game.assets.source-versioning.pilot"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-23T09:34:04.999Z",
+      "updatedAt": "2026-09-23T09:34:04.999Z"
+    },
+    {
+      "id": "repository-7b7cc90877fd9e1266724752b7cbd3c2d45a27ff7e571d1705844c7713eefc08",
+      "displayName": "yibie/laya-jev-lab",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/yibie/laya-jev-lab.git#30ba64dceb7da058b306c104a571f1242dbd582b",
+        "identity": "git:sha256:1943eda9648f5db64fba501e0df75375f06137362e4652cf190f5845da6ec378",
+        "type": "git",
+        "version": null,
+        "ref": "30ba64dceb7da058b306c104a571f1242dbd582b",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "evaluation.decision-error-comparison"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-21T16:02:13.882Z",
+      "updatedAt": "2026-09-21T16:02:13.882Z"
+    },
+    {
+      "id": "repository-7d028f55eb1ea3488cf4b8abebdeec5ab5dc5b1c90063b446eb5f3b4a1d4d330",
+      "displayName": "opendcai/gamefactory-3a",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/opendcai/gamefactory-3a.git#20cb7678511ef1cc6df497e8df61b0d807f2b510",
+        "identity": "git:sha256:013a8bc10e6e83af6446bd6e5b957d62635e8e5ff929b245743c660974a5781c",
+        "type": "git",
+        "version": null,
+        "ref": "20cb7678511ef1cc6df497e8df61b0d807f2b510",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "game.asset.godot-prop-import"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-21T16:30:32.617Z",
+      "updatedAt": "2026-09-21T16:30:32.617Z"
+    },
+    {
+      "id": "repository-7e52604b05ab9b0e3a8c1f37d647ff70c07627a729a26ea165b1b9896ed4d241",
+      "displayName": "ghalebdweikat/winnow",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/ghalebdweikat/winnow.git#51d80b945c74c8384bc47fa817179f668289afd8",
+        "identity": "git:sha256:9fe71a788b5146c5991a7120db9ce1dc9f6e46daee38c71aea334985d5f83d50",
+        "type": "git",
+        "version": null,
+        "ref": "51d80b945c74c8384bc47fa817179f668289afd8",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "context.recoverable-evidence-selection"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:51.149Z",
+      "updatedAt": "2026-09-20T05:16:51.149Z"
+    },
+    {
+      "id": "repository-8800e6d87d13546e0c5bf326c8baf6992f9ec8405f954fd5597cbf6c4d8c485c",
+      "displayName": "vercel-labs/vgpu",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/vercel-labs/vgpu.git#7bc3a5301c4df5e893446c26c61b9fea5e92b235",
+        "identity": "git:sha256:bfcdeec823253df86be12344d93d35ff1b0a86a89949e8f441c0fdafe2da0546",
+        "type": "git",
+        "version": null,
+        "ref": "7bc3a5301c4df5e893446c26c61b9fea5e92b235",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "frontend.verification.gpu-pixel-proof",
+        "frontend.visual.procedural-asset",
+        "frontend.visual.webgpu-effect"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-05T13:34:36.645Z",
+      "updatedAt": "2026-09-05T13:34:36.645Z"
+    },
+    {
+      "id": "repository-8ad6c49bacc68497c54a28fc2d29587b20f7f3fd5558b7823a5c7960e349ecd1",
+      "displayName": "jcodesmore/ai-website-cloner-template",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/jcodesmore/ai-website-cloner-template.git#0fc4dca34fcfcfd32108fb67118aa897a6045414",
+        "identity": "git:sha256:1731e5966d3482d69808f1197a2458e9fa05c27d9881afff40b550f6f9d0c48a",
+        "type": "git",
+        "version": null,
+        "ref": "0fc4dca34fcfcfd32108fb67118aa897a6045414",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "frontend.website-reconstruction"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-29T12:53:11.276Z",
+      "updatedAt": "2026-09-29T12:53:11.276Z"
+    },
+    {
+      "id": "repository-9d2c76600e12efd83ef9691eade82970f75abb345af2c5ee962d8c8397f825b6",
+      "displayName": "tauricresearch/tradingagents",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/tauricresearch/tradingagents.git#90be56b9b2ff2431853b81bfaec9497c65646b1f",
+        "identity": "git:sha256:dead0d034d13cdc4a735778a3b5764aa3dd2b5ef9553044c882f741da5affa87",
+        "type": "git",
+        "version": null,
+        "ref": "90be56b9b2ff2431853b81bfaec9497c65646b1f",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "research.llm-multi-agent-analysis"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-29T06:19:09.650Z",
+      "updatedAt": "2026-09-29T06:19:09.650Z"
+    },
+    {
+      "id": "repository-b6bae350219650b4008d1567c9fd946a3df803eb13b3136decac91dd2b3d0ef5",
+      "displayName": "0xnatoshi/jev-codex-router",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/0xnatoshi/jev-codex-router.git#8292b519659280884627a962c826ac7721136a64",
+        "identity": "git:sha256:96b3a4029287c82291f453162d0a9d3dc897a0b7a616ce709b38044de79d9ed5",
+        "type": "git",
+        "version": null,
+        "ref": "8292b519659280884627a962c826ac7721136a64",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "routing.model-tier-shadow"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:50.334Z",
+      "updatedAt": "2026-09-20T05:16:50.334Z"
+    },
+    {
+      "id": "repository-c4d864e62f7a22e88b88074fc0ff4d0725e48c04f74a99344876970baff3ca16",
+      "displayName": "jkudish/jev-mcp",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/jkudish/jev-mcp.git#67dd9fa5a6e895909f1b2d80bf45534c29cff25a",
+        "identity": "git:sha256:a041a0e6ec3bf4d55fc579f8d32278f3591ec55baa3d01f2a338a510fc8eddcf",
+        "type": "git",
+        "version": null,
+        "ref": "67dd9fa5a6e895909f1b2d80bf45534c29cff25a",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "decision.task-oriented-mcp"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:50.666Z",
+      "updatedAt": "2026-09-20T05:16:50.666Z"
+    },
+    {
+      "id": "repository-d2e54a567cf8c73127211f592e5f0fae5dfce087d706834414f0fa0cab6ee9e8",
+      "displayName": "spacezephyr/creator-buddy",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/spacezephyr/creator-buddy.git#edf46c567ff54b72ee2157d06f3a02dbd67aaa9c",
+        "identity": "git:sha256:55d83ba8b4d705c6d26eac382feda4ab6744d8def8611e758f3aaac4c4cc1082",
+        "type": "git",
+        "version": null,
+        "ref": "edf46c567ff54b72ee2157d06f3a02dbd67aaa9c",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "editorial.material-start",
+        "media.cover-crop-preview"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-17T01:14:20.332Z",
+      "updatedAt": "2026-09-17T01:14:20.332Z"
+    },
+    {
+      "id": "repository-da4b586d5bcf40cddbfb238fa9b39d2103ba483e5152a4b59387ffdb91cffb23",
+      "displayName": "irfndi/prism-liquidity-agent",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/irfndi/prism-liquidity-agent.git#22c67bdbe30bab608226832256a5013ad826b707",
+        "identity": "git:sha256:53cf3d708cefc6691527a15f4587c91c392e50bd9a56e96fa5388980f3e5ff6d",
+        "type": "git",
+        "version": null,
+        "ref": "22c67bdbe30bab608226832256a5013ad826b707",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "research.market-judgment-shadow"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:50.501Z",
+      "updatedAt": "2026-09-20T05:16:50.501Z"
+    },
+    {
+      "id": "repository-db98c4a925ebe4095929e357cdd5f1ac0e9988f7d8e7254fa856923765610cdc",
+      "displayName": "itsmostafa/typesafe-mcp",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/itsmostafa/typesafe-mcp.git#d4c110c7edd82127a4ca962c9d60fb96f748eb6e",
+        "identity": "git:sha256:571bd1cd616a9ed0a12501990418f72a01b4a59b739a666a2cbf6bc5f8cb011a",
+        "type": "git",
+        "version": null,
+        "ref": "d4c110c7edd82127a4ca962c9d60fb96f748eb6e",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "decision.primitive-mcp"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:51.319Z",
+      "updatedAt": "2026-09-20T05:16:51.319Z"
+    },
+    {
+      "id": "repository-ed5e5cfda42c3d7b9e31d6993bc433e6757bbe8ef7652df640ba42ba31c6ea21",
+      "displayName": "lahfir/claude-plugins",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/lahfir/claude-plugins.git#724676aa026820dc4e79466d0cc715feae2e0d5d",
+        "identity": "git:sha256:3449bbfd1dff422881a568af14c641d8d9278d3542644133b8805878ee78f614",
+        "type": "git",
+        "version": null,
+        "ref": "724676aa026820dc4e79466d0cc715feae2e0d5d",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "routing.delegation-advice"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-21T16:02:13.702Z",
+      "updatedAt": "2026-09-21T16:02:13.702Z"
+    },
+    {
+      "id": "repository-f0beda8849eb7a8264311271e4934c2d96992e86dd45fd3ce069b00a2e9ec9ef",
+      "displayName": "devagrawal09/jev-review",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/devagrawal09/jev-review.git#31f89602797fb7bea007f8a480bf368bf564954e",
+        "identity": "git:sha256:fe58027af60ac5aa75d23ba494c267c00a7d0b3999163988b9943db7db94510f",
+        "type": "git",
+        "version": null,
+        "ref": "31f89602797fb7bea007f8a480bf368bf564954e",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "review.risk-pretriage"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:50.162Z",
+      "updatedAt": "2026-09-20T05:16:50.162Z"
+    },
+    {
+      "id": "repository-f4680dc02bbbb5d161f846d8cb530c9a558f2d13f2738d04ad970a6f75221822",
+      "displayName": "browser-use/jev-ultrafast",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/browser-use/jev-ultrafast.git#1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+        "identity": "git:sha256:1b44e336d08f3d3d991b4ef9d5cc79f6f47df89f85bc9c9d0302ec2b4273ea18",
+        "type": "git",
+        "version": null,
+        "ref": "1231850a0bf1a0c0341fe408ef1668dbbfdfac46",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "automation.bounded-action-choice"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-20T05:16:49.814Z",
+      "updatedAt": "2026-09-20T05:16:49.814Z"
+    },
+    {
+      "id": "sam3d-objects",
+      "displayName": "SAM 3D Objects",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/facebookresearch/sam-3d-objects.git#f91db411c50efee93d8db7aeb323885650f6f722",
+        "identity": "git:sha256:aac1ab23ea2e5192e6936ab326a4d2bdd935ec72d89a168ecb9d594d7b21d725",
+        "type": "git",
+        "version": null,
+        "ref": "f91db411c50efee93d8db7aeb323885650f6f722",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "creative.3d.image-mask-reconstruction"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T13:15:00.000Z",
+      "updatedAt": "2026-09-06T13:15:00.000Z"
+    },
+    {
+      "id": "spark",
+      "displayName": "Spark",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/sparkjsdev/spark.git#f22236f95fdd8078f0c12e3aab479523d401daf6",
+        "identity": "git:sha256:04d0951a9b30d02f1227769da68069118b5dee7f2223315c2ffb7c967429014c",
+        "type": "git",
+        "version": null,
+        "ref": "f22236f95fdd8078f0c12e3aab479523d401daf6",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "frontend.visual.gaussian-scene",
+        "frontend.visual.procedural-asset",
+        "media.asset.gaussian-lod"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T03:10:00.000Z",
+      "updatedAt": "2026-09-06T03:10:00.000Z"
+    },
+    {
+      "id": "threejs",
+      "displayName": "Three.js",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/mrdoob/three.js.git#1091c70369e47728e0b951ad0ced066e0173588e",
+        "identity": "git:sha256:53685843256057495192c71f52fc6bbb8947c80aae781e18e2e4841d3e498743",
+        "type": "git",
+        "version": null,
+        "ref": "1091c70369e47728e0b951ad0ced066e0173588e",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "frontend.visual.three-dimensional-rendering"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T13:15:00.000Z",
+      "updatedAt": "2026-09-06T13:15:00.000Z"
+    },
+    {
+      "id": "trellis",
+      "displayName": "TRELLIS",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/microsoft/trellis.git#442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+        "identity": "git:sha256:50bbc7ec6c68c05fc172d48c3485b82dd35e6864bbf4e52bf6811e9e7b9cab31",
+        "type": "git",
+        "version": null,
+        "ref": "442aa1e1afb9014e80681d3bf604e8d728a86ee7",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "creative.3d.image-to-asset"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-06T13:15:00.000Z",
+      "updatedAt": "2026-09-06T13:15:00.000Z"
+    },
+    {
+      "id": "xiaomu-x-creator",
+      "displayName": "Xiaomu creator methods - reference candidate",
+      "distribution": {
+        "mode": "universal",
+        "synced": true,
+        "appliesTo": "all-devices"
+      },
+      "source": {
+        "canonical": "git:https://github.com/jaycehuang/xiaomu_x_creator.git#daf6ea5432325f9508722f5f1622b94032f882ff",
+        "identity": "git:sha256:507520afc554f14c7f6aa63012e08b87fcca8c7ae8f6dc81ca1fc50e35546935",
+        "type": "git",
+        "version": null,
+        "ref": "daf6ea5432325f9508722f5f1622b94032f882ff",
+        "contentDigest": null
+      },
+      "capabilities": [
+        "content.creation.reference-method",
+        "media.reference.role-binding"
+      ],
+      "state": "candidate",
+      "authority": {
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "routingAuthorized": false,
+        "credentialsAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "publicationAuthorized": false
+      },
+      "createdAt": "2026-09-05T13:03:27.395Z",
+      "updatedAt": "2026-09-05T13:03:27.395Z"
+    }
+  ],
+  "digest": "sha256:96cf5d1c1f6ada1b856e62ad71639793c7fa9e9ca288c3963b52e97ba4fe9361"
+}

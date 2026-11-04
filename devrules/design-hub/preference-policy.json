@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "design-hub-preference-policy-v2",
+  "capability": "design.preference-learning@1",
+  "storage": {
+    "rootPolicy": "<device-private>/design-hub/preferences",
+    "sharedGitWrites": "forbidden",
+    "projectRepositoryWrites": "forbidden",
+    "rawScreenshotStorage": "forbidden",
+    "rawProductContentStorage": "forbidden",
+    "repositoryIdentityStorage": "pseudonymous-project-ref-only",
+    "eventMode": "append-only-versioned",
+    "physicalPurge": "explicit-plan-and-apply-only"
+  },
+  "precedence": [
+    "current-explicit-user-instruction",
+    "current-project-approved-authority",
+    "exact-task-preference",
+    "exact-project-and-surface-preference",
+    "user-domain-preference",
+    "user-global-hypothesis",
+    "shared-mechanism-candidate"
+  ],
+  "promotion": {
+    "independenceUnit": "decision-receipt-digest",
+    "broadScopeExplicitUserRequired": true,
+    "task": {
+      "minimumIndependentObservations": 1,
+      "minimumExplicitConfirmations": 1,
+      "minimumProjects": 1,
+      "minimumDomains": 1,
+      "minimumConfidence": 0.55,
+      "maximumApplyMode": "suggestion-only"
+    },
+    "project": {
+      "minimumIndependentObservations": 2,
+      "minimumExplicitConfirmations": 1,
+      "minimumProjects": 1,
+      "minimumDomains": 1,
+      "minimumConfidence": 0.68,
+      "maximumApplyMode": "eligible-within-exact-scope"
+    },
+    "user-domain": {
+      "minimumIndependentObservations": 3,
+      "minimumExplicitConfirmations": 2,
+      "minimumProjects": 2,
+      "minimumDomains": 1,
+      "minimumConfidence": 0.78,
+      "maximumApplyMode": "suggestion-only"
+    },
+    "global-hypothesis": {
+      "minimumIndependentObservations": 5,
+      "minimumExplicitConfirmations": 3,
+      "minimumProjects": 3,
+      "minimumDomains": 2,
+      "minimumConfidence": 0.88,
+      "maximumApplyMode": "never-auto"
+    },
+    "shared-candidate": {
+      "automaticPromotion": "forbidden",
+      "independentAuditRequired": true,
+      "maximumApplyMode": "never-auto"
+    }
+  },
+  "confidence": {
+    "baseBySource": {
+      "explicit-user": 0.62,
+      "project-authority": 0.68,
+      "pairwise-derived": 0.35,
+      "model-inference": 0.2
+    },
+    "supportIncrement": 0.08,
+    "explicitConfirmationIncrement": 0.1,
+    "crossProjectIncrement": 0.04,
+    "crossDomainIncrement": 0.03,
+    "conflictPenalty": 0.16,
+    "maximum": 0.95,
+    "minimum": 0.05,
+    "decay": {
+      "graceDays": 90,
+      "intervalDays": 30,
+      "multiplierPerInterval": 0.97,
+      "minimumMultiplier": 0.6
+    }
+  },
+  "conflicts": {
+    "strategy": "preserve-conditions",
+    "scalarWinner": "forbidden",
+    "silentOverwrite": "forbidden",
+    "explicitInstructionOverride": true,
+    "projectAuthorityOverride": true,
+    "unresolvedBehavior": "return-multiple-candidates-or-request-user-decision"
+  },
+  "application": {
+    "modelInferenceDefault": "candidate-only",
+    "singleObservationGlobalPromotion": "forbidden",
+    "globalHypothesisAutoApply": "forbidden",
+    "sharedCandidateAutoApply": "forbidden",
+    "contestedRecordAutoApply": "forbidden",
+    "candidateRecordAutoApply": "forbidden",
+    "expiredRecordAutoApply": "forbidden",
+    "unknownScopeAutoApply": "forbidden"
+  },
+  "privacy": {
+    "externalTrainingExport": "forbidden",
+    "thirdPartyUpload": "forbidden",
+    "privateUiExport": "forbidden",
+    "rawPreferenceReasonExport": "user-explicit-only",
+    "inspect": "required",
+    "correct": "required",
+    "revoke": "required",
+    "delete": "required",
+    "physicalPurge": "required"
+  }
+}

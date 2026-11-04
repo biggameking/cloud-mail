@@ -25,11 +25,13 @@ try {
 // (<repo>/hooks/...).
 const here = path.dirname(fileURLToPath(import.meta.url));
 const hooksDirAbs = path.join(here, 'design-githooks');
-const hooksDirRel = path.relative(root, hooksDirAbs).split(path.sep).join('/');
+const nativeHooksDirRel = path.relative(root, hooksDirAbs);
+const hooksDirRel = nativeHooksDirRel.split(path.sep).join('/');
 const preCommitRel = path.relative(root, path.join(here, 'design-pre-commit.mjs')).split(path.sep).join('/');
 const shim = path.join(hooksDirAbs, 'pre-commit');
 
-if (!hooksDirRel || hooksDirRel.startsWith('..')) {
+// path.relative() returns an absolute path for different Windows drive letters.
+if (!hooksDirRel || path.isAbsolute(nativeHooksDirRel) || hooksDirRel.startsWith('..')) {
   console.error(`[devrules] hooks directory ${hooksDirAbs} is outside the repository ${root}`);
   process.exit(1);
 }

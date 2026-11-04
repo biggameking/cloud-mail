@@ -24,18 +24,27 @@ outputs:
   - progress/resume plan
   - admin configuration notes
 case_sources:
-  - magic-novel-forge/docs/templates early i18n automation experience
-  - planner-v0/lib/ai/translation-client.ts
-  - planner-v0/lib/ai/i18n-settings-actions.ts
-  - planner-v0/lib/i18n/script-runner.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/documentation-update.md
-last_reviewed: 2026-06-11
+last_reviewed: 2026-07-30
 ---
 
 # Translation Automation
 
 Translation automation should be provider-neutral. Do not hardcode stale provider pricing or declare one vendor universally best. Choose by quality, privacy, language coverage, cost class, latency, and operational control.
+
+Generate the authoritative local work queue with:
+
+```bash
+devrules i18n plan --repo <repo> --apply --json
+```
+
+Each job carries a source fingerprint, reason, namespace, surface, risk,
+operation, suggested key, and proposed source/target resource path. The Agent
+uses ordinary jobs to edit product source/resources through the existing
+framework. `requiresResourceDecision` and `requiresHumanReview` remain explicit
+gates.
 
 ## Workflow
 
@@ -93,6 +102,10 @@ Translation prompts should include:
 
 Do not ask the model to invent missing keys or restructure locale files unless that is the explicit task.
 
+Provider calls are a separate apply boundary. Obtain authorization before using
+credentials, incurring material cost, or sending product copy externally. Never
+send secrets or private user-authored content.
+
 ## Admin Configuration
 
 Mature products may expose:
@@ -116,3 +129,4 @@ Changing these should be permissioned and audited in admin products.
 - Provider choice is configurable.
 - Translation reports include changed namespaces.
 - Sensitive/legal copy is marked for human review.
+- Completed jobs are closed by a fresh scan/validate cycle, not by queue state.

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "briefId": "brief-template",
+  "projectRef": "project-0000000000000000",
+  "authority": {
+    "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "mode": "open",
+  "risk": "high",
+  "surfaceIds": ["surface-home"],
+  "states": ["default", "empty", "error"],
+  "viewports": ["390x844"],
+  "platforms": ["ios"],
+  "primaryTask": "Replace this template statement with the authentic primary user task.",
+  "contentHierarchy": [
+    {
+      "priority": "P1",
+      "id": "primary-task",
+      "summary": "Replace with the highest-priority authentic content."
+    }
+  ],
+  "authenticContentFixtures": [
+    {
+      "id": "fixture-default",
+      "state": "default",
+      "description": "Replace with bounded authentic content rather than filler."
+    }
+  ],
+  "constraints": [],
+  "protectedBehavior": [],
+  "currentOwners": ["project-native-design-authority"],
+  "openQuestions": [],
+  "successEvidence": ["fresh-runtime-evidence"]
+}

@@ -1,17 +1,21 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { isExactGitWorktree, runGit } from './git-repository.mjs';
 import { readTemplateSource, remoteIdentity } from './template-authority.mjs';
 import { collectManagedTemplateFiles } from './template-sync.mjs';
 import { TEMPLATE_SYNC_DIRS, TEMPLATE_SYNC_ROOT_FILES } from './repo-init-audit.mjs';
+import { auditPersonalDataManifest } from './personal-data-manifest.mjs';
+import { readReleaseWithdrawals } from './template-release-controls.mjs';
 
 const GIT_ENV = {
   GIT_TERMINAL_PROMPT: '0',
   GCM_INTERACTIVE: 'Never',
   GIT_SSH_COMMAND: 'ssh -o BatchMode=yes',
 };
+const RELEASE_DOWNLOAD_TIMEOUT_MS = 10 * 60_000;
 
 function parseVersion(value) {
   const match = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(String(value || ''));
@@ -71,19 +75,93 @@ function publicSource(source) {
   };
 }
 
+function localRemotePath(value) {
+  const remote = String(value || '').trim();
+  if (path.isAbsolute(remote)) return path.resolve(remote);
+  if (!remote.startsWith('file:')) return '';
+  try {
+    return path.resolve(fileURLToPath(remote));
+  } catch {
+    return '';
+  }
+}
+
+async function verifyLegacySourceBridge(runtimeRoot, source, sourceRoot) {
+  const runtimeRemote = localRemotePath(source.remote);
+  if (!runtimeRemote || !sourceRoot || source.remoteMatchesDeclaration) return { valid: false };
+  const [runtimeRemoteRealpath, sourceRootRealpath] = await Promise.all([
+    fs.realpath(runtimeRemote).catch(() => ''),
+    fs.realpath(path.resolve(sourceRoot)).catch(() => ''),
+  ]);
+  if (!runtimeRemoteRealpath || runtimeRemoteRealpath !== sourceRootRealpath) return { valid: false };
+
+  const managed = await collectManagedTemplateFiles(
+    sourceRootRealpath,
+    TEMPLATE_SYNC_DIRS,
+    TEMPLATE_SYNC_ROOT_FILES,
+  );
+  const mutableSource = await readTemplateSource(sourceRootRealpath, managed, {
+    verifyRemoteTag: true,
+  });
+  if (!mutableSource.remoteAuthoritative
+    || mutableSource.templateId !== source.templateId
+    || remoteIdentity(mutableSource.declaredRemote) !== remoteIdentity(source.declaredRemote)) {
+    return { valid: false };
+  }
+
+  const ancestor = await runGit(sourceRootRealpath, [
+    'merge-base', '--is-ancestor', source.commit, mutableSource.commit,
+  ], { allowFailure: true });
+  if (!ancestor.ok) return { valid: false };
+
+  const remoteTag = await runGit(runtimeRoot, [
+    'ls-remote',
+    '--tags',
+    source.declaredRemote,
+    `refs/tags/${source.tagName}`,
+    `refs/tags/${source.tagName}^{}`,
+  ], { allowFailure: true, env: GIT_ENV });
+  if (!remoteTag.ok) return { valid: false };
+  const refs = new Map(String(remoteTag.stdout || '').split(/\r?\n/).filter(Boolean).map((line) => {
+    const [object, ref] = line.trim().split(/\s+/);
+    return [ref, object];
+  }));
+  const tagPublished = refs.get(`refs/tags/${source.tagName}`) === source.tagObject
+    && refs.get(`refs/tags/${source.tagName}^{}`) === source.tagCommit;
+  return {
+    valid: tagPublished,
+    sourceRoot: sourceRootRealpath,
+    declaredRemote: source.declaredRemote,
+    tagPublished,
+  };
+}
+
 export async function inspectRuntimeTemplateRelease(templateRoot, options = {}) {
   const root = path.resolve(templateRoot);
   if (!(await isExactGitWorktree(root))) throw new Error(`runtime template must be an exact Git worktree: ${root}`);
   const managed = await collectManagedTemplateFiles(root, TEMPLATE_SYNC_DIRS, TEMPLATE_SYNC_ROOT_FILES);
   const source = await readTemplateSource(root, managed, { verifyRemoteTag: options.verifyRemote === true });
+  const personalData = await auditPersonalDataManifest(root);
+  const personalDataRequired = parseVersion(source.version)
+    && compareSemanticVersions(source.version, '5.14.0') >= 0;
+  const legacySourceBridge = await verifyLegacySourceBridge(
+    root,
+    source,
+    options.legacySourceRoot,
+  );
   const issues = [];
+  if (personalDataRequired && personalData.status !== 'pass') issues.push(`personal-data classification is invalid: ${personalData.issues.map((entry) => entry.message).join('; ')}`);
   if (!source.manifestValid || !source.versionMatchesTool || !source.versionMatchesChangelog) issues.push('release versions are inconsistent');
-  if (!source.remoteTopologyValid || !source.remoteMatchesDeclaration) issues.push('remote topology does not match template declaration');
+  if (!source.remoteTopologyValid || (!source.remoteMatchesDeclaration && !legacySourceBridge.valid)) {
+    issues.push('remote topology does not match template declaration');
+  }
   if (!source.objectOverlayClean || !source.managedIntegrityValid || !source.managedCommitMatches) issues.push('committed template payload is not canonical');
   if (source.dirty || !source.tagAnnotated || !source.tagMatchesCommit) issues.push('HEAD is not a clean exact tagged release');
-  if (options.verifyRemote === true && !source.tagRemoteVerified) {
+  if (options.verifyRemote === true && !source.tagRemoteVerified && !legacySourceBridge.valid) {
     issues.push('remote release-tag query failed; publication could not be verified');
-  } else if (options.verifyRemote === true ? !source.tagPublished : !source.authoritative) {
+  } else if (options.verifyRemote === true
+    ? !source.tagPublished && !legacySourceBridge.valid
+    : !source.authoritative && !legacySourceBridge.valid) {
     issues.push(options.verifyRemote === true
       ? 'annotated release tag is not published exactly on origin'
       : 'local release authority is invalid');
@@ -96,6 +174,9 @@ export async function inspectRuntimeTemplateRelease(templateRoot, options = {}) 
     defaultBranch: safeBranch(manifest?.gitHosting?.defaultBranch || 'main'),
     source,
     publicSource: publicSource(source),
+    legacySourceBridge,
+    personalData,
+    personalDataRequired,
   };
 }
 
@@ -106,17 +187,28 @@ function tagRecords(output) {
   }).filter((entry) => parseVersion(entry.version));
 }
 
-async function cloneRemote(remote, destination, timeout) {
+async function cloneRemote(remote, destination, timeout, sourceRoot) {
+  let referenceRoot = '';
+  if (sourceRoot && await isExactGitWorktree(sourceRoot)) {
+    const sourceRemote = await runGit(sourceRoot, ['remote', 'get-url', 'origin'], { allowFailure: true });
+    if (sourceRemote.ok && remoteIdentity(sourceRemote.stdout) === remoteIdentity(remote)) {
+      referenceRoot = sourceRoot;
+    }
+  }
+  // Remote refs remain authoritative. Reuse only verified local objects, then
+  // copy borrowed objects so the immutable runtime never depends on the cache.
+  const referenceArgs = referenceRoot ? ['--reference-if-able', referenceRoot, '--dissociate'] : [];
   const result = await runGit(path.dirname(destination), [
-    'clone', '--no-checkout', '--origin', 'origin', remote, destination,
-  ], { allowFailure: true, timeout: timeout || 120_000, env: GIT_ENV });
+    'clone', '--no-checkout', ...referenceArgs, '--origin', 'origin', remote, destination,
+  ], { allowFailure: true, timeout: timeout || RELEASE_DOWNLOAD_TIMEOUT_MS, env: GIT_ENV });
   if (!result.ok) throw new Error(`template release download failed: ${result.stderr || result.stdout || 'git clone failed'}`);
+  return referenceRoot;
 }
 
 async function verifyObjectDatabaseClosed(repo, timeout) {
   const result = await runGit(repo, ['rev-list', '--objects', '--missing=print', '--all'], {
     allowFailure: true,
-    timeout: timeout || 120_000,
+    timeout: timeout || RELEASE_DOWNLOAD_TIMEOUT_MS,
   });
   if (!result.ok) throw new Error('candidate release object database could not be verified');
   if (String(result.stdout || '').split(/\r?\n/).some((line) => line.startsWith('?'))) {
@@ -162,7 +254,7 @@ async function validateCandidate(repo, entry, current, timeout) {
   }
   const checkout = await runGit(repo, ['checkout', '--force', '--detach', entry.commit], {
     allowFailure: true,
-    timeout: timeout || 120_000,
+    timeout: timeout || RELEASE_DOWNLOAD_TIMEOUT_MS,
     env: GIT_ENV,
   });
   if (!checkout.ok) throw new Error(`cannot checkout fixed release ${entry.name}`);
@@ -196,13 +288,29 @@ export async function removePreparedTemplateRelease(prepared) {
 }
 
 export async function prepareTemplateReleaseUpdate(options) {
-  const current = await inspectRuntimeTemplateRelease(options.templateRoot, { verifyRemote: true });
+  const current = await inspectRuntimeTemplateRelease(options.templateRoot, {
+    verifyRemote: true,
+    legacySourceRoot: options.sourceRoot,
+  });
   const prepared = await stagingLocation(current.root, options);
-  const rejected = [], blockedMajor = [];
+  const rejected = [], blockedMajor = [], withdrawn = [], abovePin = [];
+  const pinnedVersion = options.pinnedVersion ? String(options.pinnedVersion) : '';
   try {
-    await cloneRemote(current.source.declaredRemote, prepared.stagingRoot, options.downloadTimeout);
+    const referenceRoot = await cloneRemote(current.source.declaredRemote, prepared.stagingRoot, options.downloadTimeout, options.sourceRoot);
     await verifyObjectDatabaseClosed(prepared.stagingRoot, options.downloadTimeout);
+    const withdrawals = await readReleaseWithdrawals(prepared.stagingRoot, `refs/remotes/origin/${current.defaultBranch}`);
+    const currentWithdrawn = withdrawals.has(current.source.version)
+      ? { version: current.source.version, reason: withdrawals.get(current.source.version) } : null;
+    const controls = { withdrawn, abovePin, currentWithdrawn, pinnedVersion };
     for (const entry of await candidateTags(prepared.stagingRoot, current.source.version, options.includePrerelease === true)) {
+      if (withdrawals.has(entry.version)) {
+        withdrawn.push({ tag: entry.name, version: entry.version, reason: withdrawals.get(entry.version) });
+        continue;
+      }
+      if (pinnedVersion && compareSemanticVersions(entry.version, pinnedVersion) > 0) {
+        abovePin.push({ tag: entry.name, version: entry.version });
+        continue;
+      }
       if (entry.objectType !== 'tag' || !entry.commit) {
         rejected.push({ tag: entry.name, reason: `${entry.name} is not an annotated release tag` });
         continue;
@@ -217,10 +325,12 @@ export async function prepareTemplateReleaseUpdate(options) {
         const candidate = await validateCandidate(prepared.stagingRoot, entry, current, options.downloadTimeout);
         return {
           ...prepared,
+          ...controls,
           current,
           candidate,
           rejected,
           blockedMajor,
+          referenceRoot,
           releasePath: path.join(prepared.releasesDirectory, `v${candidate.source.version}`),
         };
       } catch (error) {
@@ -228,7 +338,7 @@ export async function prepareTemplateReleaseUpdate(options) {
       }
     }
     await removePreparedTemplateRelease(prepared);
-    return { ...prepared, current, candidate: null, rejected, blockedMajor, releasePath: '' };
+    return { ...prepared, ...controls, current, candidate: null, rejected, blockedMajor, releasePath: '' };
   } catch (error) {
     await removePreparedTemplateRelease(prepared);
     throw error;

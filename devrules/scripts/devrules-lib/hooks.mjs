@@ -290,6 +290,15 @@ export async function auditHookRegistries(devrulesRoot, {
       }
       for (const hook of hookEntries) {
         const hookLabel = hook?.id || '<unknown>';
+        if (
+          hook?.routingPriority !== undefined
+          && !Number.isSafeInteger(hook.routingPriority)
+        ) {
+          issues.push({
+            severity: 'error',
+            message: `Hook ${hookLabel} routingPriority must be a safe integer when present.`,
+          });
+        }
         if (!WORK_SYSTEM_OWNERSHIP.has(hook?.ownership)) {
           issues.push({ severity: 'warn', message: `Hook ${hookLabel} missing valid ownership metadata.` });
         } else if (hook.ownership === 'local') {

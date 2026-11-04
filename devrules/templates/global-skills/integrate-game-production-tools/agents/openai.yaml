@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Tool Integration Engine"
+  short_description: "Curate and safely route game-tool capabilities"
+  default_prompt: "Use $integrate-game-production-tools when a GitHub or local game-development repository must be assessed, rejected or curated by capability, routed to a project, or planned through an allow-listed Godogen/OpenGame adapter. Enforce hard governance gates before scores and keep run evidence normalized."

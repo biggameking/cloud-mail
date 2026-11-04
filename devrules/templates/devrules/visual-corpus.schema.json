@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/visual-corpus.schema.json",
+  "title": "devrules Rights-safe Visual Reference Corpus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "format", "profile", "source", "rights", "safety", "templates", "summary", "records"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "format": { "const": "devrules-visual-reference-corpus" },
+    "profile": { "const": "devrules-visual-corpus@1" },
+    "source": { "type": "object", "required": ["id", "url", "revision", "casesDigest", "styleLibraryDigest", "actualCaseCount"] },
+    "rights": {
+      "type": "object",
+      "required": ["mode", "rawPromptBytesIncluded", "rawImageBytesIncluded", "sourceIdentityIncluded"],
+      "properties": {
+        "mode": { "const": "reference-only" },
+        "rawPromptBytesIncluded": { "const": false },
+        "rawImageBytesIncluded": { "const": false },
+        "sourceIdentityIncluded": { "const": false }
+      }
+    },
+    "safety": { "type": "object", "required": ["sourceExecution", "sourceMutation", "symlinksFollowed", "localPathsIncluded", "generatedDeterministically"] },
+    "templates": { "type": "array", "items": { "type": "object", "required": ["id", "exampleCaseIds"] } },
+    "summary": { "type": "object", "required": ["caseCount", "categoryCounts", "uniqueImageDigests", "uniquePromptDigests", "uniqueSourceFamilies"] },
+    "records": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/record" } }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "slugList": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceCaseId", "outputCategory", "relatedOutputCategories", "visualStyles", "sceneContexts", "keywordFamilies", "imageDigest", "imageFormat", "imageWidth", "imageHeight", "promptDigest", "recordDigest", "imageFamily", "promptFamily", "sourceFamily", "sourceUrl", "promptLength"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "sourceCaseId": { "type": "integer", "minimum": 1 },
+        "outputCategory": { "$ref": "#/$defs/slug" },
+        "relatedOutputCategories": { "$ref": "#/$defs/slugList" },
+        "visualStyles": { "$ref": "#/$defs/slugList" },
+        "sceneContexts": { "$ref": "#/$defs/slugList" },
+        "keywordFamilies": { "$ref": "#/$defs/slugList" },
+        "imageDigest": { "$ref": "#/$defs/digest" },
+        "imageFormat": { "enum": ["png", "jpeg", "webp"] },
+        "imageWidth": { "type": "integer", "minimum": 1 },
+        "imageHeight": { "type": "integer", "minimum": 1 },
+        "promptDigest": { "$ref": "#/$defs/digest" },
+        "recordDigest": { "$ref": "#/$defs/digest" },
+        "imageFamily": { "$ref": "#/$defs/slug" },
+        "promptFamily": { "$ref": "#/$defs/slug" },
+        "sourceFamily": { "$ref": "#/$defs/slug" },
+        "sourceUrl": { "type": "string" },
+        "promptLength": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

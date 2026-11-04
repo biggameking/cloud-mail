@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:typesafe-ai/system-one-adapter-python",
+  "repository": "https://github.com/typesafe-ai/system-one-adapter-python",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/typesafe-ai/system-one-adapter-python"
+  ],
+  "disposition": "pending",
+  "reason": "官方通用模型适配参考；已读 README，尚未固定并审查实现提交，不声明已具备可运行候选。",
+  "reviews": [],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:51.710Z",
+  "updatedAt": "2026-09-20T05:16:51.710Z",
+  "digest": "sha256:46dc0bc4db1cf298a69a8d1d5cc0e49da2feb7a28d741d86587081c84666a349"
+}

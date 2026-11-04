@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "restored-session",
+  "kind": "restored-session",
+  "title": "Guardrailed Generative Dashboard: Restored Session",
+  "surface": "dashboard",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": true,
+  "steps": [
+    {
+      "state": "reconnecting",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Reconnecting",
+      "component": "metric-grid"
+    },
+    {
+      "state": "restored",
+      "actor": "agent",
+      "statusText": "Guardrailed Generative Dashboard — Restored",
+      "component": "metric-grid"
+    }
+  ]
+}

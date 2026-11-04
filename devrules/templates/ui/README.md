@@ -26,17 +26,11 @@ outputs:
   - admin console pattern
   - product surface pattern
 case_sources:
-  - structureUI/apps/web
-  - structureUI/packages/domain
-  - DeGit/src/pages
-  - DeGit/src/components/business
-  - NovelWiki/src/components/admin
-  - NovelEditor/src/modules/template-factory/components
-  - FrameCast/src/dashboard
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/browser-automation-fix.md
   - devrules/workflows/seo-optimization.md
-last_reviewed: 2026-07-04
+last_reviewed: 2026-08-06
 ---
 
 # UI Domain Templates
@@ -49,8 +43,11 @@ UI templates define product-grade surfaces. They are not landing-page prompts. F
 | --- | --- |
 | Define tokens, components, layout, states, and accessibility | `design-system.md` |
 | Build admin consoles, product dashboards, editors, detail pages, or operational panels | `admin-product-ui.md` |
+| Transform desktop information architecture and components for phone/tablet without losing product continuity | `multi-platform-adaptation.md` |
 | Enforce a repo-wide design system with DESIGN.md as the single source of truth (token sync, hardcode gates, workflows) | `devrules/design-readme.md` |
-| Extract or apply a named reusable style backed by existing project evidence | `devrules/workflows/design-extract-style.md`, `devrules/design-styles/README.md`, `devrules/workflows/design-apply-style.md` |
+| Extract or apply a named reusable style backed by existing project evidence | `devrules/workflows/design-system-adoption.md`, `devrules/design-hub/styles/README.md` |
+| Reuse a complete Agent-era product surface with states, actions, scenarios, and deterministic previews | `devrules/design-hub/experience-packs/README.md`, `devrules/workflows/design-experience-system.md` |
+| Select a reusable product shell, scene recipe, interaction primitive, or capability-gated experiment | `experience-patterns/README.md`, then only the selected catalog entry |
 | Create or refactor a landing page while preserving the project design system | `../landing-page/README.md`, `devrules/workflows/landing-page.md`, then the routed design workflow |
 
 ## Domain Principles
@@ -60,3 +57,7 @@ UI templates define product-grade surfaces. They are not landing-page prompts. F
 - Component states are part of the design system: empty, loading, partial, error, disabled, permission-denied, success, destructive confirmation.
 - Domain concepts should be visible in layout hierarchy, not hidden behind generic cards.
 - Visual polish must be verified with screenshots when UI changes matter.
+- `templates/ui/experience-patterns/` holds lightweight, platform-neutral
+  interaction contracts. Complete executable surface templates live in
+  `design-hub/experience-packs/` so behavior and visual styling can be composed and
+  validated independently.

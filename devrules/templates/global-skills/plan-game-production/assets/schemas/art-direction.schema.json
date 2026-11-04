@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.invalid/plan-game-production/art-direction.schema.json",
+  "title": "Governed art direction grammar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "compiler_version",
+    "project_id",
+    "status",
+    "source_refs",
+    "visual_promise",
+    "gameplay_function",
+    "axes",
+    "reference_translations",
+    "asset_strategy",
+    "global_forbidden_patterns",
+    "representative_states",
+    "claim_limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "compiler_version": { "const": "devrules-art-direction-v1" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "status": { "enum": ["Candidate", "Accepted", "Superseded"] },
+    "source_refs": { "$ref": "#/$defs/nonEmptyStrings" },
+    "visual_promise": { "type": "string", "minLength": 1 },
+    "gameplay_function": { "type": "string", "minLength": 1 },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mood",
+        "palette_value",
+        "shape_silhouette",
+        "proportion_scale",
+        "materials_surface",
+        "lighting_atmosphere",
+        "camera_composition",
+        "motion_vfx",
+        "ui_typography",
+        "environment_density",
+        "audio_feedback"
+      ],
+      "properties": {
+        "mood": { "$ref": "#/$defs/axis" },
+        "palette_value": { "$ref": "#/$defs/axis" },
+        "shape_silhouette": { "$ref": "#/$defs/axis" },
+        "proportion_scale": { "$ref": "#/$defs/axis" },
+        "materials_surface": { "$ref": "#/$defs/axis" },
+        "lighting_atmosphere": { "$ref": "#/$defs/axis" },
+        "camera_composition": { "$ref": "#/$defs/axis" },
+        "motion_vfx": { "$ref": "#/$defs/axis" },
+        "ui_typography": { "$ref": "#/$defs/axis" },
+        "environment_density": { "$ref": "#/$defs/axis" },
+        "audio_feedback": { "$ref": "#/$defs/axis" }
+      }
+    },
+    "reference_translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_ref", "liked_attributes", "project_rules", "copying_exclusions"],
+        "properties": {
+          "source_ref": { "type": "string", "minLength": 1 },
+          "liked_attributes": { "$ref": "#/$defs/nonEmptyStrings" },
+          "project_rules": { "$ref": "#/$defs/nonEmptyStrings" },
+          "copying_exclusions": { "$ref": "#/$defs/nonEmptyStrings" }
+        }
+      }
+    },
+    "asset_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "sources", "provenance_required", "validation"],
+      "properties": {
+        "mode": { "enum": ["procedural", "licensed", "generated", "authored", "hybrid", "unresolved"] },
+        "sources": { "$ref": "#/$defs/strings" },
+        "provenance_required": { "const": true },
+        "validation": { "$ref": "#/$defs/nonEmptyStrings" }
+      }
+    },
+    "global_forbidden_patterns": { "$ref": "#/$defs/nonEmptyStrings" },
+    "representative_states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "scene_or_fixture", "camera", "state_predicate", "evidence_types"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "scene_or_fixture": { "type": "string", "minLength": 1 },
+          "camera": { "type": "string", "minLength": 1 },
+          "state_predicate": { "type": "string", "minLength": 1 },
+          "evidence_types": { "$ref": "#/$defs/nonEmptyStrings" }
+        }
+      }
+    },
+    "claim_limitations": { "$ref": "#/$defs/nonEmptyStrings" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "strings": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "nonEmptyStrings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicability", "intent", "observable_rules", "forbidden", "evidence_views"],
+      "properties": {
+        "applicability": { "enum": ["Required", "Deferred", "NotApplicable", "Unresolved"] },
+        "intent": { "type": "string", "minLength": 1 },
+        "observable_rules": { "$ref": "#/$defs/nonEmptyStrings" },
+        "forbidden": { "$ref": "#/$defs/strings" },
+        "evidence_views": { "$ref": "#/$defs/nonEmptyStrings" }
+      }
+    }
+  }
+}

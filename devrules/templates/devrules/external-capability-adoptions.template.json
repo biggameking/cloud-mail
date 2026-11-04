@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-capability-adoptions",
+  "projectRef": "project-0000000000000000",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "adoptions": [],
+  "digest": "sha256:558151c208f8727a84269768ab2e20daa3fcd0e478fa17a8864c0820afcf072c"
+}

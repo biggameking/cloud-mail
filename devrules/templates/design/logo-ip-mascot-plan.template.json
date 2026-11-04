@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-logo-ip-mascot-plan",
+  "productContext": "A calm planning product for independent professionals; friendly, dependable, and low-friction.",
+  "variantsPerDirection": 2,
+  "cornerSequence": [
+    "lower-left",
+    "lower-right"
+  ],
+  "subtleDepth": true,
+  "directions": [
+    {
+      "id": "A",
+      "subject": "otter",
+      "productConnection": "calm control and dependable daily flow",
+      "definingFeature": "one broad rounded tail",
+      "characterColors": [
+        "warm sand",
+        "deep ink blue"
+      ],
+      "backgroundColor": "muted sky blue",
+      "variantNotes": [
+        "Emphasize a compact cheek-led silhouette.",
+        "Emphasize the broad tail as negative-space counterweight."
+      ]
+    },
+    {
+      "id": "B",
+      "subject": "owl",
+      "productConnection": "clear priorities and quiet attention",
+      "definingFeature": "one wide rounded eye mask",
+      "characterColors": [
+        "soft cream",
+        "deep plum"
+      ],
+      "backgroundColor": "muted apricot",
+      "variantNotes": [
+        "Use a squat body with an especially wide eye mask.",
+        "Use the eye mask to create the main internal color mass."
+      ]
+    },
+    {
+      "id": "C",
+      "subject": "sprout robot",
+      "productConnection": "small actions growing into steady progress",
+      "definingFeature": "one pair of broad rounded sprout leaves",
+      "characterColors": [
+        "fresh leaf green",
+        "charcoal navy"
+      ],
+      "backgroundColor": "muted lavender",
+      "variantNotes": [
+        "Keep the robot body nearly circular and the sprout compact.",
+        "Use the paired leaves as the dominant top silhouette."
+      ]
+    }
+  ]
+}

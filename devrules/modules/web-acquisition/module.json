@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "web-acquisition",
+  "revision": 1,
+  "archetypes": [
+    "capability",
+    "connector"
+  ],
+  "owner": "scripts/devrules-lib/web-acquisition",
+  "summary": "Governed search, fetch, source checking, retrieval, cache, and read-only provider boundary.",
+  "provides": {
+    "capabilities": [
+      "web.check@1",
+      "web.fetch@1",
+      "web.retrieve@1",
+      "web.search@1"
+    ]
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/web-acquisition",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "brave-connector",
+      "kind": "connector",
+      "mode": "file",
+      "source": "scripts/devrules-lib/web-acquisition/providers/brave-search.mjs"
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-web-capability-extension.ts"
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-web-acquisition-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/web-acquisition",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "web.check@1",
+        "web.fetch@1",
+        "web.retrieve@1",
+        "web.search@1"
+      ],
+      "requiredEvents": [],
+      "requiresModules": [
+        "capability-runtime-foundation"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "web-acquisition"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": "pi-web-capability-extension.ts"
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-web-acquisition-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "web-acquisition",
+        "after": [
+          "review-exchange"
+        ]
+      },
+      "limitations": [
+        "browser-cookie-and-hosted-fetch-disabled",
+        "public-direct-fetch-only",
+        "search-provider-explicit-configuration"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "web-research-acquisition"
+    ],
+    "commands": [],
+    "capabilities": [
+      "web.check@1",
+      "web.fetch@1",
+      "web.retrieve@1",
+      "web.search@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write",
+      "provider-read"
+    ],
+    "credentials": "reference-only",
+    "credentialRefs": [
+      "BRAVE_SEARCH_API_KEY"
+    ],
+    "dataEgress": "public-network",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/web-acquisition-selftest.mjs",
+      "test:scripts/pi-web-capability-extension-selftest.mjs",
+      "test:scripts/pi-web-capability-runtime-smoke.mjs"
+    ]
+  },
+  "interfaces": {
+    "connector": {
+      "id": "brave-search",
+      "resource": "brave-connector",
+      "provider": "api.search.brave.com",
+      "mode": "read-only",
+      "credentialRefs": [
+        "BRAVE_SEARCH_API_KEY"
+      ],
+      "dataEgress": "declared-provider"
+    }
+  },
+  "compatibility": {
+    "aliases": [
+      "pi-web-acquisition"
+    ],
+    "conflicts": [],
+    "supersedes": [
+      "npm:pi-web-access"
+    ]
+  },
+  "origin": {
+    "kind": "absorbed-external",
+    "source": "npm:pi-web-access@0.24.0",
+    "sourceRevision": "3b875f574840eebae39e5fede0d99a5f7c71f482",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/pi-plugin-capability-decoupling-implementation-ledger.md#d4"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "pi-web-acquisition"
+  }
+}

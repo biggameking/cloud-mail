@@ -23,9 +23,7 @@ outputs:
   - retry policy
   - diagnostics checklist
 case_sources:
-  - SetMail SMTP queue and templates
-  - html-to-image email verification and email smoke scripts
-  - planner-v0 notification settings
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
 last_reviewed: 2026-06-11

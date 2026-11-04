@@ -19,19 +19,18 @@ do_not_use_when:
   - All state is server-only and online-only.
 outputs:
   - authority map
+  - entity replication contract
+  - remote command contract when applicable
   - sync category map
   - per-device setting policy
   - membership/entitlement notes
   - verification checklist
 case_sources:
-  - DeGit settings and sync scheme
-  - planner-v0 data gateway sync-v2
-  - structureUI offline workspace cache
-  - SetMail local-first architecture
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/backup-maintenance.md
   - devrules/workflows/ios-account-data-architecture.md
-last_reviewed: 2026-07-15
+last_reviewed: 2026-08-06
 ---
 
 # Local-First Sync
@@ -66,6 +65,47 @@ Separate:
 - excluded categories that must never sync
 
 Do not let UI toggles overlap hidden auto-included categories without documentation.
+
+## Entity Replication Contract
+
+For every synced entity or category record:
+
+- application-generated immutable ID and schema/contract version;
+- source of truth, replication scope, mutability, and per-field/whole-record
+  merge policy;
+- ordering/version mechanism and behavior for duplicate, stale, missing, and
+  out-of-order events;
+- offline creation/edit limits, reconnect behavior, retry/backoff, and visible
+  pending/failed state;
+- deletion/tombstone, retention, purge, export, restore, and device-loss rules;
+- encryption, sensitive-field exclusion, key ownership, migration, rollback,
+  interrupted migration, and recovery evidence.
+
+Conflict resolution must be deterministic and explainable. Last-write-wins is a
+real product decision only when clocks, causality, acceptable data loss, and
+recovery are documented. Derived/cache data should be rebuildable and must not
+overwrite its authority.
+
+## Data Plane And Command Plane
+
+Do not encode remote-control requests as ordinary synchronized preferences or
+records. Durable state replication and addressed commands have different order,
+authorization, expiry, progress, cancellation, and audit requirements.
+
+For each remote command define:
+
+- immutable command ID and idempotency key;
+- authenticated source, exact target device/class, required capability, user
+  permission, and target-version compatibility;
+- creation time, TTL, and lifecycle `queued`, `accepted`, `running`, then
+  `succeeded`, `failed`, or `cancelled`, plus `expired`;
+- acknowledgement versus optimistic UI, progress/result schema, retry and
+  deduplication, cancellation semantics, reconnect, and partial execution;
+- audit fields, privacy-safe error details, retention, and revocation behavior.
+
+An unreachable or revoked target cannot silently become success. A retry must
+not repeat a non-idempotent side effect, and stale progress must not replace a
+terminal result.
 
 ## Cloud And LAN Split
 
@@ -116,5 +156,8 @@ approved `account_backed` lane and keep an application-generated internal
 - Optional sync toggles match backend behavior.
 - Sensitive local data is excluded by default.
 - Sync status is visible to users.
+- Every entity defines ID, version, conflict, offline, deletion, migration, and
+  recovery behavior.
+- Remote commands, when present, use a separate addressed and auditable contract.
 - iOS/iPadOS work has a current account/data decision before persistence or auth
   implementation begins.

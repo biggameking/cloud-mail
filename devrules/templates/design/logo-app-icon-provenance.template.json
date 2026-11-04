@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-logo-app-icon-provenance",
+  "productType": "product-software",
+  "assetFamily": "logo",
+  "selectedMaster": {
+    "path": "replace-with-project-relative-generated-master-path",
+    "sha256": "replace-with-64-character-sha256",
+    "origin": "image-generation-model",
+    "creativeSourceCount": 1,
+    "generationCapability": "replace-with-host-capability",
+    "promptReference": "replace-with-project-authorized-reference",
+    "parentSha256": null,
+    "rightsNotes": "original generation; no unlicensed source assets"
+  },
+  "design": {
+    "coreIdea": "replace-with-one-core-idea",
+    "memoryHook": "replace-with-one-memory-hook",
+    "crossPlatformCoreShape": true,
+    "gameFeatureSignal": null
+  },
+  "boundaryContract": {
+    "exportCanvas": "square; record final pixel dimensions in project evidence",
+    "outerSilhouette": "replace-with-asset-outer-silhouette",
+    "outerBoundaryMode": "full-bleed | inset | transparent-silhouette",
+    "innerContainer": "none-or-explicitly-approved-inner-container",
+    "outsideSilhouette": "transparent-or-explicitly-approved-surface-treatment",
+    "platformMask": "separate-platform-mask-preview",
+    "proofReference": "replace-with-contrasting-background-1-to-1-boundary-proof"
+  },
+  "derivatives": [
+    {
+      "path": "replace-with-project-relative-final-asset-path",
+      "sha256": "replace-with-64-character-sha256",
+      "sourceSha256": "replace-with-selected-master-sha256",
+      "operations": [
+        "crop",
+        "optical-centering",
+        "resize",
+        "color-profile-conversion",
+        "platform-format-export"
+      ],
+      "target": "brand-master"
+    }
+  ],
+  "quality": {
+    "singleCoreIdea": true,
+    "silhouetteDistinct": true,
+    "negativeSpaceIntentional": true,
+    "opticalBalance": true,
+    "smallSizeRecognition": true,
+    "shortExposureMemorable": true,
+    "monochromeValid": true,
+    "contrastValid": true,
+    "exactLettering": true,
+    "differentiated": true,
+    "platformPackagingCurrent": true,
+    "realExportsInspected": true,
+    "productSoftwareRestrainedDetail": true,
+    "gameFocalHierarchy": null,
+    "gameSmallSizeFeatureSignal": null
+  }
+}

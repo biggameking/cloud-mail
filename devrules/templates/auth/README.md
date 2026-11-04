@@ -26,15 +26,7 @@ outputs:
   - elevated operation policy
   - audit checklist
 case_sources:
-  - magic-novel-forge/docs/templates early admin permission experience
-  - planner-v0/lib/auth
-  - planner-v0/lib/permissions
-  - NovelWiki/src/lib/auth
-  - NovelWiki/src/lib/admin
-  - DeGit/src/stores/authStore.ts
-  - DeGit/src/services/auth-session-preference.ts
-  - FrameCast/src/account/oauth-client.ts
-  - auto-threads/src/components/auth
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
   - devrules/workflows/devrules-audit.md
@@ -65,7 +57,7 @@ Authentication answers "who is acting." Authorization answers "what may this act
 
 ## Case Patterns To Borrow
 
-- planner-v0 separates request auth helpers, admin request helpers, permission types, OTP, hooks, and data backup/export permissions.
-- NovelWiki separates admin core services from billing/admin queue concerns.
-- DeGit stores session preference and auth state separately from Tauri API auth methods.
-- FrameCast keeps OAuth client behavior covered with focused tests, useful for callback and token-edge cases.
+- Separate request-auth helpers, admin-request helpers, permission types, OTP, hooks, and backup/export permissions.
+- Keep admin core services separate from billing and administrative queue concerns.
+- Store session preferences and authentication state separately from native API authentication methods.
+- Cover OAuth client behavior with focused callback and token-edge tests.

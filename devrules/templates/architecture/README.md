@@ -22,15 +22,11 @@ outputs:
   - platform lane policy
   - contract governance plan
 case_sources:
-  - planner-v0 platform sync boundary checklist
-  - SetMail architecture
-  - structureUI packages/domain separation
-  - OpsHub apps/packages split
-  - DeGit services and Tauri module split
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/architecture-change-review.md
   - devrules/workflows/devrules-audit.md
-last_reviewed: 2026-07-01
+last_reviewed: 2026-08-06
 ---
 
 # Architecture Domain Templates
@@ -47,4 +43,6 @@ Architecture templates help agents preserve system shape. Use them before broad 
 | --- | --- |
 | `modular-boundaries.md` | Responsibilities, layers, adapters, services, UI, data access, side effects. |
 | `monorepo-platform-lanes.md` | Web/desktop/mobile lanes, shared packages, capability-specific divergence. |
+| `multi-platform-product-contract.md` | Product topology, surface roles, orthogonal feature ownership, data/command/identity/entitlement boundaries, and phase acceptance. |
+| `multi-platform-product-contract.template.json` | Machine-readable target and capability discovery sidecar; false capabilities remain not applicable. |
 | `contract-governance.md` | API/route/event/schema/manifest contracts and verification. |

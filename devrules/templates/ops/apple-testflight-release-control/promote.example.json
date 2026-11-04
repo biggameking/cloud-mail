@@ -1,0 +1,14 @@
+{
+  "candidateId": "<candidate-prefix>-1.0.0-20",
+  "buildNumber": 20,
+  "releaseVersion": "1.0.0",
+  "releaseNotes": ["面向用户的正式版本说明。"],
+  "knownLimitations": [],
+  "materialRefs": ["docs/app-store/<reviewed-material>"],
+  "launchPlanPath": "docs/app-store/releases/<candidate>/launch-plan.json",
+  "selectionAuthority": {
+    "confirmedBy": "user",
+    "confirmedAt": "<iso-8601-time>",
+    "evidenceRef": "<user-confirmation-reference>"
+  }
+}

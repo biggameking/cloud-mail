@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "id": "ui-visual-quality",
+  "revision": 4,
+  "archetypes": [
+    "skill"
+  ],
+  "owner": "templates/global-skills/ui-visual-quality",
+  "summary": "Managed UI direction, aesthetic diagnosis, and cross-validated rendered-evidence Skill distributed through the existing Skill authority.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "skill-assets",
+      "kind": "skill",
+      "mode": "set",
+      "source": "templates/global-skills/ui-visual-quality",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/anti-template-diagnostics.md",
+        "references/direction-and-composition.md",
+        "references/reference-study.md",
+        "references/visual-evidence-loop.md",
+        "references/visual-production.md",
+        "references/existing-ui-refinement.md"
+      ]
+    }
+  ],
+  "projections": {
+    "codex": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "ui-visual-quality"
+        }
+      ],
+      "limitations": []
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "ui-visual-quality"
+        }
+      ],
+      "limitations": []
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "ui-visual-quality"
+        }
+      ],
+      "limitations": [
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "ui-visual-quality"
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "ui-design-standards"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/global-managed-skills-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/workflow-activation-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "skill": {
+      "id": "ui-visual-quality",
+      "resource": "skill-assets",
+      "defaultEnabled": false,
+      "enabledSince": "5.30.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/anti-template-diagnostics.md",
+        "references/direction-and-composition.md",
+        "references/reference-study.md",
+        "references/visual-evidence-loop.md",
+        "references/visual-production.md",
+        "references/existing-ui-refinement.md"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "4984ae73bc8603eebafb5bca0a0dfb21bb274779a784a6cd6f190b52ce55afbc"
+        ]
+      }
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:ui-visual-quality",
+    "sourceRevision": "revision:4",
+    "reviewedAt": "2026-08-22",
+    "evidenceRefs": [
+      "repo:github/Nutlope/hallmark@13ac0ec7e148655948100b6396439e481361d690",
+      "test:scripts/global-managed-skills-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs"
+    ]
+  }
+}

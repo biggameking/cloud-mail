@@ -25,12 +25,7 @@ outputs:
   - API auth helper pattern
   - client hook checklist
 case_sources:
-  - planner-v0/lib/auth
-  - DeGit/src/stores/authStore.ts
-  - DeGit/src/services/auth-session-preference.ts
-  - FrameCast/src/account/oauth-client.ts
-  - auto-threads/src/components/auth
-  - NovelWiki/src/components/auth
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
   - devrules/workflows/ios-account-data-architecture.md

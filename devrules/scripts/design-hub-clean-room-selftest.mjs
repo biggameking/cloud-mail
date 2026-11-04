@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { createCleanRoomAuthorBrief } from './devrules-lib/design-hub/clean-room.mjs';
+const observation={schemaVersion:1,observationId:'observation-test',sourceDigest:'sha256:'+'d'.repeat(64),rightsMode:'reference-only',portableMechanisms:[{id:'direct-layout',axis:'structure',description:'Use direct content layout with one meaningful boundary.',fit:['bounded product content'],notFor:['source reconstruction']}],excludedIdentityTraits:['source-name-url-brand-assets-copy-and-distinctive-subject-matter'],observerLimitations:['Only portable mechanisms were retained.'],status:'observer-reviewed'};
+const brief=createCleanRoomAuthorBrief(observation);
+assert.equal(brief.status,'author-ready');
+assert.equal(brief.observationDigest.length,71);
+assert(!JSON.stringify(brief).includes('http'));
+const leaked=structuredClone(observation);leaked.portableMechanisms[0].description='See https://example.invalid/source';
+assert.throws(()=>createCleanRoomAuthorBrief(leaked),/source-identity-leak/);
+console.log('design-hub clean-room selftest: PASS');

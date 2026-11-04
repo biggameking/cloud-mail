@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/extraction-record.schema.json",
+  "title": "Knowledge Compiler Extraction Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "extractionId", "providerId", "providerDigest", "requestedSourceIds", "processedSourceIds", "failedSources", "status", "networkUsed", "dependenciesInstalled", "generatedContentExecuted", "units", "observations"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "extractionId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "providerId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{2,127}$"},
+    "providerDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "requestedSourceIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "processedSourceIds": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "failedSources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["sourceId", "reason"], "properties": {"sourceId": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1, "maxLength": 1000}}}},
+    "status": {"enum": ["complete", "partial", "failed", "blocked"]},
+    "networkUsed": {"type": "boolean"},
+    "dependenciesInstalled": {"type": "boolean"},
+    "generatedContentExecuted": {"const": false},
+    "units": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["unitId", "sourceId", "kind", "ordinal", "contentDigest", "textRef"], "properties": {"unitId": {"type": "string", "minLength": 1}, "sourceId": {"type": "string", "minLength": 1}, "kind": {"enum": ["document", "chapter", "section", "appendix", "table", "figure-caption", "other"]}, "ordinal": {"type": "integer", "minimum": 0}, "contentDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}, "textRef": {"type": "string", "minLength": 1}, "parentUnitId": {"type": "string", "minLength": 1}, "title": {"type": "string"}}}},
+    "observations": {"type": "object", "additionalProperties": false, "required": ["sanitizationFindings", "mediaLoss", "structureWarnings"], "properties": {"sanitizationFindings": {"type": "array", "items": {"type": "string"}}, "mediaLoss": {"type": "array", "items": {"type": "string"}}, "structureWarnings": {"type": "array", "items": {"type": "string"}}}}
+  }
+}

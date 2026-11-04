@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "skill-recorder-approved-analysis",
+  "approved": true,
+  "operationId": null,
+  "intent": "Describe one reviewed, semantically stable repeated operation.",
+  "steps": [
+    {
+      "kind": "calculation",
+      "text": "Observe the current project-local state and decide whether work is required.",
+      "evidenceRefs": ["evidence-observation-01"]
+    },
+    {
+      "kind": "action",
+      "text": "Perform the reviewed semantic action without embedding a tool-specific gesture.",
+      "evidenceRefs": ["evidence-action-01"]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "item.id",
+      "description": "Stable project-local item identity.",
+      "required": true
+    }
+  ],
+  "captureSummary": {
+    "containsRawFrames": false,
+    "containsClipboardContent": false,
+    "containsSecrets": false,
+    "containsNarration": false,
+    "containsWindowTitles": false,
+    "containsFullUrls": false,
+    "containsSessionIdentifiers": false
+  }
+}

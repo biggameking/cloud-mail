@@ -1,0 +1,3 @@
+name: devrules 标准模式
+description: DeepSeek Harness standard coding Agent with devrules-governed routing, Skills, and Goal acceptance policy.
+order: 1

@@ -5,6 +5,17 @@ export function hash(content) {
   return crypto.createHash('sha256').update(content).digest('hex');
 }
 
+export function hashWithNormalizedTextLineEndings(content) {
+  if (!Buffer.isBuffer(content) || content.includes(0)) return hash(content);
+  const text = content.toString('utf8');
+  if (!Buffer.from(text, 'utf8').equals(content)) return hash(content);
+  return hash(Buffer.from(text.replace(/\r\n/g, '\n'), 'utf8'));
+}
+
+export function contentMatchesHashIgnoringTextLineEndings(content, expectedHash) {
+  return hash(content) === expectedHash || hashWithNormalizedTextLineEndings(content) === expectedHash;
+}
+
 export async function fileFingerprint(filePath) {
   const stat = await fs.lstat(filePath).catch((error) => {
     if (error?.code === 'ENOENT') return null;

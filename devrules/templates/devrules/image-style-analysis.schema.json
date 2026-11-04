@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/image-style-analysis.schema.json",
+  "title": "devrules Image Style Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "format", "status", "style", "sourceManifestDigest", "images"],
+  "properties": {
+    "schemaVersion": { "enum": [1, 2] },
+    "format": { "const": "devrules-image-style-observation" },
+    "profile": { "const": "devrules-image-style-observation@2" },
+    "status": { "enum": ["draft", "reviewed"] },
+    "style": { "$ref": "#/$defs/style" },
+    "sourceManifestDigest": { "$ref": "#/$defs/sha256" },
+    "consensusPolicy": { "$ref": "#/$defs/policy" },
+    "boundaryTerms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content": { "$ref": "#/$defs/terms" },
+        "identity": { "$ref": "#/$defs/terms" }
+      }
+    },
+    "negativeConstraints": {
+      "type": "array",
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/negativeConstraint" }
+    },
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/image" }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "sha256": { "type": "string", "pattern": "^(?:sha256:)?[a-fA-F0-9]{64}$" },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "name": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimumSupportRatio": { "type": "number", "exclusiveMinimum": 0.5, "maximum": 1 },
+        "minimumSupportCount": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "minimumMeanConfidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "terms": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "target": { "enum": ["image", "ui", "game-art"] },
+    "negativeConstraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "description", "targets"],
+      "properties": {
+        "key": { "$ref": "#/$defs/slug" },
+        "description": { "$ref": "#/$defs/text" },
+        "targets": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/target" } }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "claims"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "evidenceFamily": { "$ref": "#/$defs/slug" },
+        "claims": { "type": "array", "minItems": 0, "maxItems": 256, "items": { "$ref": "#/$defs/claim" } }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis", "key", "description", "mechanism", "confidence", "portability", "targets", "evidence"],
+      "properties": {
+        "axis": { "enum": ["medium", "composition", "color", "lineShape", "lighting", "depth", "textureMaterial", "typography", "imagery", "motion", "uiLayout", "uiComponents", "camera", "silhouette", "worldbuilding", "gameplayReadability", "assetProduction", "rendering"] },
+        "key": { "$ref": "#/$defs/slug" },
+        "description": { "$ref": "#/$defs/text" },
+        "mechanism": { "$ref": "#/$defs/text" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "portability": { "enum": ["core", "conditional", "content", "identity", "unknown"] },
+        "targets": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/target" } },
+        "evidence": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region", "detail"],
+      "properties": {
+        "region": {
+          "oneOf": [
+            { "enum": ["full", "foreground", "midground", "background"] },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["x", "y", "width", "height"],
+              "properties": {
+                "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                "y": { "type": "number", "minimum": 0, "maximum": 1 },
+                "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+                "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+              }
+            }
+          ]
+        },
+        "detail": { "$ref": "#/$defs/text" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schemaVersion": { "const": 2 } }, "required": ["schemaVersion"] },
+      "then": { "required": ["profile"] },
+      "else": { "not": { "required": ["profile"] } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "reviewed" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "images": {
+            "items": {
+              "properties": { "claims": { "minItems": 1 } },
+              "required": ["claims"]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

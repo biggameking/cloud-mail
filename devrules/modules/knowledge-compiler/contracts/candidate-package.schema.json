@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/candidate-package.schema.json",
+  "title": "Knowledge Compiler Candidate Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "candidateId", "state", "candidateClass", "sourceDigests", "files", "provenance", "coverage", "security", "rights", "evaluation", "publicationPolicy", "maintainedAuthority", "hostProjection"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "candidateId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "state": {"enum": ["staged", "candidate", "verified", "blocked", "deprecated", "revoked"]},
+    "candidateClass": {"enum": ["source-bound-reference", "operational-procedure", "hybrid", "creative-method"]},
+    "sourceDigests": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}},
+    "files": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "provenance": {"type": "object", "additionalProperties": false, "required": ["claimCount", "reachableClaimCount", "inferenceCount"], "properties": {"claimCount": {"type": "integer", "minimum": 0}, "reachableClaimCount": {"type": "integer", "minimum": 0}, "inferenceCount": {"type": "integer", "minimum": 0}}},
+    "coverage": {"type": "object", "additionalProperties": false, "required": ["unitCount", "disposedUnitCount", "unresolvedUnitCount"], "properties": {"unitCount": {"type": "integer", "minimum": 0}, "disposedUnitCount": {"type": "integer", "minimum": 0}, "unresolvedUnitCount": {"type": "integer", "minimum": 0}}},
+    "security": {"type": "object", "additionalProperties": false, "required": ["state", "findings", "generatedExecutablePresent", "generatedExecutableExecuted"], "properties": {"state": {"enum": ["pass", "fail", "unknown"]}, "findings": {"type": "array", "items": {"type": "string"}}, "generatedExecutablePresent": {"type": "boolean"}, "generatedExecutableExecuted": {"const": false}}},
+    "rights": {"type": "object", "additionalProperties": false, "required": ["state", "allowedLanes", "findings"], "properties": {"state": {"enum": ["pass", "fail", "unknown"]}, "allowedLanes": {"type": "array", "uniqueItems": true, "items": {"enum": ["private-candidate", "project-specific-candidate", "maintained-private-review", "public-review-required"]}}, "findings": {"type": "array", "items": {"type": "string"}}}},
+    "evaluation": {"type": "object", "additionalProperties": false, "required": ["state", "baselineCompared", "unknownMetrics"], "properties": {"state": {"enum": ["pass", "fail", "unknown"]}, "baselineCompared": {"type": "boolean"}, "unknownMetrics": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}}},
+    "publicationPolicy": {"type": "object", "additionalProperties": false, "required": ["privateUseAllowed", "maintainedPrivateReviewAllowed", "publicReviewAllowed", "reason"], "properties": {"privateUseAllowed": {"type": "boolean"}, "maintainedPrivateReviewAllowed": {"type": "boolean"}, "publicReviewAllowed": {"type": "boolean"}, "reason": {"type": "string", "minLength": 1}}},
+    "maintainedAuthority": {"const": false},
+    "hostProjection": {"const": false}
+  }
+}

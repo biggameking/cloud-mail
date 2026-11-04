@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "observation_id": "OBS-EXAMPLE-001",
+  "project_id": "example-game",
+  "problem": "Repeated operational work did not produce a player-visible delta.",
+  "context": "A bounded production wave completed only enabling or maintenance packages.",
+  "root_cause": "The accepted package chain lacked an explicit player-visible integration checkpoint.",
+  "pattern": "A successor chain can look operationally healthy while artifact maturity remains unchanged.",
+  "counterexample": "A risk-reduction package followed by a named, accepted player-visible integration package is not drift.",
+  "evidence_ids": ["EVD-EXAMPLE-001"],
+  "regression_guard": "Status reports separate operational candidates from player-visible candidates and emit a replan signal when the queue has no player package.",
+  "confidence": "medium",
+  "expires_at": "2026-11-20T00:00:00Z",
+  "promotion_status": "project_only",
+  "global_skill_mutation_allowed": false,
+  "created_at": "2026-08-22T00:00:00Z"
+}

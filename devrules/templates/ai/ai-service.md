@@ -28,11 +28,7 @@ outputs:
   - API key and rate-limit plan
   - observability checklist
 case_sources:
-  - magic-novel-forge/docs/templates early AI service experience
-  - NovelEditor/src/services/ai
-  - NovelWiki/src/lib/ai/providers
-  - planner-v0/lib/ai
-  - structureUI/apps/web/lib/ai-assistant.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

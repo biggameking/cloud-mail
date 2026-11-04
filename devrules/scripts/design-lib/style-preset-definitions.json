@@ -1,0 +1,2115 @@
+[
+  {
+    "id": "luminous-documentary",
+    "en": "Luminous Documentary",
+    "zh": "通透纪实",
+    "aliases": [
+      "realistic photography",
+      "写实摄影",
+      "自然纪实"
+    ],
+    "style": "realistic-photographic",
+    "techniques": [
+      "shallow-depth"
+    ],
+    "moods": [
+      "calm"
+    ],
+    "keywords": [
+      "lighting-soft",
+      "camera-wide"
+    ],
+    "description": "Naturalistic observation with restrained staging, honest surface response, and clear human-scale hierarchy.",
+    "suitable": [
+      "credible product or people imagery",
+      "grounded worlds and legible realistic interfaces"
+    ],
+    "avoid": [
+      "fantasy that depends on impossible materials",
+      "privacy-sensitive likeness without authorization"
+    ],
+    "mechanisms": [
+      [
+        "observed-hierarchy",
+        "composition",
+        "Build an off-center observed hierarchy with one clear subject and secondary context that feels discovered rather than staged."
+      ],
+      [
+        "neutral-color-truth",
+        "color",
+        "Use neutral, locally plausible color with restrained saturation and one evidence-led accent."
+      ],
+      [
+        "large-source-light",
+        "lighting",
+        "Model broad natural or practical light with readable shadow direction and protected highlight detail."
+      ],
+      [
+        "human-camera",
+        "camera",
+        "Keep camera height, field of view, and scale close to credible human observation."
+      ],
+      [
+        "honest-surfaces",
+        "texture-material",
+        "Preserve material-specific roughness, wear, grain, and edge behavior without cosmetic over-polish."
+      ],
+      [
+        "plausible-render",
+        "rendering",
+        "Maintain coherent anatomy, perspective, reflections, and contact shadows before adding atmosphere."
+      ]
+    ],
+    "fit": {
+      "image": "The language directly supports believable new subjects without carrying over source identity.",
+      "ui": "Use photographic truth as an asset and spacing discipline; do not make controls imitate a photograph.",
+      "game": "Use physical plausibility as an art-direction constraint while preserving gameplay exaggeration and role readability."
+    },
+    "adapt": {
+      "image": "Choose a credible capture moment and motivated environment for the caller-owned subject.",
+      "ui": "Translate neutral color, honest material, and human-scale rhythm into tokens, content imagery, and restrained elevation.",
+      "game": "Lock camera, scale references, value groups, and material response to the game camera and asset role."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "realistic-photography"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-environment-keyframe"
+      ]
+    }
+  },
+  {
+    "id": "nocturne-cinema",
+    "en": "Nocturne Cinema",
+    "zh": "夜幕电影",
+    "aliases": [
+      "cinematic",
+      "电影感",
+      "夜景电影剧照"
+    ],
+    "style": "cinematic",
+    "techniques": [
+      "shallow-depth"
+    ],
+    "moods": [
+      "dramatic",
+      "mysterious"
+    ],
+    "keywords": [
+      "lighting-dramatic",
+      "camera-wide"
+    ],
+    "description": "Motivated nocturnal lighting, deep spatial staging, and restrained accents arranged like a decisive film frame.",
+    "suitable": [
+      "story-led campaigns and hero imagery",
+      "dramatic game worlds and focused premium surfaces"
+    ],
+    "avoid": [
+      "dense operational screens with constant scanning",
+      "scenes without a credible light source or narrative beat"
+    ],
+    "mechanisms": [
+      [
+        "widescreen-staging",
+        "composition",
+        "Stage foreground, subject, and background along one decisive narrative vector with protected negative space."
+      ],
+      [
+        "night-accent-palette",
+        "color",
+        "Anchor near-black and muted local color with one controlled warm or electric accent."
+      ],
+      [
+        "motivated-key-light",
+        "lighting",
+        "Use a visible or inferable key source, selective rim separation, and retained shadow information."
+      ],
+      [
+        "lens-depth",
+        "camera",
+        "Use lens compression or wide perspective deliberately and keep focus depth tied to the story beat."
+      ],
+      [
+        "atmospheric-layers",
+        "depth",
+        "Separate planes through value, haze, occlusion, and light falloff rather than arbitrary blur."
+      ],
+      [
+        "film-surface",
+        "texture-material",
+        "Add fine grain, halation, and weather only where they reinforce scale and light."
+      ]
+    ],
+    "fit": {
+      "image": "The frame grammar transfers directly to new cinematic subjects and narrative moments.",
+      "ui": "The hierarchy and accent logic can guide a dark product surface if legibility and state contrast stay authoritative.",
+      "game": "The staging is valuable for key art and environments when camera and playable silhouettes remain explicit."
+    },
+    "adapt": {
+      "image": "Name the story beat, motivated light source, lens family, and subject separation before atmosphere.",
+      "ui": "Use cinematic contrast for section hierarchy and media framing, never for low-contrast body copy or hidden controls.",
+      "game": "Translate light pools into navigation, threat, objective, and traversal cues under the declared gameplay camera."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "scene-storytelling",
+        "poster-layout-system"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-key-art-campaign",
+        "game-environment-keyframe"
+      ]
+    }
+  },
+  {
+    "id": "offset-editorial",
+    "en": "Offset Editorial",
+    "zh": "偏轴编辑",
+    "aliases": [
+      "editorial",
+      "编辑设计",
+      "杂志编排"
+    ],
+    "style": "editorial",
+    "techniques": [
+      "grid-system",
+      "asymmetric-layout",
+      "typography-led"
+    ],
+    "moods": [
+      "calm"
+    ],
+    "keywords": [
+      "composition-asymmetric",
+      "typography-display"
+    ],
+    "description": "Asymmetric publication hierarchy, disciplined modules, and image-type tension with visible editorial judgment.",
+    "suitable": [
+      "research products and cultural publishing",
+      "information-rich interfaces and codex-like game surfaces"
+    ],
+    "avoid": [
+      "content with no settled hierarchy",
+      "ornament that competes with reading order"
+    ],
+    "mechanisms": [
+      [
+        "offset-grid",
+        "composition",
+        "Use an asymmetric modular grid with one intentional break that marks the primary story."
+      ],
+      [
+        "editorial-palette",
+        "color",
+        "Keep a paper-like neutral field, dark readable text, and one categorical accent."
+      ],
+      [
+        "rules-and-frames",
+        "line-shape",
+        "Use fine rules, crops, captions, and frames to explain grouping rather than decorate it."
+      ],
+      [
+        "type-led-order",
+        "typography",
+        "Make scale, measure, weight, and alignment carry hierarchy before imagery effects."
+      ],
+      [
+        "paced-density",
+        "density",
+        "Alternate dense evidence modules with quiet margins and clear continuation cues."
+      ],
+      [
+        "print-digital-surface",
+        "texture-material",
+        "Use subtle print or paper character without degrading screen sharpness or small text."
+      ]
+    ],
+    "fit": {
+      "image": "The system works for posters, reports, diagrams, and editorial illustration with exact copy zones.",
+      "ui": "The grid and hierarchy translate directly into responsive product layout and structured content components.",
+      "game": "The language suits lore, maps, codices, and key-art systems when gameplay overlays retain faster scanning."
+    },
+    "adapt": {
+      "image": "Reserve exact type zones and balance one dominant image against modular supporting evidence.",
+      "ui": "Turn the publication grid into responsive columns, type tokens, content modules, and explicit reading order.",
+      "game": "Separate diegetic editorial flavor from combat-critical HUD and inventory status signals."
+    },
+    "recipes": {
+      "image": [
+        "poster-layout-system",
+        "document-publishing"
+      ],
+      "ui": [
+        "production-ui-surface",
+        "document-publishing"
+      ],
+      "game": [
+        "game-ui-hud-system",
+        "game-art-style-bible"
+      ]
+    }
+  },
+  {
+    "id": "silent-geometry",
+    "en": "Silent Geometry",
+    "zh": "静默几何",
+    "aliases": [
+      "minimalist",
+      "极简",
+      "克制几何"
+    ],
+    "style": "minimalist",
+    "techniques": [
+      "grid-system"
+    ],
+    "moods": [
+      "calm",
+      "premium"
+    ],
+    "keywords": [
+      "composition-grid",
+      "palette-monochrome"
+    ],
+    "description": "Large quiet fields, exact geometric relationships, and a small number of high-confidence visual decisions.",
+    "suitable": [
+      "premium focused products and diagrams",
+      "readable stylized assets with strong silhouettes"
+    ],
+    "avoid": [
+      "content that requires many simultaneous distinctions",
+      "empty minimalism without hierarchy or purpose"
+    ],
+    "mechanisms": [
+      [
+        "quiet-field",
+        "composition",
+        "Protect a large quiet field around one dominant relationship and align every secondary element deliberately."
+      ],
+      [
+        "bounded-palette",
+        "color",
+        "Use one neutral family and no more than two semantic accents with tested contrast."
+      ],
+      [
+        "exact-geometry",
+        "line-shape",
+        "Prefer crisp primitives, consistent radii, and deliberate proportion over incidental decoration."
+      ],
+      [
+        "flat-depth-order",
+        "depth",
+        "Express depth with overlap, scale, and sparse elevation instead of stacked effects."
+      ],
+      [
+        "measured-type",
+        "typography",
+        "Use a compact type scale, short measures, and conspicuous spacing differences for hierarchy."
+      ],
+      [
+        "low-noise-density",
+        "density",
+        "Remove any element that does not change meaning, action, orientation, or recognition."
+      ]
+    ],
+    "fit": {
+      "image": "The visual economy suits focused subjects, product studies, icons, and conceptual compositions.",
+      "ui": "The hierarchy and token discipline are directly implementable when state coverage is not simplified away.",
+      "game": "The reduced language can produce exceptionally readable silhouettes and levels if world richness remains sufficient."
+    },
+    "adapt": {
+      "image": "Choose one subject relationship, one scale contrast, and one accent instead of filling the frame.",
+      "ui": "Spend whitespace on comprehension while retaining labels, focus states, errors, and responsive controls.",
+      "game": "Use simple masses and sparse accents to separate traversable space, threats, allies, and objectives."
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style",
+        "concept-product-breakdown"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-ui-hud-system"
+      ]
+    }
+  },
+  {
+    "id": "cabinet-of-wonders",
+    "en": "Cabinet of Wonders",
+    "zh": "奇珍陈列",
+    "aliases": [
+      "maximalist",
+      "极繁",
+      "繁复陈列"
+    ],
+    "style": "maximalist",
+    "techniques": [
+      "mixed-media"
+    ],
+    "moods": [
+      "energetic",
+      "playful"
+    ],
+    "keywords": [
+      "palette-vivid",
+      "typography-display"
+    ],
+    "description": "Dense collectible richness organized into bounded zones, recurring motifs, and unmistakable focal hierarchy.",
+    "suitable": [
+      "festival campaigns and collectible worlds",
+      "inventory, codex, and discovery-heavy products"
+    ],
+    "avoid": [
+      "safety-critical or rapid-scan interfaces",
+      "unstructured decoration with no dominant path"
+    ],
+    "mechanisms": [
+      [
+        "zoned-abundance",
+        "composition",
+        "Contain abundance inside clear zones with one dominant focal cluster and two subordinate rhythms."
+      ],
+      [
+        "jewel-palette",
+        "color",
+        "Use saturated jewel families with repeated anchors and neutral separators to prevent chromatic noise."
+      ],
+      [
+        "ornamental-contours",
+        "line-shape",
+        "Repeat a small vocabulary of frames, flourishes, badges, and contour shapes across the system."
+      ],
+      [
+        "layered-cabinet",
+        "depth",
+        "Create cabinet-like depth through shelves, overlap, scale tiers, and foreground framing."
+      ],
+      [
+        "display-contrast",
+        "typography",
+        "Pair expressive display type with an intentionally plain, highly readable information face."
+      ],
+      [
+        "controlled-density",
+        "density",
+        "Use repetition, grouping, and breathing channels so dense detail remains countable and navigable."
+      ]
+    ],
+    "fit": {
+      "image": "The language supports rich posters, collections, world maps, and campaign scenes with disciplined zoning.",
+      "ui": "It can power discovery and collection surfaces only when task paths and controls remain visually protected.",
+      "game": "The system fits collectible worlds and inventories when role, rarity, and gameplay state override ornament."
+    },
+    "adapt": {
+      "image": "Declare the focal cluster, motif family, density zones, and quiet separator regions before adding detail.",
+      "ui": "Confine ornament to framing and rewards while preserving simple forms for navigation, forms, errors, and focus.",
+      "game": "Bind recurring motifs to factions, rarity, biome, or progression and reserve clean silhouettes for play-critical assets."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "poster-layout-system",
+        "brand-touchpoint-board"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-ui-hud-system"
+      ]
+    }
+  },
+  {
+    "id": "tactile-cgi",
+    "en": "Tactile CGI",
+    "zh": "触感 CGI",
+    "aliases": [
+      "3d rendered",
+      "三维渲染",
+      "柔触三维"
+    ],
+    "style": "three-dimensional",
+    "techniques": [
+      "pbr-rendering",
+      "material-study"
+    ],
+    "moods": [
+      "playful",
+      "premium"
+    ],
+    "keywords": [
+      "render-pbr",
+      "lighting-soft"
+    ],
+    "description": "Rounded, physically coherent 3D forms with studio-soft light, bold color blocking, and touchable material separation.",
+    "suitable": [
+      "product heroes and friendly explainers",
+      "stylized props, icons, characters, and spatial interfaces"
+    ],
+    "avoid": [
+      "assets without defined material or scale",
+      "gloss-heavy surfaces that erase hierarchy"
+    ],
+    "mechanisms": [
+      [
+        "hero-mass",
+        "composition",
+        "Build the frame from one large readable 3D mass and a small family of supporting forms."
+      ],
+      [
+        "material-color-blocks",
+        "color",
+        "Assign color by material or semantic role and protect broad clean color regions."
+      ],
+      [
+        "studio-softbox",
+        "lighting",
+        "Use broad studio keys, soft fill, and contact shadows that reveal form without harsh glare."
+      ],
+      [
+        "rounded-construction",
+        "line-shape",
+        "Use deliberate bevels, rounded transitions, and simple silhouettes before surface detail."
+      ],
+      [
+        "tactile-materials",
+        "texture-material",
+        "Differentiate matte polymer, ceramic, metal, cloth, or glass through coherent roughness and edge response."
+      ],
+      [
+        "stable-occlusion",
+        "depth",
+        "Use overlap, cast shadow, and scale to create stable spatial order at thumbnail size."
+      ]
+    ],
+    "fit": {
+      "image": "The style directly supports product, character, icon, and conceptual 3D imagery.",
+      "ui": "It works as a bounded asset and elevation language, not as permission to make every control skeuomorphic.",
+      "game": "The material and silhouette rules translate well into stylized production assets under an explicit render budget."
+    },
+    "adapt": {
+      "image": "Specify object scale, material stack, bevel family, studio rig, and contact plane.",
+      "ui": "Use tactile 3D for hero assets and stateful icons while keeping text, controls, and focus indicators semantically flat.",
+      "game": "Convert the look into mesh complexity, material channels, texel density, LOD, and in-engine lighting rules."
+    },
+    "recipes": {
+      "image": [
+        "three-d-collectible-toy",
+        "concept-product-breakdown"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-prop-weapon-sheet",
+        "game-art-style-bible"
+      ]
+    }
+  },
+  {
+    "id": "crisp-cel",
+    "en": "Crisp Cel",
+    "zh": "清锐赛璐璐",
+    "aliases": [
+      "anime cel",
+      "动漫赛璐璐",
+      "清晰卡通渲染"
+    ],
+    "style": "anime-cel",
+    "techniques": [
+      "cel-shading",
+      "line-art"
+    ],
+    "moods": [
+      "energetic"
+    ],
+    "keywords": [
+      "palette-vivid",
+      "game-readability"
+    ],
+    "description": "Decisive silhouettes, controlled outlines, stepped value groups, and energetic staging built for instant recognition.",
+    "suitable": [
+      "character-led campaigns and expressive products",
+      "readable characters, creatures, VFX, and game UI"
+    ],
+    "avoid": [
+      "licensed character imitation",
+      "soft rendering that dissolves shape or pose readability"
+    ],
+    "mechanisms": [
+      [
+        "action-diagonal",
+        "composition",
+        "Arrange pose, crop, and supporting shapes along one readable action diagonal."
+      ],
+      [
+        "cel-palette",
+        "color",
+        "Use a limited high-chroma palette with stable local colors and clear light-versus-shadow steps."
+      ],
+      [
+        "controlled-outline",
+        "line-shape",
+        "Vary outline weight by depth and focal importance while keeping interior detail economical."
+      ],
+      [
+        "stepped-light",
+        "lighting",
+        "Use two or three deliberate value bands plus sparse highlights instead of soft airbrushed gradients."
+      ],
+      [
+        "graphic-depth",
+        "depth",
+        "Separate planes with overlap, scale, outline weight, and value grouping."
+      ],
+      [
+        "role-silhouette",
+        "silhouette",
+        "Make pose, costume masses, equipment, and role readable before facial or surface detail."
+      ]
+    ],
+    "fit": {
+      "image": "The language supports original character art, posters, explainers, and energetic scene illustration.",
+      "ui": "It can shape assets, corners, state color, and motion while functional text and controls remain restrained.",
+      "game": "The strong silhouettes and stepped values are directly useful for characters, enemies, VFX, and readable action."
+    },
+    "adapt": {
+      "image": "Lock original character identity, pose line, local palette, outline hierarchy, and exact value steps.",
+      "ui": "Use cel assets and graphic separators as accents, with simple component geometry and complete interaction states.",
+      "game": "Test silhouettes at gameplay size and bind outline, team color, VFX, and value grouping to camera distance."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "character-design-sheet",
+        "illustration-art-style"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-character-production-sheet",
+        "game-vfx-sprite-sheet"
+      ]
+    }
+  },
+  {
+    "id": "misted-pigment",
+    "en": "Misted Pigment",
+    "zh": "雾染水彩",
+    "aliases": [
+      "watercolor",
+      "水彩",
+      "透明水彩"
+    ],
+    "style": "watercolor",
+    "techniques": [
+      "painterly"
+    ],
+    "moods": [
+      "calm",
+      "playful"
+    ],
+    "keywords": [
+      "palette-pastel",
+      "lighting-soft"
+    ],
+    "description": "Transparent pigment blooms, broken edges, paper breathing room, and gentle atmospheric depth.",
+    "suitable": [
+      "editorial nature and story imagery",
+      "soft onboarding, maps, worlds, and illustrative assets"
+    ],
+    "avoid": [
+      "pixel-exact technical diagrams",
+      "interfaces whose small text would sit on uncontrolled texture"
+    ],
+    "mechanisms": [
+      [
+        "airy-asymmetry",
+        "composition",
+        "Use an airy asymmetric cluster with pigment mass balanced by untouched paper."
+      ],
+      [
+        "transparent-washes",
+        "color",
+        "Layer transparent washes and restrained complements while protecting luminous paper tone."
+      ],
+      [
+        "lost-found-edges",
+        "line-shape",
+        "Alternate crisp focal edges with wet, broken, or disappearing peripheral contours."
+      ],
+      [
+        "diffuse-daylight",
+        "lighting",
+        "Suggest soft daylight through value temperature and wash density rather than hard effects."
+      ],
+      [
+        "paper-bloom",
+        "texture-material",
+        "Show believable paper tooth, water blooms, granulation, and pooling at a controlled scale."
+      ],
+      [
+        "atmospheric-wash",
+        "depth",
+        "Separate space through wash saturation, edge sharpness, overlap, and cool-to-warm recession."
+      ]
+    ],
+    "fit": {
+      "image": "The medium transfers naturally to new editorial, botanical, narrative, and place-based subjects.",
+      "ui": "Use the watercolor language in bounded assets and background zones while all functional layers stay crisp.",
+      "game": "The style suits story worlds, maps, and soft concept art when production assets receive explicit edge and value rules."
+    },
+    "adapt": {
+      "image": "Name the paper, wash sequence, focal edge map, reserved whites, and pigment temperature plan.",
+      "ui": "Convert wash colors into accessible tokens and confine texture behind stable cards, labels, and controls.",
+      "game": "Define how watercolor softness becomes repeatable shaders, textures, silhouettes, and distance-readable value groups."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style",
+        "nature-science-poster"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-environment-keyframe"
+      ]
+    }
+  },
+  {
+    "id": "breathing-ink",
+    "en": "Breathing Ink",
+    "zh": "留白墨韵",
+    "aliases": [
+      "ink wash",
+      "水墨",
+      "留白水墨"
+    ],
+    "style": "ink-wash",
+    "techniques": [
+      "line-art",
+      "painterly"
+    ],
+    "moods": [
+      "calm",
+      "mysterious"
+    ],
+    "keywords": [
+      "palette-monochrome",
+      "composition-asymmetric"
+    ],
+    "description": "Expressive ink density, calligraphic structure, and purposeful voids that let gesture and atmosphere carry meaning.",
+    "suitable": [
+      "cultural posters and poetic narrative art",
+      "maps, lore, contemplative products, and stylized worlds"
+    ],
+    "avoid": [
+      "generic cultural symbolism without context",
+      "dense controls placed over uncontrolled ink texture"
+    ],
+    "mechanisms": [
+      [
+        "active-void",
+        "composition",
+        "Treat unmarked space as an active counterweight to one concentrated ink gesture."
+      ],
+      [
+        "ink-value-range",
+        "color",
+        "Use a wide monochrome density range with at most one restrained mineral or seal-like accent."
+      ],
+      [
+        "calligraphic-flow",
+        "line-shape",
+        "Build contours from pressure, speed, taper, dry brush, and pooled ink rather than uniform outlines."
+      ],
+      [
+        "paper-absorption",
+        "texture-material",
+        "Model absorbent paper, feathering, dry drag, and wash pooling consistently."
+      ],
+      [
+        "mist-recession",
+        "depth",
+        "Use pale washes, interrupted contours, overlap, and reserved paper to create atmospheric distance."
+      ],
+      [
+        "soft-field-light",
+        "lighting",
+        "Let paper tone and ink density imply soft light without cinematic rim or glossy highlights."
+      ]
+    ],
+    "fit": {
+      "image": "The language directly supports original poetic, historical, landscape, and abstract subjects.",
+      "ui": "The void, rhythm, and accent logic can guide calm products if functional layers remain screen-sharp.",
+      "game": "Ink worlds can be distinctive when silhouette, collision, faction, and interactable cues receive firm production rules."
+    },
+    "adapt": {
+      "image": "Define the dominant brush gesture, reserved void, ink density map, paper behavior, and one optional accent.",
+      "ui": "Use ink as bounded atmosphere or illustration and translate its rhythm into whitespace, dividers, and restrained motion.",
+      "game": "Create repeatable brush, wash, edge, VFX, and environment rules that stay readable under the gameplay camera."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "ink-double-exposure-poster",
+        "illustration-art-style"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-environment-keyframe"
+      ]
+    }
+  },
+  {
+    "id": "ember-impasto",
+    "en": "Ember Impasto",
+    "zh": "烬色厚涂",
+    "aliases": [
+      "oil painting",
+      "油画",
+      "厚涂油画"
+    ],
+    "style": "oil-painted",
+    "techniques": [
+      "painterly",
+      "material-study"
+    ],
+    "moods": [
+      "dramatic"
+    ],
+    "keywords": [
+      "lighting-dramatic",
+      "palette-vivid"
+    ],
+    "description": "Mass-first painterly construction, visible directional brushwork, and warm highlights emerging from deep chromatic shadow.",
+    "suitable": [
+      "dramatic portraits and key art",
+      "heroic worlds, loading art, and expressive campaign surfaces"
+    ],
+    "avoid": [
+      "small operational UI text on painterly fields",
+      "detail-first rendering without a stable value design"
+    ],
+    "mechanisms": [
+      [
+        "mass-first-frame",
+        "composition",
+        "Organize the image as three or four large value masses before rendering local detail."
+      ],
+      [
+        "ember-palette",
+        "color",
+        "Set deep chromatic shadow against a restrained family of ember-like warm highlights."
+      ],
+      [
+        "brush-direction",
+        "line-shape",
+        "Align visible stroke direction with form, motion, and focal flow."
+      ],
+      [
+        "painted-key",
+        "lighting",
+        "Use directional chiaroscuro with compressed fill and selective opaque highlights."
+      ],
+      [
+        "impasto-focus",
+        "texture-material",
+        "Concentrate thick, sharp, high-contrast paint at the focal area and thin peripheral passages."
+      ],
+      [
+        "painterly-depth",
+        "depth",
+        "Separate planes through value temperature, edge control, overlap, and stroke scale."
+      ]
+    ],
+    "fit": {
+      "image": "The language is well suited to original portraits, scenes, covers, and dramatic conceptual work.",
+      "ui": "Use painterly art as a framed content layer and translate value hierarchy into clean component tokens.",
+      "game": "Mass, light, and edge rules are effective for key art and concept art when production assets are simplified explicitly."
+    },
+    "adapt": {
+      "image": "Lock the large value masses, warm focal light, edge map, brush direction, and paint thickness hierarchy.",
+      "ui": "Sample accessible semantic colors from the painting but keep cards, text, controls, and states unpainted and stable.",
+      "game": "Carry mass and palette into a Style Bible, then define simpler in-engine materials, silhouettes, and LOD behavior."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style",
+        "history-classical-themes"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-key-art-campaign",
+        "game-art-style-bible"
+      ]
+    }
+  },
+  {
+    "id": "friendly-vector",
+    "en": "Friendly Vector",
+    "zh": "亲和矢量",
+    "aliases": [
+      "flat vector",
+      "扁平矢量",
+      "扁平插画"
+    ],
+    "style": "vector-flat",
+    "techniques": [
+      "grid-system",
+      "line-art"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "keywords": [
+      "composition-grid",
+      "palette-vivid"
+    ],
+    "description": "Clean categorical shapes, approachable proportions, and disciplined flat color built for systems and reuse.",
+    "suitable": [
+      "product onboarding and explainers",
+      "icons, props, HUD, maps, and modular illustration systems"
+    ],
+    "avoid": [
+      "subjects that depend on photoreal material evidence",
+      "random rounded blobs without semantic structure"
+    ],
+    "mechanisms": [
+      [
+        "modular-scene",
+        "composition",
+        "Assemble the scene from clear reusable groups with one dominant action or relationship."
+      ],
+      [
+        "categorical-color",
+        "color",
+        "Assign a small flat palette by semantic role and preserve contrast across every state."
+      ],
+      [
+        "shape-vocabulary",
+        "line-shape",
+        "Use a consistent vocabulary of curves, corners, stroke weights, and negative-space cutouts."
+      ],
+      [
+        "flat-overlap",
+        "depth",
+        "Create depth with overlap, scale, and sparse shadow rather than volumetric rendering."
+      ],
+      [
+        "plain-type-pairing",
+        "typography",
+        "Pair expressive illustration with a plain, readable type system and stable label zones."
+      ],
+      [
+        "repeatable-density",
+        "density",
+        "Limit each module to one message and repeat spacing and detail density across the family."
+      ]
+    ],
+    "fit": {
+      "image": "The style directly supports diagrams, editorial illustrations, icons, and campaign systems.",
+      "ui": "Its reusable shapes and semantic palette translate directly into a coherent responsive component and asset system.",
+      "game": "The language is effective for maps, HUD, icons, props, and stylized assets when silhouettes stay role-specific."
+    },
+    "adapt": {
+      "image": "Define the reusable shape kit, semantic palette, overlap rules, stroke behavior, and exact label zones.",
+      "ui": "Map shapes, colors, radii, strokes, and spacing into tokens and reusable responsive components.",
+      "game": "Create asset families with shared shape grammar, team and state colors, silhouette rules, and export constraints."
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style",
+        "infographic-engine"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-ui-hud-system",
+        "game-art-style-bible"
+      ]
+    }
+  },
+  {
+    "id": "pocket-pixels",
+    "en": "Pocket Pixels",
+    "zh": "口袋像素",
+    "aliases": [
+      "pixel art",
+      "像素艺术",
+      "像素风"
+    ],
+    "style": "pixel-art",
+    "techniques": [
+      "sprite-sheet",
+      "tileable-pattern"
+    ],
+    "moods": [
+      "playful",
+      "nostalgic"
+    ],
+    "keywords": [
+      "game-readability",
+      "asset-consistency"
+    ],
+    "description": "Cluster-conscious pixel construction, compact palettes, and grid-locked silhouettes designed as a coherent asset family.",
+    "suitable": [
+      "retro product accents and icon systems",
+      "sprites, tiles, props, VFX, and compact readable game worlds"
+    ],
+    "avoid": [
+      "arbitrary low-resolution filters",
+      "assets without a declared pixel grid, scale, or animation budget"
+    ],
+    "mechanisms": [
+      [
+        "pixel-grid",
+        "composition",
+        "Lock every form, gap, alignment, and repeated module to one declared pixel grid."
+      ],
+      [
+        "compact-ramp",
+        "color",
+        "Use compact hue-shifted ramps with reserved colors for interaction, faction, rarity, or danger."
+      ],
+      [
+        "cluster-edges",
+        "line-shape",
+        "Build clean pixel clusters and intentional stair-step contours without isolated noise pixels."
+      ],
+      [
+        "value-bands",
+        "lighting",
+        "Use a small number of readable light and shadow bands rather than blurred gradients."
+      ],
+      [
+        "discrete-planes",
+        "depth",
+        "Separate planes through overlap, scale, outline value, and tile rhythm at native resolution."
+      ],
+      [
+        "sheet-consistency",
+        "asset-production",
+        "Keep canvas, pivot, palette, scale, padding, and animation timing consistent across the asset family."
+      ]
+    ],
+    "fit": {
+      "image": "The language works for deliberate native-resolution illustrations and retro communication assets.",
+      "ui": "Pixel accents can form icons and branded surfaces when controls and text remain accessible at actual device scale.",
+      "game": "The preset directly supports sprite, tile, icon, prop, and VFX production with explicit technical constraints."
+    },
+    "adapt": {
+      "image": "Declare native resolution, display scale, palette size, cluster rules, and whether antialiasing is forbidden.",
+      "ui": "Keep pixel art at integer scaling and use it as an asset language around platform-legible typography and controls.",
+      "game": "Specify pixel-per-unit, sprite canvas, pivot, frame count, tile size, palette, export format, and engine filtering."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-tile-texture-system",
+        "game-vfx-sprite-sheet"
+      ]
+    }
+  },
+  {
+    "id": "faceted-horizon",
+    "en": "Faceted Horizon",
+    "zh": "晶面地平线",
+    "aliases": [
+      "low poly",
+      "低多边形",
+      "晶面低模"
+    ],
+    "style": "low-poly",
+    "techniques": [
+      "isometric"
+    ],
+    "moods": [
+      "calm",
+      "playful"
+    ],
+    "keywords": [
+      "camera-isometric",
+      "game-readability"
+    ],
+    "description": "Broad faceted silhouettes, planar color shifts, and economical geometry organized for distance readability.",
+    "suitable": [
+      "spatial explainers and stylized landscapes",
+      "environment, prop, vehicle, and lightweight game asset systems"
+    ],
+    "avoid": [
+      "close-up realism that requires microgeometry",
+      "faceting applied without silhouette or lighting logic"
+    ],
+    "mechanisms": [
+      [
+        "broad-facet-mass",
+        "composition",
+        "Compose with a few broad faceted masses and a horizon or platform that stabilizes scale."
+      ],
+      [
+        "plane-palette",
+        "color",
+        "Shift hue and value by plane orientation while keeping a restrained shared palette."
+      ],
+      [
+        "hard-facet-edge",
+        "line-shape",
+        "Let silhouette and plane breaks define form without ornamental outlines."
+      ],
+      [
+        "directional-plane-light",
+        "lighting",
+        "Use one clear directional light so adjacent planes remain distinguishable."
+      ],
+      [
+        "layered-landform",
+        "depth",
+        "Use overlapping landforms, scale steps, and atmospheric value bands to establish distance."
+      ],
+      [
+        "modular-geometry",
+        "asset-production",
+        "Build forms from a repeatable polygon-density, pivot, scale, and material budget."
+      ]
+    ],
+    "fit": {
+      "image": "The economical geometry supports landscapes, maps, products, and architectural visualizations.",
+      "ui": "Faceted assets and planar dividers can shape a product surface if controls remain simple and text remains flat.",
+      "game": "The style maps naturally to performant environments and props with explicit silhouette and polygon budgets."
+    },
+    "adapt": {
+      "image": "Set facet scale, plane palette, directional light, camera, and atmospheric depth before surface detail.",
+      "ui": "Use faceted geometry for hero assets and section rhythm while preserving standard control hit areas and typography.",
+      "game": "Define triangle range, smoothing, LOD, collision silhouette, material slots, and camera-distance acceptance."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "architecture-space",
+        "illustration-art-style"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-environment-keyframe",
+        "game-prop-weapon-sheet"
+      ]
+    }
+  },
+  {
+    "id": "voxel-diorama",
+    "en": "Voxel Diorama",
+    "zh": "体素微缩",
+    "aliases": [
+      "voxel",
+      "体素",
+      "体素微缩景观"
+    ],
+    "style": "voxel",
+    "techniques": [
+      "isometric"
+    ],
+    "moods": [
+      "playful"
+    ],
+    "keywords": [
+      "camera-isometric",
+      "asset-consistency"
+    ],
+    "description": "Grid-locked volumetric miniatures with isometric readability, block-scale consistency, and charming environmental storytelling.",
+    "suitable": [
+      "isometric product scenes and maps",
+      "tileable environments, props, buildings, and readable game dioramas"
+    ],
+    "avoid": [
+      "scenes without a declared voxel scale",
+      "micro-detail that breaks the block language"
+    ],
+    "mechanisms": [
+      [
+        "diorama-platform",
+        "composition",
+        "Contain the world on a clear platform with an isometric focal path and readable edge silhouette."
+      ],
+      [
+        "voxel-palette",
+        "color",
+        "Use a limited palette with value separation among terrain, structure, interactable, and background."
+      ],
+      [
+        "block-contour",
+        "line-shape",
+        "Build every contour and negative space from a consistent voxel unit and stair rhythm."
+      ],
+      [
+        "ambient-directional",
+        "lighting",
+        "Combine soft ambient fill with one directional key and compact contact shadows."
+      ],
+      [
+        "stacked-volume",
+        "depth",
+        "Show elevation, occlusion, and traversal layers through stacked blocks and clear height steps."
+      ],
+      [
+        "voxel-kit",
+        "asset-production",
+        "Keep voxel size, pivot, grid origin, palette, module dimensions, and export orientation consistent."
+      ]
+    ],
+    "fit": {
+      "image": "The preset supports charming diagrams, maps, architecture, and miniature scenes.",
+      "ui": "Voxel scenes and icons can provide spatial identity while the interaction layer remains conventionally usable.",
+      "game": "The modular grid and isometric clarity directly support environments, props, tiles, and building kits."
+    },
+    "adapt": {
+      "image": "Specify voxel unit, isometric angle, platform shape, palette, height tiers, and lighting direction.",
+      "ui": "Use voxel assets as navigation landmarks or illustrations and retain crisp labels, controls, and responsive flow.",
+      "game": "Bind voxel unit to world scale, collision, camera, modular kit dimensions, pivots, and texture or vertex-color budget."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "architecture-space",
+        "concept-product-breakdown"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-tile-texture-system",
+        "game-environment-keyframe"
+      ]
+    }
+  },
+  {
+    "id": "layered-paper-relief",
+    "en": "Layered Paper Relief",
+    "zh": "分层纸艺图谱",
+    "aliases": [
+      "paper cut",
+      "纸雕剪纸",
+      "纸艺浮雕"
+    ],
+    "style": "paper-cut",
+    "techniques": [
+      "layered-relief",
+      "line-art"
+    ],
+    "moods": [
+      "calm",
+      "playful"
+    ],
+    "keywords": [
+      "material-paper",
+      "composition-asymmetric"
+    ],
+    "description": "Stacked paper relief, cartographic linework, mineral color, and soft occlusion organized into tactile narrative layers.",
+    "suitable": [
+      "editorial maps and cultural stories",
+      "calm products, readable game worlds, maps, and production assets"
+    ],
+    "avoid": [
+      "photoreal commerce",
+      "paper texture that obscures text, controls, or gameplay cues"
+    ],
+    "mechanisms": [
+      [
+        "paper-atlas-grid",
+        "composition",
+        "Use an asymmetric atlas-like field with one large landform or subject and smaller labeled layers."
+      ],
+      [
+        "mineral-paper-palette",
+        "color",
+        "Use muted mineral colors, warm paper neutrals, and one deeper navigation or focal color."
+      ],
+      [
+        "cut-cartographic-edge",
+        "line-shape",
+        "Combine crisp cut contours with sparse map-like linework and repeated organic notches."
+      ],
+      [
+        "soft-occlusion",
+        "lighting",
+        "Use soft directional light and shallow contact shadows that reveal layer order."
+      ],
+      [
+        "paper-fiber",
+        "texture-material",
+        "Keep subtle fiber, deckle variation, and printed ink behavior consistent at the delivery scale."
+      ],
+      [
+        "stacked-relief",
+        "depth",
+        "Express depth as a bounded stack of paper planes with clear overlaps and no impossible intersections."
+      ]
+    ],
+    "fit": {
+      "image": "The style supports original maps, posters, environments, diagrams, and story-led illustrations.",
+      "ui": "Paper layers translate into tokenized surfaces, borders, and illustration while controls remain clear and responsive.",
+      "game": "The hierarchy and layered values can support maps, key art, environments, props, and readable stylized production assets."
+    },
+    "adapt": {
+      "image": "Set the layer stack, cut-edge family, mineral palette, paper stock, shadow depth, and copy-safe zones.",
+      "ui": "Translate paper planes into a small elevation scale, semantic surfaces, crisp type, and accessible interaction states.",
+      "game": "Bind relief layers to camera, gameplay value groups, silhouettes, modular asset construction, and a bounded renderer."
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style",
+        "nature-science-poster"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-environment-keyframe"
+      ]
+    }
+  },
+  {
+    "id": "archival-collage",
+    "en": "Archival Collage",
+    "zh": "档案拼贴",
+    "aliases": [
+      "collage",
+      "拼贴",
+      "档案蒙太奇"
+    ],
+    "style": "collage",
+    "techniques": [
+      "mixed-media",
+      "asymmetric-layout"
+    ],
+    "moods": [
+      "nostalgic",
+      "mysterious"
+    ],
+    "keywords": [
+      "composition-asymmetric",
+      "material-paper"
+    ],
+    "description": "Layered archival fragments, torn boundaries, factual labels, and contemporary accent marks assembled into a readable argument.",
+    "suitable": [
+      "history, culture, and narrative campaigns",
+      "lore, investigation, research, and collection-oriented products"
+    ],
+    "avoid": [
+      "unlicensed source imagery",
+      "fragment density that destroys provenance or reading order"
+    ],
+    "mechanisms": [
+      [
+        "evidence-cluster",
+        "composition",
+        "Arrange fragments into one evidence cluster with a visible thesis, reading path, and quiet margin."
+      ],
+      [
+        "aged-accent-palette",
+        "color",
+        "Balance desaturated archival tones with one contemporary annotation or category accent."
+      ],
+      [
+        "torn-frame-language",
+        "line-shape",
+        "Repeat a controlled family of cut, torn, taped, stamped, and framed edges."
+      ],
+      [
+        "material-contrast",
+        "texture-material",
+        "Differentiate paper age, photo grain, ink, tape, and substrate without fake damage on functional text."
+      ],
+      [
+        "overlap-provenance",
+        "depth",
+        "Use overlap and attachment marks to clarify sequence and provenance rather than random layering."
+      ],
+      [
+        "archival-labels",
+        "typography",
+        "Pair restrained editorial type with exact captions, dates, identifiers, and source labels."
+      ]
+    ],
+    "fit": {
+      "image": "The system supports original historical, research, editorial, and narrative compositions with licensed inputs.",
+      "ui": "The evidence-board grammar can guide research and collection products when metadata remains selectable and accessible.",
+      "game": "The language is useful for lore, quests, investigation, codices, and key art if interaction cues stay separate."
+    },
+    "adapt": {
+      "image": "Declare the thesis, licensed fragment set, provenance labels, overlap order, and one annotation color.",
+      "ui": "Turn fragments into structured cards, metadata, filters, and reachable detail views rather than flattened decoration.",
+      "game": "Map fragments and stamps to lore, quest state, faction, evidence, or time while preserving HUD and gameplay clarity."
+    },
+    "recipes": {
+      "image": [
+        "history-classical-themes",
+        "poster-layout-system"
+      ],
+      "ui": [
+        "document-publishing",
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-ui-hud-system",
+        "game-art-style-bible"
+      ]
+    }
+  },
+  {
+    "id": "misregistered-riso",
+    "en": "Misregistered Riso",
+    "zh": "错版孔印",
+    "aliases": [
+      "risograph",
+      "孔版印刷",
+      "错位套色"
+    ],
+    "style": "risograph",
+    "techniques": [
+      "line-art",
+      "typography-led"
+    ],
+    "moods": [
+      "energetic",
+      "raw"
+    ],
+    "keywords": [
+      "palette-vivid",
+      "typography-display"
+    ],
+    "description": "Limited spot inks, deliberate registration drift, coarse halftone, and bold poster structure with handmade energy.",
+    "suitable": [
+      "posters, campaigns, and editorial illustration",
+      "indie products, game festivals, zines, icons, and VFX families"
+    ],
+    "avoid": [
+      "fine photographic proof or tiny text",
+      "random noise that ignores ink separation and overprint logic"
+    ],
+    "mechanisms": [
+      [
+        "poster-blocks",
+        "composition",
+        "Use large poster blocks, obvious crop, and one dominant type-image collision."
+      ],
+      [
+        "spot-ink-system",
+        "color",
+        "Limit color to two or three spot inks plus paper and design intentional overprint mixtures."
+      ],
+      [
+        "registration-drift",
+        "line-shape",
+        "Offset selected color plates consistently while keeping critical contours and text readable."
+      ],
+      [
+        "halftone-paper",
+        "texture-material",
+        "Use coarse halftone, ink grain, and uncoated paper at a scale appropriate to output size."
+      ],
+      [
+        "flat-overprint-depth",
+        "depth",
+        "Create depth through transparent overprint, crop, and overlap instead of smooth shading."
+      ],
+      [
+        "bold-print-type",
+        "typography",
+        "Use sturdy display type and generous counters that survive texture, overprint, and reduction."
+      ]
+    ],
+    "fit": {
+      "image": "The preset directly supports poster, editorial, music, festival, and campaign imagery.",
+      "ui": "Use riso texture and offset color as branded accents while preserving clean body text and interaction states.",
+      "game": "The bold palette and print language suit indie key art, menus, icons, VFX, and stylized asset families."
+    },
+    "adapt": {
+      "image": "Declare paper, ink count, separation, overprint zones, halftone scale, registration drift, and exact copy.",
+      "ui": "Implement spot colors as semantic tokens and keep print texture away from small labels, forms, and focus indicators.",
+      "game": "Define which channels receive plate drift, how it behaves in motion, and how silhouettes survive gameplay scale."
+    },
+    "recipes": {
+      "image": [
+        "poster-layout-system",
+        "illustration-art-style"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-key-art-campaign",
+        "game-vfx-sprite-sheet"
+      ]
+    }
+  },
+  {
+    "id": "quiet-classicism",
+    "en": "Quiet Classicism",
+    "zh": "静雅古典",
+    "aliases": [
+      "classical",
+      "古典",
+      "静雅传统"
+    ],
+    "style": "classical",
+    "techniques": [
+      "grid-system",
+      "line-art"
+    ],
+    "moods": [
+      "calm",
+      "premium"
+    ],
+    "keywords": [
+      "composition-centered",
+      "lighting-soft"
+    ],
+    "description": "Measured proportion, axial calm, restrained ornament, and material dignity without copying a specific historical identity.",
+    "suitable": [
+      "heritage, ceremony, culture, and premium publishing",
+      "lore, architecture, artifacts, and stately product systems"
+    ],
+    "avoid": [
+      "unverified cultural symbolism",
+      "historical pastiche that sacrifices modern usability or factual accuracy"
+    ],
+    "mechanisms": [
+      [
+        "axial-order",
+        "composition",
+        "Use axial or balanced composition with measured margins, stable proportions, and a clear ceremonial focal point."
+      ],
+      [
+        "muted-noble-palette",
+        "color",
+        "Use stone, parchment, earth, and restrained metal accents with controlled saturation."
+      ],
+      [
+        "measured-contour",
+        "line-shape",
+        "Use disciplined contours, borders, and motifs derived from geometry rather than copied ornament."
+      ],
+      [
+        "soft-directional-light",
+        "lighting",
+        "Model gentle directional light that reveals volume and material without theatrical gloss."
+      ],
+      [
+        "dignified-material",
+        "texture-material",
+        "Use stone, cloth, paper, wood, or metal with restrained age and credible craft."
+      ],
+      [
+        "formal-type-order",
+        "typography",
+        "Pair a dignified display face with highly readable supporting text and generous line spacing."
+      ]
+    ],
+    "fit": {
+      "image": "The language supports original cultural, historical, architectural, and ceremonial imagery.",
+      "ui": "Proportion, material restraint, and typography can guide premium products if interaction conventions stay modern.",
+      "game": "The system suits lore, architecture, equipment, factions, and worlds when cultural references are reviewed."
+    },
+    "adapt": {
+      "image": "Define period-neutral proportion, material family, symbolic rationale, light, and exact factual boundaries.",
+      "ui": "Translate dignity into spacing, type, borders, and subtle surfaces while retaining accessible navigation and states.",
+      "game": "Create original motif, architecture, costume, prop, and material rules tied to faction and gameplay role."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "history-classical-themes",
+        "architecture-space"
+      ],
+      "ui": [
+        "document-publishing",
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-prop-weapon-sheet"
+      ]
+    }
+  },
+  {
+    "id": "warm-analog",
+    "en": "Warm Analog",
+    "zh": "暖调模拟",
+    "aliases": [
+      "retro",
+      "复古",
+      "暖调怀旧"
+    ],
+    "style": "retro",
+    "techniques": [
+      "mixed-media"
+    ],
+    "moods": [
+      "nostalgic",
+      "calm"
+    ],
+    "keywords": [
+      "palette-pastel",
+      "material-paper"
+    ],
+    "description": "Faded warm color, softened print edges, tactile grain, and period-aware typography used with contemporary clarity.",
+    "suitable": [
+      "lifestyle campaigns and memory-led stories",
+      "friendly products, props, worlds, and collection systems"
+    ],
+    "avoid": [
+      "fake historical claims",
+      "heavy aging that obscures content, state, or material identity"
+    ],
+    "mechanisms": [
+      [
+        "analog-frame",
+        "composition",
+        "Use a simple period-aware frame with one dominant subject and modest supporting copy zones."
+      ],
+      [
+        "faded-warm-palette",
+        "color",
+        "Use warm faded primaries, creamy neutrals, and controlled darks without uniform sepia."
+      ],
+      [
+        "soft-print-edge",
+        "line-shape",
+        "Allow slight print softness and rounded period geometry while keeping key silhouettes crisp."
+      ],
+      [
+        "gentle-practical-light",
+        "lighting",
+        "Use soft practical or daylight with mild bloom and protected midtone detail."
+      ],
+      [
+        "film-print-grain",
+        "texture-material",
+        "Use fine film grain, paper tooth, or print noise selectively and at realistic scale."
+      ],
+      [
+        "period-type-pairing",
+        "typography",
+        "Pair a period-flavored display face with a contemporary readable text face and exact copy."
+      ]
+    ],
+    "fit": {
+      "image": "The language supports original lifestyle, travel, food, product, and memory-oriented imagery.",
+      "ui": "Retro character can live in tokens and assets while modern navigation, form, and accessibility behavior remain intact.",
+      "game": "The preset suits period worlds, props, menus, and campaigns when visual age does not hide gameplay information."
+    },
+    "adapt": {
+      "image": "Choose a bounded period range, palette, capture or print process, grain scale, and copy treatment.",
+      "ui": "Use warm tokens, period accents, and analog imagery around crisp layouts, readable text, and complete states.",
+      "game": "Bind period cues to world, faction, prop, UI, and post-process rules with a readable gameplay-value override."
+    },
+    "recipes": {
+      "image": [
+        "poster-layout-system",
+        "product-commerce-visual"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-ui-hud-system"
+      ]
+    }
+  },
+  {
+    "id": "atomic-future",
+    "en": "Atomic Future",
+    "zh": "原子未来",
+    "aliases": [
+      "retro futurist",
+      "复古未来主义",
+      "原子时代科幻"
+    ],
+    "style": "retro-futurist",
+    "techniques": [
+      "grid-system",
+      "line-art"
+    ],
+    "moods": [
+      "energetic",
+      "playful"
+    ],
+    "keywords": [
+      "palette-vivid",
+      "lighting-neon"
+    ],
+    "description": "Streamlined geometry, diagrammatic optimism, enamel color, and selective glow balanced between nostalgia and invention.",
+    "suitable": [
+      "technology campaigns and speculative products",
+      "vehicles, worlds, props, HUD, and optimistic science-fiction games"
+    ],
+    "avoid": [
+      "copying a known franchise",
+      "neon and chrome without functional hierarchy or world logic"
+    ],
+    "mechanisms": [
+      [
+        "radial-diagram",
+        "composition",
+        "Use radial, orbital, or streamlined directional structure with one unmistakable focal system."
+      ],
+      [
+        "enamel-space-palette",
+        "color",
+        "Combine creamy neutrals, dark space fields, enamel primaries, and one electric signal color."
+      ],
+      [
+        "streamlined-geometry",
+        "line-shape",
+        "Use fins, capsules, orbits, starbursts, and rounded technical geometry as a coherent original vocabulary."
+      ],
+      [
+        "selective-glow",
+        "lighting",
+        "Reserve glow and emissive edges for energy, navigation, status, or focal technology."
+      ],
+      [
+        "layered-instrument-depth",
+        "depth",
+        "Build depth through panels, rings, windows, trajectories, and scale markers."
+      ],
+      [
+        "technical-display-type",
+        "typography",
+        "Pair optimistic display lettering with compact legible technical labels and numeric readouts."
+      ]
+    ],
+    "fit": {
+      "image": "The language suits original speculative posters, products, architecture, diagrams, and scenes.",
+      "ui": "Instrument geometry and signal color can shape a distinctive interface if controls and data remain modern and clear.",
+      "game": "The system maps well to vehicles, props, environments, factions, VFX, and HUD under original worldbuilding."
+    },
+    "adapt": {
+      "image": "Define the original technology premise, streamlined geometry set, palette, signal glow, and diagram labels.",
+      "ui": "Translate instrument motifs into bounded panels, data visualization, state colors, and motion with accessible fallbacks.",
+      "game": "Bind geometry, emissive color, materials, faction signals, VFX, camera, and asset budgets into a Style Bible."
+    },
+    "recipes": {
+      "image": [
+        "poster-layout-system",
+        "concept-product-breakdown"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-prop-weapon-sheet"
+      ]
+    }
+  },
+  {
+    "id": "raw-interface",
+    "en": "Raw Interface",
+    "zh": "原生粗野",
+    "aliases": [
+      "brutalist",
+      "粗野主义",
+      "原生网页粗野"
+    ],
+    "style": "brutalist",
+    "techniques": [
+      "grid-system",
+      "typography-led"
+    ],
+    "moods": [
+      "raw",
+      "energetic"
+    ],
+    "keywords": [
+      "palette-monochrome",
+      "typography-display"
+    ],
+    "description": "Exposed structure, blunt type, hard borders, and intentionally direct hierarchy with no decorative alibi.",
+    "suitable": [
+      "experimental campaigns and tools",
+      "industrial worlds, debug surfaces, terminals, and faction systems"
+    ],
+    "avoid": [
+      "contexts where aggression harms trust or comprehension",
+      "random ugliness without structural discipline"
+    ],
+    "mechanisms": [
+      [
+        "exposed-grid",
+        "composition",
+        "Expose the grid, section boundaries, and reading order instead of smoothing every transition."
+      ],
+      [
+        "hard-contrast",
+        "color",
+        "Use high-contrast neutrals and one warning-like accent with explicit semantic ownership."
+      ],
+      [
+        "blunt-border",
+        "line-shape",
+        "Use square corners, hard rules, obvious frames, and intentionally abrupt scale changes."
+      ],
+      [
+        "flat-hard-depth",
+        "depth",
+        "Use overlap, border thickness, and offset blocks instead of soft shadows or glass effects."
+      ],
+      [
+        "overscale-type",
+        "typography",
+        "Use overscale display type against compact monospaced or plain supporting text."
+      ],
+      [
+        "dense-labeling",
+        "density",
+        "Make labels, indices, states, and system metadata visibly structured rather than ornamental noise."
+      ]
+    ],
+    "fit": {
+      "image": "The style supports forceful posters, covers, diagrams, and industrial campaign imagery.",
+      "ui": "Its structural honesty can produce excellent tools if accessibility, hierarchy, and interaction polish remain rigorous.",
+      "game": "The language fits industrial factions, menus, HUD, props, and worlds when critical gameplay signals are prioritized."
+    },
+    "adapt": {
+      "image": "Lock the exposed grid, type scale collision, border system, hard palette, and exact information labels.",
+      "ui": "Treat harshness as visual language, not as permission to omit spacing, focus, responsive behavior, or error states.",
+      "game": "Map hard geometry and warning color to faction, machinery, danger, and state without overwhelming moment-to-moment play."
+    },
+    "recipes": {
+      "image": [
+        "conceptual-typography-poster",
+        "poster-layout-system"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-ui-hud-system",
+        "game-art-style-bible"
+      ]
+    }
+  },
+  {
+    "id": "living-line",
+    "en": "Living Line",
+    "zh": "生长线稿",
+    "aliases": [
+      "hand drawn",
+      "手绘",
+      "手绘线稿"
+    ],
+    "style": "hand-drawn",
+    "techniques": [
+      "line-art"
+    ],
+    "moods": [
+      "playful",
+      "calm"
+    ],
+    "keywords": [
+      "composition-asymmetric",
+      "material-paper"
+    ],
+    "description": "Variable-pressure lines, visible correction, sparse color, and gesture-led composition that feels authored and alive.",
+    "suitable": [
+      "explainers, journals, and human-centered stories",
+      "concept sheets, maps, props, UI accents, and exploratory game art"
+    ],
+    "avoid": [
+      "fake handwriting for critical text",
+      "uncontrolled sketchiness that hides dimensions, states, or silhouettes"
+    ],
+    "mechanisms": [
+      [
+        "gesture-path",
+        "composition",
+        "Let one continuous gesture or visual path organize the subject and supporting notes."
+      ],
+      [
+        "sparse-marker-color",
+        "color",
+        "Use mostly neutral line and paper with a few marker-like semantic or focal accents."
+      ],
+      [
+        "variable-pressure-line",
+        "line-shape",
+        "Vary pressure, taper, overlap, and correction marks while protecting important contours."
+      ],
+      [
+        "paper-and-tool",
+        "texture-material",
+        "Keep paper tooth, pencil, ink, or marker behavior consistent with the declared tool."
+      ],
+      [
+        "overlap-depth",
+        "depth",
+        "Use line weight, overlap, scale, and sparse hatching to establish depth."
+      ],
+      [
+        "hand-plain-type",
+        "typography",
+        "Use hand lettering only for short expressive labels and a plain face for functional information."
+      ]
+    ],
+    "fit": {
+      "image": "The language supports original diagrams, characters, narratives, notes, and editorial illustrations.",
+      "ui": "Hand-drawn assets can humanize a product when control geometry, copy, and states remain stable.",
+      "game": "The line system works for concepts, maps, props, characters, and sketch worlds with explicit production cleanup."
+    },
+    "adapt": {
+      "image": "Choose one drawing tool, line hierarchy, gesture path, correction policy, paper, and sparse accent palette.",
+      "ui": "Use authored lines for illustration and annotation, never as the only signal for focus, error, selection, or action.",
+      "game": "Define which sketch qualities survive into final assets and how line weight, silhouette, animation, and camera scale behave."
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style",
+        "infographic-engine"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-character-production-sheet",
+        "game-art-style-bible"
+      ]
+    }
+  },
+  {
+    "id": "moonlit-storybook",
+    "en": "Moonlit Storybook",
+    "zh": "月光绘本",
+    "aliases": [
+      "storybook",
+      "绘本",
+      "月光童书插画"
+    ],
+    "style": "storybook",
+    "techniques": [
+      "painterly",
+      "line-art"
+    ],
+    "moods": [
+      "playful",
+      "mysterious"
+    ],
+    "keywords": [
+      "palette-pastel",
+      "lighting-soft"
+    ],
+    "description": "Narrative framing, gentle stylization, dusk color, and luminous wayfinding built for warmth, wonder, and clear emotion.",
+    "suitable": [
+      "family stories and gentle onboarding",
+      "narrative worlds, maps, characters, creatures, and cozy game surfaces"
+    ],
+    "avoid": [
+      "frightening ambiguity for young audiences",
+      "copying protected characters or a named illustrator identity"
+    ],
+    "mechanisms": [
+      [
+        "narrative-window",
+        "composition",
+        "Frame one readable story action with foreground invitation, focal characters, and a discoverable background clue."
+      ],
+      [
+        "dusk-pastel",
+        "color",
+        "Use softened dusk colors with warm focal windows and stable local colors for recurring roles."
+      ],
+      [
+        "gentle-contour",
+        "line-shape",
+        "Use rounded, slightly irregular contours and simplified expressive shapes."
+      ],
+      [
+        "guiding-glow",
+        "lighting",
+        "Use moonlight, lanterns, windows, or fireflies as gentle directional wayfinding."
+      ],
+      [
+        "layered-stage",
+        "depth",
+        "Arrange foreground, stage, and distant backdrop like a picture-book spread with clear overlaps."
+      ],
+      [
+        "soft-painted-surface",
+        "texture-material",
+        "Use restrained paper and brush texture with sharper detail only around faces, hands, and story objects."
+      ]
+    ],
+    "fit": {
+      "image": "The style directly supports original story scenes, covers, maps, characters, and educational illustration.",
+      "ui": "The warmth can guide family and narrative products when text and controls remain exceptionally clear.",
+      "game": "The world and lighting grammar supports cozy narrative games if silhouettes, objectives, and interactables stay readable."
+    },
+    "adapt": {
+      "image": "Name the story beat, emotional relation, character silhouette, dusk palette, guiding light, and hidden background clue.",
+      "ui": "Use storybook art for scenes and transitions while keeping navigation, labels, forms, and feedback simple and accessible.",
+      "game": "Bind recurring colors, shapes, light cues, characters, props, environments, and camera rules into an original world bible."
+    },
+    "status": {
+      "ui": "conditional"
+    },
+    "recipes": {
+      "image": [
+        "scene-storytelling",
+        "illustration-art-style"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game": [
+        "game-art-style-bible",
+        "game-environment-keyframe"
+      ]
+    }
+  },
+  {
+    "id": "signal-blueprint",
+    "en": "Signal Blueprint",
+    "zh": "信号蓝图",
+    "aliases": [
+      "technical diagram",
+      "技术图解",
+      "工程蓝图"
+    ],
+    "style": "technical-diagram",
+    "techniques": [
+      "line-art",
+      "grid-system",
+      "exploded-view"
+    ],
+    "moods": [
+      "calm"
+    ],
+    "keywords": [
+      "composition-grid",
+      "typography-legible"
+    ],
+    "description": "Precise diagram grammar, hierarchical line weights, measured labels, and signal color used to make systems explainable.",
+    "suitable": [
+      "technical explainers and product breakdowns",
+      "game systems, props, levels, HUD, and production specification sheets"
+    ],
+    "avoid": [
+      "unverified dimensions or causal claims",
+      "decorative complexity that looks technical but communicates nothing"
+    ],
+    "mechanisms": [
+      [
+        "diagram-grid",
+        "composition",
+        "Choose one truthful diagram grammar and align every view, callout, label, and legend to a stable grid."
+      ],
+      [
+        "blue-signal-palette",
+        "color",
+        "Use a restrained blueprint field or neutral ground with one semantic signal color and clear contrast."
+      ],
+      [
+        "line-weight-hierarchy",
+        "line-shape",
+        "Assign distinct line weights to silhouette, structure, hidden detail, dimension, leader, and annotation."
+      ],
+      [
+        "orthographic-depth",
+        "depth",
+        "Use orthographic, exploded, sectional, or isometric separation only where the relationship is truthful."
+      ],
+      [
+        "technical-labels",
+        "typography",
+        "Use compact legible labels, consistent units, identifiers, legends, and collision-free leaders."
+      ],
+      [
+        "spec-consistency",
+        "asset-production",
+        "Keep scale, units, naming, orientation, variants, pivots, and export notes consistent across the sheet."
+      ]
+    ],
+    "fit": {
+      "image": "The preset directly supports diagrams, breakdowns, instructions, posters, and technical concept sheets.",
+      "ui": "Its information hierarchy maps naturally to dashboards, inspectors, engineering tools, and explainable product flows.",
+      "game": "The grammar is highly useful for asset sheets, level plans, props, HUD, VFX timing, and production handoff."
+    },
+    "adapt": {
+      "image": "Select the truthful relation model, view type, units, line hierarchy, signal color, and exact labels.",
+      "ui": "Turn diagram groups into accessible data structures, components, legends, filters, and reachable detail states.",
+      "game": "Bind every sheet to asset role, camera, scale, units, pivot, variants, engine limits, and gameplay acceptance."
+    },
+    "recipes": {
+      "image": [
+        "concept-product-breakdown",
+        "infographic-engine"
+      ],
+      "ui": [
+        "production-ui-surface",
+        "infographic-engine"
+      ],
+      "game": [
+        "game-prop-weapon-sheet",
+        "game-art-style-bible"
+      ]
+    }
+  }
+]

@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 
 import { auditHookRegistries } from './devrules-lib/hooks.mjs';
 import { auditModelSupportMetadata } from './devrules-lib/model-support.mjs';
+import { registerGitHubFixtureRepository } from './devrules-lib/selftest-github-repository.mjs';
 
 const execFileAsync = promisify(execFile);
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -33,6 +34,43 @@ async function write(filePath, content) {
 async function testTemplateMetadata() {
   const result = await auditModelSupportMetadata(TEMPLATE_ROOT, { templateMode: true });
   assert.deepEqual(result.violations, [], 'the shared template must inherit the host model without per-document defaults');
+}
+
+async function testGameProductionSkillBoundary() {
+  const rule = await fs.readFile(path.join(TEMPLATE_ROOT, 'rules', 'game-development.md'), 'utf8');
+  const sourceOfTruth = await fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'game-source-of-truth.md'), 'utf8');
+  const capabilityIntake = await fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'game-capability-intake.md'), 'utf8');
+  const productionRuntime = await fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'game-production-runtime.md'), 'utf8');
+  const threeDWorkflow = await fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'game-3d-asset-production.md'), 'utf8');
+  const threeDProfile = JSON.parse(await fs.readFile(path.join(TEMPLATE_ROOT, 'templates', 'game', '3d', '3d-production-profile.json'), 'utf8'));
+  const lifecycle = (await fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'product-development-lifecycle.md'), 'utf8'))
+    + (await fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'product-lifecycle-phase-profiles.md'), 'utf8'));
+  assert.match(rule, /\$plan-game-production/);
+  assert.match(rule, /\$integrate-game-production-tools/);
+  assert.match(rule, /\$develop-game/);
+  assert.match(rule, /\$run-game-production/);
+  assert.match(rule, /Games Are Products/);
+  assert.match(rule, /generic P0-P5[\s\S]*second progress ledger/i);
+  assert.match(rule, /docs\/game[\s\S]*docs\/execution-plan[\s\S]*docs\/design-materials/);
+  assert.match(rule, /isolated\s+implementation, bug fix, or single[\s\S]*asset/i);
+  assert.match(rule, /distinguish a game from a conventional desktop, mobile, Web, or Mini[\s\S]*primary[\s\S]*player loop/i);
+  assert.match(sourceOfTruth, /\$plan-game-production/);
+  assert.match(capabilityIntake, /Separate State Machines/);
+  assert.match(capabilityIntake, /Capability Pack[\s\S]*immutable project lock/i);
+  assert.match(productionRuntime, /candidate state/i);
+  assert.match(productionRuntime, /Runtime files are derived\s+operational state/i);
+  assert.match(productionRuntime, /\$plan-game-production[\s\S]*\$run-game-production[\s\S]*\$develop-game/i);
+  assert.match(threeDWorkflow, /source-to-runtime/i);
+  assert.match(threeDWorkflow, /meshes[\s\S]*materials[\s\S]*rigs[\s\S]*LOD/i);
+  assert.equal(threeDProfile.profile, '3d-production');
+  assert.equal(threeDProfile.required_registers.length, 6);
+  assert.match(productionRuntime, /WAITING_FOR_PLAN/);
+  assert.match(productionRuntime, /player-visible[\s\S]*artifact-maturity/i);
+  assert.match(productionRuntime, /project-state\/game-production-state\.json[\s\S]*only persistent product-state authority/i);
+  assert.match(productionRuntime, /text marker is not playable proof/i);
+  assert.match(productionRuntime, /cannot mutate or[\s\S]*install global Skills/i);
+  assert.match(lifecycle, /\$plan-game-production[\s\S]*\$run-game-production[\s\S]*\$develop-game/);
+  assert.match(lifecycle, /Enabling\/risk\/maintenance work[\s\S]*cannot masquerade as product progress/i);
 }
 
 async function testModelSupportPolicy(root) {
@@ -77,6 +115,13 @@ async function testHookAudit(root) {
     'game-development must resolve to game-source-of-truth.md as its primary target',
   );
   assert.equal(gamePrimary?.activation, 'always', 'the game-development primary target must always load after a hook match');
+  const gameRuntimeRoute = gameHook?.workflows.find((entry) => entry.target === 'game-production-runtime.md');
+  assert.equal(gameRuntimeRoute?.activation, 'conditional');
+  assert.deepEqual(
+    gameRuntimeRoute?.condition,
+    { fact: 'route.game-development.game-production-runtime', equals: true },
+    'durable game production must use one structured conditional route',
+  );
 
   const iosBuildHook = validTemplate.hookEntries.find((hook) => hook.id === 'ios-build-error-triage');
   assert.deepEqual(
@@ -127,13 +172,9 @@ async function testHookAudit(root) {
     'the conditional hook must declare one structured primary workflow target',
   );
   assert.equal(
-    iosAccountHook?.workflows.some((entry) => (
-      entry.target === 'apple-app-store-launch.md'
-      && entry.activation === 'conditional'
-      && typeof entry.condition === 'object'
-    )),
-    true,
-    'regional launch review must remain a structured conditional route',
+    iosAccountHook?.workflows.some((entry) => entry.target === 'apple-app-store-launch.md'),
+    false,
+    'the iOS data prerequisite must return regional evidence instead of re-entering Apple launch',
   );
   const iosAccountRule = await fs.readFile(path.join(TEMPLATE_ROOT, 'rules', 'ios-account-data-model.md'), 'utf8');
   const iosAccountWorkflow = await fs.readFile(path.join(TEMPLATE_ROOT, 'workflows', 'ios-account-data-architecture.md'), 'utf8');
@@ -162,6 +203,11 @@ async function testHookAudit(root) {
     iosAccountWorkflow,
     /project or user selects the product architecture/i,
     'the workflow must state who owns the architecture choice',
+  );
+  assert.match(
+    iosAccountWorkflow,
+    /input or blocker for `apple-app-store-launch\.md`; do not\s+start that coordinator/,
+    'regional launch review must remain an explicit one-way handoff',
   );
   assert.match(
     iosAccountTemplate,
@@ -247,8 +293,10 @@ async function testGodotInitialization(root) {
   await write(path.join(repo, 'project.godot'), '[application]\nconfig/name="Selftest"\n');
   await write(path.join(repo, 'scripts', 'player.gd'), 'extends Node\n');
   await write(path.join(repo, 'scenes', 'main.tscn'), '[gd_scene format=3]\n');
+  registerGitHubFixtureRepository(repo);
+  const cliEnvironment = { ...process.env, DEVRULES_TEMPLATE_ROOT: TEMPLATE_ROOT };
 
-  const initialized = JSON.parse(await run(process.execPath, [CLI, 'init', '--repo', repo, '--profile', 'standard', '--apply', '--json']));
+  const initialized = JSON.parse(await run(process.execPath, [CLI, 'init', '--repo', repo, '--profile', 'standard', '--apply', '--json'], { env: cliEnvironment }));
   const result = initialized.results[0];
   assert.equal(result.stack.includes('godot'), true, 'project.godot must identify the Godot stack');
   assert.deepEqual(result.sourceRoots, ['scenes', 'scripts'], 'Godot scene and script roots must be discovered deterministically');
@@ -259,14 +307,14 @@ async function testGodotInitialization(root) {
   registry.hooks = registry.hooks.filter((hook) => hook.id !== 'game-development');
   await fs.writeFile(hooksPath, `${JSON.stringify(registry, null, 2)}\n`);
 
-  const audit = JSON.parse(await run(process.execPath, [CLI, 'audit', '--repo', repo, '--json']));
+  const audit = JSON.parse(await run(process.execPath, [CLI, 'audit', '--repo', repo, '--json'], { env: cliEnvironment }));
   assert.equal(typeof audit.templateContent?.status, 'string', 'repository audit must include the shared-template content preflight result');
   assert.equal(
     audit.recommendations.some((item) => item.message.includes('Godot project detected without the game-development seed hook')),
     true,
     'legacy Godot instances without the seed hook must receive an explicit adoption recommendation',
   );
-  const humanAudit = await run(process.execPath, [CLI, 'audit', '--repo', repo]);
+  const humanAudit = await run(process.execPath, [CLI, 'audit', '--repo', repo], { env: cliEnvironment });
   assert.ok(
     humanAudit.indexOf('Template content preflight:') < humanAudit.indexOf('Observed adoption level:'),
     'human audit output must show template content alignment before adoption findings',
@@ -277,6 +325,7 @@ async function main() {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'devrules-model-game-selftest-'));
   try {
     await testTemplateMetadata();
+    await testGameProductionSkillBoundary();
     await testModelSupportPolicy(root);
     await testHookAudit(root);
     await testGodotInitialization(root);

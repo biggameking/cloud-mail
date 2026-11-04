@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "description": "Superseded compatibility migration input only. Run devrules capability adoption migrate; never create this beside external-capability-adoptions.json. Global changes require explicit user request.",
+  "entries": [
+    {
+      "source": "npm:pi-web-access@0.24.0",
+      "scope": "local",
+      "reason": "Web research tools (web_search, fetch_content, source_check) for this project",
+      "resources": ["extensions"],
+      "enabled": true,
+      "installedAt": "2026-08-19T00:00:00.000Z",
+      "lastReviewedAt": "2026-08-19T00:00:00.000Z",
+      "reviewedBy": "agent",
+      "notes": "Use an exact npm version or immutable git commit. Plan with devrules pi-plugin plan --operation install --source <source> before applying."
+    }
+  ]
+}

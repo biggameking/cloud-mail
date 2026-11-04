@@ -23,11 +23,7 @@ outputs:
   - retry/idempotency policy
   - diagnostics plan
 case_sources:
-  - SetMail local API webhooks
-  - OpsHub webhook settings
-  - AutoMarketing webhook migrations and hooks
-  - Mori webhook server
-  - html-to-image webhook smoke scripts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

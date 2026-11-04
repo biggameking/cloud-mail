@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "authorship": "Original devrules synthesis with no copied source bytes, screenshots, copy, fonts, or external assets.",
+  "method": "Clean-room synthesis from a generic need for progressive editorial hierarchy, informed by structured public-runtime observations.",
+  "sources": [{ "name": "Codrops public pattern census", "revision": "2026-08-14", "relationship": "reference-only" }],
+  "portableDecisions": [
+    { "decision": "Represent motion as observable checkpoints with a stable final state.", "reason": "Makes intent reviewable offline and preserves meaning when motion is removed." },
+    { "decision": "Pair serif statements with sans navigation and hard rules.", "reason": "Separates narrative voice from operational wayfinding." },
+    { "decision": "Use coral and cyan for different semantic jobs.", "reason": "Avoids a one-note palette while preserving strong hierarchy." }
+  ],
+  "excluded": ["source code", "screenshots", "brand identity", "article text", "demo assets", "remote fonts", "implementation-library APIs"]
+}

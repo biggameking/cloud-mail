@@ -25,12 +25,7 @@ outputs:
   - support checklist
   - privacy/redaction policy
 case_sources:
-  - DeGit/src/services/diagnostics.ts
-  - DeGit/src/services/runtime-diagnostics.ts
-  - DeGit/src/services/admin-diagnostics.test.ts
-  - NovelWiki/src/components/admin/AdminChapterBillingObservabilityPanel.tsx
-  - structureUI/apps/web/lib/ai-assistant.test.ts
-  - auto-threads/supabase/functions/generate-daily-report
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
   - devrules/workflows/release.md
@@ -89,6 +84,18 @@ Useful panels:
 
 Never show raw secrets. For sensitive payloads, show redacted summaries and require elevated permission.
 
+Every metric and health signal declares:
+
+- business, product, or runtime classification;
+- definition and source authority;
+- aggregation window and comparison window;
+- last successful refresh and expected freshness;
+- explicit N/A, stale, degraded, and partial-failure semantics;
+- drilldown path, alert threshold, owner, and runbook.
+
+Missing evidence must not render as zero or healthy. A dashboard is incomplete
+when it shows a problem without an owner or next diagnostic/containment action.
+
 ## Support Workflow
 
 Support should be able to:
@@ -109,3 +116,5 @@ Dangerous repair actions belong behind elevated operations.
 - Health checks distinguish liveness and deep dependency status.
 - Admin diagnostics cannot mutate state accidentally.
 - Support views show enough evidence to avoid asking engineering for every failure.
+- Metrics expose definition, source, window, freshness, and degraded/N/A semantics.
+- Alerts identify an owner and tested runbook rather than only displaying a threshold.

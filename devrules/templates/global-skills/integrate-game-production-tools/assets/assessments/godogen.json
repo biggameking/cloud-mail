@@ -1,0 +1,33 @@
+{
+  "assessment_id": "assessment.godogen.05cebffc",
+  "assessment_status": "reviewed",
+  "integration_id": "github:htdt/godogen",
+  "repository_url": "https://github.com/htdt/godogen",
+  "reviewed_commit": "05cebffc8b10c5817e8a3db495b82e7b6004ab84",
+  "tree_hash": "fff34a233374d5cd4efcced3c3e76b3479d627fe",
+  "license_evidence_hash": "2a615e648f971a022d44d8aa4eb0f36123ff7adc82f62d5d276bee8b63e4ab1c",
+  "reviewed_at": "2026-08-10",
+  "repository_roles": ["runtime-publisher", "asset-generator", "method-reference"],
+  "license": {"spdx": "MIT", "status": "reviewed", "evidence": "LICENSE.md"},
+  "evidence": ["publish.sh", "asset-gen/tools/asset_gen.py", "prompts/runtime.md", "engine guides"],
+  "hard_gates": {
+    "license_clear": true,
+    "commercial_terms_compatible": true,
+    "platform_terms_compatible": true,
+    "redistribution_terms_compatible": true,
+    "notices_attribution_pass_through_trademark": true,
+    "safe_code_loading": true,
+    "safe_paths": true,
+    "no_credential_or_data_exfiltration": true,
+    "paid_calls_approved": true,
+    "trusted_serialization": true,
+    "implementation_evidence": true,
+    "no_upstream_drift": true
+  },
+  "scores": {"relevance": 4.5, "maturity": 3, "automation": 4, "integration_cost": 3, "governance_risk": 3},
+  "capabilities": [
+    {"capability_id": "godogen.proof-loop", "decision": "absorb_method", "status": "approved", "evidence": ["prompts/runtime.md"]},
+    {"capability_id": "godogen.runtime-publish", "decision": "adapt", "status": "pilot", "adapter_id": "godogen-runtime-publisher.v1", "promotion_prerequisites": ["sandbox execution proof", "--force rejection tests"]},
+    {"capability_id": "godogen.asset-generate", "decision": "absorb_method", "status": "approved", "evidence": ["asset-gen/tools/asset_gen.py"], "promotion_prerequisites": ["separate paid-provider adapter review"]}
+  ]
+}

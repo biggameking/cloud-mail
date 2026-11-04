@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/planner-output.schema.json",
+  "title": "Knowledge Compiler Planner Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "planId", "semanticDigest", "requestId", "status", "selectedOutcome", "selectedCandidateClass", "requiredStages", "gates", "blockers", "warnings", "evaluationPlan", "stateOwner", "allowedDestinations", "deniedDestinations", "recovery", "readOnly", "providerExecutionAuthorized", "candidateRenderingAuthorized", "promotionAuthorized", "projectionAuthorized", "publicationAuthorized"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "planId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "semanticDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "requestId": {"type": "string", "minLength": 1},
+    "status": {"enum": ["ready", "blocked", "rejected"]},
+    "selectedOutcome": {"enum": ["ANALYZE_ONLY", "REFERENCE_PACKAGE", "UPDATE_EXISTING", "PRIVATE_SOURCE_BOUND_CANDIDATE", "GENERALIZED_OPERATIONAL_CANDIDATE", "HYBRID_CANDIDATE", "DEFER", "REJECT"]},
+    "selectedCandidateClass": {"enum": ["none", "source-bound-reference", "operational-procedure", "hybrid", "creative-method"]},
+    "requiredStages": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "gates": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "state", "reason"], "properties": {"id": {"type": "string"}, "state": {"enum": ["pass", "fail", "unknown", "not-applicable"]}, "reason": {"type": "string"}}}},
+    "blockers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["code", "reason"], "properties": {"code": {"type": "string"}, "reason": {"type": "string"}, "recovery": {"type": "string"}}}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "evaluationPlan": {"type": "object", "additionalProperties": false, "required": ["baselineRequired", "taskFixturesRequired", "metrics", "unknownUntilObserved"], "properties": {"baselineRequired": {"type": "boolean"}, "taskFixturesRequired": {"type": "boolean"}, "metrics": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}, "unknownUntilObserved": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}}},
+    "stateOwner": {"type": "object", "additionalProperties": false, "required": ["kind", "selected", "writable"], "properties": {"kind": {"enum": ["none", "device-private", "project-local"]}, "selected": {"type": "boolean"}, "writable": {"type": "boolean"}, "ref": {"type": "string"}}},
+    "allowedDestinations": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "deniedDestinations": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "recovery": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "readOnly": {"const": true},
+    "providerExecutionAuthorized": {"const": false},
+    "candidateRenderingAuthorized": {"const": false},
+    "promotionAuthorized": {"const": false},
+    "projectionAuthorized": {"const": false},
+    "publicationAuthorized": {"const": false}
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 2,
+  "styles": [
+    {
+      "id": "industrial-signal",
+      "name": "Industrial Signal / 工业信号",
+      "version": "1.0.0",
+      "description": "A dense operational system with charcoal surfaces, precise mono hierarchy, square geometry, and high-visibility signal color.",
+      "tags": [
+        "operations",
+        "industrial",
+        "monitoring",
+        "dark"
+      ],
+      "suitableFor": [
+        "operational dashboards",
+        "technical control rooms",
+        "developer and infrastructure tools"
+      ],
+      "notFor": [
+        "long-form lifestyle reading",
+        "children's learning",
+        "soft wellness experiences"
+      ],
+      "schemaVersion": 2,
+      "tokenFormat": "dtcg-2025.10",
+      "rightsMode": "original",
+      "preview": "dist/preview.html",
+      "digest": "25d0d3a6b437c6d679b7a730f253794274696a912a1edd753cf7f1febd5c6ee8"
+    },
+    {
+      "id": "kinetic-editorial",
+      "name": "Kinetic Editorial / 动态编辑",
+      "version": "1.0.0",
+      "description": "A high-contrast editorial language with oversized serif hierarchy, crisp rules, coral actions, cyan annotation, and legibility-first motion checkpoints.",
+      "tags": [
+        "editorial",
+        "narrative",
+        "kinetic-type",
+        "high-contrast"
+      ],
+      "suitableFor": [
+        "editorial features",
+        "cultural portfolios",
+        "narrative product stories"
+      ],
+      "notFor": [
+        "dense administration",
+        "safety-critical controls",
+        "motion-dependent reading"
+      ],
+      "schemaVersion": 2,
+      "tokenFormat": "dtcg-2025.10",
+      "rightsMode": "original",
+      "preview": "dist/preview.html",
+      "digest": "b3517b91f451163b6f80137efb7e15872d2c39ec6589f95adc2c30fb0565d248"
+    },
+    {
+      "id": "mono-tactile",
+      "name": "Mono Tactile / 单色触感",
+      "version": "2.0.0",
+      "description": "A neutral-layered interface system with one signal accent, soft tactile depth, glass-compatible controls, and state-bound luminous effects.",
+      "tags": [
+        "monochrome",
+        "tactile",
+        "mobile",
+        "soft-depth",
+        "state-effects"
+      ],
+      "suitableFor": [
+        "mobile productivity and personal tools",
+        "AI-assisted workflows with visible working states",
+        "calm media, wellness, and creator products"
+      ],
+      "notFor": [
+        "brand-saturated campaign pages",
+        "dense analytical consoles without a compact-density fork",
+        "safety-critical controls that cannot tolerate animated feedback"
+      ],
+      "schemaVersion": 2,
+      "tokenFormat": "dtcg-2025.10",
+      "rightsMode": "original",
+      "preview": "dist/preview.html",
+      "digest": "1652704244f1d0cf88ee73100936255a1354bb8d33c2f55f4770938b5138d8b9"
+    },
+    {
+      "id": "paper-cut-atlas",
+      "name": "Paper-cut Atlas / 纸雕图谱",
+      "version": "1.1.0",
+      "description": "Layered paper relief, cartographic linework, mineral colors, and asymmetrical editorial composition for imagery, usable interfaces, and readable game-art systems.",
+      "tags": [
+        "paper-cut",
+        "editorial",
+        "cartographic",
+        "tactile",
+        "museum",
+        "纸雕",
+        "图谱"
+      ],
+      "suitableFor": [
+        "editorial illustration",
+        "cultural and research products",
+        "story-led product pages",
+        "calm dashboards",
+        "generative image direction",
+        "game key art and stylized production assets"
+      ],
+      "notFor": [
+        "dense financial terminals",
+        "photoreal commerce",
+        "high-gloss luxury",
+        "neon entertainment interfaces"
+      ],
+      "schemaVersion": 2,
+      "tokenFormat": "dtcg-2025.10",
+      "rightsMode": "original",
+      "preview": "dist/preview.html",
+      "digest": "79e60fa2551b3931df0f51511cc76871807f9e6f2c0885463a123be63868e26b",
+      "capabilities": {
+        "imageStyleReconstruction": "devrules-style-dna@2",
+        "visualSemanticProfile": "devrules-visual-semantic-profile@1",
+        "imageGeneration": "devrules-style-prompt@2",
+        "uiGeneration": "devrules-style-prompt@2",
+        "gameArtGeneration": "devrules-style-prompt@2"
+      }
+    },
+    {
+      "id": "playful-learning",
+      "name": "Playful Learning / 活力学习",
+      "version": "1.0.0",
+      "description": "A warm, optimistic learning system with bold rounded hierarchy, joyful color roles, and visible progress feedback.",
+      "tags": [
+        "learning",
+        "playful",
+        "optimistic",
+        "progress"
+      ],
+      "suitableFor": [
+        "learning products",
+        "guided onboarding",
+        "habit and progress experiences"
+      ],
+      "notFor": [
+        "formal financial operations",
+        "breaking news",
+        "minimal luxury retail"
+      ],
+      "schemaVersion": 2,
+      "tokenFormat": "dtcg-2025.10",
+      "rightsMode": "original",
+      "preview": "dist/preview.html",
+      "digest": "a82d131dd52bf4bbfea3d2650e4a77d906491cfb833352703f1604e8b6970a3c"
+    },
+    {
+      "id": "quiet-productivity",
+      "name": "Quiet Productivity / 静谧效率",
+      "version": "1.0.0",
+      "description": "A calm, spacious productivity system with cool neutral surfaces, clear blue actions, and low-noise depth.",
+      "tags": [
+        "productivity",
+        "calm",
+        "workspace",
+        "accessible"
+      ],
+      "suitableFor": [
+        "personal productivity",
+        "knowledge tools",
+        "focused collaborative work"
+      ],
+      "notFor": [
+        "urgent live operations",
+        "children's entertainment",
+        "luxury editorial storytelling"
+      ],
+      "schemaVersion": 2,
+      "tokenFormat": "dtcg-2025.10",
+      "rightsMode": "original",
+      "preview": "dist/preview.html",
+      "digest": "70b26d1221fd3a184c1b8a02b12f41fe7d92dd172b568b0d22477395d730f924"
+    },
+    {
+      "id": "signal-newsroom",
+      "name": "Signal Newsroom / 信号编辑部",
+      "version": "2.0.0",
+      "description": "A high-signal editorial system with serif-led hierarchy, warm paper surfaces, disciplined rules, and one urgent red accent.",
+      "tags": [
+        "editorial",
+        "newsroom",
+        "publication",
+        "long-form"
+      ],
+      "suitableFor": [
+        "news and analysis",
+        "narrative publications",
+        "editorial knowledge products"
+      ],
+      "notFor": [
+        "dense administration consoles",
+        "playful children's products",
+        "gradient-led marketing sites"
+      ],
+      "schemaVersion": 2,
+      "tokenFormat": "dtcg-2025.10",
+      "rightsMode": "original",
+      "preview": "dist/preview.html",
+      "digest": "399962860357abeaaeb1967ce451401605a0415e7a8eeb8cb19aba258b03fa86"
+    }
+  ]
+}

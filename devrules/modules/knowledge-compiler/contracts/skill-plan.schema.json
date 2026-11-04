@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/skill-plan.schema.json",
+  "title": "Knowledge Compiler Skill Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "planId", "formationOutcome", "candidateClass", "sourceBound", "targetTasks", "triggers", "files", "targetLane", "promotionAuthorized", "projectionAuthorized", "publicationAuthorized"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "planId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "formationOutcome": {"enum": ["UPDATE_EXISTING", "PRIVATE_SOURCE_BOUND_CANDIDATE", "GENERALIZED_OPERATIONAL_CANDIDATE", "HYBRID_CANDIDATE"]},
+    "candidateClass": {"enum": ["source-bound-reference", "operational-procedure", "hybrid", "creative-method"]},
+    "sourceBound": {"type": "boolean"},
+    "targetTasks": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "triggers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "files": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "targetLane": {"enum": ["private-candidate", "project-specific-candidate", "maintained-private-review"]},
+    "promotionAuthorized": {"const": false},
+    "projectionAuthorized": {"const": false},
+    "publicationAuthorized": {"const": false},
+    "existingOwnerId": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-hub-ontology-crosswalk",
+  "entries": [
+    {
+      "id": "information-hierarchy",
+      "labels": {"en": "Information hierarchy", "zh": "信息层级"},
+      "aliases": ["information hierarchy", "content hierarchy", "priority", "p1 p2 p3", "信息层级", "内容层级", "优先级"],
+      "concepts": ["mechanism:information-hierarchy", "technique:typography-led", "technique:grid-system"]
+    },
+    {
+      "id": "low-chrome-structure",
+      "labels": {"en": "Low-chrome structure", "zh": "低容器化结构"},
+      "aliases": ["low chrome", "fewer cards", "flat information", "reduce containers", "减少卡片", "少卡片", "降低容器", "直接铺开"],
+      "concepts": ["mechanism:false-containment-avoidance", "mechanism:direct-content-layout"]
+    },
+    {
+      "id": "anti-template",
+      "labels": {"en": "Anti-template product specificity", "zh": "反模板与产品辨识度"},
+      "aliases": ["anti template", "product specificity", "distinctive", "signature move", "反模板", "产品辨识度", "标志性动作"],
+      "concepts": ["mechanism:product-specificity", "mechanism:signature-move", "mechanism:anti-reference"]
+    },
+    {
+      "id": "responsive-recomposition",
+      "labels": {"en": "Responsive recomposition", "zh": "响应式重组"},
+      "aliases": ["responsive recomposition", "adaptive layout", "not desktop shrink", "响应式重组", "多端适配", "不是缩小桌面"],
+      "concepts": ["mechanism:responsive-recomposition"]
+    },
+    {
+      "id": "typography-led",
+      "labels": {"en": "Typography-led composition", "zh": "字体主导构图"},
+      "aliases": ["typography led", "type led", "editorial type", "字体主导", "字体构图", "编辑排版"],
+      "concepts": ["technique:typography-led", "style:editorial"]
+    },
+    {
+      "id": "asymmetric-layout",
+      "labels": {"en": "Asymmetric layout", "zh": "非对称构图"},
+      "aliases": ["asymmetric", "asymmetry", "非对称", "错落构图"],
+      "concepts": ["technique:asymmetric-layout"]
+    },
+    {
+      "id": "motion-continuity",
+      "labels": {"en": "Motion continuity", "zh": "动效连续性"},
+      "aliases": ["motion continuity", "spatial continuity", "meaningful motion", "动效连续性", "空间连续性", "有语义动效"],
+      "concepts": ["mechanism:motion-continuity", "mechanism:state-transition"]
+    },
+    {
+      "id": "reduced-motion",
+      "labels": {"en": "Reduced-motion resilience", "zh": "减少动态效果兼容"},
+      "aliases": ["reduced motion", "motion fallback", "减少动态效果", "无动效回退"],
+      "concepts": ["mechanism:reduced-motion-fallback"]
+    },
+    {
+      "id": "exact-reproduction",
+      "labels": {"en": "Exact reference reproduction", "zh": "精确参考复刻"},
+      "aliases": ["exact reproduction", "pixel perfect", "high fidelity", "screenshot reproduction", "精确复刻", "像素级", "高保真还原"],
+      "concepts": ["mode:exact-reproduction", "mechanism:deterministic-capture-diff"]
+    },
+    {
+      "id": "accessible-behavior",
+      "labels": {"en": "Accessible behavior", "zh": "可访问行为"},
+      "aliases": ["accessibility", "keyboard focus", "voiceover", "dynamic type", "可访问性", "键盘焦点", "读屏", "动态字体"],
+      "concepts": ["mechanism:accessible-behavior", "standard:wcag-22"]
+    },
+    {
+      "id": "calm-productivity",
+      "labels": {"en": "Calm productivity", "zh": "克制生产力"},
+      "aliases": ["calm productivity", "quiet productivity", "restrained tool", "克制生产力", "安静工具", "冷静高效"],
+      "concepts": ["style:minimalist", "pack:quiet-productivity"]
+    },
+    {
+      "id": "industrial-operations",
+      "labels": {"en": "Industrial operations", "zh": "工业运营"},
+      "aliases": ["industrial operations", "control room", "technical dashboard", "工业运营", "控制台", "技术仪表盘"],
+      "concepts": ["pack:industrial-signal", "experience:approval-operations"]
+    },
+    {
+      "id": "editorial-narrative",
+      "labels": {"en": "Editorial narrative", "zh": "编辑叙事"},
+      "aliases": ["editorial narrative", "story led", "narrative scroll", "编辑叙事", "故事化", "叙事滚动"],
+      "concepts": ["style:editorial", "pack:kinetic-editorial", "experience:narrative-scroll"]
+    },
+    {
+      "id": "tactile-material",
+      "labels": {"en": "Tactile material", "zh": "触感材质"},
+      "aliases": ["tactile", "soft depth", "paper relief", "material", "触感", "柔和层次", "纸雕", "材质"],
+      "concepts": ["pack:mono-tactile", "pack:paper-cut-atlas", "mechanism:material-study"]
+    },
+    {
+      "id": "playful-learning",
+      "labels": {"en": "Playful learning", "zh": "活力学习"},
+      "aliases": ["playful learning", "guided learning", "progress feedback", "活力学习", "引导学习", "进度反馈"],
+      "concepts": ["pack:playful-learning"]
+    },
+    {
+      "id": "data-integrity",
+      "labels": {"en": "Data integrity and truthful metrics", "zh": "数据真实性"},
+      "aliases": ["real data", "no fake metrics", "truthful content", "真实数据", "禁止假指标", "真实内容"],
+      "concepts": ["mechanism:authentic-content", "mechanism:no-ornamental-metrics"]
+    },
+    {
+      "id": "state-recovery",
+      "labels": {"en": "State and recovery", "zh": "状态与恢复"},
+      "aliases": ["loading empty error", "permission offline", "recovery", "加载空错误", "权限离线", "恢复路径"],
+      "concepts": ["mechanism:reachable-states", "mechanism:recovery-path"]
+    },
+    {
+      "id": "local-first-privacy",
+      "labels": {"en": "Local-first privacy", "zh": "本地优先与隐私"},
+      "aliases": ["local first", "privacy", "offline", "本地优先", "隐私", "离线"],
+      "concepts": ["mechanism:local-first", "mechanism:privacy-boundary"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:yibie/laya-jev-lab",
+  "repository": "https://github.com/yibie/laya-jev-lab",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/yibie/laya-jev-lab"
+  ],
+  "disposition": "candidate",
+  "reason": "Historical fixed-source review and offline arithmetic of the author 40-case data, not new inference. Use counterexamples and per-error comparisons beside existing Laya/Jev evidence; no general fallback, inherited 0.60 threshold or automatic model switch.",
+  "reviews": [
+    {
+      "commit": "30ba64dceb7da058b306c104a571f1242dbd582b",
+      "license": "MIT for repository code/data; model licenses separate",
+      "evidenceRefs": [
+        "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+        "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/LICENSE",
+        "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/cascade/bench-jev.json",
+        "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/cascade/bench-laya.json",
+        "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/cascade/threshold-sweep.py"
+      ],
+      "capabilities": [
+        {
+          "capability": "evaluation.decision-error-comparison",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills",
+            "traderules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "evaluation.typed-decision-comparison"
+          ],
+          "triggers": [
+            "decision error comparison",
+            "判断模型 错误 比较",
+            "级联 阈值"
+          ],
+          "excludedUseCases": [
+            "model.general-fallback",
+            "trading.execution"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "Frozen paired outputs, independent labels, planned denominator and per-item timing/usage, with actual model identities.",
+          "output": "Per-scenario error-set and severity comparison; historical results remain separately attributed.",
+          "entrypoint": "cascade/threshold-sweep.py and published paired results; existing docs/laya-jev-evaluation.md owns local findings",
+          "mode": "method-absorption",
+          "steps": [
+            "Keep author labels and disputed/multi-intent cases explicit; include an abstention policy.",
+            "Split development/calibration/holdout; never tune thresholds on the claimed holdout.",
+            "Count both local and escalated latency, missing responses and false high-confidence accepts.",
+            "Compare exact error sets and severity, not equal aggregate accuracy alone."
+          ],
+          "verification": "Reproduce arithmetic without model calls; separately validate selected real domains and costs before adoption.",
+          "fallback": "Retain existing main Agent/deterministic route and original Laya evaluation; untested fallback remains disabled.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+            "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/LICENSE",
+            "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/cascade/bench-jev.json",
+            "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/cascade/bench-laya.json",
+            "https://github.com/yibie/laya-jev-lab/blob/30ba64dceb7da058b306c104a571f1242dbd582b/cascade/threshold-sweep.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-21T16:02:13.865Z",
+  "updatedAt": "2026-09-21T16:02:13.865Z",
+  "digest": "sha256:e5b9c94aa97f5cef203218e234dfd685d10e87c68117ca82794915a94adb8aba"
+}

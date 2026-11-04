@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:opendcai/gamefactory-3a",
+  "repository": "https://github.com/opendcai/gamefactory-3a",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/OpenDCAI/GameFactory-3A"
+  ],
+  "disposition": "candidate",
+  "reason": "Reviewed single-prop Godot import candidate; paired native-engine and benefit evidence remain pending. Preserve the existing game control plane and all runtime exclusions.",
+  "reviews": [
+    {
+      "commit": "20cb7678511ef1cc6df497e8df61b0d807f2b510",
+      "license": "Apache-2.0 (framework only; engines, models and assets retain separate terms)",
+      "evidenceRefs": [
+        "https://github.com/OpenDCAI/GameFactory-3A/blob/20cb7678511ef1cc6df497e8df61b0d807f2b510/LICENSE",
+        "https://github.com/OpenDCAI/GameFactory-3A/blob/20cb7678511ef1cc6df497e8df61b0d807f2b510/engine_adapters/godot/_internal/source.py",
+        "https://github.com/OpenDCAI/GameFactory-3A/blob/20cb7678511ef1cc6df497e8df61b0d807f2b510/engine_adapters/godot/assets/client.py"
+      ],
+      "capabilities": [
+        {
+          "capability": "game.asset.godot-prop-import",
+          "domains": [
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "godot4"
+          ],
+          "useCases": [
+            "game.prop.import-compare",
+            "game.prop.runtime-consumption"
+          ],
+          "triggers": [
+            "3D资产接入",
+            "GameFactory asset import",
+            "Godot 道具导入"
+          ],
+          "excludedUseCases": [
+            "game.character-animation",
+            "game.full-generation",
+            "growth.publish"
+          ],
+          "requiredProjectConstraints": [
+            "isolated-pilot",
+            "pinned-engine",
+            "rights-cleared-prop"
+          ],
+          "excludedProjectConstraints": [
+            "no-external-execution",
+            "read-only"
+          ],
+          "input": "One exact game/run/task descriptor, rigid glTF prop and all referenced local buffers/images, byte hashes, reviewed upstream checkout and isolated Godot project.",
+          "output": "Candidate imported PackedScene, native resource diagnostics and scoped file changes. Import success alone is not playability, visual approval or measured benefit.",
+          "entrypoint": "python3 -m engine_adapters.godot --project <isolated-project> --godot <verified-executable> import-asset --source-json <exact-descriptor> --asset-type prop",
+          "mode": "direct-use",
+          "steps": [
+            "Preserve current source exclusions; verify exact reviewed checkout, engine, write boundary and asset rights.",
+            "Use the identical prop bytes, fixture and controls for native A0 and GameFactory A1; require explicit game/run/task and artifact key.",
+            "Import only into a fresh isolated project. Do not install the gameplay framework or replace a project's autoloads, saves or input.",
+            "Check native type, zero-exit error logs, content hashes, real input/state/UI/restart and a separately reviewed rendered capture.",
+            "Record raw timings and repair steps; choose bounded adoption, direct-only or no-adoption without inventing statistical savings."
+          ],
+          "verification": "Same-asset A0/A1 actual-engine results with runtime-state observations, matching bytes, captures and manual visual review. Unit/fixture tests prove only their specified boundaries.",
+          "fallback": "Keep the existing native Godot/Blender path. Missing engine, unreviewed content or failed comparison does not authorize model installation, spending or a new persistent adapter.",
+          "evidenceRefs": [
+            "https://github.com/OpenDCAI/GameFactory-3A/blob/20cb7678511ef1cc6df497e8df61b0d807f2b510/engine_adapters/godot/cli.py",
+            "https://github.com/biggameking/devrules/pull/149"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-21T16:19:52.216Z",
+  "updatedAt": "2026-09-21T16:19:52.216Z",
+  "digest": "sha256:b4427352c8e8cd853e79a4b8644daf552b160cb3449c8bf18b06a60248ebddb2"
+}

@@ -1,0 +1,72 @@
+{
+  "uiRefinement": {
+    "schemaVersion": 1,
+    "scope": "affected",
+    "trigger": "当前界面不统一，也没有设计感",
+    "reflection": "Replace with observed cause of repeated local tweaks and the evidence that supports or contradicts it.",
+    "standard": {
+      "path": "docs/design-materials/visual-standard.md",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "standardDecision": "refine",
+    "direction": "Replace with observable composition, typography, material and interaction decisions for this product.",
+    "axes": {
+      "consistency": {
+        "status": "issue",
+        "observation": "Replace with concrete baseline observations, not a score.",
+        "evidence": [
+          {
+            "path": "artifacts/ui/before.png",
+            "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "aesthetics": {
+        "status": "issue",
+        "observation": "Replace with concrete baseline observations, not a score.",
+        "evidence": [
+          {
+            "path": "artifacts/ui/before.png",
+            "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    "findings": [
+      {
+        "id": "consistency-finding",
+        "axis": "consistency",
+        "surfaceIds": [
+          "replace-with-discovered-surface-id"
+        ],
+        "ownerPaths": [
+          "replace-with-project-shared-owner"
+        ],
+        "cause": "Replace with evidence-supported cause.",
+        "remedy": "shared-owner",
+        "action": "Replace with the selected change and relevant existing workflow.",
+        "regressionCheck": "Replace with existing project-native check covering the affected shared consumers.",
+        "criterionRefs": [
+          "replace-with-current-visual-criterion-id"
+        ]
+      },
+      {
+        "id": "aesthetics-finding",
+        "axis": "aesthetics",
+        "surfaceIds": [
+          "replace-with-discovered-surface-id"
+        ],
+        "ownerPaths": [
+          "replace-with-project-shared-owner"
+        ],
+        "cause": "Replace with evidence-supported cause.",
+        "remedy": "composition",
+        "action": "Replace with the selected change and relevant existing workflow.",
+        "regressionCheck": "Replace with existing project-native check covering the affected shared consumers.",
+        "criterionRefs": [
+          "replace-with-current-visual-criterion-id"
+        ]
+      }
+    ]
+  }
+}

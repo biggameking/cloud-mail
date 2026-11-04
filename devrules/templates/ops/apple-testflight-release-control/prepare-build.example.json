@@ -1,0 +1,25 @@
+{
+  "marketingVersion": "1.0.0",
+  "buildNumber": 20,
+  "sourceCommit": "HEAD",
+  "summary": "修复上一 Build 的真机问题并完成重点回归。",
+  "changes": [
+    {
+      "id": "FIX-EXAMPLE",
+      "category": "Bug 修复",
+      "summary": "描述相对上一 Build 的用户可感知变化。",
+      "userVisible": true,
+      "paths": ["<source-path>"]
+    }
+  ],
+  "tests": [
+    {
+      "id": "FOCUS-EXAMPLE",
+      "title": "重点真机验证",
+      "priority": "P0",
+      "steps": ["安装或升级到新 Build", "执行问题路径"],
+      "expected": "明确描述可观察的预期结果。"
+    }
+  ],
+  "knownIssues": []
+}

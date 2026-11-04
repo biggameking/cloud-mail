@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "happy-path",
+  "kind": "happy-path",
+  "title": "Agent Workspace: Happy Path",
+  "surface": "workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "idle",
+      "actor": "system",
+      "statusText": "Agent Workspace — Idle",
+      "component": "plan-board"
+    },
+    {
+      "state": "queued",
+      "actor": "agent",
+      "statusText": "Agent Workspace — Queued",
+      "component": "plan-board"
+    },
+    {
+      "state": "connecting",
+      "actor": "system",
+      "statusText": "Agent Workspace — Connecting",
+      "component": "plan-board"
+    },
+    {
+      "state": "streaming",
+      "actor": "agent",
+      "statusText": "Agent Workspace — Streaming",
+      "component": "plan-board"
+    },
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Agent Workspace — Executing",
+      "component": "plan-board",
+      "action": "run"
+    },
+    {
+      "state": "succeeded",
+      "actor": "agent",
+      "statusText": "Agent Workspace — Succeeded",
+      "component": "plan-board",
+      "renderer": "document-card"
+    }
+  ]
+}

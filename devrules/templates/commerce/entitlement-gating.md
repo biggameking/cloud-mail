@@ -24,11 +24,7 @@ outputs:
   - UI state checklist
   - test matrix
 case_sources:
-  - planner-v0/lib/subscription/helpers.ts
-  - NovelWiki/src/components/subscription/UsageCard.tsx
-  - NovelWiki/src/lib/credits
-  - structureUI/apps/web/lib/export-watermark-policy.ts
-  - structureUI/apps/web/lib/editor-command-availability.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

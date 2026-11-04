@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "capability": "delivery.validation-lanes@1",
+  "bundleId": "replace-validation-lanes",
+  "changeId": "replace-change-id",
+  "phaseId": "replace-phase-id",
+  "source": {
+    "baseRef": "main",
+    "baseCommit": "1111111111111111111111111111111111111111",
+    "headRef": "feature/replace",
+    "headCommit": "2222222222222222222222222222222222222222"
+  },
+  "parent": null,
+  "policy": {
+    "deferredLocalDoesNotBlockCloud": true,
+    "failedCloudObservableBlocksCloud": true,
+    "acceptanceRequiresProtectedClaimsPassed": true,
+    "mergeRequiresLocalAcceptance": true,
+    "releaseRequiresMerge": true,
+    "dependentAcceptanceRequiresParentMerge": true
+  },
+  "lanes": [
+    {
+      "id": "VAL-CLOUD-SOURCE",
+      "lane": "cloud-observable",
+      "status": "deferred",
+      "cloudImpact": "none",
+      "requiredEnvironment": [
+        "github-connector"
+      ],
+      "execution": {
+        "kind": "procedure",
+        "command": "",
+        "steps": [
+          "Read back the exact remote branch, pull request, source and ownership state."
+        ]
+      },
+      "expectedEvidence": [
+        "Exact remote identity and source evidence."
+      ],
+      "evidenceRefs": [],
+      "protects": [
+        "cloud-development",
+        "dependent-cloud-development"
+      ],
+      "reason": "Cloud source and remote identity evidence must be supplied before continuation.",
+      "owner": "cloud-delivery-owner",
+      "dependencyTags": []
+    },
+    {
+      "id": "VAL-LOCAL-RUNTIME",
+      "lane": "repository-local",
+      "status": "deferred",
+      "cloudImpact": "none",
+      "requiredEnvironment": [
+        "complete-checkout",
+        "nodejs"
+      ],
+      "execution": {
+        "kind": "command",
+        "command": "replace-with-local-validation-command",
+        "steps": []
+      },
+      "expectedEvidence": [
+        "The local command exits zero on the exact submitted head."
+      ],
+      "evidenceRefs": [],
+      "protects": [
+        "local-acceptance",
+        "merge",
+        "release",
+        "runtime-claim",
+        "dependent-acceptance"
+      ],
+      "reason": "The authoritative executable environment is unavailable in the cloud lane.",
+      "owner": "later-local-acceptance-owner",
+      "dependencyTags": []
+    }
+  ],
+  "status": "current"
+}

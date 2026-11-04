@@ -1,0 +1,2162 @@
+{
+  "schemaVersion": 1,
+  "id": "product-design",
+  "description": "Product architecture, overseas Web readiness, search discoverability, user-facing surfaces, landing pages, and design-system work.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 73,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "logo-app-icon-generation",
+      "routingPriority": 720,
+      "event": "original_logo_or_app_icon_generation_or_redesign",
+      "when": "The user asks to create or materially redesign an original logo, brand mark, wordmark, launcher icon, app icon, or coordinated logo/icon family, especially through an image-generation model or with professional graphic-design constraints.",
+      "promptPatterns": [
+        "(?![\\s\\S]*(?:already approved|approved unchanged|existing approved|existing logo|keep(?:ing)?(?: the)? existing logo|without redesign|without changing))(?=[\\s\\S]*(?:logo|brand mark|wordmark|app icon|launcher icon|adaptive icon|themed icon))(?=[\\s\\S]*(?:create|design|generate|redesign|professional|memorable|image model|image generation))",
+        "(?![\\s\\S]*(?:保留现有|(?:已有|已批准|已审批|已定稿).{0,24}(?:不改|不变|仅导出|只导出|打包|保留)))(?=[\\s\\S]*(?:Logo|品牌标志|品牌标识|标志设计|应用图标|App Icon|启动器图标|自适应图标))(?=[\\s\\S]*(?:设计|生成|生图|重做|改版|专业|难忘|记忆点|禁止拼接))",
+        "(?:生图模型|image-generation model|image model).{0,40}(?:logo|app icon|Logo|应用图标)|(?:logo|app icon|Logo|应用图标).{0,40}(?:生图模型|image-generation model|image model)",
+        "(?![\\s\\S]*(?:保留现有|(?:已有|已批准|已审批|已定稿).{0,24}(?:不改|不变|仅导出|只导出|打包|保留)))(?=[\\s\\S]*(?:logo|Logo|brand mark|品牌标志|品牌标识|标志设计|wordmark|应用图标|App Icon|启动器图标))(?=[\\s\\S]*(?:方案|方向|候选|提案|概念|选项|备选|options?|directions?|concepts?|alternatives?))"
+      ],
+      "pathPatterns": [
+        "devrules/rules/logo-app-icon-generation.md",
+        "devrules/workflows/logo-app-icon-generation.md",
+        "devrules/templates/design/logo-app-icon-brief.md",
+        "devrules/templates/design/product-identity-reasoning.md",
+        "devrules/templates/design/logo-app-icon-provenance.template.json"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/logo-app-icon-generation.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/logo-app-icon-generation.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/design-agent-rules.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/design/logo-app-icon-brief.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/design/product-identity-reasoning.md",
+          "activation": "always"
+        },
+        {
+          "target": "the target repository's product truth, current brand authority, existing assets, platform targets, and authorized reference material",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "the host-selected image-generation and reference-bound image-editing capability for every creative candidate and refinement",
+        "node devrules/scripts/logo-app-icon-provenance.mjs --file <provenance.json> --json",
+        "the target repository's platform asset packaging and real-size visual inspection commands"
+      ],
+      "workflows": [
+        {
+          "target": "logo-app-icon-generation.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "validated",
+      "evidence_basis": "owner-mandate:logo-app-icon-generation-2026-08-09",
+      "review_after": "2027-02-09",
+      "escape_condition": "task does not create or materially redesign an original logo or app icon, or only packages an approved unchanged master",
+      "escape_scope": "rule-applicability",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 61,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "apple-app-store-product-page-creative",
+      "routingPriority": 690,
+      "event": "apple_app_store_product_page_creative",
+      "when": "The user asks to create, redesign, automate, or audit Apple App Store screenshot posters, a multi-page product-page visual campaign, custom product-page creative, or an App Preview video.",
+      "promptPatterns": [
+        "(?:App Store|苹果商店|苹果应用商店).*(?:截图海报|营销海报|商品页(?:截图|素材|视觉)|产品页(?:截图|素材|视觉)|创意图|宣传图|App Preview|预览视频)",
+        "(?:截图海报|营销海报|商品页创意|产品页创意|App Preview|预览视频).*(?:App Store|苹果商店|苹果应用商店|iPhone|iOS)",
+        "(?:App Store|iOS).*(?:screenshot campaign|screenshot poster|product page creative|custom product page creative|App Preview)",
+        "(?:screenshot campaign|screenshot poster|product page creative|App Preview).*(?:App Store|iOS|iPhone)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/apple-app-store-product-page-creative.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/design-agent-rules.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ops/apple-app-store-product-page-creative/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "the target repository's current product code, tests, product documentation, runnable UI, release claim evidence, and project-owned creative plan",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules apple creative init --repo <repo> --campaign <campaign-id>",
+        "devrules apple creative audit --repo <repo> --campaign <campaign-id> --stage preflight",
+        "devrules apple creative audit --repo <repo> --campaign <campaign-id> --stage final",
+        "the target repository's bounded capture, poster rendering, contact-sheet, preview rendering, and visual comparison commands",
+        "node devrules/scripts/code-health.mjs audit --repo ."
+      ],
+      "workflows": [
+        {
+          "target": "apple-app-store-product-page-creative.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 7,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Guards user-facing capability, ownership, and core-source coherence decisions consumed by several implementation domains.",
+      "requires": [],
+      "id": "product-architecture-gate",
+      "event": "user_facing_product_input_or_core_source_conflict",
+      "when": "A PRD, product brief, requirements document, research package, or redesign defines or materially changes user-facing product behavior; or core product sources such as the PRD, execution plan, visual specification, architecture, acceptance source, and current behavior materially conflict or contain an unreasonable assumption.",
+      "promptPatterns": [
+        "product architecture|产品架构|产品定义",
+        "(?=[\\s\\S]*(?:\\bPRD\\b|product (?:brief|requirements?)))(?=[\\s\\S]*(?:new product|build.{0,20}(?:product|SaaS|platform)|capabilit|user journey|entry point|navigation|product domain|surface ownership|visible state|product data ownership|redesign))",
+        "(?=[\\s\\S]*(?:PRD|产品简报|需求文档|产品需求))(?=[\\s\\S]*(?:新产品|(?:搭建|新建|创建).{0,20}(?:产品|SaaS|平台)|核心能力|用户旅程|入口|导航|产品域|页面归属|可见状态|产品数据所有权|重新设计))",
+        "(?=[\\s\\S]*(?:\\bPRD\\b|product requirements?|execution plan|roadmap|design (?:specification|spec|system)|visual (?:specification|spec|style)|architecture document|acceptance source))(?=[\\s\\S]*(?:conflict|contradict|inconsisten|unreasonable|unsupported|outdated|stale|cannot both|dependency mismatch))",
+        "(?=[\\s\\S]*(?:PRD|产品需求|执行规划|执行计划|开发规划|路线图|视觉规范|视觉风格|设计规范|架构文档|验收文档))(?=[\\s\\S]*(?:冲突|矛盾|不一致|不合理|不现实|不可实现|过时|失配|依赖不同|相互打架))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/product-architecture-review.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/product-architecture-brief.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/project-truth-continuity.md",
+          "activation": "always",
+          "note": "retain one compact resolution, conflict, and supersession authority without copying source documents"
+        },
+        {
+          "target": "the affected clauses in the project's PRD, execution plan, design or visual authority, architecture, acceptance source, and current product evidence",
+          "activation": "always",
+          "note": "load only sources that constrain the disputed product decision or dependency"
+        },
+        {
+          "target": "DESIGN.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.product-architecture-gate.design",
+            "equals": true
+          },
+          "note": "current PRD, product/IA baseline, production behavior, DESIGN.md, and acceptance evidence when present"
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        },
+        {
+          "target": "nearest README anchors",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.product-architecture-gate.nearest-readme-anchors",
+            "equals": true
+          }
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "product-architecture-review.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "design-read.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.product-architecture-gate.design-read",
+            "equals": true
+          },
+          "note": "design-read.md after a passing product-readiness verdict when UI is in scope"
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.product-architecture-gate.architecture-change-review",
+            "equals": true
+          },
+          "note": "architecture-change-review.md after a passing product-readiness verdict when technical implementation is in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 49,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates evidence-based initiative continuity, bounded phase-goal calibration, one-macro-phase task execution, and compact fresh-task convergence across product families while project-native and specialist domains retain product, implementation, and release authority.",
+      "requires": [],
+      "id": "product-development-lifecycle",
+      "routingPriority": 600,
+      "event": "product_development_goal_calibration_or_cross_phase_continuation",
+      "when": "A product goal is broad enough to span multiple context windows or sessions, or to cover a complete product lifecycle through launch, and needs initiative continuity, phase acceptance, or goal recalibration. A single bounded feature, module, or phase remains in the current task even when its documents use PRD, roadmap, milestone, or phase vocabulary.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:product|software|website|web app|SaaS|application|game|platform|service|developer tool))(?=[\\s\\S]*(?:full product|complete development lifecycle|all the way to launch|develop(?:ment)? and (?:release|launch)|build and (?:ship|launch)|continu(?:e|ously).{0,160}(?:launch[- ]ready|production[- ]ready|commercial[- ]grade|ready (?:to|for) (?:ship|launch))|whole product|entire product|zero[- ]to[- ]one|from scratch))(?=[\\s\\S]*(?:full product|complete development lifecycle|all the way to launch|whole product|entire product|launch[- ]ready|production[- ]ready|commercial[- ]grade|multi[- ]session|multi[- ]day|multi[- ]week|context (?:compaction|pressure|window|loss)|phase handoff|fresh task))",
+        "(?=[\\s\\S]*(?:product|software|website|web app|SaaS|application|game|platform|service|developer tool))(?=[\\s\\S]*(?:multi[- ]session|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)|long[- ]running))(?=[\\s\\S]*(?:phase|milestone|handoff|continue|iterate|develop|deliver|launch))",
+        "(?=[\\s\\S]*(?:产品|软件|网站|网页|Web|SaaS|应用|游戏|后台|平台|服务|工具))(?=[\\s\\S]*(?:全流程|完整开发|持续开发到上线|开发到上线|开发并(?:发布|上线)|持续(?:开发|迭代|推进).{0,32}(?:可上线|商用|商业发布|生产可用)|直至.{0,24}(?:可上线|商用|商业发布|生产可用)|整个产品|完整产品|全生命周期|从零到一|从零(?:开始|开发|搭建)))(?=[\\s\\S]*(?:整个产品|完整产品|全生命周期|可上线|商用|商业发布|生产可用|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长|阶段交接|大阶段))",
+        "(?=[\\s\\S]*(?:产品|软件|网站|网页|Web|SaaS|应用|游戏|后台|平台|服务|工具))(?=[\\s\\S]*(?:多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长))(?=[\\s\\S]*(?:阶段|里程碑|交接|持续|推进|开发|交付|上线))",
+        "(?=[\\s\\S]*(?:product|app|application|software|产品|应用|软件|App|iOS|苹果应用))(?=[\\s\\S]*(?:zero[- ]to[- ]one|from scratch|从零(?:开始|开发|搭建)|从零到一))(?=[\\s\\S]*(?:autonomously|automatically|自主完成|自动完成|全流程|研发|测试|上架准备|store|launch|release))",
+        "(?=[\\s\\S]*(?:SwiftUI|iOS|iPhone|iPad|苹果应用|App Store|TestFlight))(?=[\\s\\S]*(?:设计|开发|构建|测试|发布|上架|design|develop|build|test|release|publish))(?=[\\s\\S]*(?:完整|全流程|上架准备|发布准备|App Store|TestFlight|complete|full lifecycle|launch readiness))",
+        "(?=[\\s\\S]*(?:product intent|product goal|phase goal|requirements?|roadmap))(?=[\\s\\S]*(?:recalibrat|refine|micro[- ]adjust|goal drift|lost direction|dead loop|stuck loop|continue across phases|same task|context compaction))",
+        "(?=[\\s\\S]*(?:产品意图|产品目标|阶段目标|真实需求|核心需求|规划))(?=[\\s\\S]*(?:微调|校准|偏差|偏离|失向|迷失|死循环|循环恢复|持续推进|跨阶段|同一任务|上下文压缩))",
+        "(?=[\\s\\S]*(?:development|delivery|product|开发|交付|产品))(?=[\\s\\S]*(?:current status|current phase|where.*(?:stuck|blocked)|overview|progress|当前状态|当前阶段|做到哪|卡在哪|为什么卡住|进度总览))",
+        "^(?![\\s\\S]*(?:只|仅|单个|这个|这一)(?:做|修复|完成|开发)?(?:功能|模块|阶段|页面))(?=[\\s\\S]*(?:产品|软件|网站|应用|游戏|平台|项目))(?=[\\s\\S]*(?:持续|继续|自主|迭代|跨多个阶段))(?=[\\s\\S]*(?:直到|直至|跨多个阶段)[\\s\\S]{0,40}(?:可以上线|可上线|上线可用|上线|商业化可用|商用|生产可用|发布|交付|验收通过))",
+        "(?=[\\s\\S]*(?:PRD|需求文档|产品需求文档|需求说明|产品需求))(?=[\\s\\S]*(?:产品|软件|网站|网页|应用|游戏|平台|项目|App))(?=[\\s\\S]*(?:持续|继续|自主|自行|迭代|推进|开发))(?=[\\s\\S]*(?:(?:直到|直至|到)[\\s\\S]{0,24}(?:上线|发布|交付|商用|商业化|验收)|不要停|不用等我|无需(?:人工)?干预|无人值守|我不在))",
+        "^(?![\\s\\S]*(?:只|仅|单个|这个|这一)(?:做|修复|完成|开发)?(?:功能|模块|阶段|页面))(?=[\\s\\S]*(?:产品|项目|App|应用|软件|网站|游戏|平台|PRD|功能))(?=[\\s\\S]*(?:做完|全部完成|做到|做成)[\\s\\S]{0,16}(?:上线|可以上线|能上线|可上线|发布|上架))",
+        "(?=[\\s\\S]*(?:产品|项目|App|应用|软件|网站|游戏))(?=[\\s\\S]*(?:接着|继续)[\\s\\S]{0,12}(?:做|干|开发|推进))(?=[\\s\\S]*(?:上次|之前|昨天|进度|剩下|剩余|没做完))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/product-development-lifecycle.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-lifecycle-phase-profiles.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.product-development-lifecycle.phase-profile",
+            "equals": true
+          },
+          "note": "read only when resolving, freezing, or executing a phase profile (product family, 5+1 phases, specialist or Apple beta profiles)"
+        },
+        {
+          "target": "devrules/templates/devrules/model-support.md",
+          "activation": "always",
+          "note": "apply the current user-approved planning, foundation/core, or detailed-delivery Agent task profile; model replacements require explicit approval"
+        },
+        {
+          "target": "devrules/rules/project-truth-continuity.md",
+          "activation": "always",
+          "note": "preserve intent and route project truth through its owning rule"
+        },
+        {
+          "target": "devrules/rules/outcome-evidence-governance.md",
+          "activation": "always",
+          "note": "at multi-claim phase boundaries, distinguish candidate records from claim-appropriate outcome evidence and reconcile contradictions before acceptance"
+        },
+        {
+          "target": "devrules/workflows/error-continue.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.product-development-lifecycle.continuation-snapshot",
+            "equals": true
+          },
+          "note": "for same-phase recovery or every accepted cross-phase exit that requires a compact fresh-task handoff"
+        },
+        {
+          "target": "the project's authoritative PRD, execution plan, milestone map, and stage gates",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.product-development-lifecycle.project-phase-sources",
+            "equals": true
+          },
+          "note": "read only the sources needed to resolve the phase profile and current phase"
+        }
+      ],
+      "run": [
+        "devrules lifecycle overview --repo <repo> --json for a read-only Current Delivery Brief when development state is dispersed",
+        "devrules lifecycle observation start/finish --repo <repo> --apply --json around a real long-horizon recovery when the task write boundary permits private local evidence",
+        "devrules lifecycle observation summary --repo <repo> --json when comparing recovery evidence across devrules versions",
+        "the target repository's read-only baseline, initiative-anchor recovery, and goal-calibration checks before implementation",
+        "the current phase's declared native verification and exit-evidence checks before claiming acceptance or beginning a dependent phase"
+      ],
+      "workflows": [
+        {
+          "target": "product-development-lifecycle.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "error-continue.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.product-development-lifecycle.continuation-snapshot",
+            "equals": true
+          },
+          "note": "for lost-direction recovery, same-phase context refresh, or the required fresh-task handoff after accepted macro-phase exit"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 52,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Provides one project-local authority for durable user intent, preferences, owner-declared external facts, observed project reality, causal constraints, conflicts, freshness, and consequences without copying raw conversations.",
+      "requires": [],
+      "id": "project-truth-continuity",
+      "routingPriority": 700,
+      "event": "project_truth_read_reconcile_or_recover",
+      "when": "A task asks to establish, inspect, reconcile, migrate, compact, or recover a project's source of truth, durable requirements or preferences, external facts, causal constraints, or conversation-derived project context.",
+      "promptPatterns": [
+        "(?:project|product).{0,20}(?:source of truth|truth source|truth ledger|durable context)|(?:source of truth|truth ledger).{0,24}(?:requirements?|preferences?|external facts?|project reality|conversation history)",
+        "(?:requirements?|preferences?|external facts?|causal constraints?|project reality).{0,30}(?:across|from).{0,20}(?:conversations?|tasks?|chats?)",
+        "(?:项目|产品).{0,16}(?:真理源|事实源|真相源|真实上下文)|(?:真理源|事实源).{0,24}(?:需求|偏好|外部事实|实际情况|因果|对话)",
+        "(?:需求|偏好|外部事实|项目实际情况|因果约束).{0,24}(?:跨对话|从对话|历史对话|提炼|归并)"
+      ],
+      "pathPatterns": [
+        "devrules/memory/project-truth.md",
+        "devrules/rules/project-truth-continuity.md",
+        "devrules/templates/devrules/project-truth.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/project-truth-continuity.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/rules/memory-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-retrospective.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "conversation|history|retrospective|对话|历史|回顾",
+            "flags": "i"
+          },
+          "note": "only for private read-only historical candidate retrieval"
+        }
+      ],
+      "run": [
+        "devrules truth audit --repo <repo> before and after material truth maintenance",
+        "devrules retrospective project-context --repo <repo> --limit <bounded-value> --json only when a completed private index is already available and history is needed"
+      ],
+      "workflows": [
+        {
+          "target": "devrules-memory-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "reconcile|migrate|compact|maintain|归并|迁移|压缩|维护",
+            "flags": "i"
+          }
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 51,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Restores traceability between durable project truth, current implementation evidence, and the nearest unmet outcome without taking authority from specialist product or implementation workflows.",
+      "requires": [
+        "product-development-lifecycle"
+      ],
+      "id": "product-direction-recovery",
+      "routingPriority": 650,
+      "event": "product_development_direction_recovery",
+      "when": "Product development has lost traceability, is oscillating or repeating an unchanged attempt, conflicts with a direct requirement, or passes technical checks while an observable product gap remains.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:product|initiative|requirements?|phase goal|roadmap|product plan))(?=[\\s\\S]*(?:lost direction|goal drift|dead loop|stuck loop|oscillat|repeat(?:ing|ed)?.{0,20}(?:unchanged|same attempt)|plan.{0,20}conflict|tests? pass.{0,30}(?:gap|requirement).{0,12}(?:remain|unmet)))",
+        "(?=[\\s\\S]*(?:产品|产品目标|产品意图|真实需求|核心需求|阶段目标|规划))(?=[\\s\\S]*(?:失向|迷失|偏离|死循环|原地循环|来回摇摆|反复.{0,12}(?:相同|不变)|规划.{0,16}冲突|测试通过.{0,24}(?:缺口|需求).{0,12}(?:仍|未满足)))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/product-direction-recovery.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/product-direction-recovery.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/project-truth-continuity.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-development-lifecycle.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/error-continue.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "handoff|compact|snapshot|交接|压缩|快照",
+            "flags": "i"
+          },
+          "note": "only when recovery also benefits from context compaction or transfer"
+        }
+      ],
+      "run": [
+        "a read-only evidence reset across the initiative anchor, active requirements, current product state, owned diff, plan, and latest verification",
+        "the smallest affected native verification after the selected recovery action"
+      ],
+      "workflows": [
+        {
+          "target": "product-direction-recovery.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "error-continue.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "handoff|compact|snapshot|交接|压缩|快照",
+            "flags": "i"
+          },
+          "note": "when a compact snapshot or handoff materially improves continuation"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 40,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates a stage-aware Web lifecycle and candidate verdict while product, engineering, security, data, discoverability, commerce, and release specialists retain their own authority.",
+      "requires": [],
+      "id": "web-product-readiness",
+      "routingPriority": 500,
+      "event": "web_product_lifecycle_candidate_or_launch_readiness",
+      "when": "A Web app, SaaS, website, admin platform, or Web-backed product needs whole-lifecycle planning, release-candidate coordination, or a launch-readiness verdict across only its applicable product, engineering, security, data, discoverability, commerce, operations, and deployment boundaries.",
+      "promptPatterns": [
+        "(?:overseas|global|international|出海|海外).*(?:web app|website|SaaS|AI tool|网站|网页应用|应用)",
+        "(?:web app|website|web product|SaaS|AI tool|网站|网页应用).*(?:overseas|global|international|出海|海外)",
+        "(?:构建|开发|规划|上线|发布|build|plan|launch).*(?:网站|Web|SaaS).*(?:SEO|AEO|GEO|多语言|支付|payment|海外|出海)",
+        "(?=[\\s\\S]*(?:web app|website|web product|SaaS|admin platform|Web-backed product))(?=[\\s\\S]*(?:whole lifecycle|complete development flow|end-to-end development|release candidate|pre[- ]launch|launch readiness|full launch check|candidate readiness))",
+        "(?=[\\s\\S]*(?:Web|网站|网页应用|SaaS|管理后台))(?=[\\s\\S]*(?:完整开发流程|全生命周期|全流程开发|端到端开发|候选版本|上线前检查|发布前检查|上线验收|发布验收|上线准备|发布准备))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/web-product-readiness.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/web/web-product-readiness-brief.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/web-application-development.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.engineering",
+            "equals": true
+          },
+          "note": "when frontend, backend, data, admin, gateway, storage, or durable-work engineering is applicable"
+        },
+        {
+          "target": "devrules/workflows/security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.security-privacy",
+            "equals": true
+          },
+          "note": "when backend, identity, sensitive data, secrets, admin, payment, or privacy boundaries are applicable"
+        },
+        {
+          "target": "devrules/workflows/seo-optimization.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.public-discoverability",
+            "equals": true
+          },
+          "note": "only when public search, answer-engine, AI citation, or organic acquisition surfaces are applicable"
+        },
+        {
+          "target": "devrules/workflows/i18n-multilingual-adaptation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.localization",
+            "equals": true
+          },
+          "note": "only when multiple locales or locale-sensitive behavior are applicable"
+        },
+        {
+          "target": "devrules/workflows/web-payment-integration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.payment",
+            "equals": true
+          },
+          "note": "only when checkout, billing, subscription, credits, refunds, or paid entitlements are applicable"
+        },
+        {
+          "target": "devrules/workflows/full-repository-audit.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.full-repository-audit",
+            "equals": true
+          },
+          "note": "for the first public or commercial candidate, material architecture/code change, stale coverage, project policy, or explicit full-audit request"
+        },
+        {
+          "target": "devrules/workflows/release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.release",
+            "equals": true
+          },
+          "note": "when deployment, Production preparation, or live readback is in scope"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/verification-plan.mjs --repo <repo> --json for an advisory changed-boundary plan",
+        "node devrules/scripts/verification-plan.mjs --repo <repo> --web-profile --json for bounded tracked-path capability signals during lifecycle or candidate work",
+        "only the target repository's native and specialist checks selected by the capability profile, stage, change impact, and receipt freshness"
+      ],
+      "workflows": [
+        {
+          "target": "web-product-readiness.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "web-application-development.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.engineering",
+            "equals": true
+          },
+          "note": "for the selected frontend, backend, data, admin, gateway, storage, or durable-work boundaries"
+        },
+        {
+          "target": "security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.security-privacy",
+            "equals": true
+          },
+          "note": "for applicable trust, identity, data, secrets, admin, commerce, or privacy boundaries"
+        },
+        {
+          "target": "seo-optimization.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.public-discoverability",
+            "equals": true
+          },
+          "note": "for public discovery surfaces only"
+        },
+        {
+          "target": "i18n-multilingual-adaptation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.localization",
+            "equals": true
+          },
+          "note": "for selected locales only"
+        },
+        {
+          "target": "web-payment-integration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.payment",
+            "equals": true
+          },
+          "note": "for monetized products only"
+        },
+        {
+          "target": "full-repository-audit.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.full-repository-audit",
+            "equals": true
+          },
+          "note": "when the candidate requires a current full repository audit"
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-product-readiness.release",
+            "equals": true
+          },
+          "note": "when deployment or live readback is in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 41,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "web-search-discoverability",
+      "routingPriority": 450,
+      "event": "web_seo_aeo_geo_or_search_discoverability_work",
+      "when": "A public Web product or content surface needs SEO, AEO, GEO, organic search, crawling, indexing, structured data, Core Web Vitals, Bing/IndexNow, or AI citation optimization.",
+      "promptPatterns": [
+        "(?![\\s\\S]*(?:App Store|app store|苹果商店|苹果应用商店))\\b(?:SEO|AEO|GEO|organic search|search discoverability|Core Web Vitals|IndexNow|site audit|crawl audit|AI visibility|citation monitoring)\\b",
+        "(?![\\s\\S]*(?:App Store|app store|苹果商店|苹果应用商店))(?:搜索引擎优化|自然搜索|自然流量|搜索收录|搜索排名|站点审计|爬取审计|必应收录|谷歌收录|AI 可见性|AI可见性|AI 引用|AI引用|引用监测)",
+        "(?=[\\s\\S]*(?:Search Console|\\bGSC\\b|Bing Webmaster))(?=[\\s\\S]*(?:GA4|Google Analytics|analytics|conversion|opportunity))",
+        "(?=[\\s\\S]*(?:Search Console|搜索控制台|必应站长工具))(?=[\\s\\S]*(?:GA4|Google Analytics|分析|转化|机会))",
+        "(?:网站|网页|Web|SaaS).*(?:SEO|AEO|GEO|搜索优化|自然流量|收录)",
+        "(?![\\s\\S]*(?:internal|admin|back[ -]?office|private portal))(?=[\\s\\S]*(?:build|create|develop|implement|launch|new))(?=[\\s\\S]*(?:public website|product website|marketing site|landing page|SaaS website))",
+        "(?![\\s\\S]*(?:内部|管理后台|运营后台|私有门户))(?=[\\s\\S]*(?:开发|创建|新建|搭建|实现|上线))(?=[\\s\\S]*(?:公开网站|产品官网|官网|营销网站|落地页|SaaS\\s*网站))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/seo-optimization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/seo/seo-execution-brief.md",
+          "activation": "always",
+          "invocation_policy": "suggested_asset",
+          "note": "use for multi-engine, multi-tool, asynchronous-audit, or longitudinal SEO/GEO work; focused corrections may use a project-native record"
+        },
+        {
+          "target": "devrules/templates/seo/seo-execution-record.template.json",
+          "activation": "always",
+          "invocation_policy": "suggested_asset",
+          "note": "use only when machine-readable run reconciliation, paid/provider actions, or longitudinal observations justify a structured record"
+        }
+      ],
+      "run": [
+        "the target repository's native rendered-HTML, metadata, sitemap, structured-data, performance, browser, build, and search-console checks in proportion to scope",
+        "node devrules/scripts/seo-execution-audit.mjs --record <record.json> --json when a machine-readable SEO execution record is selected"
+      ],
+      "workflows": [
+        {
+          "target": "seo-optimization.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "technical-discoverability-baseline",
+            "description": "Inspect rendered indexability, canonicalization, crawl controls, metadata, sitemap, and applicable structured data.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "rendered-indexability",
+            "description": "Fresh rendered-HTML and indexability evidence for every affected public page family.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "metadata-canonical-crawl",
+            "description": "Current title, description, canonical, robots, and sitemap evidence for the affected routes.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "answer-citation-evidence",
+            "description": "Supportable answer structure, authorship, source, and structured-data evidence where AEO or GEO is applicable.",
+            "requirement": "recommended",
+            "requiredAt": "pre_release"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 94,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "outbound-product-copy",
+      "routingPriority": 620,
+      "event": "outbound_product_copy",
+      "when": "A product announcement, launch artifact, promotional post, newsletter, or social-media draft needs truthful platform-aware writing without implicit publication.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:产品|应用|功能|服务|开源项目))(?=[\\s\\S]*(?:发布文案|宣传文案|推广文案|社交媒体(?:文案|帖子)|公众号(?:文案|文章)|小红书(?:文案|笔记)|发布帖|上线公告))",
+        "(?=[\\s\\S]*(?:product|app|feature|service))(?=[\\s\\S]*(?:launch copy|promotional copy|announcement|social (?:copy|post)|newsletter copy))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/outbound-product-copy.md",
+          "activation": "always"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "outbound-product-copy.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "jax-newmedia-writer",
+            "requirement": "recommended",
+            "requiredAt": "activation",
+            "reason": "Use the maintained platform-aware writing method when available; it does not provide fact or publication authority."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "resolve-copy-effect-boundary",
+            "description": "Classify the request as write-only, separately authorized publication, or ambiguous before drafting; ambiguous remains write-only.",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "copy-claim-ledger",
+            "description": "Fresh support or explicit qualification for material availability, price, date, metric, integration, and outcome claims.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "none"
+    },
+    {
+      "order": 35,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "landing-page",
+      "event": "landing_page_work",
+      "when": "A landing page, marketing page, conversion page, launch page, campaign page, or product-site homepage needs copy, creation, conversion optimization, or structural refactor.",
+      "promptPatterns": [
+        "landing[ -]?page|marketing page|conversion page|launch page|campaign page|product (site|website) homepage",
+        "落地页|营销页|转化页|发布页|活动页|产品官网首页|官网首页"
+      ],
+      "pathPatterns": [
+        "**/landing-page.*",
+        "**/landing-page/**",
+        "**/landing/**",
+        "**/marketing-site/**"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/landing-page.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/landing-page.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/landing-page/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/landing-page/brief.md",
+          "activation": "always"
+        },
+        {
+          "target": "the selected template under devrules/templates/landing-page/",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.landing-page.context-5",
+            "equals": true
+          }
+        },
+        {
+          "target": "DESIGN.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.landing-page.design",
+            "equals": true
+          },
+          "note": "the target project's PRD, product facts, current landing page, DESIGN.md, analytics contract, and publishable evidence"
+        }
+      ],
+      "run": [
+        "the target repository's native formatter, lint, typecheck, tests, build, design, browser, SEO, and analytics checks in proportion to the changed boundary"
+      ],
+      "workflows": [
+        {
+          "target": "landing-page.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "product-architecture-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.landing-page.product-architecture-review",
+            "equals": true
+          },
+          "note": "product-architecture-review.md only when the landing-page work changes capabilities, navigation, broad journeys, ownership, or visible product states"
+        },
+        {
+          "target": "design-read.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.landing-page.design-read",
+            "equals": true
+          },
+          "note": "design-read.md and design-refactor-existing-project.md for structural refactor"
+        },
+        {
+          "target": "design-new-page.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.landing-page.design-new-page",
+            "equals": true
+          },
+          "note": "design-read.md and design-new-page.md for a new page"
+        },
+        {
+          "target": "design-refactor-existing-project.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.landing-page.design-refactor-existing-project",
+            "equals": true
+          },
+          "note": "design-read.md and design-refactor-existing-project.md for structural refactor"
+        },
+        {
+          "target": "design-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.landing-page.design-change",
+            "equals": true
+          },
+          "note": "design-change.md for quick_copy work that preserves structure and product facts"
+        },
+        {
+          "target": "seo-optimization.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.landing-page.seo-optimization",
+            "equals": true
+          },
+          "note": "seo-optimization.md for public discoverability and metadata"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredEvidence": [
+          {
+            "id": "landing-page-acceptance",
+            "description": "Every published claim traces to the Claim Ledger with no placeholders, and the project-native checks proportional to the change passed, including responsive and accessibility checks and the CTA, form and link paths touched this round.",
+            "requiredAt": "before_completion",
+            "proofKinds": [
+              "test-receipt",
+              "observation",
+              "artifact"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "order": 87,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "guided-tour-interaction-iteration",
+      "routingPriority": 680,
+      "event": "guided_tour_onboarding_interaction_iteration",
+      "when": "A product tour, onboarding walkthrough, coach mark, spotlight, guided demo, or multi-step teaching flow needs design, implementation, debugging, localization, replay, or visual QA.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:guided tour|onboarding walkthrough|product tour|coach mark|spotlight|guided demo|walkthrough))(?=[\\s\\S]*(?:implement|fix|refactor|audit|iterate|step|popup|popover|dialog|sheet|anchor|target|navigation|flow))",
+        "(?=[\\s\\S]*(?:新人导览|新手引导|引导流程|产品导览|引导弹窗|聚光框|圈选|引导点击|多步骤导览))(?=[\\s\\S]*(?:实现|修复|调整|检查|梳理|第.?步|弹窗|菜单|设置|定位|范围|动画|流程|翻译))",
+        "(?:guided tour|onboarding|coach mark|spotlight|新人导览|新手引导|引导流程).{0,80}(?:locali[sz]|翻译|多语言|locale|fixture|示例数据|replay|重新导览|exit|退出)"
+      ],
+      "pathPatterns": [
+        "**/*Guided*Tour*",
+        "**/*Onboarding*",
+        "**/*Walkthrough*",
+        "**/*Coach*Mark*"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/guided-tour-interaction-iteration.md",
+          "activation": "always"
+        },
+        {
+          "target": "the target repository's tour model, production screens, navigation/sheet state, geometry or anchor source, fixtures, locale catalog, and focused UI tests",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/ios-live-preview-ui-iteration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.guided-tour-interaction-iteration.ios",
+            "equals": true
+          },
+          "note": "when the guided surface ships through an iOS app"
+        },
+        {
+          "target": "devrules/workflows/i18n-multilingual-adaptation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.guided-tour-interaction-iteration.localization",
+            "equals": true
+          },
+          "note": "when the tour supports multiple locales or locale-sensitive layout"
+        }
+      ],
+      "run": [
+        "the repository-native model, persistence, localization, UI, screenshot, accessibility, and build checks selected for the affected tour path",
+        "a fresh runtime walkthrough of the changed steps with the production navigation and destination surfaces",
+        "the selected physical-device or simulator lane when target geometry, safe areas, modal layering, or platform behavior cannot be proven by a preview"
+      ],
+      "workflows": [
+        {
+          "target": "guided-tour-interaction-iteration.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "ios-live-preview-ui-iteration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.guided-tour-interaction-iteration.ios",
+            "equals": true
+          }
+        },
+        {
+          "target": "i18n-multilingual-adaptation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.guided-tour-interaction-iteration.localization",
+            "equals": true
+          }
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "guided-tour-step-contract",
+            "description": "Define the source state, action target, settled state, final content target, copy, and next state for every changed step.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "guided-tour-geometry-and-layer-review",
+            "description": "Verify real target anchors, coordinate-space conversion, destination readiness, and topmost modal layering before completion.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "guided-tour-path-proof",
+            "description": "Fresh focused evidence for the full changed path and any menu, editor, settings, replay, exit, or alternate-scenario branches.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "guided-tour-visual-target-proof",
+            "description": "Runtime visual evidence that each spotlight surrounds the final content target after navigation settles, with no reflow or layer inversion.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "guided-tour-copy-locale-proof",
+            "description": "Current copy, matching fixture examples, terminology, and all supported locale validation for the affected steps.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 200,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "website-reconstruction",
+      "routingPriority": 710,
+      "event": "website_reconstruction",
+      "when": "Rebuild the visible website experience from a live URL or identified website, including route/state/resource coordination and actual project implementation; not source research or git clone.",
+      "promptPatterns": [
+        "^(?!\\s*(?:(?:请帮我|麻烦看下[，,]?|请|帮我|please\\s+|could you help(?::|\\s+to)?\\s*)\\s*)*(?:深度|深入)?(?:研究|分析|调研))(?![\\s\\S]*(?:只(?:做|需|要)?(?:研究|分析|调研)|仅(?:做)?(?:研究|分析|调研)|不要(?:实现|开发|复刻|克隆)|不(?:需要|要)写代码|git\\s+clone))(?=[\\s\\S]*(?:https?://(?!\\S+\\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|\\s|$))|(?:这个|该|现有|参考)(?:网站|网页)|网站克隆|网页复刻))(?=[\\s\\S]*(?:克隆|复刻|还原|重建|复制))",
+        "^(?!\\s*(?:(?:please\\s+|could you help(?::|\\s+to)?\\s*|请帮我|麻烦看下[，,]?|请|帮我)\\s*)*(?:research|analy[sz]e|explain|review)\\b)(?![\\s\\S]*(?:research[ -]only|only (?:research|analy[sz]e)|do not (?:build|implement|clone|rebuild)|git\\s+clone))(?=[\\s\\S]*(?:https?://(?!\\S+\\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|\\s|$))|(?:this|that|existing|reference) (?:website|site|web ?page)))(?=[\\s\\S]*\\b(?:clone|rebuild|replicate|recreate|reproduce)\\b)",
+        "^(?:请|帮我|please\\s+)?(?:克隆网站|复刻网站|重建网站|clone website|rebuild website)(?:\\s|[：:]|$)"
+      ],
+      "read": [
+        {"target":"devrules/workflows/website-reconstruction.md","activation":"always"},
+        {"target":"devrules/rules/browser-execution-lane.md","activation":"always"},
+        {"target":"the actual target project's route, component, design and function owners","activation":"always"}
+      ],
+      "run": [
+        "Observe actual source route/state/viewport through the existing browser owner; use the optional region helper without replacing native tools.",
+        "Build the requested real project routes and functions from section briefs, then compare reference/current runtime and repair remaining differences."
+      ],
+      "workflows": [{"target":"website-reconstruction.md","activation":"always","primary":true}],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [{"id":"ui-visual-quality","alternatives":["ui-fidelity-engineering"],"requiredAt":"activation","reason":"The existing visual owner judges reference-to-production results; website orchestration is not another fidelity judge."}],
+        "requiredActions": [
+          {"id":"map-website-scope","description":"Map actual source routes, required states, renderer regions, target stack and function levels; preserve existing target pages.","requiredAt":"activation"},
+          {"id":"build-running-website","description":"Implement real project routes and required functions after the shared foundation and section briefs; do not stop at metadata or a screenshot.","requiredAt":"before_completion"}
+        ],
+        "requiredEvidence": [
+          {"id":"website-runtime-comparison","description":"Actual reference/local screenshots and interaction traces for required routes/states/viewports, evaluated by the existing reproduction owner.","requiredAt":"before_completion"},
+          {"id":"website-function-truth","description":"Actual browser-local/remote function outputs and errors in scope; identify demo or missing behavior rather than claiming it restored.","requiredAt":"before_completion"}
+        ]
+      },
+      "ownership":"shared", "governs":"product", "activation":"conditional",
+      "enforcement":"advisory", "decision_owner":"project", "side_effects":"local"
+    },
+    {
+      "order": 45,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "reference-ui-reproduction",
+      "routingPriority": 700,
+      "event": "reference_ui_reproduction",
+      "when": "The user provides or identifies a live URL, screenshot, mockup, Figma/design file, or other explicit visual reference and asks to reproduce, restore, clone, or implement the UI with high visual fidelity.",
+      "promptPatterns": [
+        "(?:复刻|还原|照着|按照|参考).*(?:截图|图片|界面|UI|页面|设计稿|Figma|figma).*(?:实现|开发|制作|复刻|还原|高保真|像素级|做出来|做成)",
+        "(?:截图|图片|参考图|设计稿|Figma|figma).*(?:复刻|还原|高保真|像素级|实现成|实现为)",
+        "(?=[\\s\\S]*(?:示例图|参考图|UI图|界面图|视觉稿))(?=[\\s\\S]*(?:复刻|还原|高保真|像素级))(?=[\\s\\S]*(?:UI|界面|页面|产品))",
+        "(?:reproduce|replicate|clone|restore|implement).*(?:screenshot|reference image|mockup|Figma|design file).*(?:UI|screen|page|interface)?",
+        "(?:implement|build|code).*(?:Figma|design file|mockup|reference).*(?:pixel[ -]?perfect|high[ -]?fidelity|faithful|match)",
+        "(?:Figma|design file|mockup|reference (?:image|screen)).*(?:implement|build|code|reproduce|replicate|match)",
+        "(?:pixel[ -]?perfect|high[ -]?fidelity).*(?:screenshot|reference|mockup|Figma|UI|screen|page)",
+        "(?=[\\s\\S]*(?:https?://|live (?:site|website|page)|existing website|URL))(?=[\\s\\S]*(?:clone|reproduce|replicate|restore|match|pixel[ -]?perfect|high[ -]?fidelity))(?=[\\s\\S]*(?:website|web page|frontend|UI|page|visual|desktop|mobile|viewport|responsive|exact(?:ly)?))",
+        "(?=[\\s\\S]*(?:线上网址|网页地址|现有网站|参考网站|URL|url))(?=[\\s\\S]*(?:复刻|还原|照着|高保真|像素级))(?=[\\s\\S]*(?:网页|网站|前端|界面|页面))"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/design-agent-rules.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/browser-execution-lane.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "https?://|live (?:site|website|page)|existing website|线上网址|网页地址|现有网站|参考网站|\\bURL\\b"
+          },
+          "note": "when the reference is a live browser-backed surface"
+        },
+        {
+          "target": "devrules/workflows/reference-ui-reproduction.md",
+          "activation": "always"
+        },
+        {
+          "target": "the target repository's design source, production component, preview path, and reference asset",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/ios-live-preview-ui-iteration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.reference-ui-reproduction.ios-live-preview",
+            "equals": true
+          },
+          "note": "when the target is an iOS surface and Canvas or Simulator is used"
+        }
+      ],
+      "run": [
+        "the target repository's native preview or runtime at the exact target viewport/device",
+        "fresh production screenshot capture followed by side-by-side comparison and an aligned overlay or image diff when compatible",
+        "the target repository's focused functional, responsive, accessibility, and build checks in proportion to the changed surface"
+      ],
+      "workflows": [
+        {
+          "target": "reference-ui-reproduction.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "ui-visual-quality",
+            "alternatives": [
+              "ui-fidelity-engineering"
+            ],
+            "requiredAt": "activation",
+            "reason": "Reference-bound implementation needs the managed visual-quality and cross-validated reproduction method, not a metadata-only Skill shell or freeform redesign."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "inspect-reference-source",
+            "description": "Inspect the exact reference source, target viewports, states, assets, and production implementation boundary before editing.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "declare-required-review-cases",
+            "description": "Declare the exact surface, state, viewport/device, appearance, locale, and reference kind for every required comparison case before capture.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "implement-production-surface",
+            "description": "Implement the real production component or page through the repository's established architecture.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "exact-viewport-captures",
+            "description": "Fresh current captures at the exact representative desktop and mobile viewports or target devices.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "reference-current-comparison",
+            "description": "Side-by-side reference/current evidence plus an aligned overlay or image diff when the sources are compatible.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "cross-validated-visual-verdict",
+            "description": "A gate recomputes reference/current/comparison/diagnostic hashes, closes every declared review case exactly once, checks structured perceptual rows, and rejects unresolved evidence contradictions.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "responsive-interaction-check",
+            "description": "Focused responsive, overflow, overlap, interaction, accessibility, and build evidence for the affected surface.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 92,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "design-reconstruct-image-style",
+      "routingPriority": 730,
+      "event": "image_style_reverse_prompt_and_named_template",
+      "when": "The user provides or identifies an image, screenshot, image URL, or image directory and asks to reverse-engineer prompts, decompose the visual language, name or save the style, add it to the devrules template library, or reuse it for AI image generation, Web/App UI, UI reconstruction, or production-aware game art.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:图片|图像|截图|参考图|图片链接|图像链接|图片目录|图像目录))(?=[\\s\\S]*(?:反推|逆向|拆解|解析|分析|提取))(?=[\\s\\S]*(?:提示词|prompt|风格|样式|模板))",
+        "(?=[\\s\\S]*(?:图片|图像|截图|参考图))(?=[\\s\\S]*(?:风格|样式))(?=[\\s\\S]*(?:命名|保存|沉淀|模板库|风格库|复用|生图|生成UI|生成 UI))",
+        "(?=[\\s\\S]*(?:image|images|screenshot|reference image|image URL|image directory))(?=[\\s\\S]*(?:reverse prompt|reverse-engineer|decompose|extract|analy[sz]e))(?=[\\s\\S]*(?:prompt|style|template|visual language))",
+        "(?=[\\s\\S]*(?:image-derived|image based|from images))(?=[\\s\\S]*(?:named style|style library|reusable style|Design Pack))",
+        "(?=[\\s\\S]*(?:网页|网站|Web|App|UI|界面|产品截图))(?=[\\s\\S]*(?:逆向|反推|复刻|还原))(?=[\\s\\S]*(?:视觉(?:风格|样式|语言)|设计语言|风格|样式))",
+        "(?=[\\s\\S]*(?:游戏美术|游戏原画|游戏资产|game[- ]art|game[- ]asset))(?=[\\s\\S]*(?:反推|逆向|借鉴|模仿|提取|reverse|extract|prompt|提示词|风格|style))"
+      ],
+      "pathPatterns": [
+        "**/.design-style-image-absorb/**",
+        "**/.design-style-image-workspace/**",
+        "**/image-source-manifest.public.json",
+        "**/image-style-analysis.json",
+        "**/style-dna.json"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/design-reconstruct-image-style.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/design-hub/styles/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/design-hub/evaluation/image-style-cases/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/design-hub/evaluation/ui-reconstruction-cases/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/design-agent-rules.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/browser-execution-lane.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "https?://|图片链接|图像链接|image URL|community"
+          },
+          "note": "when an image or community source is browser-backed"
+        },
+        {
+          "target": "devrules/templates/devrules/image-source-manifest.schema.json",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/image-style-analysis.schema.json",
+          "activation": "always"
+        },
+        {
+          "target": "the exact local images or authorized browser-acquired references, immutable receipt, rights evidence, and target Design Pack or repository",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/design-style-library.mjs absorb-image --source <image-or-directory> --source-url <canonical-url> --revision <immutable-revision> --id <style-id> --json before creating a private review workspace",
+        "node devrules/scripts/design-style-library.mjs prepare-image --manifest <private-intake.json> --id <style-id> --name <display-name> --description <portable-description> --out <workspace> --json before the explicit write",
+        "node devrules/scripts/design-style-library.mjs synthesize-image --workspace <reviewed-workspace> --json before deterministic compilation",
+        "node devrules/scripts/design-style-library.mjs attach-image --workspace <synthesized-workspace> --style <reviewed-v2-pack> --json before attachment",
+        "node devrules/scripts/design-style-library.mjs build --style <reviewed-v2-pack> --json and validate --style <reviewed-v2-pack> --json",
+        "fresh image, runnable Web/App UI, and production-aware game-art round trips with exact evidence capture and named-gate review before a fidelity or publication claim",
+        "node devrules/scripts/design-image-style-evaluation.mjs --case <style-id> --json before accepting a shared image-derived style",
+        "node devrules/scripts/design-ui-reconstruction-evaluation.mjs --case <case-id> --json before accepting a shared screenshot-to-code reconstruction claim"
+      ],
+      "workflows": [
+        {
+          "target": "design-reconstruct-image-style.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "visual-style-reconstruction",
+            "requiredAt": "activation",
+            "reason": "The maintained Skill owns macro-first visual interpretation, pixel evidence, named Style DNA, triple-target compilation, and round-trip acceptance."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "content-identity-style-separation",
+            "description": "Classify every visual claim as portable, conditional, content-bound, identity-bound, or unknown before synthesis.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "attach-reviewed-design-pack",
+            "description": "Attach compiled reconstruction files only to a rights-reviewed v2 pack with matching immutable source revision.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "compile-separate-target-adapters",
+            "description": "Compile provider-neutral image, runnable Web/App UI, and production-game-art adapters separately from one reviewed canonical Style DNA.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "multi-image-consensus-or-provisional-status",
+            "description": "Core claims show support and confidence across the complete image set, or a single-reference result stays explicitly provisional.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "fresh-image-ui-game-art-round-trip",
+            "description": "Fresh image, runnable wide/narrow UI, and production-aware game-art outputs use new content, carry source/output hashes, and pass visual, responsive, accessibility, gameplay-readability, asset-production, and identity-leakage review.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "validated",
+      "evidence_basis": "selftest:design-style-dna-selftest+design-image-style-evaluation-selftest+design-ui-reconstruction-evaluation-selftest+visual-style-reconstruction-selftest",
+      "review_after": "2027-02-24",
+      "escape_condition": "the task only implements one supplied screenshot as a product surface, or the user does not ask to derive, name, save, or reuse a style",
+      "escape_scope": "rule-applicability",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 64,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "design-experience-system",
+      "routingPriority": 720,
+      "event": "design_experience_absorption_or_template_work",
+      "when": "The user provides an external repository, URL, design system, Agent UI, dynamic UI framework, workflow, or template collection and asks to absorb, learn from, standardize, compose, or add it to the devrules design and template engine; or explicitly requests an Experience Pack or UI Blueprint.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:吸收|学习|借鉴|导入|沉淀|扩充|完善))(?=[\\s\\S]*(?:GitHub|github|开源|仓库|repo|repository))(?=[\\s\\S]*(?:设计|UI|界面|体验|模板|design|interface|experience|template))",
+        "(?=[\\s\\S]*(?:GitHub|github|开源|仓库|repo|repository))(?=[\\s\\S]*(?:吸收|学习|借鉴|导入|沉淀))(?=[\\s\\S]*(?:设计|UI|界面|体验|模板|design|interface|experience|template))",
+        "(?=[\\s\\S]*(?:absorb|learn from|import|standardize|turn into))(?=[\\s\\S]*(?:repository|repo))(?=[\\s\\S]*(?:design|UI|interface|experience|template))",
+        "(?:Experience Pack|UI Blueprint|体验模板|体验包).{0,32}(?:创建|新增|扩充|组合|应用|验证|create|add|compose|apply|validate)",
+        "(?=[\\s\\S]*(?:Codrops|tympanus|设计网站|设计案例|设计教程))(?=[\\s\\S]*(?:吸收|学习|借鉴|沉淀|扩充|模板|pattern|template))"
+      ],
+      "read": [
+        {
+          "target": "devrules/design-readme.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/design-experience-system.md",
+          "activation": "always"
+        },
+        {
+          "target": "the canonical external source, immutable revision, root and subtree licenses, and only the design or experience files needed for evidence",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/design-hub/experience-packs/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ui/experience-patterns/README.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/design-experience-library.mjs absorb --source <isolated-source> --source-url <canonical-url> --revision <immutable-revision> --id <candidate-id> --json before any review-workspace write",
+        "node devrules/scripts/design-experience-library.mjs validate --experience <candidate-or-pack> --json after original authoring",
+        "node devrules/scripts/design-experience-library.mjs compose --experience <pack> --style <design-pack> --out <review-directory> --json before any composition write",
+        "the target product's native visual, interaction, accessibility, and state evidence checks before claiming implementation acceptance"
+      ],
+      "workflows": [
+        {
+          "target": "design-experience-system.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 96,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Adds a visual presentation layer for already-owned facts across architecture, incidents, tradeoffs, processes, and general concepts while each selected domain retains diagnosis and factual authority.",
+      "requires": [],
+      "id": "visual-explainer",
+      "routingPriority": 760,
+      "event": "zero_background_visual_explanation_requested",
+      "when": "The user invokes /eli5 or /visual-explainer, or explicitly asks for a picture-like, large-visual sparse-text, or self-contained HTML explanation of how an already-grounded concept, module, system, tradeoff, process, or incident works.",
+      "promptPatterns": [
+        "(?:^|[^A-Za-z0-9_:/.-])/(?:eli5|visual-explainer)(?:\\s|$)",
+        "(?:用|做|生成).{0,16}(?:大图少字|图片式|图解|可视化).{0,24}(?:解释|说明|拆解)",
+        "(?:做成|转成|生成).{0,16}(?:单文件 ?HTML|HTML ?图解|HTML ?artifact|图解)",
+        "(?:解释|说明|拆解).{0,24}(?:单文件 ?HTML|HTML ?artifact|大图少字|图片式|图解)",
+        "(?=[\\s\\S]*(?:大图少字|图片式|图解|可视化))(?=[\\s\\S]*(?:单文件 ?HTML|HTML ?图解))",
+        "\\b(?:eli5|explain visually|picture explainer|visual explainer)\\b"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/visual-explainer.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/design/visual-explanation-brief.md",
+          "activation": "always"
+        },
+        {
+          "target": "the selected domain's canonical facts, current source evidence, and explicit unknowns needed for the requested explanation",
+          "activation": "always",
+          "note": "the visual route is a presentation modifier and never replaces the architecture, incident, debugging, security, network, product, or other owning workflow"
+        }
+      ],
+      "run": [
+        "python3 <visual-explainer-skill-root>/scripts/validate_visual_explainer.py <artifact.html> --json",
+        "the current host's approved local browser or renderer at representative desktop and narrow widths"
+      ],
+      "workflows": [
+        {
+          "target": "visual-explainer.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "visual-explainer",
+            "requiredAt": "activation",
+            "reason": "The maintained bundle owns the cross-host, grounded, offline HTML visual-explanation method and its executable validator."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "resolve-fact-owner-and-visual-usefulness",
+            "description": "Resolve the domain owner and prove that a visual materially improves the requested understanding before choosing geometry.",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredArtifacts": [
+          {
+            "id": "self-contained-visual-explainer",
+            "description": "One project-owned, offline, accessible visual explanation artifact with scenes linked to an evidence ledger.",
+            "target": "project-native .html artifact path",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "visual-explainer-source-fidelity",
+            "description": "Every scene resolves to source, observation, inference, or explicit unknown evidence owned by the selected domain.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "visual-explainer-contract-check",
+            "description": "The bundle validator passes for structure, evidence references, accessibility markers, and offline runtime safety.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "fresh-visual-explainer-render",
+            "description": "Fresh desktop and narrow renders show correct reading order, label fit, connectors, overflow, focus, non-color meaning, and complete reduced-motion/static content.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "maturity": "experimental",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 37,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ui-design-standards",
+      "invocation_policy": "default_standard",
+      "routingPriority": 365,
+      "event": "ui_design_work",
+      "when": "Any task or edited path changes a user-facing component, page, styling, theming, interaction surface, website conversion design, 网站转化设计, or 视觉设计; or the user asks to establish, introduce, consolidate, audit, optimize, refactor, extract, save, apply, or replicate a unified design system, UI execution standard, product-surface graph, or named style.",
+      "promptPatterns": [
+        "(?:design|style|restyle|redesign|theme|layout|visual|polish).{0,24}\\b(?:UI|UX|component|page|screen|interface)\\b|\\b(?:UI|UX|component|page|screen|interface)\\b.{0,24}(?:design|style|theme|layout|visual|polish)",
+        "design (?:system|token)|设计(?:系统|规范|风格)|样式|视觉设计",
+        "(?:设计|改版|美化|统一|调整|修改|新建|新增|重构|建立|引入).{0,16}(?:界面|页面|样式|主题|布局|UI组件|UI规范|UI标准)|(?:界面|页面|UI组件|UI规范|UI标准).{0,12}(?:样式|视觉|布局|美化|改版|统一|执行|标准)",
+        "(?:SwiftUI|iOS|iPhone|iPad).{0,32}(?:design|\\bUI\\b|screen|interface)|(?:design|\\bUI\\b|screen|interface).{0,32}(?:SwiftUI|iOS|iPhone|iPad)",
+        "(?:SwiftUI|iOS|iPhone|iPad|苹果应用).{0,24}(?:设计|界面|页面|\\bUI\\b)|(?:设计|界面|页面|\\bUI\\b).{0,24}(?:SwiftUI|iOS|iPhone|iPad|苹果应用)",
+        "(?:devrules|project|product).{0,48}(?:UI execution|UI standard|interface contract|product surface graph)|(?:UI execution|UI standard|interface contract|product surface graph).{0,48}(?:devrules|project|product)",
+        "(?:devrules|项目|产品).{0,20}(?:UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树)|(?:UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树).{0,20}(?:devrules|项目|产品)",
+        "(?:设置页|页面|界面|视图|\\b(?:screen|page|view)\\b).{0,32}(?:开关|按钮|表单|空状态|引导文案|交互|层级|专业|清晰|易用|\\b(?:toggle|button|form|empty state|interaction|hierarchy|professional|clear|usable)\\b)",
+        "(?:空状态|引导文案|empty state).{0,32}(?:新增|增加|添加|实现|显示|设计|add|implement|show|design)",
+        "(?:新增|增加|添加|加(?:一个|个)?|实现|显示|add|implement|show).{0,16}(?:空状态|引导文案|empty state)",
+        "(?:优化|改进|美化|调整|polish|improve|refine).{0,20}(?:这个|该|现有|the|this|current)?.{0,8}(?:页面|界面|视图|screen|page|view)",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:build|create|develop|start)\\b[\\s\\S]{0,80}\\b(?:frontend|web page|website|SaaS (?:site|app)|product page|React (?:page|app))\\b",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?implement\\b[\\s\\S]{0,60}\\b(?:frontend|web page|product page|React page)\\b",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:开发|创建|新建|搭建|制作|启动)[\\s\\S]{0,80}(?:前端|网页|网站|SaaS(?:网站|应用)|产品页面|Web页面)",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?实现[\\s\\S]{0,60}(?:前端|网页|产品页面|Web页面)",
+        "(?![\\s\\S]*\\b(?:does(?:n't| not) (?:work|respond|do anything)|does nothing|not (?:working|responding)|unresponsive|crash(?:es|ed|ing)?|throws?|exceptions?)\\b)(?=[\\s\\S]*\\b(?:add|create|implement|change|update|fix|refactor|replace|remove)\\b)(?=[\\s\\S]*\\b(?:modal|dialog|sheet|popover|drawer|sidebar|navbar|tabs?|toast|banner|toolbar|dropdown|empty state|confirmation|settings panel|data table|form|button|toggle)\\b)",
+        "(?![\\s\\S]*\\b(?:credit|debit|payment|business|playing)\\s+cards?\\b)(?=[\\s\\S]*\\b(?:add|create|implement|change|update|fix|refactor|replace|remove)\\b)(?=[\\s\\S]*\\bcards?\\b)",
+        "(?![\\s\\S]*(?:没反应|没有反应|无响应|点不动|点不了|不生效|不工作|报错|崩溃|闪退|卡死))(?=[\\s\\S]*(?:新增|添加|实现|修改|调整|修复|重构|替换|删除|统一))(?=[\\s\\S]*(?:弹窗|对话框|确认框|抽屉|浮层|卡片|表格|侧栏|导航栏|标签页|表单|提示条|通知条|菜单|工具栏|按钮|开关|下拉|空状态))",
+        "(?=[\\s\\S]*(?:导航|底部导航|标签栏|导航栏|nav(?:igation)?|tab ?bar))(?=[\\s\\S]*(?:动效|动画|视觉方案|皮肤|主题|motion|animation|visual variant|skin|theme))",
+        "(?=[\\s\\S]*(?:动效|动画|视觉方案|皮肤|主题|motion|animation|visual variant|skin|theme))(?=[\\s\\S]*(?:明显不同|一眼区分|可感知差异|distinct|distinguishable|perceptual difference))",
+        "(?:为|给)[^。；\\n]{0,10}(?:页面|界面|屏幕)[^。；\\n]{0,8}(?:设计|改版)",
+        "(?:UI|界面|页面|视觉|设计语言).{0,32}(?:不满意|不好看|难看|丑|不统一|不一致|没设计感|没有设计感|缺乏设计感|没有效果|反复调整|总在调|不符合.*标准)",
+        "(?:不满意|不好看|难看|不统一|不一致).{0,24}(?:UI|界面|页面|视觉|设计语言)",
+        "\\b(?:UI|interface|screens?|pages?|visual design)\\b.{0,48}\\b(?:ugly|generic|inconsistent|unpolished|disappointing|unsatisfactory)\\b",
+        "\\b(?:unhappy|dissatisfied)\\b.{0,40}\\b(?:UI|interface|screens?|visual design)\\b"
+      ],
+      "pathPatterns": [
+        "**/docs/design-materials/**",
+        "**/DESIGN.md",
+        "**/design.config.json",
+        "**/tailwind.config.*",
+        "**/*{View,Screen,Page,Component,Dialog,Modal,Sheet,Card,Form,Menu,Sidebar,Navigation,Toolbar}.{swift,tsx,jsx,vue,svelte,kt,dart}",
+        "**/{app,src,components,views,screens,pages}/**/*.{tsx,jsx,vue,svelte,swift,kt,dart,html,astro}",
+        "**/{index,app,page,layout}.{html,astro}",
+        "**/*{page,Page,screen,Screen,view,View,layout,Layout,component,Component}.{html,astro}",
+        "**/*.css",
+        "**/*.scss"
+      ],
+      "read": [
+        {
+          "target": "devrules/design-readme.md",
+          "activation": "always"
+        },
+        {
+          "target": "DESIGN.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design",
+            "equals": true
+          },
+          "note": "devrules/DESIGN.example.md when authoring a new DESIGN.md"
+        },
+        {
+          "target": "devrules/rules/design-agent-rules.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-architecture-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.product-architecture-review",
+            "equals": true
+          },
+          "note": "devrules/workflows/product-architecture-review.md and devrules/templates/product-architecture-brief.md when product-gate applicability is required"
+        },
+        {
+          "target": "devrules/templates/product-architecture-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.product-architecture-brief",
+            "equals": true
+          },
+          "note": "devrules/workflows/product-architecture-review.md and devrules/templates/product-architecture-brief.md when product-gate applicability is required"
+        },
+        {
+          "target": "devrules/templates/design-read.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-read",
+            "equals": true
+          },
+          "note": "devrules/templates/design-read.md when visual direction is materially open"
+        },
+        {
+          "target": "devrules/templates/design-product-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-product-brief",
+            "equals": true
+          },
+          "note": "devrules/templates/design-product-brief.md only as a compatibility pointer for existing references"
+        },
+        {
+          "target": "devrules/templates/design-page-spec.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-page-spec",
+            "equals": true
+          },
+          "note": "devrules/templates/design-page-spec.md before refactoring a specific screen"
+        },
+        {
+          "target": "devrules/DESIGN.example.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-example",
+            "equals": true
+          },
+          "note": "devrules/DESIGN.example.md when authoring a new DESIGN.md"
+        },
+        {
+          "target": "devrules/design-hub/styles/README.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.readme",
+            "equals": true
+          },
+          "note": "devrules/design-hub/styles/README.md and the selected style pack when extracting, publishing, discovering, or applying a named style"
+        },
+        {
+          "target": "devrules/workflows/ui-execution-contract/presentation-surface-contract.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "popup|popover|pop-up|overlay|sheet|dialog|modal|menu|theme|dark mode|settings|preferences|\\bform\\b|弹窗|弹出|浮层|对话框|菜单|主题|深色|设置|偏好|表单"
+          },
+          "note": "Load the presentation-surface contract when an overlay, settings/form row, or multi-theme surface may change."
+        },
+        {
+          "target": "devrules/workflows/ui-execution-contract/external-component-sourcing.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "shadcn|Beautiful UI|BeUI|Rare UI|Transitions\\.dev|component library|motion library|animation library|组件库|动效库|动画库|第三方组件|外部组件"
+          },
+          "note": "Load external sourcing only when a web UI task names or needs an outside component or motion source."
+        }
+      ],
+      "run": [
+        "devrules ui discover --repo <repo> --json when establishing or auditing a repeatable UI execution contract",
+        "devrules ui init --repo <repo> --json followed by --apply when UI source exists and project-local UI guidance is not initialized; this enrolls the project-native runner, not the optional managed design toolchain",
+        "devrules ui contract --repo <repo> --input <task-contract.json> --apply --json before implementation to compile active user constraints and feedback regressions",
+        "devrules ui activate --repo <repo> --input <activation.json> --apply --json before implementation to bind the active authority and sealed Skill usage receipt",
+        "devrules ui plan --repo <repo> --json when the project has enabled UI guidance",
+        "the repository-native design, preview, accessibility, test, and build checks selected for the affected surface",
+        "devrules ui evidence --repo <repo> --input <runtime-evidence.json> --apply --json, then devrules ui approve --repo <repo> --apply --json and devrules ui audit --repo <repo> --stage runtime --json before a completion claim"
+      ],
+      "workflows": [
+        {
+          "target": "product-architecture-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.product-architecture-review",
+            "equals": true
+          },
+          "note": "product-architecture-review.md before Design Read when user-facing capabilities, domains, navigation, broad journeys, ownership, or visible states change"
+        },
+        {
+          "target": "ui-execution-contract.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "design-read.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-read",
+            "equals": true
+          },
+          "note": "design-read.md when visual direction is materially open or a broad redesign is requested"
+        },
+        {
+          "target": "design-system-adoption.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-system-adoption",
+            "equals": true
+          },
+          "note": "design-system-adoption.md when the user explicitly asks to initialize, adopt, extract, apply or port a managed design system or named style"
+        },
+        {
+          "target": "design-refactor-existing-project.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-refactor-existing-project",
+            "equals": true
+          },
+          "note": "design-refactor-existing-project.md when optimizing or refactoring existing UI across screens/phases"
+        },
+        {
+          "target": "design-new-component.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-new-component",
+            "equals": true
+          },
+          "note": "design-new-component.md when a new UI component or variant is needed"
+        },
+        {
+          "target": "design-new-page.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-new-page",
+            "equals": true
+          },
+          "note": "design-new-page.md when a new page or major view is needed"
+        },
+        {
+          "target": "design-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-change",
+            "equals": true
+          },
+          "note": "design-change.md when visual styling changes are requested"
+        },
+        {
+          "target": "design-audit.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ui-design-standards.design-audit",
+            "equals": true
+          },
+          "note": "design-audit.md when design drift, AI-flavored copy, or exemption cleanup is due"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "ui-visual-quality",
+            "alternatives": [
+              "frontend-design",
+              "design-taste-frontend"
+            ],
+            "requiredAt": "activation",
+            "reason": "User-facing UI work requires the devrules-owned visual-direction and fresh-render evidence method before acceptance."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "compile-ui-task-contract",
+            "description": "Compile the active request and feedback into preserve, remove, add, prohibit, change, locked, terminology, product-fact, target, acceptance, and regression constraints before implementation.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "resolve-ui-standard",
+            "description": "Resolve or establish one affected-ready project UI standard, canonical design authority, and reusable-owner registry before implementation.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "activate-ui-authority-and-skill",
+            "description": "Bind the explicit project-native or devrules-floor authority and attach the sealed ui-visual-quality resolution and complete-read usage receipt.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "reuse-ui-owner",
+            "description": "Reuse or extend the nearest healthy semantic owner instead of creating a page-local near-duplicate.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "reconcile-ui-drift",
+            "description": "Converge accidental legacy drift in the affected owner and directly reusable consumers, or record a bounded deliberate exception or deprecation.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "recheck-active-ui-feedback",
+            "description": "Re-evaluate every active hard constraint and rejected prior alternative against the current implementation before completion.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ],
+        "requiredArtifacts": [
+          {
+            "id": "ui-task-contract",
+            "description": "Versioned affected-task intent contract with active hard constraints, targets, acceptance criteria, feedback ledger, rejected alternatives, and regression risks.",
+            "target": "devrules/reports/ui/task-contract.json",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "ui-activation-receipt",
+            "description": "Current task, authority digest, and sealed Skill dispatch/usage binding.",
+            "target": "devrules/reports/ui/activation.json",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "ui-standard-owner-registry",
+            "description": "Durable affected-scope UI standard and semantic component-owner registry, reusing the project-native authority rather than creating a parallel system.",
+            "target": "project-native UI authority for the affected scope",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "ui-hard-constraint-regression",
+            "description": "Every active preserve, remove, add, prohibit, change, locked, terminology, product-fact, and rejected-feedback constraint has a current pass/fail/not-observed result bound to evidence.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "ui-runtime-identity-and-full-range",
+            "description": "Evidence identifies target, source revision, artifact, process, instance and capture source, rejects stale instances, verifies restart state, and covers the complete required content/scroll range.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "ui-standard-conformance",
+            "description": "Trace the affected standard and decision status through semantic owner, component or pattern, surface and reachable state, with no unclassified affected legacy dialect.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "fresh-ui-render-critique",
+            "description": "Fresh rendered evidence at representative viewport or device and revealing states, followed by dominant-defect repair and rerender when a material defect is visible.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "ui-interaction-accessibility",
+            "description": "Focused interaction, state, keyboard, accessibility, and repository-native build evidence for the affected UI.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "ui-motion-and-variant-perception",
+            "description": "Material motion or multi-variant work has normal-speed dynamic evidence and perceptually meaningful differentiation; static screenshots, code paths, colors, or opacity alone cannot pass.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis",
+              "no-material-motion-or-variant-request"
+            ]
+          },
+          {
+            "id": "ui-independent-quality-gate",
+            "description": "Producer, evaluator, and gate roles are separately identified; contradictions are resolved and self-review is never mislabeled as independent acceptance.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "validated",
+      "evidence_basis": "owner-mandate:automatic-project-ui-convergence-2026-08-21",
+      "review_after": "2027-02-21",
+      "escape_condition": "task does not inspect or change a user-facing surface, or the repository has no user interface or user-facing content surface",
+      "escape_scope": "rule-applicability",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 105,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "product-version-control",
+      "routingPriority": 610,
+      "event": "internal_product_versions_release_trains_and_build_lineage",
+      "when": "The project asks for internal development version planning, release trains, or tracing requirements through builds and candidates. Git branch/tag tasks alone do not trigger this association layer.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:产品|内部|开发|需求))(?=[\\s\\S]*(?:版本体系|版本控制体系|内部版本|版本规划|发布列车|发布批次|需求.{0,20}(?:构建|build).{0,20}追溯))",
+        "(?:internal (?:development |product )?versions?|release trains?|requirement.to.build (?:trace|lineage)|product version (?:control|plan|history))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/product-version-control.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/project-truth-continuity.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules product version status --repo <repo> --json; read-only, never initialize implicitly",
+        "devrules product version context --repo <repo> --train <selected-train> --json when a train is selected; preserve multiple candidates otherwise"
+      ],
+      "workflows": [
+        {
+          "target": "product-version-control.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 108,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "ui-design-standards"
+      ],
+      "id": "ui-dissatisfaction-diagnosis",
+      "routingPriority": 750,
+      "event": "ui_dissatisfaction",
+      "when": "The user expresses dissatisfaction with current UI appearance, coherence or repeated visual rework. Diagnose both project-standard conformance and visual direction, then follow the existing UI execution and refactor owners within current authority.",
+      "promptPatterns": [
+        "(?:UI|界面|页面|视觉|设计语言).{0,32}(?:不满意|不好看|难看|丑|不统一|不一致|没设计感|没有设计感|缺乏设计感|没有效果|反复调整|总在调|不符合.*标准)",
+        "(?:不满意|不好看|难看|不统一|不一致).{0,24}(?:UI|界面|页面|视觉|设计语言)",
+        "\\b(?:UI|interface|screens?|pages?|visual design)\\b.{0,48}\\b(?:ugly|generic|inconsistent|unpolished|disappointing|unsatisfactory)\\b",
+        "\\b(?:unhappy|dissatisfied)\\b.{0,40}\\b(?:UI|interface|screens?|visual design)\\b"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/ui-execution-contract.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/ui-execution-contract/dissatisfaction-diagnosis.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/design-refactor-existing-project.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "Inspect actual current product renders and shared owners; preserve the complaint in the active UI feedback contract.",
+        "Compile uiRefinement using the existing ui contract command before implementation; bind findings to existing acceptance/regression criteria."
+      ],
+      "workflows": [
+        {
+          "target": "design-refactor-existing-project.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "ui-execution-contract.md",
+          "activation": "always"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "diagnose-ui-dissatisfaction",
+            "description": "Inspect consistency and aesthetics separately, preserve feedback, explain recurring causes and choose shared-owner, standard, composition, asset, interaction or platform remedies. A complaint triggers diagnosis; read-only limits remain authoritative.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "connect-ui-remediation",
+            "description": "Bind each diagnosed finding to the current task scope, existing project standard, shared owners and rendered acceptance criteria; preserve protected product behavior.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredArtifacts": [
+          {
+            "id": "ui-two-axis-diagnosis",
+            "target": "devrules/reports/ui/task-contract.json#uiRefinement",
+            "description": "Current feedback, baseline renders, two-axis diagnosis, canonical standard, findings, implementation owners and exact criterion links.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "ui-refinement-closure",
+            "description": "Every diagnosed finding is covered by current criterion evidence across the claimed surface/state/target scope; standard conformance and actual visual quality are independently observed.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "invocation_policy": "default_standard"
+    },
+    {
+      "order": 111,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Owns PRD creation and approval so the lifecycle has a governed front end; never rewrites an approved PRD (that routes to the lifecycle revision path).",
+      "requires": [],
+      "id": "prd-authoring",
+      "routingPriority": 640,
+      "event": "product_prd_authoring",
+      "when": "A product idea exists but no Approved PRD does, or the human asks to draft, review, or approve a PRD and upfront conventions.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:PRD|product requirements? doc(?:ument)?|requirements? doc(?:ument)?|product spec))(?=[\\s\\S]*(?:draft|write|author|prepare|interview|review|approve))",
+        "(?=[\\s\\S]*(?:PRD|产品需求文档|需求文档|产品规格))(?=[\\s\\S]*(?:起草|撰写|编写|拟|评审|审阅|批准|过一遍|讨论.{0,8}需求))(?![\\s\\S]*根据.{0,20}(?:PRD|需求文档).{0,20}(?:开发|迭代))",
+        "(?:写|整理|梳理)(?:成|一份|个|一个|份|下)?[^，,。；;\\n]{0,12}(?:PRD|产品需求文档|需求文档|需求说明)"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/prd-authoring.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/prd-authoring.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "a read-only evidence reset across the initiative anchor, active requirements, current product state, owned diff, plan, and latest verification",
+        "the smallest affected native verification after the selected recovery action"
+      ],
+      "workflows": [
+        {
+          "target": "prd-authoring.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 112,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Owns post-launch operating evidence and its reflux into product decisions so operations knowledge stops scattering per provider and feeds the PRD success criteria.",
+      "requires": [
+        "product-development-lifecycle"
+      ],
+      "id": "post-launch-operating-reflux",
+      "routingPriority": 630,
+      "event": "product_post_launch_operating_reflux",
+      "when": "A launched product needs operating evidence collected, mapped to PRD success criteria, and refluxed into product decisions.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:launched|live|in production|post-launch|after (?:the )?launch|store listing|production (?:metrics|health|data)))(?=[\\s\\S]*(?:operat(?:e|ing|ion)|review|health|metrics|analytics|crash|retention|ratings?|reviews?|growth|reflux|feedback loop))",
+        "(?=[\\s\\S]*(?:已上线|上线(?:后|之后|了|以来)|上线.{0,6}(?:天|周|个月|年)|发布(?:后|之后)|线上运营))(?=[\\s\\S]*(?:运营|复盘|回顾|数据|指标|分析|健康|崩溃|留存|评分|评价|增长|反馈|回流))(?![\\s\\S]*(?:还没上线|尚未上线|上线前|发布前))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/post-launch-operating-reflux.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/post-launch-operating-reflux.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "a read-only evidence reset across the initiative anchor, active requirements, current product state, owned diff, plan, and latest verification",
+        "the smallest affected native verification after the selected recovery action"
+      ],
+      "workflows": [
+        {
+          "target": "post-launch-operating-reflux.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 119,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "project-showcase",
+      "routingPriority": 640,
+      "event": "repository_showcase_page_generation_or_refresh",
+      "when": "The user asks for a repository- or system-level showcase page — a self-contained HTML overview that tells the project's story to investors or decision makers and explains its architecture, modules and flows to builders — or to refresh such a page for a new release.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:eli5|visual-explainer))(?=[\\s\\S]*(?:展示页|全景页|全景展示|展示网页|介绍页|项目主页|系统全景|showcase))(?=[\\s\\S]*(?:仓库|项目|系统|repo|repository|产品))",
+        "^(?![\\s\\S]*(?:eli5|visual-explainer))(?=[\\s\\S]*(?:投资(?:机构|人|方)|融资|路演|pitch|investor))(?=[\\s\\S]*(?:架构|技术|模块|architecture))(?=[\\s\\S]*(?:HTML|html|网页|页面|page))",
+        "^(?![\\s\\S]*(?:eli5|visual-explainer))[\\s\\S]*(?:(?:project|system|repository|repo)[ -]showcase|showcase (?:page|site) for (?:the|this|my|our) (?:repo|repository|project|system))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/project-showcase.md",
+        "**/docs/showcase/content.json",
+        "**/docs/showcase/index.html",
+        "**/docs/system-showcase/content.json"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/project-showcase.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/design-agent-rules.md",
+          "activation": "always"
+        },
+        {
+          "target": "the target repository's README, architecture documents, manifests, CHANGELOG and main source packages",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules showcase facts --repo <dir> --json",
+        "devrules showcase init --repo <dir> --apply",
+        "devrules showcase build --repo <dir> --apply",
+        "devrules showcase check --repo <dir> --json",
+        "the in-app browser at desktop width and 375 px for visual verification"
+      ],
+      "workflows": [
+        {
+          "target": "project-showcase.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "maturity": "experimental",
+      "evidence_basis": "owner-request:project-showcase-2026-09-30",
+      "review_after": "2026-12-31",
+      "escape_condition": "request is a one-off concept explanation, an end-user landing page, or outbound copy without a repository showcase",
+      "escape_scope": "rule-applicability",
+      "decision_owner": "project",
+      "side_effects": "local"
+    }
+  ]
+}

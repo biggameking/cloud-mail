@@ -19,11 +19,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { loadConfig, resolveFromRoot } from './design-lib/config.mjs';
-import { extractFrontMatter, parseYamlSubset, resolveRefs, isTokenRef, refPath } from './design-lib/frontmatter.mjs';
+import { loadDesignSource, sourceDigest } from './design-lib/design-source.mjs';
+import { isTokenRef, refPath } from './design-lib/frontmatter.mjs';
 import { parseColor, rgbChannels } from './design-lib/colors.mjs';
 import { printFindings, exitCode, parseArgs } from './design-lib/report.mjs';
 
-const KIT_VERSION = '1.0.0';
+const KIT_VERSION = '2.0.0';
 const KNOWN_GROUPS = new Set(['version', 'name', 'description', 'colors', 'colors-dark', 'typography', 'rounded', 'spacing', 'components']);
 
 const { flags } = parseArgs(process.argv.slice(2), ['check']);
@@ -36,50 +37,35 @@ function main() {
 
   const findings = [];
   if (!fs.existsSync(designPath)) {
-    findings.push({ severity: 'error', rule: 'sync', file: rel(root, designPath), message: `找不到设计事实源文件。先按 devrules/workflows/design-init-new-project.md 或 design-adopt-existing-project.md 建立 DESIGN.md` });
+    findings.push({ severity: 'error', rule: 'sync', file: rel(root, designPath), message: `找不到设计事实源文件。先按 devrules/workflows/design-system-adoption.md（初始化或收编模式）建立 DESIGN.md` });
     finish(findings);
   }
-  const designText = fs.readFileSync(designPath, 'utf8');
-  const designHash = sha256(designText);
+  let source;
+  try {
+    source = loadDesignSource(designPath);
+  } catch (err) {
+    findings.push({ severity: 'error', rule: 'design-source', file: rel(root, designPath), message: err.message });
+    finish(findings);
+  }
+  const sourceHash = sourceDigest(source);
 
   if (flags.check) {
-    checkMode({ root, outputs, designHash, findings });
+    checkMode({ root, outputs, source, sourceHash, findings });
     finish(findings);
   }
-
-  // ---------- 解析 ----------
-  let fm;
-  try {
-    fm = extractFrontMatter(designText);
-  } catch (err) {
-    findings.push({ severity: 'error', rule: 'frontmatter', file: rel(root, designPath), message: err.message });
-    finish(findings);
-  }
-  if (!fm.hasFrontMatter) {
-    findings.push({ severity: 'error', rule: 'frontmatter', file: rel(root, designPath), message: 'DESIGN.md 缺少 YAML front matter（--- 包围的 token 区）' });
-    finish(findings);
-  }
-  let parsed;
-  try {
-    parsed = parseYamlSubset(fm.yaml, fm.yamlStartLine);
-  } catch (err) {
-    findings.push({ severity: 'error', rule: 'frontmatter', file: rel(root, designPath), message: err.message });
-    finish(findings);
-  }
-  for (const w of parsed.warnings) {
+  for (const w of source.warnings) {
     findings.push({ severity: 'warn', rule: 'frontmatter', file: rel(root, designPath), line: w.line ?? undefined, message: w.message });
   }
-  const raw = parsed.data;
-  const { resolved, broken } = resolveRefs(raw);
-  for (const b of broken) {
+  const { raw, resolved } = source;
+  for (const b of source.broken) {
     findings.push({ severity: 'error', rule: 'broken-ref', file: rel(root, designPath), message: `token 引用无法解析：${b.at} -> ${b.ref}${b.reason === 'circular' ? '（循环引用）' : ''}` });
   }
   if (findings.some((f) => f.severity === 'error')) finish(findings);
 
   // ---------- 生成 ----------
-  const css = emitCss({ raw, resolved, designHash });
+  const css = emitCss({ raw, resolved, sourceHash, sourceMode: source.mode });
   const tailwind = emitTailwindFragment({ raw, resolved });
-  const dtcg = emitDtcg({ resolved });
+  const dtcg = source.mode === 'v2' ? source.resolvedDtcg : emitDtcg({ resolved });
 
   const artifacts = [
     { path: outputs.cssVariables, content: css },
@@ -87,10 +73,15 @@ function main() {
     { path: outputs.dtcgTokens, content: JSON.stringify(dtcg, null, 2) + '\n' },
   ];
   const stamp = {
+    schemaVersion: 2,
     kitVersion: KIT_VERSION,
+    sourceMode: source.mode,
     designFile: rel(root, designPath),
-    designHash,
-    generatedAt: new Date().toISOString(),
+    designHash: source.designHash,
+    tokenFile: source.tokenPath ? rel(root, source.tokenPath) : null,
+    tokenHash: source.tokenHash,
+    sourceHash,
+    sources: Object.fromEntries(source.sources.map((item) => [rel(root, item.path), item.hash])),
     artifacts: {},
   };
   for (const a of artifacts) {
@@ -105,7 +96,7 @@ function main() {
 
 // ---------------------------------------------------------------- check 模式
 
-function checkMode({ root, outputs, designHash, findings }) {
+function checkMode({ root, outputs, source, sourceHash, findings }) {
   const stampPath = outputs.stampFile;
   if (!fs.existsSync(stampPath)) {
     findings.push({ severity: 'error', rule: 'sync-stale', file: rel(root, stampPath), message: '缺少同步戳：尚未运行过 design-sync。请运行 npm run design:sync' });
@@ -118,8 +109,14 @@ function checkMode({ root, outputs, designHash, findings }) {
     findings.push({ severity: 'error', rule: 'sync-stale', file: rel(root, stampPath), message: '同步戳损坏，请重新运行 npm run design:sync' });
     return;
   }
-  if (stamp.designHash !== designHash) {
+  if (stamp.designHash !== source.designHash) {
     findings.push({ severity: 'error', rule: 'sync-stale', file: stamp.designFile, message: 'DESIGN.md 已变更但产物未同步。请运行 npm run design:sync 并把产物一并提交' });
+  }
+  if ((source.mode === 'v2' || stamp.schemaVersion >= 2) && stamp.tokenHash !== source.tokenHash) {
+    findings.push({ severity: 'error', rule: 'sync-stale', file: stamp.tokenFile ?? rel(root, source.tokenPath ?? ''), message: '设计 Token 已变更但产物未同步。请运行 npm run design:sync 并把产物一并提交' });
+  }
+  if (stamp.schemaVersion >= 2 && stamp.sourceHash !== sourceHash) {
+    findings.push({ severity: 'error', rule: 'sync-stale', file: stamp.designFile, message: '设计事实源摘要与同步戳不一致。请重新运行 npm run design:sync' });
   }
   for (const [relPath, hash] of Object.entries(stamp.artifacts ?? {})) {
     const p = resolveFromRoot(root, relPath);
@@ -138,12 +135,14 @@ function checkMode({ root, outputs, designHash, findings }) {
 
 // ---------------------------------------------------------------- CSS 产物
 
-function emitCss({ raw, resolved, designHash }) {
+function emitCss({ raw, resolved, sourceHash, sourceMode }) {
   const L = [];
   L.push('/*');
   L.push(' * AUTO-GENERATED by devrules design-sync — DO NOT EDIT BY HAND.');
-  L.push(' * 事实源：DESIGN.md（改设计只改 DESIGN.md，然后运行 npm run design:sync）');
-  L.push(` * design-hash: ${designHash}`);
+  L.push(sourceMode === 'v2'
+    ? ' * 事实源：DESIGN.md（设计理由）+ design.tokens.json（机器数值）'
+    : ' * 事实源：DESIGN.md（改设计只改 DESIGN.md，然后运行 npm run design:sync）');
+  L.push(` * source-hash: ${sourceHash}`);
   L.push(' */');
   L.push('');
   L.push(':root {');

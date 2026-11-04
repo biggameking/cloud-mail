@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-03",
+  "repositories": [
+    {
+      "id": "copilotkit",
+      "url": "https://github.com/CopilotKit/CopilotKit",
+      "revision": "bd2b2a7a9c0dd457973177abd9e0189688eabf3f",
+      "license": "MIT",
+      "expected": ["component-catalog", "event-protocol", "hitl-approval", "state-model", "surface-contract"],
+      "files": {
+        "examples/reskinnable/skin-contract.ts": "export interface Skin { layout: string; componentCatalog: string; }",
+        "packages/react-core/tool-state.ts": "type ToolState = 'inProgress' | 'executing' | 'complete'; const toolCallId = 'fixture';",
+        "packages/react-ui/hitl-approval.tsx": "human-in-the-loop approval approve deny confirmation"
+      }
+    },
+    {
+      "id": "json-render",
+      "url": "https://github.com/vercel-labs/json-render",
+      "revision": "9d3dfc8917c1c6aa5568acbe0969523f3307376c",
+      "license": "Apache-2.0",
+      "expected": ["component-catalog", "hitl-approval", "preview-sandbox"],
+      "files": {
+        "packages/core/catalog.ts": "component-catalog schema generative-ui action confirmation",
+        "packages/react/renderer.tsx": "preview renderer unknown component"
+      }
+    },
+    {
+      "id": "assistant-ui",
+      "url": "https://github.com/assistant-ui/assistant-ui",
+      "revision": "c67168eef015da3885ee22d4f6aae4f624a681b5",
+      "license": "MIT",
+      "expected": ["event-protocol", "state-model"],
+      "files": {
+        "packages/core/runtime.ts": "runtime store state-stream message-stream reconnecting restored",
+        "packages/ui/branch-picker.tsx": "branch picker retry executing state"
+      }
+    },
+    {
+      "id": "lobehub",
+      "url": "https://github.com/lobehub/lobehub",
+      "revision": "098d08b84b9a09f19067835211835910da1c0429",
+      "license": "LobeHub Community License",
+      "expected": ["design-system", "state-model", "surface-contract"],
+      "files": {
+        "DESIGN.md": "design system tokens theme stable navigation workspace layout",
+        "src/app-shell.tsx": "app-shell route-registry persistent state store"
+      }
+    },
+    {
+      "id": "ui-tars-desktop",
+      "url": "https://github.com/bytedance/UI-TARS-desktop",
+      "revision": "c2ad42e3eb9b27830db41a3e6f51ca7179d9b168",
+      "license": "Apache-2.0",
+      "expected": ["event-protocol", "renderer-registry", "replay-trace"],
+      "files": {
+        "docs/agent-protocol.mdx": "agent-protocol event-protocol tool-call toolCallId",
+        "src/renderer-registry.ts": "renderer-registry artifact-renderer workspace-renderer before-screenshot after-screenshot",
+        "src/replay.ts": "replay event-timeline execution-trace"
+      }
+    },
+    {
+      "id": "open-design",
+      "url": "https://github.com/nexu-io/open-design",
+      "revision": "dceac12f70df2b9eb0fae9c90aff1fe75da309c0",
+      "license": "Apache-2.0",
+      "expected": ["design-system", "preview-sandbox", "templates-skills-plugins"],
+      "files": {
+        "plugins/workflow/pipeline.ts": "plugins pipeline stages atoms evals",
+        "skills/craft/SKILL.md": "skills critique template",
+        "design-templates/dashboard/template.html": "design-templates preview",
+        "design-systems/_schema/manifest.schema.ts": "design-system tokens component manifest",
+        "live-artifacts/schema.ts": "live-artifact artifact.json provenance.json sandbox preview"
+      }
+    }
+  ]
+}

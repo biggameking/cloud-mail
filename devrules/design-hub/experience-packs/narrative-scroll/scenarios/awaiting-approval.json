@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "awaiting-approval", "kind": "awaiting-approval", "title": "Final handoff approval", "surface": "handoff", "synthetic": true,
+  "viewport": { "width": 1440, "height": 960 }, "reducedMotion": false,
+  "steps": [
+    { "state": "executing", "actor": "system", "statusText": "Narrative artifact prepared", "component": "checkpoint-panel", "renderer": "story-artifact" },
+    { "state": "awaiting-user", "actor": "user", "statusText": "Review the final state before handoff", "component": "approval-card" },
+    { "state": "approved", "actor": "user", "statusText": "Handoff approved explicitly", "component": "approval-card", "action": "approve" }
+  ]
+}

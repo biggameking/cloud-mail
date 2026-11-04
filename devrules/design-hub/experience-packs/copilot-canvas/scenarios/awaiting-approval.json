@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "awaiting-approval",
+  "kind": "awaiting-approval",
+  "title": "Copilot Canvas: Awaiting Approval",
+  "surface": "product-canvas",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Executing",
+      "component": "shared-canvas"
+    },
+    {
+      "state": "awaiting-user",
+      "actor": "agent",
+      "statusText": "Copilot Canvas — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "approved",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Approved",
+      "component": "shared-canvas",
+      "action": "approve-structural-change"
+    }
+  ]
+}

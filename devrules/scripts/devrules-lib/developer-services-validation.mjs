@@ -1,7 +1,4 @@
 import {
-  ACCOUNT_STATUSES,
-  AUTOMATION_METHODS,
-  AUTOMATION_STATUSES,
   BINDING_ROLES,
   BINDING_STATUSES,
   DATA_AUTHORITY_MODES,
@@ -9,155 +6,29 @@ import {
   ENVIRONMENT_CLASSIFICATIONS,
   SELECTION_MODES,
 } from './developer-services-contracts.mjs';
+import {
+  validateAppleDeveloperBinding,
+  validateBindingAutomationMetadata,
+} from './developer-services-apple-validation.mjs';
+import {
+  validateDeveloperServiceIdentifier,
+  validateDeveloperServicesBootstrap,
+} from './developer-services-bootstrap-validation.mjs';
+import { validateDeveloperServiceAccount } from './developer-services-account-validation.mjs';
 import { scanForSecretMaterial } from './developer-services-secret-scan.mjs';
+import {
+  ACCOUNT_REF_PATTERN,
+  RECORD_ID_PATTERN,
+  hasText,
+  isObject,
+  issue,
+  requiredText,
+  validateEnum,
+} from './developer-services-validation-helpers.mjs';
 
 export * from './developer-services-contracts.mjs';
 export { scanForSecretMaterial } from './developer-services-secret-scan.mjs';
-
-const ACCOUNT_REF_PATTERN = /^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9._-]*$/;
-const RECORD_ID_PATTERN = /^[a-z0-9][a-z0-9._:-]*$/;
-
-function isObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
-
-function hasText(value) {
-  return typeof value === 'string' && value.trim().length > 0;
-}
-
-function issue(severity, code, filePath, field, message) {
-  return { severity, code, file: filePath || '', field, message };
-}
-
-function requiredText(record, field, errors, filePath) {
-  if (!hasText(record?.[field])) {
-    errors.push(issue('error', 'REQUIRED_TEXT', filePath, field, `${field} must be a non-empty string`));
-    return '';
-  }
-  return record[field].trim();
-}
-
-function validateEnum(value, allowed, field, errors, filePath) {
-  if (!allowed.has(value)) {
-    errors.push(issue(
-      'error',
-      'INVALID_ENUM',
-      filePath,
-      field,
-      `${field} must be one of: ${[...allowed].join(', ')}`,
-    ));
-  }
-}
-
-function validateIdentifier(identifier, field, errors, filePath) {
-  if (!isObject(identifier)) {
-    errors.push(issue('error', 'INVALID_IDENTIFIER', filePath, field, 'identifier must be an object'));
-    return;
-  }
-  requiredText(identifier, 'kind', errors, filePath);
-  const hasValue = hasText(identifier.value);
-  const hasSource = hasText(identifier.sourceRef);
-  if (hasValue === hasSource) {
-    errors.push(issue(
-      'error',
-      'IDENTIFIER_SOURCE_AMBIGUOUS',
-      filePath,
-      field,
-      'identifier must contain exactly one of value or sourceRef',
-    ));
-  }
-}
-
-function validateAutomationProfile(profile, field, errors, filePath) {
-  if (!isObject(profile)) {
-    errors.push(issue('error', 'INVALID_AUTOMATION_PROFILE', filePath, field, 'automation profile must be an object'));
-    return;
-  }
-  requiredText(profile, 'profileId', errors, filePath);
-  requiredText(profile, 'method', errors, filePath);
-  if (hasText(profile.method)) validateEnum(profile.method, AUTOMATION_METHODS, `${field}.method`, errors, filePath);
-  if (profile.status !== undefined) validateEnum(profile.status, AUTOMATION_STATUSES, `${field}.status`, errors, filePath);
-  if (profile.writesRequireExplicitApproval !== true) {
-    errors.push(issue(
-      'error',
-      'WRITE_APPROVAL_REQUIRED',
-      filePath,
-      `${field}.writesRequireExplicitApproval`,
-      'remote writes must require explicit approval',
-    ));
-  }
-}
-
-export function validateDeveloperServiceAccount(record, options = {}) {
-  const filePath = options.filePath || '';
-  const errors = scanForSecretMaterial(record, { filePath });
-  const warnings = [];
-
-  if (!isObject(record)) {
-    errors.push(issue('error', 'INVALID_RECORD', filePath, '', 'account record must be a JSON object'));
-    return { valid: false, errors, warnings };
-  }
-  if (record.schemaVersion !== 1) {
-    errors.push(issue('error', 'SCHEMA_VERSION', filePath, 'schemaVersion', 'schemaVersion must be 1'));
-  }
-  if (record.recordType !== 'developer-service-account') {
-    errors.push(issue(
-      'error',
-      'RECORD_TYPE',
-      filePath,
-      'recordType',
-      'recordType must be developer-service-account',
-    ));
-  }
-  const accountRef = requiredText(record, 'accountRef', errors, filePath);
-  const provider = requiredText(record, 'provider', errors, filePath);
-  requiredText(record, 'displayName', errors, filePath);
-  requiredText(record, 'owner', errors, filePath);
-  if (accountRef && !ACCOUNT_REF_PATTERN.test(accountRef)) {
-    errors.push(issue('error', 'ACCOUNT_REF_FORMAT', filePath, 'accountRef', 'accountRef must use provider:stable-alias'));
-  }
-  if (accountRef && provider && accountRef.split(':')[0] !== provider) {
-    errors.push(issue('error', 'ACCOUNT_PROVIDER_MISMATCH', filePath, 'provider', 'provider must match accountRef prefix'));
-  }
-  validateEnum(record.status, ACCOUNT_STATUSES, 'status', errors, filePath);
-  if (!isObject(record.identity)) {
-    errors.push(issue('error', 'IDENTITY_REQUIRED', filePath, 'identity', 'identity must be an object'));
-  } else if (record.status === 'active' && Object.values(record.identity).every((value) => !hasText(value))) {
-    warnings.push(issue(
-      'warning',
-      'IDENTITY_UNVERIFIED',
-      filePath,
-      'identity',
-      'active account should record at least one non-secret provider identity or landmark',
-    ));
-  }
-
-  const profiles = Array.isArray(record.automationProfiles) ? record.automationProfiles : [];
-  if (!Array.isArray(record.automationProfiles)) {
-    errors.push(issue('error', 'AUTOMATION_PROFILES_REQUIRED', filePath, 'automationProfiles', 'automationProfiles must be an array'));
-  }
-  const profileIds = new Set();
-  profiles.forEach((profile, index) => {
-    const field = `automationProfiles[${index}]`;
-    validateAutomationProfile(profile, field, errors, filePath);
-    if (!hasText(profile?.profileId)) return;
-    if (profileIds.has(profile.profileId)) {
-      errors.push(issue('error', 'DUPLICATE_AUTOMATION_PROFILE', filePath, `${field}.profileId`, 'profileId must be unique'));
-    }
-    profileIds.add(profile.profileId);
-    if (accountRef && !profile.profileId.startsWith(`${accountRef}:`)) {
-      warnings.push(issue(
-        'warning',
-        'AUTOMATION_PROFILE_NAMESPACE',
-        filePath,
-        `${field}.profileId`,
-        `profileId should start with ${accountRef}:`,
-      ));
-    }
-  });
-
-  return { valid: errors.length === 0, errors, warnings };
-}
+export { validateDeveloperServiceAccount } from './developer-services-account-validation.mjs';
 
 function targetFingerprint(binding) {
   const identities = Array.isArray(binding?.target?.identifiers) ? binding.target.identifiers : [];
@@ -203,12 +74,12 @@ function validateBinding(binding, index, account, errors, warnings, filePath) {
     if (binding.status === 'active' && identifiers.length === 0) {
       errors.push(issue('error', 'TARGET_IDENTITY_REQUIRED', filePath, `${field}.target.identifiers`, 'active binding needs target identity evidence'));
     }
-    identifiers.forEach((identifier, identifierIndex) => validateIdentifier(
-      identifier,
-      `${field}.target.identifiers[${identifierIndex}]`,
-      errors,
-      filePath,
-    ));
+    identifiers.forEach((identifier, identifierIndex) => {
+      errors.push(...validateDeveloperServiceIdentifier(identifier, {
+        field: `${field}.target.identifiers[${identifierIndex}]`,
+        filePath,
+      }));
+    });
   }
 
   if (binding.selection !== undefined) {
@@ -293,6 +164,7 @@ function validateBinding(binding, index, account, errors, warnings, filePath) {
       return;
     }
     const profileRef = requiredText(entry, 'profileRef', errors, filePath);
+    errors.push(...validateBindingAutomationMetadata(entry, { field: entryField, filePath }));
     if (profileRef && !accountProfiles.has(profileRef)) {
       const target = binding.status === 'active' && entry.status !== 'planned' ? errors : warnings;
       target.push(issue(
@@ -304,6 +176,7 @@ function validateBinding(binding, index, account, errors, warnings, filePath) {
       ));
     }
   });
+  errors.push(...validateAppleDeveloperBinding(binding, account, { filePath, field }));
 }
 
 export function validateDeveloperServicesProject(record, options = {}) {
@@ -342,6 +215,9 @@ export function validateDeveloperServicesProject(record, options = {}) {
   if (!Array.isArray(record.serviceBindings)) {
     errors.push(issue('error', 'SERVICE_BINDINGS_REQUIRED', filePath, 'serviceBindings', 'serviceBindings must be an array'));
   }
+  const bootstrapValidation = validateDeveloperServicesBootstrap(record, bindings, { filePath });
+  errors.push(...bootstrapValidation.errors);
+  warnings.push(...bootstrapValidation.warnings);
   const bindingIds = new Set();
   const fingerprints = new Map();
   const accountRefs = new Set();

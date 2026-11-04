@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/seo-execution-record.schema.json",
+  "title": "SEO/AEO/GEO Execution Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "recordType",
+    "recordId",
+    "status",
+    "project",
+    "capabilities",
+    "evidence",
+    "thresholds",
+    "auditRuns",
+    "issues",
+    "opportunityJoins",
+    "geoObservations",
+    "externalActions",
+    "acceptance",
+    "limitations",
+    "updatedAt"
+  ],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+    "textList": {
+      "type": "array",
+      "maxItems": 200,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "relativeRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800,
+      "not": {
+        "anyOf": [
+          { "pattern": "^(?:/|[A-Za-z]:[\\\\/])" },
+          { "pattern": "(?:^|/)\\.\\.(?:/|$)" }
+        ]
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "seo-execution-record" },
+    "recordId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "status": { "enum": ["planned", "running", "partial", "complete", "blocked"] },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "candidateId", "origins", "markets", "languages", "pageFamilies"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "candidateId": { "$ref": "#/$defs/text" },
+        "origins": { "$ref": "#/$defs/textList" },
+        "markets": { "$ref": "#/$defs/textList" },
+        "languages": { "$ref": "#/$defs/textList" },
+        "pageFamilies": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "provider", "effect", "annotations", "connectionStatus", "outputModes", "outputRef", "limitations"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "kind": { "enum": ["crawl_render", "engine_inspection", "query_rank_backlink", "product_analytics", "generative_observation", "other"] },
+          "provider": { "$ref": "#/$defs/text" },
+          "effect": { "enum": ["read", "local_write", "external_mutation"] },
+          "annotations": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["readOnly", "destructive", "openWorld", "paid"],
+            "properties": {
+              "readOnly": { "type": "boolean" },
+              "destructive": { "type": "boolean" },
+              "openWorld": { "type": "boolean" },
+              "paid": { "type": "boolean" }
+            }
+          },
+          "connectionStatus": { "enum": ["unchecked", "available", "unavailable", "not_applicable"] },
+          "outputModes": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": { "enum": ["structured", "human", "deep_link"] }
+          },
+          "outputRef": { "type": "string", "maxLength": 800 },
+          "limitations": { "$ref": "#/$defs/textList" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "tier", "kind", "source", "surface", "market", "language", "checkedAt", "window", "artifactRef", "observation", "coverage", "limitations"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "tier": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "kind": { "enum": ["fact", "inference", "estimate", "unavailable"] },
+          "source": { "$ref": "#/$defs/text" },
+          "surface": { "$ref": "#/$defs/text" },
+          "market": { "$ref": "#/$defs/text" },
+          "language": { "$ref": "#/$defs/text" },
+          "checkedAt": { "$ref": "#/$defs/timestamp" },
+          "window": { "$ref": "#/$defs/text" },
+          "artifactRef": { "$ref": "#/$defs/relativeRef" },
+          "observation": { "$ref": "#/$defs/text" },
+          "coverage": { "$ref": "#/$defs/text" },
+          "limitations": { "$ref": "#/$defs/textList" }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "metric", "value", "sourceType", "sourceRef", "checkedAt", "enforcement"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "metric": { "$ref": "#/$defs/text" },
+          "value": {},
+          "sourceType": { "enum": ["official_requirement", "project_budget", "provider_default"] },
+          "sourceRef": { "$ref": "#/$defs/text" },
+          "checkedAt": { "$ref": "#/$defs/timestamp" },
+          "enforcement": { "enum": ["diagnostic", "gate"] }
+        }
+      }
+    },
+    "auditRuns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "capabilityId", "reconciliationKey", "retryPolicy", "state", "origin", "scope", "pageBudget", "startedAt", "endedAt", "phases", "failure", "limitations", "resumeDecision"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "capabilityId": { "$ref": "#/$defs/text" },
+          "reconciliationKey": { "$ref": "#/$defs/text" },
+          "retryPolicy": { "enum": ["resume_local", "manual_review", "no_replay"] },
+          "state": { "enum": ["queued", "running", "completed", "partial", "failed", "blocked", "not_applicable"] },
+          "origin": { "$ref": "#/$defs/text" },
+          "scope": { "$ref": "#/$defs/text" },
+          "pageBudget": { "type": "integer", "minimum": 1 },
+          "startedAt": { "type": "string" },
+          "endedAt": { "type": "string" },
+          "phases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "state", "artifactRef"],
+              "properties": {
+                "id": { "$ref": "#/$defs/text" },
+                "state": { "enum": ["queued", "running", "completed", "failed", "blocked", "not_applicable"] },
+                "artifactRef": { "type": "string", "maxLength": 800 }
+              }
+            }
+          },
+          "failure": {
+            "type": ["object", "null"],
+            "required": ["classification", "summary"],
+            "additionalProperties": false,
+            "properties": {
+              "classification": { "enum": ["access", "robots", "authentication", "safe_url", "rendering", "timeout", "provider", "cancelled", "unknown"] },
+              "summary": { "$ref": "#/$defs/text" }
+            }
+          },
+          "limitations": { "$ref": "#/$defs/textList" },
+          "resumeDecision": { "type": "string", "maxLength": 1200 }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "runId", "status", "severity", "evidenceRefs", "affectedUrls", "assessment", "action", "owner", "verification"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "runId": { "$ref": "#/$defs/text" },
+          "status": { "enum": ["open", "fixed", "unverified", "not_applicable"] },
+          "severity": { "enum": ["info", "low", "medium", "high", "critical"] },
+          "evidenceRefs": { "$ref": "#/$defs/textList" },
+          "affectedUrls": { "$ref": "#/$defs/textList" },
+          "assessment": { "$ref": "#/$defs/text" },
+          "action": { "$ref": "#/$defs/text" },
+          "owner": { "$ref": "#/$defs/text" },
+          "verification": { "type": "string", "maxLength": 1200 }
+        }
+      }
+    },
+    "opportunityJoins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "searchEvidenceRefs", "productEvidenceRefs", "canonicalNormalization", "timezone", "attribution", "matchedRows", "unmatchedRows", "limitations"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "searchEvidenceRefs": { "$ref": "#/$defs/textList" },
+          "productEvidenceRefs": { "$ref": "#/$defs/textList" },
+          "canonicalNormalization": { "$ref": "#/$defs/text" },
+          "timezone": { "$ref": "#/$defs/text" },
+          "attribution": { "$ref": "#/$defs/text" },
+          "matchedRows": { "type": "integer", "minimum": 0 },
+          "unmatchedRows": { "type": "integer", "minimum": 0 },
+          "limitations": { "$ref": "#/$defs/textList" }
+        }
+      }
+    },
+    "geoObservations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "promptId", "userJob", "prompt", "market", "language", "surface", "model", "modelVersion", "checkedAt", "brandMention", "citations", "supportedFacts", "unsupportedFacts", "evidenceRef", "comparisonKey", "limitations"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "promptId": { "$ref": "#/$defs/text" },
+          "userJob": { "$ref": "#/$defs/text" },
+          "prompt": { "$ref": "#/$defs/text" },
+          "market": { "$ref": "#/$defs/text" },
+          "language": { "$ref": "#/$defs/text" },
+          "surface": { "$ref": "#/$defs/text" },
+          "model": { "$ref": "#/$defs/text" },
+          "modelVersion": { "$ref": "#/$defs/text" },
+          "checkedAt": { "$ref": "#/$defs/timestamp" },
+          "brandMention": { "type": "boolean" },
+          "citations": { "$ref": "#/$defs/textList" },
+          "supportedFacts": { "$ref": "#/$defs/textList" },
+          "unsupportedFacts": { "$ref": "#/$defs/textList" },
+          "evidenceRef": { "$ref": "#/$defs/text" },
+          "comparisonKey": { "type": "string", "maxLength": 500 },
+          "limitations": { "$ref": "#/$defs/textList" }
+        }
+      }
+    },
+    "externalActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "capabilityId", "effect", "target", "status", "authorityStatus", "estimatedCost", "currency", "idempotencyKey", "evidenceRef"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "capabilityId": { "$ref": "#/$defs/text" },
+          "effect": { "enum": ["paid_read", "submission", "provider_write", "product_mutation"] },
+          "target": { "$ref": "#/$defs/text" },
+          "status": { "enum": ["planned", "approved", "executed", "failed", "cancelled"] },
+          "authorityStatus": { "enum": ["not_required", "pending", "approved", "denied"] },
+          "estimatedCost": { "type": "number", "minimum": 0 },
+          "costEstimateCheckedAt": { "$ref": "#/$defs/timestamp" },
+          "approvedCostCeiling": { "type": "number", "minimum": 0 },
+          "actualCost": { "type": ["number", "null"], "minimum": 0 },
+          "costReconciliation": {
+            "enum": ["not_incurred", "within_ceiling", "over_ceiling", "pending", "unavailable"]
+          },
+          "costReconciledAt": { "$ref": "#/$defs/timestamp" },
+          "currency": { "type": "string", "maxLength": 12 },
+          "idempotencyKey": { "type": "string", "maxLength": 300 },
+          "evidenceRef": { "type": "string", "maxLength": 300 },
+          "authorizationReceiptId": {
+            "type": "string",
+            "pattern": "^authorization-[a-f0-9]{24}$"
+          },
+          "attemptId": { "type": "string", "maxLength": 300 },
+          "performedAt": { "$ref": "#/$defs/timestamp" },
+          "outcomeStatus": {
+            "enum": ["not_started", "submitted", "pending_verification", "published", "outcome_unknown", "failed"]
+          },
+          "placementQuality": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result",
+              "audienceRelevance",
+              "discoveryValue",
+              "governance",
+              "paidLinkOffer",
+              "networkQuality",
+              "termsCompatibility",
+              "reciprocalRequirement",
+              "executionMode",
+              "checkedAt",
+              "evidenceRefs"
+            ],
+            "properties": {
+              "result": { "enum": ["passed", "failed", "unknown"] },
+              "audienceRelevance": { "enum": ["pass", "fail", "unknown"] },
+              "discoveryValue": { "enum": ["pass", "fail", "unknown"] },
+              "governance": { "enum": ["pass", "governed_platform", "fail", "unknown"] },
+              "paidLinkOffer": { "enum": ["none", "qualified_paid", "unqualified_paid_or_ranking", "unknown"] },
+              "networkQuality": { "enum": ["pass", "fail", "unknown"] },
+              "termsCompatibility": { "enum": ["allowed", "manual_only", "prohibited", "unknown"] },
+              "reciprocalRequirement": { "enum": ["none", "optional", "required", "unknown"] },
+              "executionMode": { "enum": ["manual", "automation"] },
+              "checkedAt": { "$ref": "#/$defs/timestamp" },
+              "evidenceRefs": { "$ref": "#/$defs/textList" }
+            }
+          },
+          "reconciliation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["checks", "nextReviewAt"],
+            "properties": {
+              "checks": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["surface", "result", "checkedAt", "evidenceRef", "limitation"],
+                  "properties": {
+                    "surface": { "enum": ["provider_backend", "mailbox", "public_page"] },
+                    "result": { "enum": ["present", "absent", "inconclusive", "not_applicable"] },
+                    "checkedAt": { "$ref": "#/$defs/timestamp" },
+                    "evidenceRef": { "type": "string", "maxLength": 300 },
+                    "limitation": { "type": "string", "maxLength": 1200 }
+                  }
+                }
+              },
+              "nextReviewAt": { "$ref": "#/$defs/timestamp" }
+            }
+          },
+          "publicPlacement": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "anchorType", "anchor", "href", "rel", "relationship", "checkedAt", "evidenceRef"],
+            "properties": {
+              "url": { "$ref": "#/$defs/text" },
+              "anchorType": { "enum": ["brand", "product", "naked_url"] },
+              "anchor": { "$ref": "#/$defs/text" },
+              "href": { "$ref": "#/$defs/text" },
+              "rel": {
+                "type": "array",
+                "maxItems": 4,
+                "uniqueItems": true,
+                "items": { "enum": ["nofollow", "sponsored", "ugc"] }
+              },
+              "relationship": { "enum": ["organic", "paid", "incentivized", "reciprocal", "unknown"] },
+              "checkedAt": { "$ref": "#/$defs/timestamp" },
+              "evidenceRef": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "evidenceRefs", "limitation"],
+        "properties": {
+          "id": { "$ref": "#/$defs/text" },
+          "status": { "enum": ["pass", "fail", "blocked", "not_applicable"] },
+          "evidenceRefs": { "$ref": "#/$defs/textList" },
+          "limitation": { "type": "string", "maxLength": 1200 }
+        }
+      }
+    },
+    "limitations": { "$ref": "#/$defs/textList" },
+    "updatedAt": { "$ref": "#/$defs/timestamp" }
+  }
+}

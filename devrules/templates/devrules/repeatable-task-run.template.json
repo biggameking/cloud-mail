@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "recordType": "repeatable-task-run",
+  "workflow": {
+    "id": "repeatable-task-automation",
+    "contractVersion": 3
+  },
+  "stateModel": {
+    "runMode": [
+      "run-only",
+      "project-capability",
+      "shared-candidate"
+    ],
+    "run": [
+      "draft",
+      "awaitingPilot",
+      "reviewing",
+      "ready",
+      "running",
+      "awaitingAuthority",
+      "paused",
+      "reconciling",
+      "completed",
+      "blocked",
+      "cancelled"
+    ],
+    "actionContract": [
+      "draft",
+      "pilotPassed",
+      "reviewPassed",
+      "superseded"
+    ],
+    "reviewDecision": [
+      "pending",
+      "agentReviewed",
+      "delegatedReview",
+      "reused",
+      "authorityRequired",
+      "approved",
+      "rejected"
+    ],
+    "executionLane": [
+      "unselected",
+      "host-capability",
+      "local-script",
+      "cli",
+      "browser-automation",
+      "computer-use",
+      "official-api",
+      "hybrid"
+    ],
+    "item": [
+      "discovered",
+      "queued",
+      "running",
+      "artifactReady",
+      "validating",
+      "completed",
+      "skippedExisting",
+      "retryableFailed",
+      "waitingAuthority",
+      "blocked",
+      "quarantined",
+      "cancelled"
+    ]
+  },
+  "activation": {
+    "evidenceType": "multi-item",
+    "evidence": "TODO: multi-item, declared recurrence, reviewed contract, or run continuation evidence",
+    "silentRouting": true
+  },
+  "job": {
+    "id": "replace-with-stable-job-id",
+    "title": "TODO",
+    "mode": "run-only",
+    "status": "draft",
+    "source": {
+      "description": "TODO",
+      "snapshot": "TODO",
+      "ordering": "TODO",
+      "filters": []
+    },
+    "targetRoot": "TODO",
+    "plannedCount": 1,
+    "authority": {
+      "requestEvidence": "TODO",
+      "allowedSideEffects": [],
+      "forbiddenSideEffects": []
+    },
+    "acceptancePredicates": [
+      "TODO"
+    ],
+    "startedAt": null,
+    "updatedAt": null,
+    "currentItemId": null,
+    "lastCheckpointAt": null
+  },
+  "actionContract": {
+    "id": "replace-with-stable-action-id",
+    "version": 1,
+    "fingerprint": "TODO",
+    "status": "draft",
+    "executionLane": "unselected",
+    "recipeRef": {
+      "path": "TODO: project-local repeatable operation recipe",
+      "version": 1,
+      "fingerprint": "TODO"
+    },
+    "capabilities": {
+      "required": [
+        "surface-observe",
+        "semantic-target"
+      ],
+      "optional": [
+        "pointer-control",
+        "keyboard-input",
+        "clipboard",
+        "file-upload",
+        "artifact-readback"
+      ],
+      "bindings": []
+    },
+    "interactionProfile": {
+      "preset": "steady",
+      "seed": null,
+      "overrides": {}
+    },
+    "identityScope": {
+      "actor": "TODO",
+      "accountOrProfile": "TODO",
+      "target": "TODO",
+      "environment": "TODO"
+    },
+    "preconditions": [
+      {
+        "name": "TODO",
+        "predicate": "TODO",
+        "evidence": null
+      }
+    ],
+    "itemInputSchema": {
+      "required": [
+        "id",
+        "sourceRef"
+      ],
+      "optional": [
+        "rank",
+        "label"
+      ]
+    },
+    "steps": [
+      {
+        "id": "step-01",
+        "observe": "TODO",
+        "decide": "TODO",
+        "action": "TODO",
+        "successPredicate": "TODO",
+        "sideEffects": [],
+        "checkpoint": "TODO"
+      }
+    ],
+    "artifactContract": {
+      "expected": [
+        "TODO"
+      ],
+      "postProcessing": [
+        "TODO"
+      ],
+      "validation": [
+        {
+          "name": "TODO",
+          "predicate": "TODO"
+        }
+      ],
+      "partialArtifactPolicy": "preserve-and-mark-artifactReady"
+    },
+    "idempotency": {
+      "key": "item.id + actionContract.fingerprint",
+      "existingPolicy": "validate-before-skipping",
+      "duplicatePolicy": "do-not-repeat-side-effects"
+    },
+    "failurePolicy": {
+      "retryableClasses": [],
+      "maxAttempts": null,
+      "blockedClasses": [],
+      "cleanup": "TODO"
+    }
+  },
+  "pilot": {
+    "itemId": null,
+    "status": "pending",
+    "evidence": [],
+    "reviewDecision": {
+      "status": "pending",
+      "reviewer": null,
+      "criteria": [],
+      "evidence": [],
+      "authorityBoundary": null,
+      "decidedAt": null,
+      "scopeFingerprint": null,
+      "unblockingCondition": null
+    }
+  },
+  "items": [
+    {
+      "rank": 1,
+      "id": "replace-with-stable-item-id",
+      "label": "TODO",
+      "sourceRef": "TODO",
+      "status": "discovered",
+      "attempts": 0,
+      "lastStep": null,
+      "timestamps": {
+        "discoveredAt": null,
+        "startedAt": null,
+        "updatedAt": null,
+        "completedAt": null
+      },
+      "artifacts": [],
+      "validation": {
+        "status": "pending",
+        "checks": []
+      },
+      "error": null,
+      "nextAction": "queue"
+    }
+  ],
+  "summary": {
+    "planned": 1,
+    "discovered": 1,
+    "queued": 0,
+    "running": 0,
+    "artifactReady": 0,
+    "completed": 0,
+    "skippedExisting": 0,
+    "retryableFailed": 0,
+    "waitingAuthority": 0,
+    "blocked": 0,
+    "quarantined": 0,
+    "cancelled": 0
+  },
+  "reconciliation": {
+    "status": "pending",
+    "manifestCountMatches": false,
+    "uniqueItemIds": false,
+    "terminalSuccessMatchesPlan": false,
+    "artifactsValidated": false,
+    "noPartialOrOrphanArtifacts": false,
+    "externalReadbackMatches": null,
+    "evidence": []
+  }
+}

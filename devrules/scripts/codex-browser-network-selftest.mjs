@@ -8,6 +8,7 @@ import {
   renderLaunchAgent,
   renderLaunchEnvironmentSetter,
   renderNodeReplProxyWrapper,
+  selectBrowserRuntimeProcesses,
 } from './devrules-lib/codex-browser-network-core.mjs';
 
 const proxyOutput = [
@@ -27,6 +28,16 @@ assert.deepEqual(proxy, {
   https: 'http://127.0.0.1:7890',
 });
 assert.deepEqual(parseSystemProxy(proxyOutput.replaceAll('127.0.0.1', 'proxy.example.com')), {});
+
+const runtimeInventory = [
+  { pid: 100, ppid: 10, command: '/Applications/ChatGPT.app/Contents/Resources/codex app-server' },
+  { pid: 110, ppid: 100, command: '/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl' },
+  { pid: 120, ppid: 110, command: '/Applications/ChatGPT.app/Contents/Resources/codex app-server --listen stdio://' },
+];
+assert.deepEqual(selectBrowserRuntimeProcesses(runtimeInventory), {
+  parents: [runtimeInventory[0]],
+  helpers: [runtimeInventory[1]],
+});
 
 const paths = {
   nodeReplPath: '/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl',

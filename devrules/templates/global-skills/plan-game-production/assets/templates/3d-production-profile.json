@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "profile": "3d-production",
+  "project_id": "{{PROJECT_ID}}",
+  "status": "Candidate",
+  "asset_authority": "docs/design-materials/registers/asset-register.csv",
+  "contract": "docs/design-materials/3d/3d-asset-contract.md",
+  "export_import_recipe": "docs/design-materials/3d/export-import-recipe.md",
+  "required_registers": [
+    "docs/design-materials/3d/registers/source-derived-asset-graph.csv",
+    "docs/design-materials/3d/registers/mesh-register.csv",
+    "docs/design-materials/3d/registers/material-texture-register.csv",
+    "docs/design-materials/3d/registers/rig-animation-register.csv",
+    "docs/design-materials/3d/registers/lod-collision-register.csv",
+    "docs/design-materials/3d/registers/3d-acceptance-matrix.csv"
+  ],
+  "validation_command": "python tools/validate_game_production_workspace.py .",
+  "limitations": [
+    "Structural validation does not prove visual quality, rights, deformation, collision, performance, engine behavior, or project acceptance.",
+    "DCC, exporter, engine, renderer, platform, budgets, and asset facts remain project-owned Candidate fields until reviewed."
+  ]
+}

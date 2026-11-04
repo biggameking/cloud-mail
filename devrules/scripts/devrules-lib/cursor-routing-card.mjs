@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { mergeHookRegistries, selectHookTarget } from '../../hooks/cursor-routing-core.mjs';
 import { atomicWriteFile } from './safe-files.mjs';
 import { pathExists } from './fs-actions.mjs';
+import { buildRoutingCard } from './routing-card-core.mjs';
 
 const ROUTING_START = '<!-- DEVRULES:ROUTING-START -->';
 const ROUTING_END = '<!-- DEVRULES:ROUTING-END -->';
@@ -14,30 +14,6 @@ async function readJson(filePath) {
   } catch {
     return null;
   }
-}
-
-function firstTarget(hook) {
-  return selectHookTarget(hook).replace(/^\.\//, '');
-}
-
-function buildRoutingCard(hooks) {
-  const lines = [
-    ROUTING_START,
-    '## devrules Routing Card (generated)',
-    '',
-    'Generated from `devrules/hooks/hooks.json` by `devrules/scripts/routing-card.mjs`; do not edit by hand.',
-    'Hooks match task/file/command signals at runtime; read only the target for a matched id.',
-    'Open the full hook registry only to debug routing or audit matcher definitions.',
-    '',
-  ];
-  for (const hook of hooks) {
-    if (!hook?.id) continue;
-    lines.push(`- ${hook.id} -> ${firstTarget(hook)}`);
-  }
-  lines.push('');
-  lines.push('Always: for executable code changes read `devrules/workflows/code-change.md` and finish with `node devrules/scripts/code-health.mjs audit --repo .`; write project memory only when the current request authorizes repository changes or explicitly asks for it (`devrules/rules/memory-governance.md`).');
-  lines.push(ROUTING_END);
-  return lines.join('\n');
 }
 
 function upsertRoutingBlock(content, card) {
@@ -65,20 +41,39 @@ export function inspectCursorRule(content, expectedContent = null) {
 
 export async function renderCursorRoutingCard(repoPath) {
   const repo = path.resolve(repoPath);
-  const instanceHooks = path.join(repo, 'devrules', 'hooks', 'hooks.json');
-  const templateHooks = path.join(repo, 'hooks', 'hooks.json');
-  const hooksPath = (await pathExists(instanceHooks)) ? instanceHooks : templateHooks;
+  const instanceRoot = path.join(repo, 'devrules');
+  const rulesRoot = (await pathExists(path.join(instanceRoot, 'always-readme.md')))
+    ? instanceRoot
+    : repo;
+  const hooksPath = path.join(rulesRoot, 'hooks', 'hooks.json');
+  const routingRootPath = path.join(rulesRoot, 'routing', 'root.json');
   const localHooksPath = path.join(path.dirname(hooksPath), 'hooks.local.json');
   const mdcPath = path.join(repo, '.cursor', 'rules', 'devrules.mdc');
+  const hasHooks = await pathExists(hooksPath);
+  const hasRoutingRoot = await pathExists(routingRootPath);
 
-  if (!(await pathExists(hooksPath))) return { repo, mdcPath, status: 'skip', reason: 'no hooks.json' };
+  if (!hasHooks && !hasRoutingRoot) {
+    return { repo, mdcPath, status: 'skip', reason: 'no routing catalog or hooks.json' };
+  }
   if (!(await pathExists(mdcPath))) return { repo, mdcPath, status: 'skip', reason: 'no .cursor/rules/devrules.mdc entry file' };
-  const registry = await readJson(hooksPath);
-  if (!registry || !Array.isArray(registry.hooks)) return { repo, mdcPath, status: 'skip', reason: 'invalid hooks.json' };
+  const registry = hasHooks ? await readJson(hooksPath) : null;
+  const routingRoot = hasRoutingRoot ? await readJson(routingRootPath) : null;
+  if (hasRoutingRoot && !Array.isArray(routingRoot?.domains)) {
+    return { repo, mdcPath, status: 'skip', reason: 'invalid routing catalog' };
+  }
+  if (!hasRoutingRoot && !Array.isArray(registry?.hooks)) {
+    return { repo, mdcPath, status: 'skip', reason: 'invalid hooks.json' };
+  }
   const localRegistry = await readJson(localHooksPath);
-  const hooks = mergeHookRegistries(registry, localRegistry);
   const current = await fs.readFile(mdcPath, 'utf8');
-  const card = buildRoutingCard(hooks);
+  const card = buildRoutingCard({
+    routingRoot,
+    sharedRegistry: registry,
+    localRegistry,
+    prefix: rulesRoot === repo ? '' : 'devrules',
+    leafCards: await pathExists(path.join(rulesRoot, 'routing', 'cards')),
+    includeMemoryGate: true,
+  });
   const next = upsertRoutingBlock(current, card);
   return { repo, mdcPath, status: next === current ? 'unchanged' : 'would-update', current, next, card };
 }

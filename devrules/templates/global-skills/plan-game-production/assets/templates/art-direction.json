@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "compiler_version": "devrules-art-direction-v1",
+  "project_id": "{{PROJECT_ID}}",
+  "status": "Candidate",
+  "source_refs": ["SOURCE-TBD-001"],
+  "visual_promise": "TBD — state the player-facing visual promise, not a named style imitation.",
+  "gameplay_function": "TBD — explain how direction improves state, priority and interaction readability.",
+  "axes": {
+    "mood": {
+      "applicability": "Unresolved",
+      "intent": "TBD — emotional vocabulary.",
+      "observable_rules": ["Translate every mood word into observable color, shape, light, motion, audio or density behavior."],
+      "forbidden": [],
+      "evidence_views": ["Representative neutral and peak states."]
+    },
+    "palette_value": {
+      "applicability": "Unresolved",
+      "intent": "TBD — semantic color and value hierarchy.",
+      "observable_rules": ["Reserve contrast and saturation according to gameplay priority."],
+      "forbidden": [],
+      "evidence_views": ["Grayscale hierarchy and semantic-color state comparison."]
+    },
+    "shape_silhouette": {
+      "applicability": "Unresolved",
+      "intent": "TBD — primitive, edge and silhouette grammar.",
+      "observable_rules": ["Different gameplay roles remain identifiable at representative distance."],
+      "forbidden": [],
+      "evidence_views": ["Silhouette sheet at target camera and distance."]
+    },
+    "proportion_scale": {
+      "applicability": "Unresolved",
+      "intent": "TBD — proportion, scale, contact and spatial hierarchy.",
+      "observable_rules": ["Scale relationships support navigation, threat and affordance judgments."],
+      "forbidden": [],
+      "evidence_views": ["Representative scale lineup in-engine."]
+    },
+    "materials_surface": {
+      "applicability": "Unresolved",
+      "intent": "TBD — material response and surface stylization.",
+      "observable_rules": ["Material families remain coherent under the accepted lighting and platform profile."],
+      "forbidden": [],
+      "evidence_views": ["Material family under neutral and gameplay lighting."]
+    },
+    "lighting_atmosphere": {
+      "applicability": "Unresolved",
+      "intent": "TBD — key, fill, shadow, atmosphere and exposure rules.",
+      "observable_rules": ["Lighting preserves gameplay readability before decorative mood."],
+      "forbidden": [],
+      "evidence_views": ["Fixed-camera state set with exposure identity."]
+    },
+    "camera_composition": {
+      "applicability": "Unresolved",
+      "intent": "TBD — projection, framing, response and safe-area behavior.",
+      "observable_rules": ["Composition keeps the current decision and important feedback visible."],
+      "forbidden": [],
+      "evidence_views": ["Deterministic start, interaction, peak and result cameras."]
+    },
+    "motion_vfx": {
+      "applicability": "Unresolved",
+      "intent": "TBD — timing, easing, animation and effect grammar.",
+      "observable_rules": ["Motion distinguishes anticipation, action, impact, recovery and state transition."],
+      "forbidden": [],
+      "evidence_views": ["Frame or video evidence across representative state transitions."]
+    },
+    "ui_typography": {
+      "applicability": "Unresolved",
+      "intent": "TBD — hierarchy, density, typography and input feedback.",
+      "observable_rules": ["Critical state and next action remain legible at the target device profile."],
+      "forbidden": [],
+      "evidence_views": ["Normal, constrained, failure and accessibility states."]
+    },
+    "environment_density": {
+      "applicability": "Unresolved",
+      "intent": "TBD — density, repetition, landmarks and negative-space rules.",
+      "observable_rules": ["Detail density never hides traversal, threats, interactables or objectives."],
+      "forbidden": [],
+      "evidence_views": ["Representative traversal route and peak-density view."]
+    },
+    "audio_feedback": {
+      "applicability": "Unresolved",
+      "intent": "TBD — sonic identity and state feedback.",
+      "observable_rules": ["Core actions and state changes remain distinguishable without relying on visuals alone."],
+      "forbidden": [],
+      "evidence_views": ["Representative action, failure, success and ambience captures."]
+    }
+  },
+  "reference_translations": [],
+  "asset_strategy": {
+    "mode": "unresolved",
+    "sources": [],
+    "provenance_required": true,
+    "validation": ["Record source, allowed use, transformation lineage, import result and in-context acceptance."]
+  },
+  "global_forbidden_patterns": [
+    "Do not use generic polish to obscure missing gameplay readability.",
+    "Do not copy protected expression, assets, signature compositions or brand identifiers.",
+    "Do not treat a reference image, generated output or editor preview as accepted runtime evidence."
+  ],
+  "representative_states": [
+    {
+      "id": "VIS-TBD-001",
+      "scene_or_fixture": "TBD — deterministic scene or save fixture.",
+      "camera": "TBD — fixed camera identity.",
+      "state_predicate": "TBD — observable state predicate.",
+      "evidence_types": ["static capture", "state-transition capture"]
+    }
+  ],
+  "claim_limitations": ["Candidate grammar only; visual quality and player perception require project evidence and the owning gate decision."]
+}

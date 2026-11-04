@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-ai-generated-test-cases",
+  "generator": {
+    "mode": "ai",
+    "model": "<model-or-agent-id>",
+    "generatedAt": "<ISO-8601>"
+  },
+  "suiteId": "<registered-suite-id>",
+  "seed": "<generation-seed-or-run-id>",
+  "cases": [
+    {
+      "id": "<unique-case-id>",
+      "input": "<generated-input-only>",
+      "invariantId": "<pre-registered-invariant-id>",
+      "rationale": "<why-this-input-explores-a-new-shape>"
+    }
+  ]
+}

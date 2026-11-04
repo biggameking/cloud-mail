@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:doocs/md",
+  "repository": "https://github.com/doocs/md",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/doocs/md"
+  ],
+  "disposition": "pending",
+  "reason": "备用排版/交互编辑候选；不与 baoyu 同时设为默认。继承上一轮有日期的研究；本轮未取得该来源精确提交，故不附虚构 review/许可/能力卡。",
+  "reviews": [],
+  "providerRefs": [],
+  "createdAt": "2026-09-17T01:14:20.551Z",
+  "updatedAt": "2026-09-17T01:14:20.551Z",
+  "digest": "sha256:e69d6b6a86c238cc3f932715cce39307b4fdf2347ec961ada9baaf3c569d341b"
+}

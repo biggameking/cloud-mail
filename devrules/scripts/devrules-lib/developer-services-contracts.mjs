@@ -22,6 +22,22 @@ export const BINDING_ROLES = new Set([
 export const BINDING_STATUSES = new Set(['draft', 'active', 'blocked', 'deprecated', 'retired']);
 export const ACCOUNT_STATUSES = new Set(['draft', 'active', 'read-only', 'blocked', 'retired']);
 export const AUTOMATION_STATUSES = new Set(['planned', 'configured', 'verified', 'blocked', 'retired']);
+export const BROWSER_LANES = new Set(['in-app-browser', 'chrome']);
+export const BROWSER_RESUME_POLICIES = new Set(['pause-and-resume', 'manual-only']);
+export const DEVELOPER_SERVICES_BOOTSTRAP_STATUSES = new Set([
+  'not-started',
+  'discovering',
+  'awaiting-user-presence',
+  'blocked',
+  'complete',
+]);
+export const DEVELOPER_SERVICES_DISCOVERY_ORDER = Object.freeze([
+  'project-local-evidence',
+  'recorded-api-or-cli',
+  'in-app-browser',
+  'exact-chrome-profile',
+  'manual-account-holder',
+]);
 export const SELECTION_MODES = new Set([
   'fixed',
   'build-time',

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:nandhakishorm/laya",
+  "repository": "https://github.com/nandhakishorm/laya",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/NandhaKishorM/laya"
+  ],
+  "disposition": "candidate",
+  "reason": "Paired synthetic smoke favors Jev 1.13.0 over all tested Laya checkpoints; retain Laya as an offline research candidate, not an accepted automatic fallback.",
+  "reviews": [
+    {
+      "commit": "42626c348753fbb17572a813127df2278a1ec527",
+      "license": "Apache-2.0",
+      "evidenceRefs": [
+        "docs/laya-jev-evaluation.md",
+        "https://github.com/NandhaKishorM/laya/blob/42626c348753fbb17572a813127df2278a1ec527/BENCHMARKS.md",
+        "https://huggingface.co/convaiinnovations/laya/tree/1c5edc17a7acd8701df6fc341c0d179f1c62c982"
+      ],
+      "capabilities": [
+        {
+          "capability": "model.decision.local-classification",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills",
+            "traderules"
+          ],
+          "platforms": [
+            "python"
+          ],
+          "useCases": [
+            "model.decision.fallback-evaluation",
+            "workflow.candidate-pretriage"
+          ],
+          "triggers": [
+            "Jev fallback",
+            "Jev 备用模型",
+            "Laya",
+            "本地结构化决策"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "host-model.downgrade",
+            "publication.approval",
+            "security.authorization"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "Authorized short text or JSON plus fixed choice/score/noul schema with verified complete token fit.",
+          "output": "Advisory typed labels, ordinal scores and probabilities with exact checkpoint provenance; no authority or correctness guarantee.",
+          "entrypoint": "Pinned laya 0.3.4 Agent.predict loaded from locally verified HF revision 1c5edc17a7acd8701df6fc341c0d179f1c62c982; qualification recipe: docs/laya-jev-evaluation.md.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Consult the evaluation: default Router does not select typed-decisions; current inference comparison is not-run.",
+            "Complete fixed model assets and device health; explicitly select checkpoint and prove language, schema and token fit.",
+            "Run same-input Jev/Laya domain holdout and independent calibration, then shadow evaluation through existing adoption owner.",
+            "Enable only the accepted scenario; retain original route and main Agent for missing evidence, errors or unsupported inputs."
+          ],
+          "verification": "Current SDK probes only; local quality/latency and paired Jev inference unverified. Require accuracy, macro-F1, critical recall, Brier/ECE, score MAE, coverage, ordering, cold/warm latency and resource measurements.",
+          "fallback": "Existing deterministic workflow and main Agent remain active. Candidate does not enable automatic Jev-to-Laya switching or bypass data/permission/review boundaries.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-21-laya-jev-evaluation/contract-results.json",
+            "delivery/changes/2026-09-21-laya-jev-evaluation/local-results.json",
+            "docs/laya-jev-evaluation.md"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "42626c348753fbb17572a813127df2278a1ec527",
+      "license": "Apache-2.0",
+      "evidenceRefs": [
+        "delivery/changes/2026-09-21-laya-jev-evaluation/jev-results.json",
+        "delivery/changes/2026-09-21-laya-jev-evaluation/paired-results.json",
+        "docs/laya-jev-evaluation.md",
+        "https://github.com/NandhaKishorM/laya/blob/42626c348753fbb17572a813127df2278a1ec527/BENCHMARKS.md",
+        "https://huggingface.co/convaiinnovations/laya/tree/1c5edc17a7acd8701df6fc341c0d179f1c62c982"
+      ],
+      "capabilities": [
+        {
+          "capability": "model.decision.local-classification",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills",
+            "traderules"
+          ],
+          "platforms": [
+            "python"
+          ],
+          "useCases": [
+            "model.decision.fallback-evaluation",
+            "workflow.candidate-pretriage"
+          ],
+          "triggers": [
+            "Jev fallback",
+            "Jev 备用模型",
+            "Laya",
+            "本地结构化决策"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "host-model.downgrade",
+            "publication.approval",
+            "security.authorization"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "Authorized short text or JSON plus fixed choice/score/noul schema with verified complete token fit.",
+          "output": "Advisory typed labels, ordinal scores and probabilities with exact checkpoint provenance; no authority or correctness guarantee.",
+          "entrypoint": "Pinned laya 0.3.4 Agent.predict loaded from locally verified HF revision 1c5edc17a7acd8701df6fc341c0d179f1c62c982; qualification recipe: docs/laya-jev-evaluation.md.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Consult the paired evaluation: Jev 98.3% versus best Laya typed-decisions 70.8% on 40 synthetic cases; default Router does not select typed-decisions.",
+            "Verify fixed model assets and device health; explicitly select checkpoint and prove language, schema and complete token fit.",
+            "Run same-input Jev/Laya domain holdout and independent calibration, then shadow evaluation through existing adoption owner.",
+            "Enable only the accepted scenario; retain original route and main Agent for missing evidence, errors or unsupported inputs."
+          ],
+          "verification": "Paired 40-case synthetic smoke and local CPU inference observed; this is not production holdout or fallback acceptance. Require domain accuracy, macro-F1, critical recall, independent calibration, coverage, ordering and device resource acceptance before adoption.",
+          "fallback": "Existing deterministic workflow and main Agent remain active. Candidate does not enable automatic Jev-to-Laya switching or bypass data/permission/review boundaries.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-21-laya-jev-evaluation/contract-results.json",
+            "delivery/changes/2026-09-21-laya-jev-evaluation/jev-results.json",
+            "delivery/changes/2026-09-21-laya-jev-evaluation/local-results.json",
+            "delivery/changes/2026-09-21-laya-jev-evaluation/paired-results.json",
+            "docs/laya-jev-evaluation.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-21T01:15:19.025Z",
+  "updatedAt": "2026-09-21T02:32:21.015Z",
+  "digest": "sha256:ce2b52980bae08505c8c66328c3fb9703497eb0444bc468045d2eda1309acca0"
+}

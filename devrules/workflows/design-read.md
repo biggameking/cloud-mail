@@ -63,7 +63,17 @@ For the chosen depth, make the following explicit where relevant:
 - authentic long/short/empty/error/restricted content and recovery behavior;
 - responsive/adaptive behavior, appearance modes, accessibility, and motion;
 - concrete references and an anti-reference for full reviews;
+- a compact direction card covering structural family, hierarchy, type roles,
+  palette logic, component/material voice, imagery stance, motion stance, and
+  one product-specific signature move;
 - what this task must not change.
+
+For a full review with several credible directions, compare two or three
+low-cost candidates using the same authentic content. They should differ on at
+least three visual axes including structure. Select one using task fit, product
+specificity, responsive/state behavior, asset/implementation risk, and the
+anti-reference it avoids. Do not require variants for a light or settled-system
+change.
 
 In `devrules_managed` mode map durable visual decisions into the active
 `DESIGN.md`. In `project_native` mode use the project's own source; do not create
@@ -79,7 +89,9 @@ not make adoption a prerequisite for construction.
 
 Validate the selected direction with representative content and at least the
 primary path plus a relevant recovery/state case. Use target devices/viewports
-and the project's own preview/testing path. Confirm the design does not introduce
+and the project's own preview/testing path. Inspect fresh rendered pixels rather
+than grading source or an imagined screenshot; classify and repair the dominant
+visible residual before acceptance. Confirm the design does not introduce
 unapproved product capability or navigation.
 
 ## Completion

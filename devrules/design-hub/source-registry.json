@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-hub-source-registry",
+  "atlas": {
+    "path": "docs/design-hub/source-atlas.json",
+    "sha256": "sha256:034291dad42d8f1ebdf6e44cce9f4cd8af08df16c67b64112eea521d99079ade",
+    "recordId": "devrules-design-hub-source-atlas"
+  },
+  "defaultRightsMode": "reference-only",
+  "allowedStatuses": [
+    "canonical-standard",
+    "tool-adapter",
+    "runtime-candidate",
+    "benchmark-only",
+    "reference-only",
+    "research-only",
+    "blocked"
+  ],
+  "allowedIntegrationModes": [
+    "standard",
+    "optional-adapter",
+    "benchmark",
+    "bibliographic-index",
+    "review-required",
+    "no-ingestion"
+  ],
+  "prohibitedIngestion": [
+    "source-bytes",
+    "raw-screenshots",
+    "copyrighted-body",
+    "model-weights",
+    "user-private-ui",
+    "preference-history",
+    "credentials",
+    "remote-code-execution"
+  ],
+  "plannedCapabilities": [
+    "design.intent@1",
+    "design.knowledge-retrieval@1",
+    "design.direction-synthesis@1",
+    "design.critique@1",
+    "design.pairwise-preference@1",
+    "design.project-compilation@1",
+    "design.portfolio-evolution@1"
+  ],
+  "reviewedAt": "2026-08-27",
+  "reviewAfter": "2027-02-27"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/integrate-game-production-tools/run-manifest.schema.json",
+  "title": "Normalized external-tool run manifest",
+  "type": "object",
+  "required": ["schema_version", "run_id", "execution_package_id", "project_id", "capability_id", "adapter_id", "adapter_version", "adapter_digest", "repository", "phase", "status", "dry_run", "input_hash", "command", "network", "credentials", "spend", "artifacts", "checks", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "execution_package_id": {"type": "string"},
+    "project_id": {"type": "string"},
+    "capability_id": {"type": "string"},
+    "adapter_id": {"type": "string"},
+    "adapter_version": {"type": "string"},
+    "adapter_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "repository": {"type": "object", "required": ["commit", "tree", "license_evidence_hash"], "properties": {"url": {"type": ["string", "null"]}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "version": {"type": ["string", "null"]}, "license_evidence_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "phase": {"enum": ["probe", "plan", "execute", "collect", "verify", "cleanup"]},
+    "status": {"type": "string"},
+    "dry_run": {"type": "boolean"},
+    "started_at": {"type": ["string", "null"]},
+    "ended_at": {"type": ["string", "null"]},
+    "input_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "command": {"type": "object", "required": ["argv", "shell"], "properties": {"argv": {"type": "array", "items": {"type": "string"}}, "shell": {"const": false}}},
+    "staging_root": {"type": "string"},
+    "network": {"type": "object", "required": ["requested", "approved", "endpoints"], "properties": {"requested": {"type": "boolean"}, "approved": {"type": "boolean"}, "provider": {"type": ["string", "null"]}, "endpoints": {"type": "array", "items": {"type": "string"}}}},
+    "credentials": {"type": "object", "required": ["requested", "approved", "references"], "properties": {"requested": {"type": "boolean"}, "approved": {"type": "boolean"}, "references": {"type": "array", "items": {"type": "string"}}}},
+    "spend": {"type": "object", "required": ["requested", "approved", "planned", "actual"], "properties": {"requested": {"type": "boolean"}, "approved": {"type": "boolean"}, "budget": {"type": ["number", "null"]}, "planned": {"type": "number"}, "actual": {"type": ["number", "null"]}, "currency": {"type": "string"}}},
+    "artifacts": {"type": "array", "items": {"type": "object"}},
+    "checks": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "output_path": {"type": "string"}
+  }
+}

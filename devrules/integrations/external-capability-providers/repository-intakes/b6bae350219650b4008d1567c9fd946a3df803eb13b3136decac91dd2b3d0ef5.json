@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:0xnatoshi/jev-codex-router",
+  "repository": "https://github.com/0xnatoshi/jev-codex-router",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/0xNatoshi/jev-codex-router"
+  ],
+  "disposition": "candidate",
+  "reason": "候选路由和成本归因方法可研究；保留用户主模型与预算/数据外发边界。",
+  "reviews": [
+    {
+      "commit": "8292b519659280884627a962c826ac7721136a64",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/0xNatoshi/jev-codex-router/blob/8292b519659280884627a962c826ac7721136a64/BACKTEST.md",
+        "https://github.com/0xNatoshi/jev-codex-router/blob/8292b519659280884627a962c826ac7721136a64/README.md",
+        "https://github.com/0xNatoshi/jev-codex-router/blob/8292b519659280884627a962c826ac7721136a64/server/jev_server.py",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "routing.model-tier-shadow",
+          "domains": [
+            "devrules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "model-routing.shadow-comparison"
+          ],
+          "triggers": [
+            "model tier routing",
+            "推理预算候选",
+            "模型路由影子比较"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "任务状态与本步上下文摘要、允许模型档位、用户质量下限及预算。",
+          "output": "影子档位/思考深度候选与完整任务比较，不自动更换生产模型。",
+          "entrypoint": "server/jev_server.py 的分层方法；BACKTEST.md 的局限说明。",
+          "mode": "method-absorption",
+          "steps": [
+            "将任务/Skill 路由与主模型选择分离。",
+            "仅影子记录候选与实际结果。",
+            "加入缓存、重试、返工和主模型质量的等价对照后再决定采用。"
+          ],
+          "verification": "用户指定模型下限不变；完整任务成功率、实际账单/用量和缓存成本可核验。",
+          "fallback": "继续原来指定的主模型；不因低置信或额度错误静默换付费服务。",
+          "evidenceRefs": [
+            "https://github.com/0xNatoshi/jev-codex-router/blob/8292b519659280884627a962c826ac7721136a64/BACKTEST.md",
+            "https://github.com/0xNatoshi/jev-codex-router/blob/8292b519659280884627a962c826ac7721136a64/README.md",
+            "https://github.com/0xNatoshi/jev-codex-router/blob/8292b519659280884627a962c826ac7721136a64/server/jev_server.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:50.322Z",
+  "updatedAt": "2026-09-20T05:16:50.322Z",
+  "digest": "sha256:5edbf549d2b57f42f7587518ab33ea06bddcd4937ff5300ac559761055d056eb"
+}

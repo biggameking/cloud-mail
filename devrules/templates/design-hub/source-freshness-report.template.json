@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-08-27",
+  "atlasDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "counts": {
+    "current": 1,
+    "stale": 0,
+    "blocked": 0,
+    "reviewRequired": 0
+  },
+  "sources": [
+    {
+      "id": "source-template",
+      "status": "reference-only",
+      "reviewAfter": "2027-02-27",
+      "freshness": "current",
+      "disposition": "eligible"
+    }
+  ],
+  "networkVerification": "not-performed",
+  "status": "ready"
+}

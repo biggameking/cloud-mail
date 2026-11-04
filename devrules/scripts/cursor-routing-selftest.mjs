@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
 
 import { writeJson } from './devrules-lib/selftest-utils.mjs';
 
@@ -39,7 +40,14 @@ function runNode(script, args = [], options = {}) {
 }
 
 async function main() {
-  const { selectHookTarget } = await import(ROUTING_CORE);
+  const {
+    collectHookTargets,
+    globToRegExp,
+    selectHookTarget,
+  } = await import(pathToFileURL(ROUTING_CORE).href);
+  assert(globToRegExp('**/*.{css,scss}').test('styles.css'));
+  assert(globToRegExp('**/*.{css,scss}').test('assets/theme.scss'));
+  assert(!globToRegExp('**/*.{css,scss}').test('styles.js'));
   const templateRegistry = JSON.parse(await fs.readFile(path.join(TEMPLATE_ROOT, 'hooks', 'hooks.json'), 'utf8'));
   const revenueCatHook = templateRegistry.hooks.find((hook) => hook.id === 'revenuecat-integration');
   const revenueCatWebTarget = selectHookTarget(revenueCatHook, {
@@ -77,6 +85,37 @@ async function main() {
     selectHookTarget(conditionalFixture, { prefix: 'devrules', context: { text: 'iOS billing' } }),
     'devrules/workflows/ios-only.md',
   );
+  const layeredTargets = collectHookTargets({
+    id: 'ui-standard',
+    invocation_policy: 'default_standard',
+    enforcement: 'advisory',
+    activation: 'conditional',
+    side_effects: 'local',
+    workflows: [{ target: 'ui-execution-contract.md', activation: 'always', primary: true }],
+    read: [
+      { target: 'devrules/rules/design-agent-rules.md', activation: 'always' },
+      { target: 'devrules/templates/design-page-spec.md', activation: 'always' },
+      {
+        target: 'devrules/workflows/design-change.md',
+        activation: 'conditional',
+        condition: { fact: 'route.ui.design-change', equals: true },
+      },
+      {
+        target: 'devrules/workflows/provider-publish.md',
+        activation: 'explicit',
+        invocation_policy: 'explicit_protected',
+      },
+    ],
+  }, {
+    prefix: 'devrules',
+    context: { facts: { 'route.ui.design-change': true } },
+  });
+  assert.equal(layeredTargets.primaryTarget, 'devrules/workflows/ui-execution-contract.md');
+  assert.deepEqual(layeredTargets.requiredReads, ['devrules/rules/design-agent-rules.md']);
+  assert.deepEqual(layeredTargets.conditionalRoutes, ['devrules/workflows/design-change.md']);
+  assert.deepEqual(layeredTargets.suggestedAssets, ['devrules/templates/design-page-spec.md']);
+  assert.deepEqual(layeredTargets.authorityGates, ['devrules/workflows/provider-publish.md']);
+  assert.equal(layeredTargets.skipPolicy.requiresReason, true);
 
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'devrules-cursor-routing-'));
   const repo = path.join(tempRoot, 'workspace', 'product');
@@ -111,6 +150,26 @@ async function main() {
           when: 'local definition',
           pathPatterns: ['devrules/scripts/**'],
           workflows: ['local-flow.md'],
+          scope: 'local',
+        },
+        {
+          id: 'priority-low',
+          routingPriority: 10,
+          pathPatterns: ['devrules/scripts/**'],
+          workflows: ['priority-low.md'],
+          scope: 'local',
+        },
+        {
+          id: 'priority-high',
+          routingPriority: 20,
+          pathPatterns: ['devrules/scripts/**'],
+          workflows: ['priority-high.md'],
+          scope: 'local',
+        },
+        {
+          id: 'python-edit',
+          pathPatterns: ['**/*.py'],
+          workflows: ['python-flow.md'],
           scope: 'local',
         },
       ],
@@ -176,12 +235,25 @@ managed entry
     })).stdout);
     assert.match(firstPostTool.additional_context, /override-me/);
     assert.match(firstPostTool.additional_context, /devrules\/workflows\/local-flow\.md/);
+    assert.ok(
+      firstPostTool.additional_context.indexOf('priority-high')
+        < firstPostTool.additional_context.indexOf('priority-low'),
+      'higher routingPriority must surface first when the runtime hook budget is shared',
+    );
     assert.doesNotMatch(firstPostTool.additional_context, /shared-flow/);
     const repeatedPostTool = JSON.parse((await runNode(CURSOR_HOOK, [], {
       env: environment,
       input: JSON.stringify(postToolPayload),
     })).stdout);
     assert.deepEqual(repeatedPostTool, {}, 'the same hook id must be injected only once per conversation');
+    const pythonEdit = (conversationId, filePath) => runNode(CURSOR_HOOK, [], {
+      env: environment,
+      input: JSON.stringify({ ...postToolPayload, conversation_id: conversationId, tool_input: { file_path: filePath } }),
+    }).then(({ stdout }) => JSON.parse(stdout));
+    assert.match((await pythonEdit('cursor-routing-inside-py', path.join(repo, 'tools', 'task.py'))).additional_context,
+      /python-flow\.md/, 'a repository edit still routes by extension');
+    assert.deepEqual(await pythonEdit('cursor-routing-outside-py', path.join(path.dirname(repo), 'outside-scratch', 'task.py')), {},
+      'an edit outside the repository picks up no repository file route');
 
     const promptResult = JSON.parse((await runNode(CURSOR_HOOK, [], {
       env: environment,

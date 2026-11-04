@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/external-capability-adoptions.schema.json",
+  "title": "devrules external capability adoption registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "recordType", "projectRef", "updatedAt", "adoptions", "digest"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "devrules-external-capability-adoptions" },
+    "projectRef": { "$ref": "#/$defs/projectRef" },
+    "updatedAt": { "$ref": "#/$defs/timestamp" },
+    "adoptions": { "type": "array", "items": { "$ref": "#/$defs/adoption" } },
+    "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  },
+  "$defs": {
+    "timestamp": { "type": "string", "format": "date-time" },
+    "nullableTimestamp": { "type": ["string", "null"], "format": "date-time" },
+    "nullableString": { "type": ["string", "null"], "maxLength": 500 },
+    "stableId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$" },
+    "projectRef": { "type": "string", "pattern": "^project-[a-f0-9]{16}$" },
+    "boundedIds": {
+      "type": "array",
+      "maxItems": 40,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/stableId" }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical", "identity", "type", "version", "ref", "pinned", "immutable", "integrity", "contentDigest"],
+      "properties": {
+        "canonical": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "identity": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "type": { "enum": ["npm", "git", "local", "registry", "connector", "opaque"] },
+        "version": { "$ref": "#/$defs/nullableString" },
+        "ref": { "$ref": "#/$defs/nullableString" },
+        "pinned": { "type": "boolean" },
+        "immutable": { "type": "boolean" },
+        "integrity": { "$ref": "#/$defs/nullableString" },
+        "contentDigest": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher", "repository", "license", "retrievedAt", "reviewedAt", "reviewedBy"],
+      "properties": {
+        "publisher": { "$ref": "#/$defs/nullableString" },
+        "repository": { "$ref": "#/$defs/nullableString" },
+        "license": { "$ref": "#/$defs/nullableString" },
+        "retrievedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "reviewedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "reviewedBy": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "expectedUseCases", "nativeAlternatives", "rationale"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "version": { "type": "integer", "minimum": 1 },
+        "expectedUseCases": { "type": "array", "maxItems": 12, "items": { "type": "string", "minLength": 1, "maxLength": 160 } },
+        "nativeAlternatives": { "type": "array", "maxItems": 12, "items": { "type": "string", "minLength": 1, "maxLength": 160 } },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "owner"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/stableId" },
+        "id": { "$ref": "#/$defs/stableId" },
+        "owner": { "$ref": "#/$defs/stableId" }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["installer", "decisionActor", "maxSideEffect", "projectTrustRequired", "globalMutationProhibited"],
+      "properties": {
+        "installer": { "$ref": "#/$defs/stableId" },
+        "decisionActor": { "$ref": "#/$defs/stableId" },
+        "maxSideEffect": { "enum": ["none", "read-only", "project-files", "external-state", "full-system"] },
+        "projectTrustRequired": { "type": "boolean" },
+        "globalMutationProhibited": { "const": true }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["credentialsOwner", "dataEgress", "cookieAuth", "cachePolicy", "logPolicy", "sensitiveInputs"],
+      "properties": {
+        "credentialsOwner": { "$ref": "#/$defs/stableId" },
+        "dataEgress": { "$ref": "#/$defs/stableId" },
+        "cookieAuth": { "$ref": "#/$defs/stableId" },
+        "cachePolicy": { "$ref": "#/$defs/stableId" },
+        "logPolicy": { "enum": ["structural-only", "local-aggregate-only", "none"] },
+        "sensitiveInputs": { "$ref": "#/$defs/stableId" }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "proposedAt", "reviewedAt", "installedAt", "updatedAt", "retiredAt", "supersededBy"],
+      "properties": {
+        "state": { "enum": ["proposed", "reviewed", "installed", "observing", "retained", "superseded", "retired", "rejected"] },
+        "proposedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "reviewedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "installedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "updatedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "retiredAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "supersededBy": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "reviewedCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseId", "observedAt", "outcome", "summary", "evidenceRef", "acceptedAt", "acceptedBy"],
+      "properties": {
+        "caseId": { "$ref": "#/$defs/stableId" },
+        "observedAt": { "$ref": "#/$defs/timestamp" },
+        "outcome": { "enum": ["pass", "partial", "fail", "cancelled"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "evidenceRef": { "type": "string", "pattern": "^(test|repo|artifact|receipt|sha256):" },
+        "acceptedAt": { "$ref": "#/$defs/timestamp" },
+        "acceptedBy": { "$ref": "#/$defs/stableId" }
+      }
+    },
+    "aggregate": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["windowStart", "windowEnd", "count", "outcomes", "durationMsP50", "durationMsP90", "retryCount", "acceptedAt", "acceptedBy"],
+      "properties": {
+        "windowStart": { "$ref": "#/$defs/timestamp" },
+        "windowEnd": { "$ref": "#/$defs/timestamp" },
+        "count": { "type": "integer", "minimum": 0 },
+        "outcomes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pass", "partial", "fail", "cancelled"],
+          "properties": {
+            "pass": { "type": "integer", "minimum": 0 },
+            "partial": { "type": "integer", "minimum": 0 },
+            "fail": { "type": "integer", "minimum": 0 },
+            "cancelled": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "durationMsP50": { "type": "integer", "minimum": 0 },
+        "durationMsP90": { "type": "integer", "minimum": 0 },
+        "retryCount": { "type": "integer", "minimum": 0 },
+        "acceptedAt": { "$ref": "#/$defs/timestamp" },
+        "acceptedBy": { "$ref": "#/$defs/stableId" }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structuralStatus", "aggregate", "reviewedCases", "failures", "limitations", "lastObservedAt"],
+      "properties": {
+        "structuralStatus": { "enum": ["planned", "current", "missing", "drifted", "unmanaged", "retired", "unknown"] },
+        "aggregate": { "$ref": "#/$defs/aggregate" },
+        "reviewedCases": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/reviewedCase" } },
+        "failures": { "$ref": "#/$defs/boundedIds" },
+        "limitations": { "$ref": "#/$defs/boundedIds" },
+        "lastObservedAt": { "$ref": "#/$defs/nullableTimestamp" }
+      }
+    },
+    "evolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidateId", "existingOwner", "disposition", "promotionRef", "monitoringRefs"],
+      "properties": {
+        "candidateId": { "$ref": "#/$defs/nullableString" },
+        "existingOwner": { "$ref": "#/$defs/nullableString" },
+        "disposition": { "enum": ["retain-project", "native-map", "strengthen-existing", "add-shared", "experiment", "defer", "reject-risk", "retire-supersede"] },
+        "promotionRef": { "$ref": "#/$defs/nullableString" },
+        "monitoringRefs": { "$ref": "#/$defs/boundedIds" }
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "host", "kind", "source", "scope", "projectRef", "provenance", "capabilities", "resources", "authority", "privacy", "lifecycle", "observation", "evolution"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^adoption-[a-f0-9]{16}$" },
+        "host": { "$ref": "#/$defs/stableId" },
+        "kind": { "enum": ["package", "agent-plugin", "skill", "mcp-server", "connector"] },
+        "source": { "$ref": "#/$defs/source" },
+        "scope": { "const": "project" },
+        "projectRef": { "$ref": "#/$defs/projectRef" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "capabilities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/capability" } },
+        "resources": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/resource" } },
+        "authority": { "$ref": "#/$defs/authority" },
+        "privacy": { "$ref": "#/$defs/privacy" },
+        "lifecycle": { "$ref": "#/$defs/lifecycle" },
+        "observation": { "$ref": "#/$defs/observation" },
+        "evolution": { "$ref": "#/$defs/evolution" }
+      }
+    }
+  }
+}

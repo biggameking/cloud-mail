@@ -124,7 +124,12 @@ Before any production write or user exposure:
 node devrules/scripts/production-readiness.mjs --plan <plan.json> --stage preflight
 ```
 
-Any failed or pending required check blocks the release. Do not convert a failure into a warning merely to proceed.
+Any failed or pending required check blocks the release transition, not the
+diagnostic task. Preserve the evidence, diagnose and repair safe in-scope
+causes, rehearse again when required, and rerun the exact check before
+continuing. Do not convert a failure into a warning merely to proceed, and do
+not bypass approval, Production, credential, data-safety, or destructive-action
+boundaries while remediating it.
 
 ## Phase 6: Progressive Rollout
 

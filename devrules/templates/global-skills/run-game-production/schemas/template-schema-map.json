@@ -1,0 +1,15 @@
+{
+  "runtime-config.json": "runtime-config.schema.json",
+  "run-state.json": "run-state.schema.json",
+  "work-orders.json": "work-orders.schema.json",
+  "document-registry.json": "document-registry.schema.json",
+  "evidence-manifest.json": "evidence-manifest.schema.json",
+  "telemetry-event-catalog.json": "telemetry-event-catalog.schema.json",
+  "plan-handoff.json": "plan-handoff.schema.json",
+  "change-request.json": "change-request.schema.json",
+  "incident.json": "incident.schema.json",
+  "cost-entry.json": "cost-entry.schema.json",
+  "snapshot.json": "snapshot.schema.json",
+  "task-result.json": "task-result.schema.json",
+  "project-observation.json": "project-observation.schema.json"
+}

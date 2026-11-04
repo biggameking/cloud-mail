@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Playful Learning",
+  "sections": [
+    { "type": "hero", "eyebrow": "Lesson 04 · Pattern thinking", "headline": "Small steps can unlock big ideas.", "copy": "A bright, structured system for learning, trying, recovering, and seeing progress." },
+    "principles", "tokens", "components", "dashboard", "form"
+  ]
+}

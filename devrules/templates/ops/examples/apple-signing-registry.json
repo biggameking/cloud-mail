@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "recordType": "apple-signing-registry",
+  "registryId": "apple-example-team",
+  "accountRef": "apple:account-holder-01",
+  "teamId": "EXAMPLETEAM",
+  "displayName": "Example Apple signing authority",
+  "observedAt": "2026-01-01T00:00:00Z",
+  "status": "migrating",
+  "policy": {
+    "developmentIdentityModel": "per-primary-device",
+    "primaryDeviceLimit": 2,
+    "temporaryDeviceMode": "reuse-only-no-persistent-certificate",
+    "distributionMode": "cloud-managed-preferred",
+    "manualCertificateCreation": "deny-unless-capacity-reserved",
+    "projectIsolation": "Projects own Bundle IDs and profiles; Team certificates list every profile consumer."
+  },
+  "devices": [
+    {
+      "deviceRef": "primary-mac",
+      "displayName": "Primary Mac",
+      "platform": "macOS",
+      "role": "primary",
+      "signingEligible": true,
+      "persistentCertificateAllowed": true,
+      "status": "verified",
+      "notes": "Approved primary signing device."
+    },
+    {
+      "deviceRef": "temporary-mac",
+      "displayName": "Temporary Mac",
+      "platform": "macOS",
+      "role": "temporary",
+      "signingEligible": true,
+      "persistentCertificateAllowed": false,
+      "status": "verified",
+      "notes": "May reuse an approved lane but may not retain a certificate."
+    }
+  ],
+  "projects": [
+    {
+      "projectRef": "review-app",
+      "displayName": "Review App",
+      "repository": "/example/review-app",
+      "locationStatus": "local-current-device",
+      "deviceRefs": [
+        "primary-mac"
+      ],
+      "lifecycle": "app-review",
+      "teamBindingStatus": "verified",
+      "bundleIds": [
+        {
+          "targetRef": "app",
+          "bundleId": "com.example.review",
+          "platform": "iOS",
+          "status": "verified"
+        }
+      ],
+      "notes": "Submitted signing lineage is frozen."
+    },
+    {
+      "projectRef": "new-app",
+      "displayName": "New App",
+      "repository": "/example/new-app",
+      "locationStatus": "local-current-device",
+      "deviceRefs": [
+        "primary-mac"
+      ],
+      "lifecycle": "local-development",
+      "teamBindingStatus": "verified",
+      "bundleIds": [
+        {
+          "targetRef": "app",
+          "bundleId": "com.example.new",
+          "platform": "iOS",
+          "status": "verified"
+        }
+      ],
+      "notes": "Certificate request is blocked by quota."
+    }
+  ],
+  "quotaBuckets": [
+    {
+      "bucketId": "apple-distribution",
+      "certificateTypes": [
+        "apple-distribution"
+      ],
+      "observedLimit": 1,
+      "activeCount": 1,
+      "status": "full",
+      "creationAllowed": false,
+      "evidence": "Example provider readback shows the bucket is full."
+    },
+    {
+      "bucketId": "apple-development",
+      "certificateTypes": [
+        "apple-development"
+      ],
+      "observedLimit": null,
+      "activeCount": 1,
+      "status": "available",
+      "creationAllowed": true,
+      "evidence": "Example development capacity is available."
+    },
+    {
+      "bucketId": "cloud-managed-distribution",
+      "certificateTypes": [
+        "distribution-managed"
+      ],
+      "observedLimit": null,
+      "activeCount": 1,
+      "status": "provider-managed",
+      "creationAllowed": true,
+      "evidence": "Example provider-managed distribution lane."
+    }
+  ],
+  "certificates": [
+    {
+      "certificateId": "EXAMPLECERT",
+      "type": "apple-distribution",
+      "platform": "iOS",
+      "expiresAt": "2027-01-01T00:00:00Z",
+      "createdByClass": "manual",
+      "quotaBucket": "apple-distribution",
+      "lifecycleStatus": "active",
+      "keyCustody": {
+        "mode": "unresolved",
+        "deviceRefs": [],
+        "keychainRefs": []
+      },
+      "consumerProfileRefs": [
+        "review-app-store"
+      ],
+      "action": "freeze",
+      "reason": "The review app actively depends on this certificate."
+    },
+    {
+      "certificateId": "EXAMPLEDEV",
+      "type": "apple-development",
+      "platform": "iOS",
+      "expiresAt": "2027-01-01T00:00:00Z",
+      "createdByClass": "manual",
+      "quotaBucket": "apple-development",
+      "lifecycleStatus": "active",
+      "publicFingerprint": "1111111111111111111111111111111111111111",
+      "keyCustody": {
+        "mode": "device-keychain",
+        "deviceRefs": [
+          "primary-mac"
+        ],
+        "keychainRefs": [
+          "login-keychain"
+        ]
+      },
+      "consumerProfileRefs": [],
+      "action": "keep",
+      "reason": "Example primary-device development identity."
+    },
+    {
+      "certificateId": "EXAMPLECLOUD",
+      "type": "distribution-managed",
+      "platform": "iOS",
+      "expiresAt": "2027-01-01T00:00:00Z",
+      "createdByClass": "cloud-managed",
+      "quotaBucket": "cloud-managed-distribution",
+      "lifecycleStatus": "active",
+      "keyCustody": {
+        "mode": "cloud-managed",
+        "deviceRefs": [],
+        "keychainRefs": []
+      },
+      "consumerProfileRefs": [],
+      "action": "keep",
+      "reason": "Example provider-managed distribution identity."
+    }
+  ],
+  "profiles": [
+    {
+      "profileRef": "review-app-store",
+      "name": "Review App Store",
+      "type": "app-store",
+      "platform": "iOS",
+      "status": "active",
+      "certificateIds": [
+        "EXAMPLECERT"
+      ],
+      "projectRef": "review-app",
+      "bundleId": "com.example.review",
+      "targetRef": "app",
+      "environment": "distribution",
+      "observedAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "pendingRequests": [
+    {
+      "requestId": "new-app-distribution",
+      "projectRef": "new-app",
+      "requestedCertificateType": "apple-distribution",
+      "quotaBucket": "apple-distribution",
+      "status": "superseded-by-shared-lane",
+      "deviceRef": "primary-mac",
+      "keyCustody": {
+        "mode": "dedicated-keychain",
+        "keychainRef": "new-app-distribution-signing",
+        "credentialRef": "apple:account-holder-01:new-app:distribution:keychain-password"
+      },
+      "reason": "The shared cloud-managed lane replaces the per-project certificate request."
+    }
+  ],
+  "constraints": [
+    {
+      "constraintId": "review-app-freeze",
+      "type": "review-chain-freeze",
+      "status": "active",
+      "projectRef": "review-app",
+      "certificateIds": [
+        "EXAMPLECERT"
+      ],
+      "description": "Freeze the submitted certificate and profile lineage until review completes."
+    },
+    {
+      "constraintId": "zero-consumer-before-revoke",
+      "type": "zero-consumer-before-revoke",
+      "status": "active",
+      "certificateIds": [
+        "EXAMPLECERT"
+      ],
+      "description": "Provider and artifact readback must prove zero consumers before revocation."
+    },
+    {
+      "constraintId": "registry-before-create",
+      "type": "registry-before-create",
+      "status": "active",
+      "certificateIds": [],
+      "description": "A free or reserved slot and eligible receiving device are required before creation."
+    },
+    {
+      "constraintId": "temporary-device-policy",
+      "type": "temporary-device-no-persistent-certificate",
+      "status": "active",
+      "certificateIds": [],
+      "description": "Temporary Macs cannot create or retain persistent certificates."
+    }
+  ],
+  "evidence": {
+    "providerReadbackAt": "2026-01-01T00:00:00Z",
+    "localInventoryAt": "2026-01-01T00:00:00Z",
+    "activeCertificateCount": 3,
+    "activeProfileCount": 1,
+    "invalidProfileCount": 0,
+    "notes": "Non-secret example only."
+  },
+  "allocationLanes": [
+    {
+      "laneRef": "account-automation",
+      "kind": "account-automation",
+      "status": "active",
+      "newProjectEligible": true,
+      "deviceRefs": [],
+      "certificateIds": [],
+      "automationProfileRefs": [
+        "apple:account-holder-01:asc-api"
+      ],
+      "description": "Shared logical account automation lane."
+    },
+    {
+      "laneRef": "development-primary",
+      "kind": "development",
+      "status": "active",
+      "newProjectEligible": true,
+      "deviceRefs": [
+        "primary-mac"
+      ],
+      "certificateIds": [
+        "EXAMPLEDEV"
+      ],
+      "automationProfileRefs": [],
+      "description": "One development identity for the primary Mac."
+    },
+    {
+      "laneRef": "distribution-cloud-default",
+      "kind": "distribution-cloud",
+      "status": "active",
+      "newProjectEligible": true,
+      "deviceRefs": [
+        "primary-mac"
+      ],
+      "certificateIds": [
+        "EXAMPLECLOUD"
+      ],
+      "automationProfileRefs": [],
+      "description": "Default new-project distribution lane."
+    },
+    {
+      "laneRef": "distribution-review-frozen",
+      "kind": "distribution-manual",
+      "status": "frozen",
+      "newProjectEligible": false,
+      "deviceRefs": [],
+      "certificateIds": [
+        "EXAMPLECERT"
+      ],
+      "automationProfileRefs": [],
+      "description": "Frozen submitted lineage."
+    }
+  ],
+  "projectAssignments": [
+    {
+      "projectRef": "review-app",
+      "accountLaneRef": "account-automation",
+      "developmentLaneRef": "development-primary",
+      "distributionLaneRef": "distribution-review-frozen",
+      "releaseDeviceRef": "primary-mac",
+      "status": "review-frozen",
+      "notes": "Preserve during review."
+    },
+    {
+      "projectRef": "new-app",
+      "accountLaneRef": "account-automation",
+      "developmentLaneRef": "development-primary",
+      "distributionLaneRef": "distribution-cloud-default",
+      "releaseDeviceRef": "primary-mac",
+      "status": "active",
+      "notes": "Use shared lanes; do not create a project certificate."
+    }
+  ]
+}

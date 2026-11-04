@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "recordType": "ios-physical-device-test-receipt",
+  "sessionId": "<development-session-id>",
+  "candidate": { "platform": "ios" },
+  "development": {
+    "sourceRevision": "<source-revision>",
+    "sourceSnapshotSha256": "<64-character-digest-including-source-delta>",
+    "appArtifactSha256": "<64-character-built-app-artifact-digest>",
+    "scheme": "<product-scheme>",
+    "bundleId": "<canonical-bundle-id>",
+    "marketingVersion": "<version>",
+    "buildNumber": "<build-number>"
+  },
+  "product": {
+    "deploymentTarget": "<deployment-target>",
+    "requiredDeviceClasses": ["iphone"]
+  },
+  "device": {
+    "logicalRef": "<logical-device-ref>",
+    "model": "<model>",
+    "deviceClass": "iphone",
+    "osVersion": "<os-version>",
+    "containsPersonalData": false
+  },
+  "support": {
+    "toolchain": {
+      "minimumDeviceOs": "<current-toolchain-support-floor>",
+      "checkedAt": "<iso-8601-time>",
+      "source": "https://developer.apple.com/xcode/system-requirements"
+    }
+  },
+  "session": {
+    "lane": "xctest",
+    "unattendedRequested": true,
+    "macSleepPolicy": "bounded-caffeinate",
+    "phoneLockPolicy": "unlocked-for-xctest",
+    "mirroringAuth": "not-applicable",
+    "bootstrap": {
+      "computerTrust": { "status": "awaiting-user-presence", "evidence": "<evidence-ref>" },
+      "developerMode": { "status": "awaiting-user-presence", "evidence": "<evidence-ref>" },
+      "postRebootFirstUnlock": { "status": "awaiting-user-presence", "evidence": "<evidence-ref>" }
+    },
+    "completedAt": "<iso-8601-time>"
+  },
+  "tests": [],
+  "defects": [],
+  "outcome": "not_observed"
+}

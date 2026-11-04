@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "retryable-error",
+  "kind": "retryable-error",
+  "title": "Guardrailed Generative Dashboard: Retryable Error",
+  "surface": "dashboard",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Executing",
+      "component": "metric-grid"
+    },
+    {
+      "state": "failed",
+      "actor": "agent",
+      "statusText": "Guardrailed Generative Dashboard — Failed",
+      "component": "metric-grid",
+      "action": "retry"
+    },
+    {
+      "state": "queued",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Queued",
+      "component": "metric-grid"
+    }
+  ]
+}

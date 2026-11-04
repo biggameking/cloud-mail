@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "profile": "3d-production",
+  "project_id": "PROJECT_ID",
+  "status": "Candidate",
+  "asset_authority": "PROJECT_ASSET_REGISTER_PATH",
+  "contract": "3d-asset-contract.md",
+  "export_import_recipe": "export-import-recipe.md",
+  "required_registers": [
+    "registers/source-derived-asset-graph.csv",
+    "registers/mesh-register.csv",
+    "registers/material-texture-register.csv",
+    "registers/rig-animation-register.csv",
+    "registers/lod-collision-register.csv",
+    "registers/3d-acceptance-matrix.csv"
+  ],
+  "validation_command": "PROJECT_NATIVE_VALIDATION_COMMAND",
+  "limitations": [
+    "Structural validation does not prove visual quality, rights, deformation, collision, performance, engine behavior, or project acceptance."
+  ]
+}

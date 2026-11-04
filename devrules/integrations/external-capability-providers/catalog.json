@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-capability-provider-catalog",
+  "catalogRole": "descriptive-candidate-index",
+  "updatedAt": "2026-09-21T15:10:00.000Z",
+  "providers": [
+    {
+      "id": "provider:img2threejs.img2threejs",
+      "displayName": "img2threejs",
+      "kind": "skill",
+      "source": {
+        "canonical": "git:https://github.com/img2threejs/img2threejs.git#9fbd0ca5bbcc3b13bebe712745d6784d33db0b85",
+        "identity": "git:img2threejs.img2threejs",
+        "type": "git",
+        "version": "1.5.1",
+        "ref": "9fbd0ca5bbcc3b13bebe712745d6784d33db0b85",
+        "pinned": true,
+        "immutable": true,
+        "integrity": null,
+        "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "img2threejs",
+        "repository": "https://github.com/img2threejs/img2threejs",
+        "license": "Apache-2.0",
+        "reviewedAt": "2026-09-03T02:55:00.000Z",
+        "reviewedBy": "project-owner"
+      },
+      "compatibility": {
+        "hosts": [
+          "generic",
+          "codex",
+          "claude-code",
+          "opencode"
+        ]
+      },
+      "offers": [
+        {
+          "capability": {
+            "id": "frontend.visual.procedural-asset",
+            "version": 1
+          },
+          "useCases": [
+            "visual.reference-image-to-procedural-threejs",
+            "visual.interactive-web-3d-object",
+            "game.web-procedural-prop"
+          ],
+          "excludedUseCases": [
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.navigation-design",
+            "asset.photogrammetry-exact-reconstruction",
+            "asset.engineering-dimension-authority",
+            "runtime.native-only"
+          ],
+          "platforms": [
+            "node-build-tool",
+            "browser",
+            "webgl"
+          ],
+          "requiredProjectConstraints": [
+            "approved-reference-image",
+            "asset-rights-cleared",
+            "threejs-compatible-target",
+            "workspace-write-boundary",
+            "multi-angle-review",
+            "interaction-contract",
+            "performance-budget"
+          ],
+          "excludedProjectConstraints": [
+            "requires-certified-dimensional-accuracy",
+            "requires-direct-unity-asset",
+            "requires-direct-unreal-asset",
+            "requires-direct-native-renderer-asset"
+          ],
+          "limitations": [
+            "Produces a code-first procedural Three.js or TypeScript model; GLB, Unity, Godot, Unreal, or native-renderer delivery requires a separately verified export path.",
+            "A single reference image cannot establish hidden surfaces, internal structure, or exact dimensions; uncertain regions must remain explicit.",
+            "Generated code and assets require target-project compile, render, multi-angle, interaction, resource-cleanup, and performance review.",
+            "Does not own product UX, scene architecture, art direction, asset adoption, release, or publication."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown",
+        "checkedAt": null,
+        "expiresAt": null,
+        "sourceRef": "9fbd0ca5bbcc3b13bebe712745d6784d33db0b85",
+        "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:e0877685de0503f8d9be12faf992a2b76a378b92bd3618e4b054d5f68fab8a6a"
+      },
+      "authority": {
+        "candidateOnly": true,
+        "adoptionRequired": true,
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "credentialsAuthorized": false,
+        "networkAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "routeEligible": false
+      },
+      "notes": [
+        "Candidate is intended for development-time, scenario-triggered production of editable Three.js and WebGL assets from approved references.",
+        "Direct value is strongest when a project needs a distinctive interactive object that stock assets or a static image cannot satisfy.",
+        "No Adapter, installation, device realization, project adoption, execution, output adoption, or Production authority is included.",
+        "Registration remains route-ineligible until source content digest, semantic health, project adoption, Adapter conformance, and device realization are proven."
+      ]
+    },
+    {
+      "id": "provider:vercel-labs.vgpu",
+      "displayName": "VGPU",
+      "kind": "package",
+      "source": {
+        "canonical": "git:https://github.com/vercel-labs/vgpu.git#7bc3a5301c4df5e893446c26c61b9fea5e92b235",
+        "identity": "git:a8973344ac65431449ff",
+        "type": "git",
+        "version": "0.3.1",
+        "ref": "7bc3a5301c4df5e893446c26c61b9fea5e92b235",
+        "pinned": true,
+        "immutable": true,
+        "integrity": null,
+        "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "vercel-labs",
+        "repository": "https://github.com/vercel-labs/vgpu",
+        "license": "MIT",
+        "reviewedAt": "2026-08-28T00:00:00.000Z",
+        "reviewedBy": "project-owner"
+      },
+      "compatibility": {
+        "hosts": [
+          "generic",
+          "codex",
+          "claude-code",
+          "cursor",
+          "pi"
+        ]
+      },
+      "offers": [
+        {
+          "capability": {
+            "id": "frontend.visual.webgpu-effect",
+            "version": 1
+          },
+          "useCases": [
+            "visual.dynamic-webgpu-effect"
+          ],
+          "excludedUseCases": [
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.form-design",
+            "ui.navigation-design",
+            "ui.component-design",
+            "ui.accessibility"
+          ],
+          "platforms": [
+            "browser",
+            "electron-web",
+            "tauri-web"
+          ],
+          "requiredProjectConstraints": [
+            "approved-visual-direction",
+            "browser-target",
+            "runtime-fallback",
+            "reduced-motion-contract",
+            "performance-budget"
+          ],
+          "excludedProjectConstraints": [
+            "runtime.native-swiftui-only",
+            "runtime.native-compose-only",
+            "runtime.native-flutter-only"
+          ],
+          "limitations": [
+            "Only implements an already-approved GPU visual layer.",
+            "Does not own product flow, information architecture, content hierarchy, component design, or accessibility."
+          ]
+        },
+        {
+          "capability": {
+            "id": "frontend.visual.procedural-asset",
+            "version": 1
+          },
+          "useCases": [
+            "visual.offline-procedural-asset"
+          ],
+          "excludedUseCases": [
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.form-design",
+            "ui.navigation-design",
+            "ui.component-design",
+            "ui.accessibility"
+          ],
+          "platforms": [
+            "node-build-tool"
+          ],
+          "requiredProjectConstraints": [
+            "asset-contract",
+            "output-dimensions",
+            "color-space",
+            "output-format",
+            "deterministic-seed"
+          ],
+          "excludedProjectConstraints": [],
+          "limitations": [
+            "Produces offline visual assets only; it does not authorize runtime embedding.",
+            "Generated assets require separate rights, hash, format, and product-integration review."
+          ]
+        },
+        {
+          "capability": {
+            "id": "frontend.verification.gpu-pixel-proof",
+            "version": 1
+          },
+          "useCases": [
+            "visual.gpu-pixel-validation"
+          ],
+          "excludedUseCases": [
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.form-design",
+            "ui.navigation-design",
+            "ui.component-design",
+            "ui.accessibility"
+          ],
+          "platforms": [
+            "browser",
+            "node"
+          ],
+          "requiredProjectConstraints": [
+            "fixture-identity",
+            "expected-pixel-claims",
+            "capture-environment"
+          ],
+          "excludedProjectConstraints": [
+            "runtime.native-swiftui-only",
+            "runtime.native-compose-only",
+            "runtime.native-flutter-only"
+          ],
+          "limitations": [
+            "Evidence supports GPU visual claims only and does not replace product, UX, accessibility, or release acceptance.",
+            "Document-only or ordinary DOM snapshots are not sufficient evidence for this capability."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown",
+        "checkedAt": null,
+        "expiresAt": null,
+        "sourceRef": "7bc3a5301c4df5e893446c26c61b9fea5e92b235",
+        "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:f9d5aad38e703f7368cf1b4cff3dff5f744d3a7a2b876a238ebc4c3ec44ea09e"
+      },
+      "authority": {
+        "candidateOnly": true,
+        "adoptionRequired": true,
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "credentialsAuthorized": false,
+        "networkAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "routeEligible": false
+      },
+      "notes": [
+        "This record preserves the reviewed proposal revision but intentionally carries no semantic-health claim.",
+        "The provider remains ineligible until an exact source content digest and non-expired healthy receipt are reviewed.",
+        "Registration is descriptive and must not be interpreted as installation, adoption, routing, or runtime authority."
+      ]
+    },
+    {
+      "id": "provider:sparkjsdev.spark",
+      "displayName": "Spark",
+      "kind": "package",
+      "source": {
+        "canonical": "git:https://github.com/sparkjsdev/spark.git#f22236f95fdd8078f0c12e3aab479523d401daf6",
+        "identity": "git:sha256:04d0951a9b30d02f1227769da68069118b5dee7f2223315c2ffb7c967429014c",
+        "type": "git",
+        "version": "2.1.0",
+        "ref": "f22236f95fdd8078f0c12e3aab479523d401daf6",
+        "pinned": true,
+        "immutable": true,
+        "integrity": null,
+        "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "sparkjsdev",
+        "repository": "https://github.com/sparkjsdev/spark",
+        "license": "MIT",
+        "reviewedAt": "2026-09-06T03:10:00.000Z",
+        "reviewedBy": "agent-source-review"
+      },
+      "compatibility": {
+        "hosts": [
+          "generic",
+          "codex",
+          "claude-code",
+          "cursor",
+          "pi"
+        ]
+      },
+      "offers": [
+        {
+          "capability": {
+            "id": "frontend.visual.procedural-asset",
+            "version": 1
+          },
+          "useCases": [
+            "visual.gaussian-scene-frame-export",
+            "media.gaussian-scene-shot-source"
+          ],
+          "excludedUseCases": [
+            "ui.general-design",
+            "ui.information-architecture",
+            "runtime.gaussian-scene-embedding",
+            "asset.gaussian-scene-lod-build",
+            "asset.image-to-3d-reconstruction",
+            "game.physics-or-navigation",
+            "media.finished-video-publication"
+          ],
+          "platforms": [
+            "browser"
+          ],
+          "requiredProjectConstraints": [
+            "asset-rights-cleared",
+            "threejs-compatible-target",
+            "pinned-scene-and-camera",
+            "deterministic-timeline",
+            "output-contract",
+            "workspace-write-boundary",
+            "offline-render-boundary",
+            "performance-budget"
+          ],
+          "excludedProjectConstraints": [
+            "runtime.native-only",
+            "requires-cross-gpu-byte-identical-output"
+          ],
+          "limitations": [
+            "This offer is only a candidate for bounded offline Gaussian-scene frames; Spark itself does not supply the governed capture Adapter, artifact manifest or output hashes.",
+            "Direct Three.js runtime embedding and LoD preparation retain native value but are not offered through this existing host capability.",
+            "Requires a pinned renderer artifact, local scene and dependencies, serial time/camera control, real pixel proof and cleanup; none has been executed here.",
+            "No training, mesh reconstruction, collision, navigation, video editing, product-feature proof or publication authority is supplied."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown",
+        "checkedAt": null,
+        "expiresAt": null,
+        "sourceRef": "f22236f95fdd8078f0c12e3aab479523d401daf6",
+        "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:2f7524d3d4f4d17a9a6b3fca72c2f899c2585bb4665f55d98421abab5b737d1a"
+      },
+      "authority": {
+        "candidateOnly": true,
+        "adoptionRequired": true,
+        "installAuthorized": false,
+        "executionAuthorized": false,
+        "credentialsAuthorized": false,
+        "networkAuthorized": false,
+        "globalMutationAuthorized": false,
+        "productionAuthorized": false,
+        "routeEligible": false
+      },
+      "notes": [
+        "Native value first: Spark is a Gaussian renderer for Three.js; direct project dependency use is distinct from an Agent-invoked frame-production tool.",
+        "Read integrations/external-capability-providers/spark.md for six scenarios, input/output templates, alternatives and the exact evidence still needed.",
+        "Only frame production maps to the current procedural-asset contract; portable sidecar labels are not new host capability definitions or routing grants.",
+        "Source inspected at the v2.1.0 commit; npm artifact provenance, complete source digest, device health, Adapter conformance and project adoption remain unverified.",
+        "No installation, execution, output adoption or publication occurs on registration."
+      ]
+    },
+    {
+      "id": "provider:slev12397.beautiful-ui",
+      "displayName": "Beautiful UI",
+      "kind": "package",
+      "source": {
+        "canonical": "git:https://github.com/slev12397/beautiful-ui.git#c99a3586cf4fc093091feb47d3c066da1fb2e342",
+        "identity": "git:slev12397.beautiful-ui",
+        "type": "git",
+        "version": null,
+        "ref": "c99a3586cf4fc093091feb47d3c066da1fb2e342",
+        "pinned": true,
+        "immutable": true,
+        "integrity": null,
+        "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "slev12397",
+        "repository": "https://github.com/slev12397/beautiful-ui",
+        "license": "MIT",
+        "reviewedAt": "2026-09-21T15:10:00.000Z",
+        "reviewedBy": "current-task"
+      },
+      "compatibility": { "hosts": ["generic", "codex", "claude-code", "cursor"] },
+      "offers": [
+        {
+          "capability": { "id": "frontend.component.source", "version": 1 },
+          "useCases": ["ui.ai-workspace", "ui.distinctive-control"],
+          "excludedUseCases": ["ui.exact-reproduction", "runtime.native-only", "ui.information-architecture"],
+          "platforms": ["browser", "electron-web", "tauri-web"],
+          "requiredProjectConstraints": ["react-project", "project-design-authority", "component-inventory", "registry-snapshot", "rights-reviewed"],
+          "excludedProjectConstraints": ["no-third-party-source", "runtime.native-only"],
+          "limitations": [
+            "Candidate source only; a gallery result does not establish project fit, accessibility, runtime behavior, or visual acceptance.",
+            "Inspect exact registry bytes and dependencies before adopting a bounded component into project-native owners."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown", "checkedAt": null, "expiresAt": null,
+        "sourceRef": "c99a3586cf4fc093091feb47d3c066da1fb2e342", "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:3af75998532a1944ffa1424c8ad5abfbcdeeabda68a04244bd1f45ec7e5f8acc"
+      },
+      "authority": {
+        "candidateOnly": true, "adoptionRequired": true, "installAuthorized": false,
+        "executionAuthorized": false, "credentialsAuthorized": false, "networkAuthorized": false,
+        "globalMutationAuthorized": false, "productionAuthorized": false, "routeEligible": false
+      },
+      "notes": [
+        "Pinned public repository and MIT declaration were re-read on 2026-09-21; content digest and runtime health remain unverified.",
+        "Registration neither installs the repository nor promotes its design language over the current project."
+      ]
+    },
+    {
+      "id": "provider:starc007.ui-components",
+      "displayName": "BeUI",
+      "kind": "package",
+      "source": {
+        "canonical": "git:https://github.com/starc007/ui-components.git#6ece797917b1365764ce5f339641d641f10ea2c2",
+        "identity": "git:starc007.ui-components",
+        "type": "git", "version": "0.2.0", "ref": "6ece797917b1365764ce5f339641d641f10ea2c2",
+        "pinned": true, "immutable": true, "integrity": null, "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "starc007", "repository": "https://github.com/starc007/ui-components",
+        "license": "MIT", "reviewedAt": "2026-09-21T15:10:00.000Z", "reviewedBy": "current-task"
+      },
+      "compatibility": { "hosts": ["generic", "codex", "claude-code", "cursor"] },
+      "offers": [
+        {
+          "capability": { "id": "frontend.component.source", "version": 1 },
+          "useCases": ["ui.feedback-control", "ui.ai-workspace", "ui.distinctive-control"],
+          "excludedUseCases": ["ui.exact-reproduction", "runtime.native-only", "ui.information-architecture"],
+          "platforms": ["browser", "electron-web", "tauri-web"],
+          "requiredProjectConstraints": ["react-project", "project-design-authority", "component-inventory", "registry-snapshot", "rights-reviewed"],
+          "excludedProjectConstraints": ["no-third-party-source", "runtime.native-only"],
+          "limitations": [
+            "Motion-rich examples require reduced-motion, interruption, focus, performance, and authentic-state review in the target product.",
+            "Registry inspection is read-only and does not authorize dependency additions or project writes."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown", "checkedAt": null, "expiresAt": null,
+        "sourceRef": "6ece797917b1365764ce5f339641d641f10ea2c2", "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:26d3ee61c683bb668271c5b45cd4503e1ea2d11eee5432df69e155f01fa7f547"
+      },
+      "authority": {
+        "candidateOnly": true, "adoptionRequired": true, "installAuthorized": false,
+        "executionAuthorized": false, "credentialsAuthorized": false, "networkAuthorized": false,
+        "globalMutationAuthorized": false, "productionAuthorized": false, "routeEligible": false
+      },
+      "notes": [
+        "Pinned public repository and MIT v0.2.0 source were re-read on 2026-09-21; content digest and runtime health remain unverified.",
+        "Prefer project reuse first and adopt only the smallest inspected item."
+      ]
+    },
+    {
+      "id": "provider:swamimalode07.rare-ui",
+      "displayName": "Rare UI",
+      "kind": "package",
+      "source": {
+        "canonical": "git:https://github.com/swamimalode07/rare-ui.git#1214cfc8b19a456cbc8ea55c9aa04739a878e45c",
+        "identity": "git:swamimalode07.rare-ui",
+        "type": "git", "version": null, "ref": "1214cfc8b19a456cbc8ea55c9aa04739a878e45c",
+        "pinned": true, "immutable": true, "integrity": null, "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "swamimalode07", "repository": "https://github.com/swamimalode07/rare-ui",
+        "license": "MIT", "reviewedAt": "2026-09-21T15:10:00.000Z", "reviewedBy": "current-task"
+      },
+      "compatibility": { "hosts": ["generic", "codex", "claude-code", "cursor"] },
+      "offers": [
+        {
+          "capability": { "id": "frontend.component.source", "version": 1 },
+          "useCases": ["ui.distinctive-control", "ui.feedback-control"],
+          "excludedUseCases": ["ui.exact-reproduction", "runtime.native-only", "ui.information-architecture"],
+          "platforms": ["browser", "electron-web", "tauri-web"],
+          "requiredProjectConstraints": ["react-project", "project-design-authority", "component-inventory", "registry-snapshot", "rights-reviewed"],
+          "excludedProjectConstraints": ["no-third-party-source", "runtime.native-only"],
+          "limitations": [
+            "Distinctive examples remain candidates; product hierarchy, content, accessibility, and visual acceptance stay with the target project.",
+            "Do not import a whole gallery or preserve demo styling when adapting one inspected item."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown", "checkedAt": null, "expiresAt": null,
+        "sourceRef": "1214cfc8b19a456cbc8ea55c9aa04739a878e45c", "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:344dd47ce5c12fd884a5de19612fc0903fcad42993016f952b3a4598e9954dbb"
+      },
+      "authority": {
+        "candidateOnly": true, "adoptionRequired": true, "installAuthorized": false,
+        "executionAuthorized": false, "credentialsAuthorized": false, "networkAuthorized": false,
+        "globalMutationAuthorized": false, "productionAuthorized": false, "routeEligible": false
+      },
+      "notes": [
+        "Pinned public repository and MIT declaration were re-read on 2026-09-21; content digest and runtime health remain unverified.",
+        "Use only after exact-item source, dependency, target-path, and rights inspection."
+      ]
+    },
+    {
+      "id": "provider:jakubantalik.transitions-dev",
+      "displayName": "Transitions.dev",
+      "kind": "skill",
+      "source": {
+        "canonical": "git:https://github.com/Jakubantalik/transitions.dev.git#e2d5551656e4d3274e075d1cbd9a95af50f53225",
+        "identity": "git:jakubantalik.transitions-dev",
+        "type": "git", "version": null, "ref": "e2d5551656e4d3274e075d1cbd9a95af50f53225",
+        "pinned": true, "immutable": true, "integrity": null, "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "Jakub Antalik", "repository": "https://github.com/Jakubantalik/transitions.dev",
+        "license": "MIT with Transitions.dev product-use and non-redistribution terms",
+        "reviewedAt": "2026-09-21T15:10:00.000Z", "reviewedBy": "current-task"
+      },
+      "compatibility": { "hosts": ["generic", "codex", "claude-code", "cursor"] },
+      "offers": [
+        {
+          "capability": { "id": "frontend.motion.recipe", "version": 1 },
+          "useCases": ["ui.motion-recipe"],
+          "excludedUseCases": ["ui.information-architecture", "ui.component-source", "runtime.native-only"],
+          "platforms": ["browser", "electron-web", "tauri-web"],
+          "requiredProjectConstraints": ["project-design-authority", "reduced-motion-contract", "performance-budget", "rights-reviewed"],
+          "excludedProjectConstraints": ["no-third-party-source", "runtime.native-only"],
+          "limitations": [
+            "Free and Pro recipes have different acquisition boundaries; credentials and paid content are never inferred or bypassed.",
+            "A recipe is adapted to existing semantic state and runtime owners; the demo is not product acceptance."
+          ]
+        },
+        {
+          "capability": { "id": "frontend.motion.audit", "version": 1 },
+          "useCases": ["ui.motion-audit"],
+          "excludedUseCases": ["ui.information-architecture", "runtime.native-only"],
+          "platforms": ["browser", "electron-web", "tauri-web"],
+          "requiredProjectConstraints": ["project-design-authority", "reduced-motion-contract", "runtime-evidence"],
+          "excludedProjectConstraints": ["runtime.native-only"],
+          "limitations": [
+            "Refine is beta and may consume the caller's provider quota; it is never started automatically.",
+            "Static inspection cannot prove interaction correctness, interruption behavior, performance, or accessibility."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown", "checkedAt": null, "expiresAt": null,
+        "sourceRef": "e2d5551656e4d3274e075d1cbd9a95af50f53225", "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:c740eb1a4416a2a51697a6936c5e9f4c9ea4ac5183e7a1a60426ac206f59ea56"
+      },
+      "authority": {
+        "candidateOnly": true, "adoptionRequired": true, "installAuthorized": false,
+        "executionAuthorized": false, "credentialsAuthorized": false, "networkAuthorized": false,
+        "globalMutationAuthorized": false, "productionAuthorized": false, "routeEligible": false
+      },
+      "notes": [
+        "The public source, free/Pro split, credential boundary, product-use license, non-redistribution term, and beta Refine caveat were re-read on 2026-09-21.",
+        "No CLI, skill, login, local relay, Pro fetch, or source edit is authorized by catalog registration."
+      ]
+    },
+    {
+      "id": "provider:shadcn-ui.ui",
+      "displayName": "shadcn/ui",
+      "kind": "package",
+      "source": {
+        "canonical": "git:https://github.com/shadcn-ui/ui.git#98a1fe67b439324ddc857f47fbdce056600a4329",
+        "identity": "git:shadcn-ui.ui",
+        "type": "git", "version": "4.21.0", "ref": "98a1fe67b439324ddc857f47fbdce056600a4329",
+        "pinned": true, "immutable": true, "integrity": null, "contentDigest": null
+      },
+      "provenance": {
+        "publisher": "shadcn-ui", "repository": "https://github.com/shadcn-ui/ui",
+        "license": "MIT", "reviewedAt": "2026-09-21T15:10:00.000Z", "reviewedBy": "current-task"
+      },
+      "compatibility": { "hosts": ["generic", "codex", "claude-code", "cursor"] },
+      "offers": [
+        {
+          "capability": { "id": "frontend.component.source", "version": 1 },
+          "useCases": ["ui.base-control", "ui.feedback-control", "ui.ai-workspace"],
+          "excludedUseCases": ["ui.exact-reproduction", "runtime.native-only", "ui.information-architecture"],
+          "platforms": ["browser", "electron-web", "tauri-web"],
+          "requiredProjectConstraints": ["react-project", "project-design-authority", "component-inventory", "registry-snapshot", "rights-reviewed"],
+          "excludedProjectConstraints": ["no-third-party-source", "runtime.native-only"],
+          "limitations": [
+            "Source ownership transfers into the project only after explicit adoption; registry presence does not authorize CLI execution or package changes.",
+            "Theme, global CSS, aliases, dependencies, and existing component ownership require item-level review and target-project verification."
+          ]
+        }
+      ],
+      "health": {
+        "status": "unknown", "checkedAt": null, "expiresAt": null,
+        "sourceRef": "98a1fe67b439324ddc857f47fbdce056600a4329", "sourceDigest": null,
+        "evidenceRef": null,
+        "receiptDigest": "sha256:ad116cede2068c499487a0de46689fb14c7e0447e4affdbb2777fc0f87158119"
+      },
+      "authority": {
+        "candidateOnly": true, "adoptionRequired": true, "installAuthorized": false,
+        "executionAuthorized": false, "credentialsAuthorized": false, "networkAuthorized": false,
+        "globalMutationAuthorized": false, "productionAuthorized": false, "routeEligible": false
+      },
+      "notes": [
+        "Pinned public repository, MIT declaration, and latest tagged release metadata were re-read on 2026-09-21; content digest and runtime health remain unverified.",
+        "Use project components first; inspect one bounded registry item before proposing adoption."
+      ]
+    }
+  ],
+  "digest": "sha256:2a11f8ab0b9313d575a44aa474127bcc18e28ee06d7c35c27c9cd753158fc8b9"
+}

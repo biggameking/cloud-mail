@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "project-native",
+  "name": "Project-native structured sources",
+  "capability": "design.project-compilation@1",
+  "kind": "project-native",
+  "priority": "P0",
+  "sourceId": "",
+  "sourceStatus": "project-owned",
+  "integrationMode": "project-native",
+  "status": "implemented-plan-only",
+  "supportedTargets": ["web", "apple", "android", "flutter", "react-native", "unity", "godot", "generic"],
+  "capabilities": ["project-structure-read", "component-owner-read", "token-theme-read", "asset-source-read", "preview-surface-read"],
+  "prerequisites": ["project-snapshot"],
+  "rightsMode": "project-owned",
+  "installMode": "none",
+  "executionMode": "read-only-plan",
+  "networkMode": "none",
+  "projectWriteMode": "none",
+  "generatedFilePolicy": {
+    "allowedKinds": [],
+    "owner": "project-native",
+    "regeneration": "none",
+    "commit": "forbidden"
+  },
+  "fallback": {
+    "mode": "manual-project-native",
+    "reason": "Keep the current project stack and preserve unresolved owner decisions for the project workflow."
+  },
+  "performanceEvidence": "project-owned",
+  "reducedMotion": "project-owned",
+  "notFor": ["automatic project redesign", "automatic stack migration"],
+  "reviewAfter": "2027-02-27"
+}

@@ -1,0 +1,1436 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-style-dna",
+  "profile": "devrules-style-dna@2",
+  "id": "paper-cut-atlas",
+  "name": "Paper-cut Atlas / 纸雕图谱",
+  "description": "Layered paper relief with cartographic linework, restrained mineral colors, and asymmetrical editorial composition.",
+  "evidenceClass": "multi-image-consensus",
+  "independenceClass": "multi-family",
+  "source": {
+    "manifestDigest": "c3ad1b65163d5c9d2aae7ff2746e34ce1f8f85d1392f3594972101ee29cdff86",
+    "imageCount": 3,
+    "imageIds": [
+      "image-001",
+      "image-002",
+      "image-003"
+    ],
+    "evidenceFamilyCount": 3,
+    "evidenceFamilies": [
+      {
+        "id": "reference-001",
+        "imageIds": [
+          "image-001"
+        ]
+      },
+      {
+        "id": "reference-002",
+        "imageIds": [
+          "image-002"
+        ]
+      },
+      {
+        "id": "reference-003",
+        "imageIds": [
+          "image-003"
+        ]
+      }
+    ],
+    "analysisDigest": "e0b1c912ed684a06fb5eabd5ae8d0455a5a234e526886294ef7feefda34fa716"
+  },
+  "consensusPolicy": {
+    "minimumSupportRatio": 0.6,
+    "minimumSupportCount": 2,
+    "minimumMeanConfidence": 0.72,
+    "effectiveMinimumSupportCount": 2
+  },
+  "axes": {
+    "medium": [
+      {
+        "key": "layered-paper-relief",
+        "observation": "The scene is constructed as a physical-looking relief from several stacked paper planes.",
+        "portableMechanism": "Render the subject as five to seven broad hand-cut paper layers with crisp overlaps and shallow physical separation.",
+        "targets": [
+          "image",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.9833,
+          "minimum": 0.98
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Mountain ranges, road, trees, building, dome, and sun are visibly separated into stacked cut-paper planes."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Cliffs, buildings, sea, waves, boat, horizon, and map marks are separated into stacked paper planes."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Plant beds, leaves, tracks, tram, shelter, pool, and ground are visibly built from stacked paper shapes."
+          }
+        ]
+      }
+    ],
+    "composition": [
+      {
+        "key": "asymmetric-lower-left-anchor",
+        "observation": "Most visual mass sits left of center and low in the frame, balanced by an open field.",
+        "portableMechanism": "Place one dominant visual anchor in the lower-left half and counterbalance it with a much quieter open region.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.94,
+          "minimum": 0.93
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The observatory, road, and dark foreground occupy the lower-left while the sky opens to the upper-right."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The station and cliff form a dense lower-left anchor while open parchment occupies the upper-right."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The transit cluster and largest planted bed concentrate mass left and low while the upper-right remains open."
+          }
+        ]
+      },
+      {
+        "key": "quiet-upper-right-field",
+        "observation": "A broad upper-right field carries only one focal accent and sparse marks.",
+        "portableMechanism": "Reserve roughly one third of the canvas as breathing room; allow at most one focal accent and a few low-contrast guide marks there.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.94,
+          "minimum": 0.93
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": {
+              "x": 0.55,
+              "y": 0,
+              "width": 0.45,
+              "height": 0.48
+            },
+            "detail": "The parchment sky remains largely empty around a single coral sun and sparse cartographic ticks."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": {
+              "x": 0.52,
+              "y": 0,
+              "width": 0.48,
+              "height": 0.5
+            },
+            "detail": "The upper-right is mostly parchment with thin contour lines and a small crescent near the horizon."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": {
+              "x": 0.56,
+              "y": 0,
+              "width": 0.44,
+              "height": 0.46
+            },
+            "detail": "The upper-right parchment field holds only contour lines, a ring, and one small coral marker."
+          }
+        ]
+      }
+    ],
+    "color": [
+      {
+        "key": "mineral-ink-coral-palette",
+        "observation": "Deep midnight ink and muted mineral teal carry structure while burnt coral is used sparingly for focus.",
+        "portableMechanism": "Build the palette from warm parchment, deep blue-black ink, desaturated mineral teal, and one limited burnt-coral focal accent.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.97,
+          "minimum": 0.96
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Ink foreground, teal mountain planes, coral telescope and sun, and parchment ground form a controlled four-color system."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Ink buildings and rocks, teal water, coral roofs and instruments, and parchment ground repeat the controlled palette."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Ink beds and rails, teal plants and pool, coral vehicle and flowers, and parchment ground form the controlled palette."
+          }
+        ]
+      },
+      {
+        "key": "warm-parchment-ground",
+        "observation": "Warm parchment is the dominant field and unifies all other colors.",
+        "portableMechanism": "Use a warm fibrous parchment neutral for the dominant background and the largest quiet surfaces.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.9833,
+          "minimum": 0.98
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "The sky and distant terrain use closely related warm sand and parchment tones."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "Warm parchment covers the upper field and reappears in cliff layers and wave edges."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "Warm parchment surrounds the garden and appears in paths, supports, and layer edges."
+          }
+        ]
+      }
+    ],
+    "lineShape": [
+      {
+        "key": "broad-cut-silhouettes",
+        "observation": "Primary forms use broad simplified silhouettes with restrained internal detail.",
+        "portableMechanism": "Reduce subjects to a few recognizable cut silhouettes; reserve fine marks for structure and never fill every surface with detail.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.92,
+          "minimum": 0.91
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "foreground",
+            "detail": "Trees, slopes, road, and observatory read from large silhouettes before smaller construction details."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "foreground",
+            "detail": "Cliffs and waves are large cut shapes; fine rail and tower details remain secondary."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "foreground",
+            "detail": "Leaf masses, planting beds, shelter roof, and vehicle body remain bold readable cut forms."
+          }
+        ]
+      },
+      {
+        "key": "cartographic-contours",
+        "observation": "Fine contour lines and sparse ticks overlay the broad material shapes like an atlas.",
+        "portableMechanism": "Add a small number of thin topographic curves, route-like lines, and measured ticks without turning them into readable labels.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.9567,
+          "minimum": 0.94
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "Parallel contour curves and crosshair-like ticks traverse the sky without becoming text."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "Weather-map curves, dashed routes, cross marks, and a radial navigation marker occupy the quiet sky."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "Curving map lines, dashed paths, circles, and measured ticks cross the parchment field."
+          }
+        ]
+      }
+    ],
+    "lighting": [
+      {
+        "key": "shallow-down-right-shadows",
+        "observation": "Thin cast shadows consistently separate the layers and fall down-right.",
+        "portableMechanism": "Use one soft directional light and short low-opacity shadows offset down-right; keep shadow depth shallow and consistent.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.94,
+          "minimum": 0.93
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The sun disk, dome, terrain, and road layers cast short shadows in a consistent direction."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Buildings, instruments, cliffs, boat, and waves cast short consistent paper-relief shadows."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Vehicle, roof, trees, leaves, beds, and pool layers cast short consistent shadows."
+          }
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "key": "flat-fields-shallow-relief",
+        "observation": "Depth comes from overlap and short shadows, not deep perspective or glossy volume.",
+        "portableMechanism": "Create depth with overlapping flat fields, small scale shifts, and shallow relief; avoid dramatic perspective and volumetric rendering.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.9667,
+          "minimum": 0.96
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The road and distant ridges remain planar and materially shallow."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Sea and cliffs layer forward through overlap while retaining a flat editorial-plate character."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The plan-like scene uses overlap and relief while retaining a shallow diagrammatic viewpoint."
+          }
+        ]
+      }
+    ],
+    "textureMaterial": [
+      {
+        "key": "matte-material",
+        "observation": "Every surface is matte and tactile with no specular highlights.",
+        "portableMechanism": "Keep all materials matte with restrained local contrast and no glossy reflections, bloom, or glass effects.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.9733,
+          "minimum": 0.97
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Paper surfaces absorb light uniformly; no object exhibits polished highlights."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "All colored papers remain matte despite the dimensional cut shapes."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Even water and transit surfaces remain matte cut paper without reflected light."
+          }
+        ]
+      },
+      {
+        "key": "visible-paper-fiber",
+        "observation": "Low-contrast paper fiber is visible across large flat areas.",
+        "portableMechanism": "Apply subtle fine organic fiber grain to large decorative fields, but remove it behind small text and precision controls.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.97,
+          "minimum": 0.96
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "Fine fiber texture is visible throughout the parchment sky and colored paper planes."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "The parchment sky, teal sea, and dark paper cliffs retain visible fiber and tooth."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "background",
+            "detail": "Fiber is visible in parchment, colored foliage, transit surfaces, and the pool."
+          }
+        ]
+      }
+    ],
+    "typography": [],
+    "imagery": [
+      {
+        "key": "museum-atlas-editorial",
+        "observation": "The image combines a calm museum-display restraint with atlas-like explanatory marks.",
+        "portableMechanism": "Frame imagery as a quiet editorial atlas plate: one clear subject cluster, generous negative space, and sparse diagrammatic marks.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.9267,
+          "minimum": 0.91
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The restrained plate composition and contour notation feel explanatory without becoming literal documentation."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "A displayed research subject is balanced by diagrammatic weather and navigation marks."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The plan-like garden display and sparse contour notation resemble a curated atlas plate."
+          }
+        ]
+      }
+    ],
+    "motion": [],
+    "uiLayout": [],
+    "uiComponents": [],
+    "camera": [
+      {
+        "key": "elevated-atlas-camera",
+        "observation": "An elevated map-like camera keeps overlapping layers and spatial roles readable.",
+        "portableMechanism": "Use a stable elevated three-quarter or plan-like camera with restrained perspective; verify separation at the actual gameplay view.",
+        "targets": [
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.9,
+          "minimum": 0.9
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The elevated view keeps the observatory cluster, road, terrain planes, and quiet sky separated without steep perspective."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The elevated coastal view separates cliff, station, water bands, boat, and atmospheric field at a readable scale."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The elevated garden-plan view separates beds, tracks, shelter, pool, foliage, and open map field without deep perspective."
+          }
+        ]
+      }
+    ],
+    "silhouette": [
+      {
+        "key": "broad-role-silhouettes",
+        "observation": "Primary forms are recognizable from broad silhouettes before internal detail.",
+        "portableMechanism": "Assign characters, props, structures, terrain, and interactable roles distinct broad silhouettes before adding contour detail.",
+        "targets": [
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.92,
+          "minimum": 0.92
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The dome, trees, road, and mountain planes remain recognizable as broad shapes before small construction marks."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Cliff shelves, station towers, boat, and wave bands read as broad distinct masses before thin rail details."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Transit shelter, tram, planting beds, pool, and foliage clusters retain recognizable broad shapes."
+          }
+        ]
+      }
+    ],
+    "worldbuilding": [
+      {
+        "key": "systemic-place-language",
+        "observation": "Material, palette, line notation, and relief rules remain coherent across different settings.",
+        "portableMechanism": "Define world-level rules for paper material, mineral palette, atlas marks, relief depth, and accent usage so every asset family belongs together.",
+        "targets": [
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.88,
+          "minimum": 0.88
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Material, contour notation, palette, and shallow relief consistently describe one curated place-making system."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The same material, palette, line notation, and relief grammar coherently describe a different research setting."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Shared palette, tactile layers, contour notation, and shallow depth keep this botanical setting in the same world language."
+          }
+        ]
+      }
+    ],
+    "gameplayReadability": [
+      {
+        "key": "layered-value-hierarchy",
+        "observation": "Dark, mid-tone, light, and accent groups consistently separate spatial and focal roles.",
+        "portableMechanism": "Reserve distinct value and color roles for playable space, obstacles, interactables, characters, UI signals, and quiet context; test at gameplay scale.",
+        "targets": [
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.89,
+          "minimum": 0.89
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Dark foreground, teal middle planes, parchment field, and coral focus create distinct visual roles."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Ink cliffs, teal water, parchment sky, and sparse coral signals form legible functional value groups."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Ink infrastructure, teal water and foliage, parchment ground, and coral accents separate navigational roles."
+          }
+        ]
+      }
+    ],
+    "assetProduction": [],
+    "rendering": [
+      {
+        "key": "bounded-stylized-rendering",
+        "observation": "The visual result depends on controlled matte layers and bounded texture rather than complex physical rendering.",
+        "portableMechanism": "Use a stylized matte paper renderer with shallow relief, bounded grain, restrained light count, and no glossy or volumetric effects; adapt the budget to the target platform.",
+        "targets": [
+          "game-art"
+        ],
+        "status": "core",
+        "confidence": {
+          "mean": 0.91,
+          "minimum": 0.91
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Matte planes and short shadows convey depth without expensive glossy, volumetric, or high-frequency rendering."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Controlled paper tooth and short cast shadows carry the scene without reflective or volumetric effects."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The image relies on bounded matte textures and shallow shadows rather than dense geometry or costly light effects."
+          }
+        ]
+      }
+    ]
+  },
+  "conditionalAxes": {
+    "medium": [],
+    "composition": [],
+    "color": [],
+    "lineShape": [
+      {
+        "key": "deckled-edge-language",
+        "observation": "Outer and overlapping paper edges are crisp but subtly irregular rather than digitally perfect.",
+        "portableMechanism": "Use crisp boundaries with slight deckled irregularity on decorative edges while keeping controls and readable content geometrically stable.",
+        "targets": [
+          "image",
+          "ui",
+          "game-art"
+        ],
+        "status": "conditional",
+        "confidence": {
+          "mean": 0.91,
+          "minimum": 0.9
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The sheet perimeter and terrain layer edges show consistent handmade irregularity."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The sheet perimeter, cliff breaks, wave crests, and water layers use tactile irregular edges."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The sheet perimeter and many leaf and bed edges preserve a handmade cut quality."
+          }
+        ]
+      }
+    ],
+    "lighting": [],
+    "depth": [],
+    "textureMaterial": [],
+    "typography": [],
+    "imagery": [],
+    "motion": [],
+    "uiLayout": [
+      {
+        "key": "asymmetric-editorial-grid",
+        "observation": "The composition can translate to a wide quiet field balanced against one dense working cluster.",
+        "portableMechanism": "For interfaces, use an asymmetric grid with a compact high-information workbench on one side and a spacious contextual field on the other; stack these regions on narrow screens.",
+        "targets": [
+          "ui"
+        ],
+        "status": "conditional",
+        "confidence": {
+          "mean": 0.84,
+          "minimum": 0.82
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The dense observatory cluster versus open sky provides a transferable information-density pattern."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Dense station details and quiet atmospheric space demonstrate a transferable density gradient."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "The clustered transit garden and open map field provide a clear density hierarchy suited to interface translation."
+          }
+        ]
+      }
+    ],
+    "uiComponents": [
+      {
+        "key": "layered-paper-surfaces",
+        "observation": "Overlapping material planes suggest a restrained system of nested surfaces.",
+        "portableMechanism": "Translate relief into two or three semantic surface elevations using thin ink borders and short down-right shadows; keep interactive states clearer than decorative texture.",
+        "targets": [
+          "ui"
+        ],
+        "status": "conditional",
+        "confidence": {
+          "mean": 0.87,
+          "minimum": 0.85
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "foreground",
+            "detail": "Road, terrace, building, and landscape planes form a clear nested surface hierarchy."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "foreground",
+            "detail": "Cliff shelves, buildings, sea layers, and wave shapes read as nested surfaces."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "foreground",
+            "detail": "Beds, tracks, pool, shelter, and vegetation form a readable hierarchy of nested planes."
+          }
+        ]
+      }
+    ],
+    "camera": [],
+    "silhouette": [],
+    "worldbuilding": [],
+    "gameplayReadability": [],
+    "assetProduction": [
+      {
+        "key": "modular-paper-layer-system",
+        "observation": "Scenes are assembled from repeatable paper planes, edge rules, and shadow offsets.",
+        "portableMechanism": "Specify reusable layer modules, palette tokens, edge profiles, contour density, and shadow offsets for consistent characters, environments, props, tiles, VFX, and HUD assets.",
+        "targets": [
+          "game-art"
+        ],
+        "status": "conditional",
+        "confidence": {
+          "mean": 0.84,
+          "minimum": 0.84
+        },
+        "support": {
+          "count": 3,
+          "total": 3,
+          "ratio": 1,
+          "unit": "evidence-family"
+        },
+        "evidenceRefs": [
+          {
+            "imageId": "image-001",
+            "evidenceFamily": "reference-001",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Terrain, structures, routes, and marks are assembled from repeatable layers with stable edge and shadow rules."
+          },
+          {
+            "imageId": "image-002",
+            "evidenceFamily": "reference-002",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Cliff, water, structure, route, and marker layers repeat a stable modular construction grammar."
+          },
+          {
+            "imageId": "image-003",
+            "evidenceFamily": "reference-003",
+            "evidenceIndex": 1,
+            "region": "full",
+            "detail": "Beds, paths, track, pool, shelter, and vegetation demonstrate reusable modular layer families."
+          }
+        ]
+      }
+    ],
+    "rendering": []
+  },
+  "negativeConstraints": [
+    {
+      "key": "avoid-glossy-depth",
+      "description": "Avoid glossy plastic, chrome, glassmorphism, photoreal lighting, deep cinematic perspective, and inflated 3D rendering.",
+      "targets": [
+        "game-art",
+        "image",
+        "ui"
+      ]
+    },
+    {
+      "key": "avoid-neon-noise",
+      "description": "Avoid neon color, bloom, dense micro-detail, decorative clutter, and high-frequency texture behind text.",
+      "targets": [
+        "game-art",
+        "image",
+        "ui"
+      ]
+    },
+    {
+      "key": "avoid-source-content-copy",
+      "description": "Do not reproduce source subjects, object arrangements, landmarks, scene layouts, or other content-bound elements.",
+      "targets": [
+        "game-art",
+        "image",
+        "ui"
+      ]
+    },
+    {
+      "key": "avoid-source-identity-copy",
+      "description": "Do not reproduce people, artists, brands, logos, characters, products, signatures, or other identity-bound elements.",
+      "targets": [
+        "game-art",
+        "image",
+        "ui"
+      ]
+    },
+    {
+      "key": "avoid-unrequested-copy",
+      "description": "Do not invent words, labels, signatures, watermarks, logos, or interface copy that the request does not require.",
+      "targets": [
+        "game-art",
+        "image",
+        "ui"
+      ]
+    }
+  ],
+  "exclusions": {
+    "nonPortable": [
+      {
+        "imageId": "image-001",
+        "evidenceFamily": "reference-001",
+        "axis": "typography",
+        "key": "no-type-evidence",
+        "portability": "unknown"
+      },
+      {
+        "imageId": "image-001",
+        "evidenceFamily": "reference-001",
+        "axis": "imagery",
+        "key": "solar-observatory-subject",
+        "portability": "content"
+      },
+      {
+        "imageId": "image-001",
+        "evidenceFamily": "reference-001",
+        "axis": "motion",
+        "key": "no-motion-evidence",
+        "portability": "unknown"
+      },
+      {
+        "imageId": "image-002",
+        "evidenceFamily": "reference-002",
+        "axis": "typography",
+        "key": "no-type-evidence",
+        "portability": "unknown"
+      },
+      {
+        "imageId": "image-002",
+        "evidenceFamily": "reference-002",
+        "axis": "imagery",
+        "key": "ocean-station-subject",
+        "portability": "content"
+      },
+      {
+        "imageId": "image-002",
+        "evidenceFamily": "reference-002",
+        "axis": "motion",
+        "key": "no-motion-evidence",
+        "portability": "unknown"
+      },
+      {
+        "imageId": "image-003",
+        "evidenceFamily": "reference-003",
+        "axis": "typography",
+        "key": "no-type-evidence",
+        "portability": "unknown"
+      },
+      {
+        "imageId": "image-003",
+        "evidenceFamily": "reference-003",
+        "axis": "imagery",
+        "key": "botanical-transit-subject",
+        "portability": "content"
+      },
+      {
+        "imageId": "image-003",
+        "evidenceFamily": "reference-003",
+        "axis": "motion",
+        "key": "no-motion-evidence",
+        "portability": "unknown"
+      }
+    ],
+    "insufficientConsensus": [
+      {
+        "axis": "typography",
+        "key": "no-type-evidence",
+        "support": {
+          "count": 0,
+          "total": 3,
+          "ratio": 0,
+          "unit": "evidence-family"
+        },
+        "meanConfidence": 0,
+        "reason": "support or confidence below policy"
+      },
+      {
+        "axis": "imagery",
+        "key": "botanical-transit-subject",
+        "support": {
+          "count": 0,
+          "total": 3,
+          "ratio": 0,
+          "unit": "evidence-family"
+        },
+        "meanConfidence": 0,
+        "reason": "support or confidence below policy"
+      },
+      {
+        "axis": "imagery",
+        "key": "ocean-station-subject",
+        "support": {
+          "count": 0,
+          "total": 3,
+          "ratio": 0,
+          "unit": "evidence-family"
+        },
+        "meanConfidence": 0,
+        "reason": "support or confidence below policy"
+      },
+      {
+        "axis": "imagery",
+        "key": "solar-observatory-subject",
+        "support": {
+          "count": 0,
+          "total": 3,
+          "ratio": 0,
+          "unit": "evidence-family"
+        },
+        "meanConfidence": 0,
+        "reason": "support or confidence below policy"
+      },
+      {
+        "axis": "motion",
+        "key": "no-motion-evidence",
+        "support": {
+          "count": 0,
+          "total": 3,
+          "ratio": 0,
+          "unit": "evidence-family"
+        },
+        "meanConfidence": 0,
+        "reason": "support or confidence below policy"
+      }
+    ]
+  },
+  "semantic": {
+    "profileDigest": "7322baad357cca3fe6e9e48df2ed3d4725c47bf28e20bbf888001ba4bcfa8aaa",
+    "profile": "devrules-visual-semantic-profile@1",
+    "analysisDigest": "e0b1c912ed684a06fb5eabd5ae8d0455a5a234e526886294ef7feefda34fa716",
+    "artifactClass": {
+      "id": "image-artwork",
+      "confidence": 0.98,
+      "rationale": "All references are complete illustrative plates: they communicate a scene through authored composition rather than depicting a runtime interface or isolated production asset.",
+      "evidence": [
+        {
+          "imageIds": [
+            "image-001",
+            "image-002",
+            "image-003"
+          ],
+          "region": "full",
+          "detail": "Each independent reference is a finished square composition with a focal scene, material treatment, and controlled empty field."
+        }
+      ]
+    },
+    "classifications": {
+      "outputCategories": [
+        {
+          "id": "illustration",
+          "confidence": 0.98,
+          "rationale": "The references explain places through constructed, non-photographic illustrative scenes."
+        }
+      ],
+      "visualStyles": [
+        {
+          "id": "paper-cut",
+          "confidence": 0.99,
+          "rationale": "Stacked matte planes, visible fiber, deckled edges, and shallow cast shadows define the dominant visual language."
+        },
+        {
+          "id": "editorial",
+          "confidence": 0.92,
+          "rationale": "The hierarchy is curated like a museum or magazine plate: one explanatory subject cluster, large breathing room, and sparse notation."
+        }
+      ],
+      "techniques": [
+        {
+          "id": "layered-relief",
+          "confidence": 0.99,
+          "rationale": "Depth is created primarily by overlap and short shadows between planar layers."
+        },
+        {
+          "id": "line-art",
+          "confidence": 0.9,
+          "rationale": "Thin contours, routes, ticks, and construction marks supplement the broad silhouettes."
+        },
+        {
+          "id": "asymmetric-layout",
+          "confidence": 0.96,
+          "rationale": "A dense off-center scene cluster is consistently counterweighted by a much quieter region."
+        }
+      ],
+      "sceneContexts": [
+        {
+          "id": "creative",
+          "confidence": 0.94,
+          "rationale": "The images are deliberately art-directed rather than neutral records."
+        },
+        {
+          "id": "education",
+          "confidence": 0.82,
+          "rationale": "Atlas-like notation and curated scenes create an explanatory, inquiry-oriented reading mode."
+        }
+      ],
+      "moodIntents": [
+        {
+          "id": "calm",
+          "confidence": 0.97,
+          "rationale": "Large quiet fields, muted mineral color, shallow depth, and controlled detail slow the reading pace."
+        }
+      ],
+      "artifactClasses": [
+        {
+          "id": "image-artwork",
+          "confidence": 0.98,
+          "rationale": "The sources are finished illustrative image artifacts."
+        }
+      ],
+      "gameAssetTypes": [],
+      "keywordFamilies": [
+        {
+          "id": "composition-asymmetric",
+          "confidence": 0.96,
+          "rationale": "The main mass is consistently offset against open space."
+        },
+        {
+          "id": "material-paper",
+          "confidence": 0.99,
+          "rationale": "Paper fiber, matte color, cut edges, and relief shadows are repeated invariants."
+        },
+        {
+          "id": "lighting-soft",
+          "confidence": 0.93,
+          "rationale": "One soft direction produces short, consistent separation shadows without dramatic modeling."
+        },
+        {
+          "id": "game-readability",
+          "confidence": 0.88,
+          "rationale": "Broad silhouettes and stable value groups can be preserved at a gameplay camera even though the sources are not game assets."
+        },
+        {
+          "id": "asset-consistency",
+          "confidence": 0.9,
+          "rationale": "Three different scenes retain the same material, palette, line, depth, and composition grammar."
+        }
+      ]
+    },
+    "wholeImage": {
+      "sourceReading": "Three complete place-based illustrations present research and civic settings as tactile atlas plates; the depicted places are content evidence, not the reusable style itself.",
+      "focalHierarchy": "A dense lower-left or central scene cluster reads first, one restrained warm accent reads second, and sparse contour marks complete the explanatory atmosphere.",
+      "compositionLogic": "The images oppose concentrated visual mass with a broad quiet field, use overlap instead of deep perspective, and keep secondary marks subordinate to broad silhouettes.",
+      "narrativeIntent": "The viewer should feel calm curiosity: each scene appears discoverable, crafted, and informative without becoming a literal technical diagram.",
+      "styleExpression": "Material, palette, silhouette, atlas linework, shallow light, and asymmetric hierarchy reinforce one another; removing any two of these mechanisms materially weakens the identity."
+    },
+    "portableStyle": {
+      "name": "Paper-cut Atlas / 纸雕图谱",
+      "summary": "A calm tactile atlas language built from asymmetric scene anchors, stacked matte paper relief, restrained mineral color, broad readable silhouettes, sparse cartographic linework, and short directional shadows.",
+      "signatureMechanisms": [
+        "Balance one dense off-center subject cluster against a broad quiet field with at most one small focal accent.",
+        "Construct depth from five to seven matte overlapping planes, crisp-to-deckled edges, and short down-right shadows.",
+        "Use warm parchment as the dominant field, deep ink for structure, mineral teal for mid-tone roles, and burnt coral only for focus.",
+        "Reduce primary forms to broad silhouettes before adding sparse contour curves, route lines, and measurement-like ticks.",
+        "Keep perspective shallow and camera-stable so hierarchy survives image, responsive interface, and gameplay scales."
+      ],
+      "exclusions": [
+        "Exclude source-specific people, places, objects, arrangements, brands, logos, copy, signatures, and identity.",
+        "Exclude glossy plastic, chrome, glass, neon bloom, photoreal volumetrics, deep cinematic perspective, and dense micro-detail.",
+        "Do not infer factual labels, typeface identity, motion timing, or engine specifications from still-image evidence."
+      ]
+    },
+    "targetFit": {
+      "image": {
+        "status": "primary",
+        "rationale": "The evidence directly defines a provider-neutral illustrative construction system and has already transferred across three independent subjects.",
+        "portableMechanisms": [
+          "Preserve the asymmetric anchor, paper-layer count, bounded palette roles, sparse atlas marks, shallow shadow direction, and quiet-field ratio while replacing the subject completely."
+        ],
+        "constraints": [
+          "Keep requested facts and new subject structure intact; introduce no source scene, object arrangement, readable label, logo, or vendor-specific generation syntax."
+        ]
+      },
+      "ui": {
+        "status": "supported",
+        "rationale": "Density hierarchy, material layers, palette roles, and line notation translate to semantic UI tokens and responsive editorial composition without copying a source layout.",
+        "portableMechanisms": [
+          "Map paper relief to two or three semantic elevations, mineral colors to accessible token roles, and the dense/quiet composition to a responsive asymmetric grid."
+        ],
+        "constraints": [
+          "Keep texture outside precision text and controls; preserve content hierarchy, contrast, focus, keyboard order, reduced motion, responsive stacking, and platform conventions."
+        ]
+      },
+      "game-art": {
+        "status": "supported",
+        "rationale": "Broad silhouettes, stable value roles, material grammar, shallow camera, and repeated world rules are suitable for key art and for constrained character, environment, prop, tile, VFX, and HUD families.",
+        "portableMechanisms": [
+          "Define a game-wide paper material and palette bible, then adapt silhouette, contour density, relief depth, and focal accent by asset role and actual gameplay camera.",
+          "Use modular layers, stable edge profiles, bounded grain, and repeatable shadow offsets so concept images can become consistent production asset families."
+        ],
+        "constraints": [
+          "Verify recognition at thumbnail and gameplay scale; state camera, orthographic or sprite requirements, animation and alpha needs, tiling, safe areas, naming, performance tier, and export handoff explicitly."
+        ]
+      }
+    },
+    "recipes": {
+      "image": [
+        "illustration-art-style",
+        "scene-storytelling"
+      ],
+      "ui": [
+        "production-ui-surface"
+      ],
+      "game-art": [
+        "game-art-style-bible",
+        "game-environment-keyframe"
+      ]
+    },
+    "ambiguities": [
+      {
+        "question": "Are contour marks factual data or decorative atlas notation?",
+        "alternatives": [
+          "Verified functional data",
+          "Decorative non-readable notation"
+        ],
+        "resolution": "Treat them as decorative notation unless the product or game supplies verified data and units.",
+        "impact": "Prevents invented labels and allows the motif to remain safe across image, UI, and game outputs."
+      },
+      {
+        "question": "Does the still-image set define motion behavior?",
+        "alternatives": [
+          "Material-inspired paper motion",
+          "No inferred timing"
+        ],
+        "resolution": "Use motion only when separately specified; the visual evidence defines layer relationships but not duration, easing, or interaction triggers.",
+        "impact": "Keeps UI accessibility and game animation production grounded in actual requirements."
+      }
+    ],
+    "counterEvidence": [
+      {
+        "claim": "The style depends on one repeated subject or exact composition.",
+        "effect": "Subject matter and local arrangement are excluded; only mechanisms repeated across independent scenes become portable.",
+        "evidence": [
+          {
+            "imageIds": [
+              "image-001",
+              "image-002",
+              "image-003"
+            ],
+            "region": "full",
+            "detail": "The three references depict different places and object families while preserving the same material and hierarchy."
+          }
+        ]
+      },
+      {
+        "claim": "The references provide a complete UI, type, motion, or engine specification.",
+        "effect": "Product interaction, typography, accessibility, gameplay camera, performance, rigging, animation, and export requirements must be supplied or designed independently.",
+        "evidence": [
+          {
+            "imageIds": [
+              "image-001",
+              "image-002",
+              "image-003"
+            ],
+            "region": "full",
+            "detail": "No readable type system, interactive state sequence, animation timing, topology, rig, or engine metadata is visible."
+          }
+        ]
+      }
+    ]
+  }
+}

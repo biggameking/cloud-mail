@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "review-exchange",
+  "revision": 2,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/review-exchange",
+  "summary": "Structured plan review, mechanical action gate, annotations, recovery, and handoff Kernel.",
+  "provides": {
+    "capabilities": [
+      "review.action-gate@1",
+      "review.annotations@1",
+      "review.async-recovery@1",
+      "review.handoff@1",
+      "review.plan-mode@1"
+    ]
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/review-exchange",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "pi-review-exchange-controller.mjs",
+        "pi-review-exchange-extension.ts"
+      ]
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-review-exchange-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/review-exchange",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "review.action-gate@1",
+        "review.annotations@1",
+        "review.async-recovery@1",
+        "review.handoff@1",
+        "review.plan-mode@1"
+      ],
+      "requiredEvents": [
+        "onBeforeTool",
+        "onSessionStart"
+      ],
+      "requiresModules": [
+        "capability-runtime-foundation",
+        "routing-runtime"
+      ],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "review-exchange"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": ""
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-review-exchange-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "review-exchange",
+        "after": [
+          "side-inquiry"
+        ]
+      },
+      "limitations": [
+        "browser-annotation-ui-not-implemented",
+        "planning-command-writes-forbidden",
+        "tui-and-cli-only"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "structured-review-exchange"
+    ],
+    "commands": [
+      "devrules-review"
+    ],
+    "capabilities": [
+      "review.action-gate@1",
+      "review.annotations@1",
+      "review.async-recovery@1",
+      "review.handoff@1",
+      "review.plan-mode@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/review-exchange-kernel-selftest.mjs",
+      "test:scripts/review-exchange-cli-selftest.mjs",
+      "test:scripts/pi-review-exchange-extension-selftest.mjs",
+      "test:scripts/pi-review-exchange-runtime-smoke.mjs",
+      "test:scripts/hook-recovery-continuation-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "pi-review-exchange"
+    ],
+    "conflicts": [],
+    "supersedes": [
+      "npm:@plannotator/pi-extension"
+    ]
+  },
+  "origin": {
+    "kind": "absorbed-external",
+    "source": "npm:@plannotator/pi-extension@0.27.4",
+    "sourceRevision": "2a22e5805aac6296ce925a3aa2e629d8f01c9d76",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/pi-plugin-capability-decoupling-implementation-ledger.md#d3"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "pi-review-exchange"
+  }
+}

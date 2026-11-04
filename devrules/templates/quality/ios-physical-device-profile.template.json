@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "projectId": "replace-with-stable-project-id",
+  "platform": "ios",
+  "selection": {
+    "mode": "preferred-first",
+    "preferredDevice": {
+      "logicalRef": "replace-with-project-iphone-logical-ref",
+      "model": "replace-with-project-iphone-model",
+      "productType": "replace-with-iphone-product-type",
+      "deviceClass": "iphone"
+    },
+    "whenUnavailable": "fallback-to-available-physical-iphone-or-simulator",
+    "nonPreferredDevice": "requires-explicit-user-request"
+  }
+}

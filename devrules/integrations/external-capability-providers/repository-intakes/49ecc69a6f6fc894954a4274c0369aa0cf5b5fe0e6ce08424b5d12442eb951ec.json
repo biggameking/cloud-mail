@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:sac-y/jev-cu",
+  "repository": "https://github.com/sac-y/jev-cu",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/Sac-Y/Jev-cu"
+  ],
+  "disposition": "reference-only",
+  "reason": "Historical 2026-09-21 static review of policy, loop and decision wrapper. Package declares ISC but a complete license grant was not verified. Preserve execution-gap counterexamples; no code distribution, controller installation or runtime approval.",
+  "reviews": [
+    {
+      "commit": "e2cc92d731fac6e6aeb7acbd3c105cf23552cdec",
+      "license": null,
+      "evidenceRefs": [
+        "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+        "https://github.com/Sac-Y/Jev-cu/blob/e2cc92d731fac6e6aeb7acbd3c105cf23552cdec/scripts/jev-decide.mjs",
+        "https://github.com/Sac-Y/Jev-cu/blob/e2cc92d731fac6e6aeb7acbd3c105cf23552cdec/scripts/loop.mjs",
+        "https://github.com/Sac-Y/Jev-cu/blob/e2cc92d731fac6e6aeb7acbd3c105cf23552cdec/scripts/policy.mjs"
+      ],
+      "capabilities": [
+        {
+          "capability": "automation.complete-action-review",
+          "domains": [
+            "autogrowth",
+            "devrules"
+          ],
+          "platforms": [
+            "macos"
+          ],
+          "useCases": [
+            "automation.desktop-boundary-review"
+          ],
+          "triggers": [
+            "desktop action verification",
+            "桌面 动作 核验"
+          ],
+          "excludedUseCases": [
+            "automation.unattended-write",
+            "model.main-replacement"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "An already-authorized desktop workflow and its complete action/observation boundaries.",
+          "output": "A bounded review of target binding, freshness, independent completion and unknown-write recovery.",
+          "entrypoint": "scripts/loop.mjs and scripts/policy.mjs; comparison reference, not an invocation entry",
+          "mode": "reference-only",
+          "steps": [
+            "Use native APIs or existing connectors first; keep the existing desktop owner.",
+            "Review the final app/window/target/action/value tuple, not separate unbound choices.",
+            "Recheck after callbacks; reject stale indices, absent parameters and changed coordinates.",
+            "Require independent result evidence; an uncertain write is reconciled rather than retried."
+          ],
+          "verification": "Review real runner/bridge tests and a disposable task on the actual host before any adoption.",
+          "fallback": "Keep the existing deterministic or main-Agent workflow; do not treat this source as executable.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+            "https://github.com/Sac-Y/Jev-cu/blob/e2cc92d731fac6e6aeb7acbd3c105cf23552cdec/scripts/jev-decide.mjs",
+            "https://github.com/Sac-Y/Jev-cu/blob/e2cc92d731fac6e6aeb7acbd3c105cf23552cdec/scripts/loop.mjs",
+            "https://github.com/Sac-Y/Jev-cu/blob/e2cc92d731fac6e6aeb7acbd3c105cf23552cdec/scripts/policy.mjs"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-21T16:02:13.816Z",
+  "updatedAt": "2026-09-21T16:02:13.816Z",
+  "digest": "sha256:5ecb8a4f1e67c9d24d97b341de9a114353673a91f2eb64dc11c9e7447e6d7640"
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "intentId": "intent-template",
+  "projectRef": "project-0000000000000000",
+  "authority": {
+    "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "inputDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "mode": "established",
+  "risk": "medium",
+  "compilationStatus": "ready",
+  "implementedCapabilities": [
+    "design.hub-contract@1",
+    "design.intent@1"
+  ],
+  "deferredCapabilities": [
+    "design.knowledge-retrieval@1",
+    "design.direction-synthesis@1",
+    "design.critique@1",
+    "design.pairwise-preference@1",
+    "design.project-compilation@1",
+    "design.portfolio-evolution@1"
+  ],
+  "evidenceBindings": [
+    {
+      "path": "reviewed-design-brief",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "user-instruction"
+    }
+  ],
+  "productIntent": {
+    "primaryTask": "Replace with the authentic primary task.",
+    "contentHierarchy": [
+      {
+        "priority": "P1",
+        "id": "primary",
+        "summary": "Replace with authentic content."
+      }
+    ],
+    "constraints": [],
+    "protectedBehavior": [],
+    "successEvidence": [
+      "fresh-runtime-evidence"
+    ]
+  },
+  "surfaceGraph": {
+    "schemaVersion": 1,
+    "projectRef": "project-0000000000000000",
+    "authority": {
+      "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "mode": "established",
+    "surfaces": [
+      {
+        "id": "surface-home",
+        "primaryTask": "Replace with the authentic surface task.",
+        "contentHierarchy": [
+          {
+            "priority": "P1",
+            "id": "primary",
+            "summary": "Replace with authentic content."
+          }
+        ],
+        "states": [
+          "default"
+        ],
+        "viewports": [
+          "390x844"
+        ],
+        "platforms": [
+          "ios"
+        ],
+        "protectedBehavior": [],
+        "currentOwners": [
+          "project-native-design-authority"
+        ]
+      }
+    ]
+  },
+  "contentStateFixtures": {
+    "schemaVersion": 1,
+    "projectRef": "project-0000000000000000",
+    "authority": {
+      "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "fixtures": [
+      {
+        "id": "fixture-default",
+        "state": "default",
+        "kind": "default",
+        "surfaceIds": [
+          "surface-home"
+        ],
+        "description": "Replace with authentic content.",
+        "provenanceBindings": [
+          "reviewed-design-brief"
+        ]
+      }
+    ]
+  },
+  "productionIntent": {
+    "platforms": [
+      "ios"
+    ],
+    "viewports": [
+      "390x844"
+    ],
+    "currentOwners": [
+      "project-native-design-authority"
+    ],
+    "componentOwners": [],
+    "tokenOwners": [],
+    "assetOwners": [],
+    "authorityTargets": []
+  },
+  "directionPolicy": {
+    "candidateGeneration": "not-required",
+    "executionOwner": "project-native-design-authority",
+    "reason": "Established work preserves the accepted project system."
+  },
+  "preferenceContext": {
+    "schemaVersion": 1,
+    "status": "not-configured",
+    "source": "none",
+    "recordDigests": [],
+    "limitations": [
+      "no-preference-store-in-phase-1",
+      "no-model-inference",
+      "explicit-digest-input-only"
+    ]
+  },
+  "unresolvedDecisions": {
+    "schemaVersion": 1,
+    "projectRef": "project-0000000000000000",
+    "authority": {
+      "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "status": "clear",
+    "decisions": []
+  },
+  "outputPolicy": {
+    "writes": "none",
+    "projectAuthorityPromotion": "forbidden",
+    "candidateGeneration": "forbidden"
+  }
+}

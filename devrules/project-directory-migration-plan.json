@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "mode": "plan-only",
+  "profile": "generic",
+  "violations": [],
+  "invariant": "devrules apply never moves, renames, or deletes business files"
+}

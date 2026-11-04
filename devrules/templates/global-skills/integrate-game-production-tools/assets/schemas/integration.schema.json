@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/integrate-game-production-tools/integration.schema.json",
+  "title": "Curated integration catalog entry alias",
+  "$ref": "catalog-entry.schema.json"
+}

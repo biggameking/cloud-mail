@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-visual-semantic-profile",
+  "profile": "devrules-visual-semantic-profile@1",
+  "status": "reviewed",
+  "style": {
+    "id": "paper-cut-atlas",
+    "name": "Paper-cut Atlas / 纸雕图谱",
+    "description": "Layered paper relief with cartographic linework, restrained mineral colors, and asymmetrical editorial composition."
+  },
+  "sourceManifestDigest": "c3ad1b65163d5c9d2aae7ff2746e34ce1f8f85d1392f3594972101ee29cdff86",
+  "analysisDigest": "e0b1c912ed684a06fb5eabd5ae8d0455a5a234e526886294ef7feefda34fa716",
+  "artifactClass": {
+    "id": "image-artwork",
+    "confidence": 0.98,
+    "rationale": "All references are complete illustrative plates: they communicate a scene through authored composition rather than depicting a runtime interface or isolated production asset.",
+    "evidence": [
+      {
+        "imageIds": ["image-001", "image-002", "image-003"],
+        "region": "full",
+        "detail": "Each independent reference is a finished square composition with a focal scene, material treatment, and controlled empty field."
+      }
+    ]
+  },
+  "classifications": {
+    "outputCategories": [
+      {
+        "id": "illustration",
+        "confidence": 0.98,
+        "rationale": "The references explain places through constructed, non-photographic illustrative scenes.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Every image is an authored scene built from simplified shapes, material layers, and explanatory marks." }]
+      }
+    ],
+    "visualStyles": [
+      {
+        "id": "paper-cut",
+        "confidence": 0.99,
+        "rationale": "Stacked matte planes, visible fiber, deckled edges, and shallow cast shadows define the dominant visual language.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Broad colored planes overlap as physical-looking cut paper across all independent references." }]
+      },
+      {
+        "id": "editorial",
+        "confidence": 0.92,
+        "rationale": "The hierarchy is curated like a museum or magazine plate: one explanatory subject cluster, large breathing room, and sparse notation.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Each composition balances a dense authored scene with a quiet field and restrained diagrammatic annotation." }]
+      }
+    ],
+    "techniques": [
+      {
+        "id": "layered-relief",
+        "confidence": 0.99,
+        "rationale": "Depth is created primarily by overlap and short shadows between planar layers.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "foreground", "detail": "Foreground, subject, and background elements visibly occupy a shallow stack of separate planes." }]
+      },
+      {
+        "id": "line-art",
+        "confidence": 0.9,
+        "rationale": "Thin contours, routes, ticks, and construction marks supplement the broad silhouettes.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Sparse dark linework overlays the paper fields without becoming the primary medium." }]
+      },
+      {
+        "id": "asymmetric-layout",
+        "confidence": 0.96,
+        "rationale": "A dense off-center scene cluster is consistently counterweighted by a much quieter region.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Visual mass sits low and left of center while the opposing upper field remains comparatively open." }]
+      }
+    ],
+    "sceneContexts": [
+      {
+        "id": "creative",
+        "confidence": 0.94,
+        "rationale": "The images are deliberately art-directed rather than neutral records.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Material, palette, hierarchy, and annotation are composed as one expressive system." }]
+      },
+      {
+        "id": "education",
+        "confidence": 0.82,
+        "rationale": "Atlas-like notation and curated scenes create an explanatory, inquiry-oriented reading mode.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Contour and measurement-like marks suggest explanation while remaining non-readable and non-factual." }]
+      }
+    ],
+    "moodIntents": [
+      {
+        "id": "calm",
+        "confidence": 0.97,
+        "rationale": "Large quiet fields, muted mineral color, shallow depth, and controlled detail slow the reading pace.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "None of the references uses aggressive contrast, dense texture, or dynamic perspective." }]
+      }
+    ],
+    "artifactClasses": [
+      {
+        "id": "image-artwork",
+        "confidence": 0.98,
+        "rationale": "The sources are finished illustrative image artifacts.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Each reference has a complete visual hierarchy and no runtime interaction evidence." }]
+      }
+    ],
+    "gameAssetTypes": [],
+    "keywordFamilies": [
+      {
+        "id": "composition-asymmetric",
+        "confidence": 0.96,
+        "rationale": "The main mass is consistently offset against open space.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "All references use an off-center dense anchor and a quiet counter-field." }]
+      },
+      {
+        "id": "material-paper",
+        "confidence": 0.99,
+        "rationale": "Paper fiber, matte color, cut edges, and relief shadows are repeated invariants.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "The material reads as paper throughout every independent scene." }]
+      },
+      {
+        "id": "lighting-soft",
+        "confidence": 0.93,
+        "rationale": "One soft direction produces short, consistent separation shadows without dramatic modeling.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Layer shadows remain shallow, soft-edged, and directionally consistent." }]
+      },
+      {
+        "id": "game-readability",
+        "confidence": 0.88,
+        "rationale": "Broad silhouettes and stable value groups can be preserved at a gameplay camera even though the sources are not game assets.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Large forms, spatial bands, and focal accents remain recognizable before fine notation." }]
+      },
+      {
+        "id": "asset-consistency",
+        "confidence": 0.9,
+        "rationale": "Three different scenes retain the same material, palette, line, depth, and composition grammar.",
+        "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "Independent subjects converge on a stable visual system rather than one repeated layout." }]
+      }
+    ]
+  },
+  "wholeImage": {
+    "sourceReading": "Three complete place-based illustrations present research and civic settings as tactile atlas plates; the depicted places are content evidence, not the reusable style itself.",
+    "focalHierarchy": "A dense lower-left or central scene cluster reads first, one restrained warm accent reads second, and sparse contour marks complete the explanatory atmosphere.",
+    "compositionLogic": "The images oppose concentrated visual mass with a broad quiet field, use overlap instead of deep perspective, and keep secondary marks subordinate to broad silhouettes.",
+    "narrativeIntent": "The viewer should feel calm curiosity: each scene appears discoverable, crafted, and informative without becoming a literal technical diagram.",
+    "styleExpression": "Material, palette, silhouette, atlas linework, shallow light, and asymmetric hierarchy reinforce one another; removing any two of these mechanisms materially weakens the identity."
+  },
+  "portableStyle": {
+    "name": "Paper-cut Atlas / 纸雕图谱",
+    "summary": "A calm tactile atlas language built from asymmetric scene anchors, stacked matte paper relief, restrained mineral color, broad readable silhouettes, sparse cartographic linework, and short directional shadows.",
+    "signatureMechanisms": [
+      "Balance one dense off-center subject cluster against a broad quiet field with at most one small focal accent.",
+      "Construct depth from five to seven matte overlapping planes, crisp-to-deckled edges, and short down-right shadows.",
+      "Use warm parchment as the dominant field, deep ink for structure, mineral teal for mid-tone roles, and burnt coral only for focus.",
+      "Reduce primary forms to broad silhouettes before adding sparse contour curves, route lines, and measurement-like ticks.",
+      "Keep perspective shallow and camera-stable so hierarchy survives image, responsive interface, and gameplay scales."
+    ],
+    "exclusions": [
+      "Exclude source-specific people, places, objects, arrangements, brands, logos, copy, signatures, and identity.",
+      "Exclude glossy plastic, chrome, glass, neon bloom, photoreal volumetrics, deep cinematic perspective, and dense micro-detail.",
+      "Do not infer factual labels, typeface identity, motion timing, or engine specifications from still-image evidence."
+    ]
+  },
+  "targetFit": {
+    "image": {
+      "status": "primary",
+      "rationale": "The evidence directly defines a provider-neutral illustrative construction system and has already transferred across three independent subjects.",
+      "portableMechanisms": [
+        "Preserve the asymmetric anchor, paper-layer count, bounded palette roles, sparse atlas marks, shallow shadow direction, and quiet-field ratio while replacing the subject completely."
+      ],
+      "constraints": [
+        "Keep requested facts and new subject structure intact; introduce no source scene, object arrangement, readable label, logo, or vendor-specific generation syntax."
+      ]
+    },
+    "ui": {
+      "status": "supported",
+      "rationale": "Density hierarchy, material layers, palette roles, and line notation translate to semantic UI tokens and responsive editorial composition without copying a source layout.",
+      "portableMechanisms": [
+        "Map paper relief to two or three semantic elevations, mineral colors to accessible token roles, and the dense/quiet composition to a responsive asymmetric grid."
+      ],
+      "constraints": [
+        "Keep texture outside precision text and controls; preserve content hierarchy, contrast, focus, keyboard order, reduced motion, responsive stacking, and platform conventions."
+      ]
+    },
+    "game-art": {
+      "status": "supported",
+      "rationale": "Broad silhouettes, stable value roles, material grammar, shallow camera, and repeated world rules are suitable for key art and for constrained character, environment, prop, tile, VFX, and HUD families.",
+      "portableMechanisms": [
+        "Define a game-wide paper material and palette bible, then adapt silhouette, contour density, relief depth, and focal accent by asset role and actual gameplay camera.",
+        "Use modular layers, stable edge profiles, bounded grain, and repeatable shadow offsets so concept images can become consistent production asset families."
+      ],
+      "constraints": [
+        "Verify recognition at thumbnail and gameplay scale; state camera, orthographic or sprite requirements, animation and alpha needs, tiling, safe areas, naming, performance tier, and export handoff explicitly."
+      ]
+    }
+  },
+  "recipes": {
+    "image": ["illustration-art-style", "scene-storytelling"],
+    "ui": ["production-ui-surface"],
+    "game-art": ["game-art-style-bible", "game-environment-keyframe"]
+  },
+  "ambiguities": [
+    {
+      "question": "Are contour marks factual data or decorative atlas notation?",
+      "alternatives": ["Verified functional data", "Decorative non-readable notation"],
+      "resolution": "Treat them as decorative notation unless the product or game supplies verified data and units.",
+      "impact": "Prevents invented labels and allows the motif to remain safe across image, UI, and game outputs."
+    },
+    {
+      "question": "Does the still-image set define motion behavior?",
+      "alternatives": ["Material-inspired paper motion", "No inferred timing"],
+      "resolution": "Use motion only when separately specified; the visual evidence defines layer relationships but not duration, easing, or interaction triggers.",
+      "impact": "Keeps UI accessibility and game animation production grounded in actual requirements."
+    }
+  ],
+  "counterEvidence": [
+    {
+      "claim": "The style depends on one repeated subject or exact composition.",
+      "effect": "Subject matter and local arrangement are excluded; only mechanisms repeated across independent scenes become portable.",
+      "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "The three references depict different places and object families while preserving the same material and hierarchy." }]
+    },
+    {
+      "claim": "The references provide a complete UI, type, motion, or engine specification.",
+      "effect": "Product interaction, typography, accessibility, gameplay camera, performance, rigging, animation, and export requirements must be supplied or designed independently.",
+      "evidence": [{ "imageIds": ["image-001", "image-002", "image-003"], "region": "full", "detail": "No readable type system, interactive state sequence, animation timing, topology, rig, or engine metadata is visible." }]
+    }
+  ],
+  "rightsReview": {
+    "contentIdentitySeparated": true,
+    "artistBrandRemoved": true,
+    "trademarkProductCopyRemoved": true,
+    "privacyReviewed": true,
+    "reviewer": "devrules native-vision structured review",
+    "notes": "The reference set and evaluation outputs are original. Portable mechanisms are authored independently; source content and identity are quarantined from all compiled prompts."
+  }
+}

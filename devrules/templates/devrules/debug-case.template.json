@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "title": "Describe the stable failure",
+  "signature": "stable-error-or-behavior-signature",
+  "boundary": "build|runtime|test|behavior|tooling|environment",
+  "symptom": "Bounded observed symptom without raw logs",
+  "expected": "Observable expected behavior",
+  "actual": "Observable actual behavior",
+  "status": "investigating",
+  "causalStatus": "unresolved",
+  "environment": {
+    "platform": "web|ios|android|desktop|backend|other",
+    "stack": [],
+    "tools": [],
+    "versions": {},
+    "tags": []
+  },
+  "reproduction": { "steps": [], "command": "", "result": "" },
+  "problemOracle": {
+    "kind": "test|command|interaction|observation",
+    "procedure": "Exact action or command used before and after the change",
+    "failureSignal": "Observable predicate that means the reported problem is present",
+    "passSignal": "Observable predicate that means the expected behavior is present",
+    "environmentBinding": []
+  },
+  "baseline": {
+    "status": "reproduced|not-reproduced|blocked|inconclusive",
+    "observedAt": "YYYY-MM-DDTHH:mm:ss.sssZ",
+    "observation": "Bounded pre-change observation",
+    "evidenceRefs": []
+  },
+  "scopeAssessment": {
+    "classification": "local|structural|undetermined",
+    "owner": "Current or not-yet-established owning boundary",
+    "rationale": "Evidence from owners, callers, state, side effects, recurrence, and experiments",
+    "signals": []
+  },
+  "hypotheses": [],
+  "attempts": [],
+  "resolution": {
+    "summary": "",
+    "resolvedAt": "",
+    "verification": [],
+    "limitations": [],
+    "disposition": "unresolved",
+    "verificationObservation": {
+      "outcome": "not-run",
+      "observedAt": "",
+      "observation": "",
+      "evidenceRefs": []
+    },
+    "regressionVerification": []
+  },
+  "betterFirstCheck": "",
+  "counterexamples": [],
+  "applicability": { "conditions": [], "invalidWhen": [] },
+  "relations": { "recurrenceOf": [], "supersedes": [], "related": [] },
+  "evidenceRefs": [],
+  "abstractions": {
+    "lesson": "",
+    "architectureSignals": [],
+    "testSignals": [],
+    "observabilitySignals": [],
+    "automationSignals": [],
+    "evolutionCandidate": ""
+  }
+}

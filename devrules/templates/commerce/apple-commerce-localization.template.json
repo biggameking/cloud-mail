@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "replace-with-project-commerce-localization-catalog-id",
+  "platform": "app-store-connect",
+  "candidateId": "replace-with-release-candidate-id",
+  "policy": {
+    "coverage": "all-release-locales",
+    "nativeReviewRequired": true,
+    "ownerApprovalRequired": true,
+    "dynamicPriceOrOfferCopyAllowed": false,
+    "sameLevelSubscriptionProductIds": [
+      "replace-with-monthly-product-id",
+      "replace-with-yearly-product-id"
+    ]
+  },
+  "fieldLimits": {
+    "productDisplayNameMinCharacters": 2,
+    "productDisplayNameMaxCharacters": 30,
+    "productDescriptionMaxCharacters": 45,
+    "subscriptionGroupProjectMaxCharacters": 30
+  },
+  "subscriptionGroup": {
+    "providerResourceId": "replace-with-provider-resource-id",
+    "referenceName": "replace-with-subscription-group-reference-name"
+  },
+  "products": [
+    {
+      "key": "monthly",
+      "productId": "replace-with-monthly-product-id",
+      "kind": "auto-renewable-subscription",
+      "duration": "one-month",
+      "entitlementId": "replace-with-stable-entitlement-id",
+      "displayNameIncludesPurchaseCadence": true,
+      "targetGroupLevel": 1
+    },
+    {
+      "key": "yearly",
+      "productId": "replace-with-yearly-product-id",
+      "kind": "auto-renewable-subscription",
+      "duration": "one-year",
+      "entitlementId": "replace-with-stable-entitlement-id",
+      "displayNameIncludesPurchaseCadence": true,
+      "targetGroupLevel": 1
+    },
+    {
+      "key": "lifetime",
+      "productId": "replace-with-lifetime-product-id",
+      "kind": "non-consumable",
+      "duration": "lifetime",
+      "entitlementId": "replace-with-stable-entitlement-id",
+      "displayNameIncludesPurchaseCadence": true
+    }
+  ],
+  "releaseLocales": [
+    "en-US"
+  ],
+  "localizations": [
+    {
+      "locale": "en-US",
+      "nativeReview": "pending",
+      "ownerApproval": "pending",
+      "subscriptionGroup": {
+        "displayName": "replace-with-localized-group-name",
+        "appNameDisplayOption": "use-app-name"
+      },
+      "products": {
+        "monthly": {
+          "displayName": "replace-with-localized-monthly-name",
+          "description": "replace-with-localized-monthly-description"
+        },
+        "yearly": {
+          "displayName": "replace-with-localized-yearly-name",
+          "description": "replace-with-localized-yearly-description"
+        },
+        "lifetime": {
+          "displayName": "replace-with-localized-lifetime-name",
+          "description": "replace-with-localized-lifetime-description"
+        }
+      },
+      "providerReadback": {
+        "subscriptionGroup": "missing",
+        "monthly": "missing",
+        "yearly": "missing",
+        "lifetime": "missing"
+      }
+    }
+  ],
+  "providerBaseline": {
+    "checkedAt": "replace-with-iso-date",
+    "noWrite": true,
+    "evidenceRef": "replace-with-provider-baseline-evidence"
+  },
+  "providerMutation": {
+    "status": "not-authorized",
+    "authorizationRef": "",
+    "appliedAt": ""
+  },
+  "providerReadback": {
+    "status": "blocked",
+    "evidenceRef": "",
+    "checkedAt": ""
+  }
+}

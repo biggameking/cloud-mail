@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "happy-path",
+  "kind": "happy-path",
+  "title": "Artifact Studio: Happy Path",
+  "surface": "studio",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "idle",
+      "actor": "system",
+      "statusText": "Artifact Studio — Idle",
+      "component": "artifact-canvas"
+    },
+    {
+      "state": "queued",
+      "actor": "agent",
+      "statusText": "Artifact Studio — Queued",
+      "component": "artifact-canvas"
+    },
+    {
+      "state": "connecting",
+      "actor": "system",
+      "statusText": "Artifact Studio — Connecting",
+      "component": "artifact-canvas"
+    },
+    {
+      "state": "streaming",
+      "actor": "agent",
+      "statusText": "Artifact Studio — Streaming",
+      "component": "artifact-canvas"
+    },
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Artifact Studio — Executing",
+      "component": "artifact-canvas",
+      "action": "create-direction"
+    },
+    {
+      "state": "succeeded",
+      "actor": "agent",
+      "statusText": "Artifact Studio — Succeeded",
+      "component": "artifact-canvas",
+      "renderer": "artifact-preview"
+    }
+  ]
+}

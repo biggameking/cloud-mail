@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pack_id": "godogen.proof-loop",
+  "pack_version": "1.0.0",
+  "source": {
+    "integration_id": "github:htdt/godogen",
+    "repository_url": "https://github.com/htdt/godogen",
+    "reviewed_commit": "05cebffc8b10c5817e8a3db495b82e7b6004ab84",
+    "tree_hash": "fff34a233374d5cd4efcced3c3e76b3479d627fe",
+    "license_evidence_hash": "2a615e648f971a022d44d8aa4eb0f36123ff7adc82f62d5d276bee8b63e4ab1c"
+  },
+  "transformations": [
+    {
+      "id": "proof-loop-method",
+      "source_evidence": ["prompts/runtime.md", "engine guides"],
+      "extracted_mechanism": "Build or stage a bounded runtime, run a concrete proof target, inspect evidence, and iterate on the first failed boundary.",
+      "transformed_into": ["method.md"],
+      "changes": ["Made the loop engine- and provider-neutral", "Bound every run to project package, write-boundary, evidence, and gate authority", "Separated candidate execution proof from acceptance"],
+      "omissions": ["No upstream prompt text copied", "No runtime publisher or shell execution included", "No external agent/provider configuration included"],
+      "verification": ["Capability Pack structural and digest validator", "Project execution receipt and representative playable evidence"]
+    }
+  ],
+  "rejected_material": [
+    {"source_evidence": "publish.sh", "reason": "Executable publishing behavior is governed separately by the allow-listed pilot adapter and cannot enter a method pack."}
+  ]
+}

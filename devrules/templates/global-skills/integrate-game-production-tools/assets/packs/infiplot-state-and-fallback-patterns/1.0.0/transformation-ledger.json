@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pack_id": "infiplot.state-and-fallback-patterns",
+  "pack_version": "1.0.0",
+  "source": {
+    "integration_id": "github:zonghaoyuan/infiplot",
+    "repository_url": "https://github.com/zonghaoyuan/infiplot",
+    "reviewed_commit": "a60e18bc663caaa134d9323a2b89159b7cc9bd05",
+    "tree_hash": "4ab6e3e67ddc91b7dbfff1226d125165d755870b",
+    "license_evidence_hash": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+  },
+  "transformations": [
+    {
+      "id": "state-parallel-fallback-method",
+      "source_evidence": ["directScene", "Beat/Scene/StoryState", "WorldBook"],
+      "extracted_mechanism": "Represent pre-scene state and world constraints explicitly, generate or compare scene candidates, and retain a controlled fallback when the preferred path fails.",
+      "transformed_into": ["method.md"],
+      "changes": ["Removed runtime and provider coupling", "Made branch identity, state delta, convergence, acceptance, and typed degraded behavior explicit", "Bound all canonical mutation to the project narrative/content gate"],
+      "omissions": ["No AGPL source code copied", "No provider prompts, endpoints, or model settings copied", "No generic interactive-fiction runtime adopted"],
+      "verification": ["Capability Pack structural and digest validator", "Project narrative-state, continuity, provenance, and gate evidence"]
+    }
+  ],
+  "rejected_material": [
+    {"source_evidence": "narrative runtime implementation", "reason": "AGPL code and provider/runtime integration remain outside this code-independent method pack and require separate legal and adapter review."}
+  ]
+}

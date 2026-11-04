@@ -1,0 +1,8 @@
+# Host-plane devrules adapter. The plugin contributes no model provider,
+# approval policy, credentials, telemetry, or runner.
+- insert:
+    - id: devrules-adapter
+      name: '@devrules/dsh-bundle'
+      config:
+        command: !!js process.env.DEVRULES_CLI || 'devrules'
+        timeoutMs: 5000

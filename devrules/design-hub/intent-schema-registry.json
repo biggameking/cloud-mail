@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-hub-intent-contract-registry",
+  "implementedCapability": "design.intent@1",
+  "dependsOn": [
+    "design.hub-contract@1"
+  ],
+  "contracts": [
+    "preference-context",
+    "surface-graph",
+    "content-state-fixtures",
+    "unresolved-decision-ledger",
+    "design-intent"
+  ],
+  "strictness": {
+    "unknownFields": "reject",
+    "unsafePaths": "reject",
+    "sensitiveValues": "reject",
+    "openDecisions": "preserve",
+    "projectWrites": "forbidden",
+    "candidateGeneration": "forbidden"
+  }
+}

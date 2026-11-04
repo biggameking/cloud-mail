@@ -40,13 +40,17 @@ Design QA Report —— 视觉、一致性、可访问性 QA。
 - Error recovery:
 
 ## Scorecard
-- Structure clarity /30:
-- Task focus /20:
-- Design system consistency /15:
-- Platform / responsive fit /15:
-- State coverage /10:
-- Professional detail /10:
-- Total /100:
+Optional. Use only when the project selected a rubric before review. A score is
+a prioritization aid, never proof of quality and never a substitute for a
+critical finding.
+
+- Rubric / scale:
+- Result:
+- Interpretation:
 
 ## Decision
-<Pass / Revise / Rebuild>
+<ready / ready_with_guidance / approval_blocked>
+
+`approval_blocked` must name the exact protected claim or action, evidence,
+repair owner, and recheck condition. Ordinary visual preferences remain
+guidance and do not manufacture a blocker.

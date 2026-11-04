@@ -64,13 +64,16 @@ export function defaultTemplateModule(relPath) {
   const top = normalized.split('/')[0];
   if (normalized === 'always-readme.md') return 'core-orchestration';
   if (normalized === 'template.json' || normalized === 'CHANGELOG.md' || normalized === 'config.json') return 'configuration';
-  if (DESIGN_ROOT_FILES.has(normalized) || top === 'design-styles' || /^DESIGN(?:[.-]|$)/.test(path.basename(normalized))) return 'design-system';
+  const designCatalog = top === 'design-styles' || /^design-hub\/(?:styles|knowledge)(?:\/|$)/.test(normalized);
+  if (DESIGN_ROOT_FILES.has(normalized) || designCatalog || /^DESIGN(?:[.-]|$)/.test(path.basename(normalized))) return 'design-system';
   if (top === 'rules') return 'core-rules';
   if (top === 'workflows') return 'workflow-management';
+  if (top === 'workrules') return 'work-system-assets';
   if (top === 'profiles') return 'profiles';
   if (top === 'templates') return 'work-system-assets';
   if (top === 'scripts') return 'scripts';
   if (top === 'hooks') return 'hooks';
+  if (top === 'routing') return 'core-orchestration';
   if (top === 'memory') return 'memory';
   return 'configuration';
 }
@@ -94,7 +97,16 @@ export function classifyManagedTemplateFiles(files) {
         };
       }
 
-      const requiresOwnership = /\.md$/i.test(file.relPath) && file.relPath !== 'CHANGELOG.md';
+      // A managed global Skill is an opaque module resource with its own host
+      // frontmatter and package validator. Requiring devrules ownership fields
+      // in SKILL.md would violate that contract, while references/templates may
+      // intentionally contain no frontmatter at all.
+      const normalizedRelPath = String(file.relPath).replaceAll('\\', '/');
+      const managedGlobalSkillMarkdown = /^templates\/global-skills\/[^/]+\/.*\.md$/i.test(normalizedRelPath);
+      const requiresOwnership = /\.md$/i.test(file.relPath)
+        && file.relPath !== 'CHANGELOG.md'
+        && !managedGlobalSkillMarkdown
+        && file.moduleResource !== true;
       const metadata = metadataByPath.get(file.relPath);
       let sourceOwnership = 'shared';
       let moduleId = defaultTemplateModule(file.relPath);

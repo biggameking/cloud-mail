@@ -29,6 +29,11 @@ Define locally; do not assume prototype, vertical slice, alpha, beta, MVP, or re
 - Required playable path:
 - Required content sample and quality bar:
 - Design/playtest evidence:
+- Evidence lane: automated runtime / Agent playthrough / actual-player research:
+- Gate source, current causal dependency and applicable stage:
+- Agent-executable test command or concrete interaction and observed result:
+- Unverified human feedback, its later trigger and unaffected work:
+- If a technical probe is required: exact uncertainty and next playable integration checkpoint:
 - Architecture/data/save evidence:
 - QA/performance/export evidence:
 - Capacity and contingency:
@@ -48,3 +53,6 @@ Define locally; do not assume prototype, vertical slice, alpha, beta, MVP, or re
 - [ ] Labels cannot be confused with a different document's scope.
 - [ ] The next stage fits capacity with contingency.
 - [ ] Failure to pass a gate has a defined decision path.
+- [ ] The first product increment contains input, rules, feedback, a representative scenario, outcome and restart; a technical scaffold alone is not a playable increment.
+- [ ] Actual-player research is required only for its explicit subjective question after a relevant playable build exists; ordinary functional testing uses available runtime automation or Agent play.
+- [ ] A missing research participant, later release requirement or internal approval does not block independent authorized development.

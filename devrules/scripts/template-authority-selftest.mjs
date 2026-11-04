@@ -1,227 +1,19 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
-
 import { resolveGitDirectory } from './devrules-lib/git-repository.mjs';
-import {
-  parseGitHubRepository,
-  readGitHubReleaseTag,
-} from './devrules-lib/github-release-tag-readback.mjs';
-import { createRunExpectFailureJson } from './devrules-lib/selftest-utils.mjs';
+import { registerGitHubFixtureRepository } from './devrules-lib/selftest-github-repository.mjs';
 import { withFileLock } from './devrules-lib/safe-files.mjs';
-import {
-  remoteIdentity,
-  templateReleaseAuditIssues,
-  templateRuntimeAuditIssues,
-} from './devrules-lib/template-authority.mjs';
-import {
-  collectManagedTemplateFiles,
-  readTemplateSource,
-  recoverTemplateSyncTransaction,
-  syncTemplateRepository,
-} from './devrules-lib/template-sync.mjs';
-
-const execFileAsync = promisify(execFile);
-const CLI = path.join(path.dirname(fileURLToPath(import.meta.url)), 'devrules.mjs');
-const DIRECTORIES = ['rules', 'scripts'];
-const ROOT_FILES = ['template.json', 'CHANGELOG.md', 'always-readme.md'];
-
-async function run(command, args, options = {}) {
-  const result = await execFileAsync(command, args, {
-    cwd: options.cwd,
-    encoding: 'utf8',
-    env: options.env || process.env,
-    maxBuffer: 8 * 1024 * 1024,
-    windowsHide: true,
-  });
-  return result.stdout.trim();
-}
-
-const runExpectFailureJson = createRunExpectFailureJson(run);
-
-async function git(repo, ...args) {
-  return run('git', ['-C', repo, ...args]);
-}
-
-async function write(filePath, content) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, content);
-}
-
-async function stageGitSymlink(repo, relPath, targetText) {
-  const payloadPath = path.join(repo, '.devrules-selftest-symlink-target');
-  await fs.writeFile(payloadPath, targetText, 'utf8');
-  const blob = await git(repo, 'hash-object', '-w', payloadPath);
-  await fs.rm(payloadPath);
-  await git(repo, 'update-index', '--add', '--cacheinfo', `120000,${blob},${relPath}`);
-}
-
-async function tryCreateFileSymlink(target, linkPath) {
-  try {
-    await fs.symlink(target, linkPath, 'file');
-    return true;
-  } catch (error) {
-    if (process.platform === 'win32' && ['EPERM', 'EACCES', 'UNKNOWN'].includes(error?.code)) return false;
-    throw error;
-  }
-}
-
-async function configure(repo) {
-  await git(repo, 'config', 'user.name', 'template authority selftest');
-  await git(repo, 'config', 'user.email', 'template-authority@example.invalid');
-}
-
-async function writeRevision(repo, revision) {
-  const version = `1.0.${revision}`;
-  const sourceRepository = await git(repo, 'config', '--get', 'remote.origin.url');
-  await write(path.join(repo, 'template.json'), `${JSON.stringify({
-    schemaVersion: 1,
-    templateId: 'selftest/template-authority',
-    version,
-    revision,
-    sourceRepository,
-  }, null, 2)}\n`);
-  await write(path.join(repo, 'CHANGELOG.md'), `# Changelog\n\n## [${version}] - 2026-07-15\n`);
-  await write(path.join(repo, 'scripts/devrules.mjs'), `const VERSION = '${version}';\n`);
-  await write(path.join(repo, 'always-readme.md'), `# template ${revision}\n`);
-  await write(path.join(repo, 'rules/rule.md'), `# rule ${revision}\n`);
-}
-
-async function publishRevision(repo, revision) {
-  await writeRevision(repo, revision);
-  await git(repo, 'add', '-A');
-  await git(repo, 'commit', '-m', `template revision ${revision}`);
-  await git(repo, 'tag', '-a', `v1.0.${revision}`, '-m', `v1.0.${revision}`);
-  await git(repo, 'push', '--follow-tags');
-}
-
-function syncOptions(template, target, options = {}) {
-  return {
-    repoPath: target,
-    templateRoot: template,
-    directoryNames: DIRECTORIES,
-    rootFiles: ROOT_FILES,
-    apply: true,
-    ...options,
-  };
-}
-
-async function targetSnapshot(target) {
-  const paths = [
-    'devrules/.template-sync.json',
-    'devrules/template.json',
-    'devrules/CHANGELOG.md',
-    'devrules/always-readme.md',
-    'devrules/scripts/devrules.mjs',
-    'devrules/rules/rule.md',
-  ];
-  return Promise.all(paths.map(async (relPath) => [
-    relPath,
-    await fs.readFile(path.join(target, relPath)).catch((error) => error?.code === 'ENOENT' ? null : Promise.reject(error)),
-  ])).then(Object.fromEntries);
-}
-
-async function createFixture(root) {
-  const remote = path.join(root, 'template.git');
-  const template = path.join(root, 'template');
-  const target = path.join(root, 'target');
-  await run('git', ['init', '--bare', remote]);
-  await fs.mkdir(template, { recursive: true });
-  await git(template, 'init', '-b', 'main');
-  await configure(template);
-  await git(template, 'remote', 'add', 'origin', remote);
-  await writeRevision(template, 1);
-  await git(template, 'add', '-A');
-  await git(template, 'commit', '-m', 'template revision 1');
-  await git(template, 'tag', '-a', 'v1.0.1', '-m', 'v1.0.1');
-  await git(template, 'push', '-u', 'origin', 'main', '--follow-tags');
-
-  await fs.mkdir(path.join(target, 'devrules'), { recursive: true });
-  await git(target, 'init', '-b', 'main');
-  await configure(target);
-  await write(path.join(target, 'devrules/always-readme.md'), '# template 1\n');
-  await write(path.join(target, 'devrules/manifest.json'), '{"schemaVersion":1,"projectId":"authority-target"}\n');
-  await git(target, 'add', '-A');
-  await git(target, 'commit', '-m', 'initialize adopted target');
-  const initial = await syncTemplateRepository(syncOptions(template, target));
-  assert.equal(initial.applied, true);
-  return { remote, template, target, initial };
-}
-
-function testRemoteIdentityBoundaries() {
-  assert.notEqual(
-    remoteIdentity('ssh://host.example:2222/Org/repo.git'),
-    remoteIdentity('ssh://host.example:3333/Org/repo.git'),
-    'non-default ports identify different Git authorities',
-  );
-  assert.notEqual(
-    remoteIdentity('ssh://host.example/Org/repo.git'),
-    remoteIdentity('ssh://host.example/org/repo.git'),
-    'repository path case must remain authority-significant',
-  );
-  assert.notEqual(
-    remoteIdentity('https://host.example/Org/repo.git?tenant=good'),
-    remoteIdentity('https://host.example/Org/repo.git?tenant=evil'),
-    'URL query parameters must remain authority-significant',
-  );
-  assert.notEqual(
-    remoteIdentity('https://host.example/Org/repo.git#authority-one'),
-    remoteIdentity('https://host.example/Org/repo.git#authority-two'),
-    'URL fragments must remain authority-significant',
-  );
-  assert.equal(
-    remoteIdentity('https://HOST.EXAMPLE/Org/repo.git/?tenant=good'),
-    remoteIdentity('https://host.example/Org/repo?tenant=good'),
-    'repository suffix normalization must not discard the query identity',
-  );
-  assert.equal(
-    remoteIdentity('git@HOST.EXAMPLE:Org/repo.git'),
-    'host.example/Org/repo',
-    'scp-like remotes normalize only the host and transport syntax',
-  );
-}
-
-async function testGitHubReleaseTagReadback() {
-  assert.deepEqual(parseGitHubRepository('git@github.com:Example/Widget.git'), {
-    owner: 'Example', repository: 'Widget',
-  });
-  assert.deepEqual(parseGitHubRepository('https://github.com/Example/Widget'), {
-    owner: 'Example', repository: 'Widget',
-  });
-  assert.equal(parseGitHubRepository('https://github.example/Example/Widget.git'), null);
-  assert.equal(parseGitHubRepository('https://github.com/Example/Widget/extra'), null);
-  const tagObject = 'a'.repeat(40), tagCommit = 'b'.repeat(40);
-  const requests = [];
-  const result = await readGitHubReleaseTag('https://github.com/Example/Widget.git', 'v1.2.3', {
-    credentialProvider: async () => 'credential-that-must-not-be-returned',
-    requestJson: async (url) => {
-      requests.push(url);
-      return url.endsWith('/ref/tags/v1.2.3')
-        ? { ref: 'refs/tags/v1.2.3', object: { type: 'tag', sha: tagObject } }
-        : { sha: tagObject, tag: 'v1.2.3', object: { type: 'commit', sha: tagCommit } };
-    },
-  });
-  assert.deepEqual(result, { ok: true, tagObject, tagCommit, transport: 'github-rest' });
-  assert.equal(requests.length, 2);
-  assert.doesNotMatch(JSON.stringify(result), /credential-that-must-not-be-returned/);
-  let credentialRequested = false;
-  const unsupported = await readGitHubReleaseTag('https://gitlab.example/Example/Widget.git', 'v1.2.3', {
-    credentialProvider: async () => { credentialRequested = true; return 'unused'; },
-  });
-  assert.equal(unsupported.ok, false);
-  assert.equal(credentialRequested, false, 'unsupported authorities must not request GitHub credentials');
-  const lightweight = await readGitHubReleaseTag('https://github.com/Example/Widget.git', 'v1.2.3', {
-    credentialProvider: async () => 'credential',
-    requestJson: async () => ({ ref: 'refs/tags/v1.2.3', object: { type: 'commit', sha: tagCommit } }),
-  });
-  assert.equal(lightweight.ok, false, 'a lightweight remote tag must not satisfy annotated release authority');
-}
+import { collectManagedTemplateFiles, readTemplateSource, recoverTemplateSyncTransaction,
+  syncTemplateRepository } from './devrules-lib/template-sync.mjs';
+import { CLI, DIRECTORIES, ROOT_FILES, run, runExpectFailureJson, git, write,
+  stageGitSymlink, tryCreateFileSymlink, configure, writeRevision, publishRevision,
+  syncOptions, targetSnapshot, createFixture } from './template-authority-test-support.mjs';
+import { testRemoteIdentityBoundaries, testGitHubReleaseTagReadback, testRemoteAuthorityMigration,
+  testDetachedPublishedReleaseAuthority, testInsteadOfAuthorityRewrite } from './template-authority-remote-tests.mjs';
 
 async function testLockOwnership(root) {
   const lockPath = path.join(root, 'lock-ownership', '.lock');
@@ -311,95 +103,6 @@ async function testSyncStatePathValidation(template, target) {
   assert.deepEqual(await targetSnapshot(target), forgedBefore, 'forged baseline rejection must write zero target bytes');
   await fs.writeFile(rulePath, originalRule);
   await fs.writeFile(statePath, originalState);
-}
-
-async function testRemoteAuthorityMigration(root) {
-  const fixtureRoot = path.join(root, 'remote-authority-migration');
-  const { remote, template, target } = await createFixture(fixtureRoot);
-  const fork = path.join(fixtureRoot, 'template-fork.git');
-  await run('git', ['clone', '--bare', remote, fork]);
-  await git(template, 'remote', 'set-url', 'origin', fork);
-  await publishRevision(template, 2);
-  const before = await targetSnapshot(target);
-  const blocked = await syncTemplateRepository(syncOptions(template, target));
-  assert.equal(blocked.blocked, true, 'a descendant fork must not silently replace the recorded template authority');
-  assert.match(blocked.transitionErrors.join('\n'), /authority repository changed/);
-  assert.deepEqual(await targetSnapshot(target), before, 'remote authority migration must require an explicit state re-adoption and write zero bytes by default');
-}
-
-async function testDetachedPublishedReleaseAuthority(root) {
-  const fixtureRoot = path.join(root, 'detached-published-release');
-  const { remote, template } = await createFixture(fixtureRoot);
-  const pinned = path.join(fixtureRoot, 'pinned-release');
-  await run('git', ['clone', remote, pinned]);
-  await git(pinned, 'checkout', '--detach', 'v1.0.1');
-
-  await publishRevision(template, 2);
-  await git(pinned, 'fetch', '--prune', '--tags', 'origin');
-  const files = await collectManagedTemplateFiles(pinned, DIRECTORIES, ROOT_FILES);
-  const source = await readTemplateSource(pinned, files, { verifyRemoteTag: true });
-  assert.equal(source.detached, true);
-  assert.equal(source.published, false, 'an immutable release must not pretend to track the advancing default branch');
-  assert.equal(source.tagPublished, true, 'the pinned annotated release tag must be verified at origin');
-  assert.equal(source.fixedReleaseAuthority, true);
-  assert.equal(source.authoritative, true, 'a clean detached release is valid local template authority');
-  assert.equal(source.remoteAuthoritative, true, 'the exact published annotated tag authorizes immutable release use');
-  assert.deepEqual(
-    templateRuntimeAuditIssues(source, { remoteVerificationRequested: true }),
-    [],
-    'runtime status accepts an exact detached annotated release verified at origin',
-  );
-  assert.equal(
-    templateReleaseAuditIssues(source, { remoteVerificationRequested: true }).some((issue) => issue.code === 'upstream'),
-    true,
-    'canonical release audit remains branch/upstream strict',
-  );
-  const fallback = await readTemplateSource(pinned, files, {
-    verifyRemoteTag: true,
-    remoteTagQuery: async () => ({ ok: false, stdout: '' }),
-    githubTagReadback: async () => ({ ok: true, tagObject: source.tagObject,
-      tagCommit: source.commit, transport: 'github-rest' }),
-  });
-  assert.equal(fallback.tagPublished, true, 'an exact REST readback may replace only a failed Git transport query');
-  assert.equal(fallback.remoteTagTransport, 'github-rest');
-  const mismatch = await readTemplateSource(pinned, files, {
-    verifyRemoteTag: true,
-    remoteTagQuery: async () => ({ ok: false, stdout: '' }),
-    githubTagReadback: async () => ({ ok: true, tagObject: source.tagObject,
-      tagCommit: '0'.repeat(40), transport: 'github-rest' }),
-  });
-  assert.equal(mismatch.tagRemoteVerified, true);
-  assert.equal(mismatch.tagPublished, false, 'REST fallback must still match the exact peeled release commit');
-}
-
-async function testInsteadOfAuthorityRewrite(root) {
-  const fixtureRoot = path.join(root, 'instead-of-authority-rewrite');
-  const redirectedRoot = path.join(fixtureRoot, 'redirected');
-  const remote = path.join(redirectedRoot, 'repo.git');
-  const template = path.join(fixtureRoot, 'template');
-  const target = path.join(fixtureRoot, 'target');
-  await fs.mkdir(template, { recursive: true });
-  await run('git', ['init', '--bare', remote]);
-  await git(template, 'init', '-b', 'main');
-  await configure(template);
-  await git(template, 'remote', 'add', 'origin', 'https://authority.invalid/repo.git');
-  await git(template, 'config', `url.file://${redirectedRoot}/.insteadOf`, 'https://authority.invalid/');
-  await writeRevision(template, 1);
-  await git(template, 'add', '-A');
-  await git(template, 'commit', '-m', 'rewritten authority revision');
-  await git(template, 'tag', '-a', 'v1.0.1', '-m', 'v1.0.1');
-  await git(template, 'push', '-u', 'origin', 'main', '--follow-tags');
-
-  await fs.mkdir(target, { recursive: true });
-  await git(target, 'init', '-b', 'main');
-  await configure(target);
-  await write(path.join(target, 'README.md'), '# target\n');
-  await git(target, 'add', '-A');
-  await git(target, 'commit', '-m', 'initialize target');
-  const blocked = await syncTemplateRepository(syncOptions(template, target));
-  assert.equal(blocked.blocked, true, 'insteadOf must not redirect a declared authority to another repository');
-  assert.match(blocked.transitionErrors.join('\n'), /rewritten to a different repository/);
-  assert.equal(await git(target, 'status', '--porcelain=v1'), '', 'authority rewrite rejection must write zero target bytes');
 }
 
 async function testGitObjectOverlays(root) {
@@ -539,6 +242,7 @@ async function testIndexFlagsAndCanonicalBytes(template, target) {
   await write(path.join(initTarget, 'README.md'), '# blocked init target\n');
   await git(initTarget, 'add', '-A');
   await git(initTarget, 'commit', '-m', 'initialize blocked target');
+  registerGitHubFixtureRepository(initTarget);
   const initResult = JSON.parse(await run(process.execPath, [CLI, 'init', '--repo', initTarget, '--sync-template', '--apply', '--json'], {
     env: { ...process.env, DEVRULES_TEMPLATE_ROOT: template },
   }));
@@ -583,6 +287,31 @@ async function testFetchBackedFreshness(root, remote, template, target) {
   );
   assert.equal(cliAttempt.blocked, true, 'production CLI flags must not bypass remote source authority');
   assert.deepEqual(await targetSnapshot(target), before, 'authority bypass attempts must write zero target bytes');
+}
+
+async function testVerifiedAuthorityReceipt(root, remote, template, target) {
+  const managed = await collectManagedTemplateFiles(template, DIRECTORIES, ROOT_FILES);
+  const verified = await readTemplateSource(template, managed, { verifyRemoteTag: true });
+  assert.equal(verified.remoteAuthoritative, true, 'fixture must begin with remotely verified release authority');
+  const unavailableRemote = `${remote}.temporarily-unavailable`;
+  await fs.rename(remote, unavailableRemote);
+  try {
+    const reused = await syncTemplateRepository(syncOptions(template, target, {
+      verifiedTemplateAuthority: verified,
+    }));
+    assert.equal(reused.blocked, false,
+      'a transaction-scoped exact authority receipt avoids multiplying the same remote dependency per project');
+
+    const before = await targetSnapshot(target);
+    const mismatched = await syncTemplateRepository(syncOptions(template, target, {
+      verifiedTemplateAuthority: { ...verified, commit: 'f'.repeat(40) },
+    }));
+    assert.equal(mismatched.blocked, true, 'a mismatched authority receipt must fail closed');
+    assert.match(mismatched.transitionErrors.join('\n'), /verified template authority receipt is invalid: commit differs/);
+    assert.deepEqual(await targetSnapshot(target), before, 'receipt rejection must write zero target bytes');
+  } finally {
+    await fs.rename(unavailableRemote, remote);
+  }
 }
 
 async function testRecoveryJournalContainment(root, target) {
@@ -639,6 +368,7 @@ async function main() {
     await testSyncStatePathValidation(template, target);
     await testIndexFlagsAndCanonicalBytes(template, target);
     await testUntrackedPayload(template, target);
+    await testVerifiedAuthorityReceipt(root, remote, template, target);
     await testFetchBackedFreshness(root, remote, template, target);
     await testDetachedPublishedReleaseAuthority(root);
     await testRemoteAuthorityMigration(root);

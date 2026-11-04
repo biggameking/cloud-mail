@@ -24,10 +24,7 @@ outputs:
   - database/state plan
   - smoke check and rollback plan
 case_sources:
-  - magic-novel-forge/docs/templates early deployment experience
-  - auto-threads/supabase/functions
-  - FrameCast/cloud
-  - structureUI/services/api
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
   - devrules/workflows/supabase-edge-function-deploy.md

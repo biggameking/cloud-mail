@@ -8,45 +8,95 @@ side_effects: none
 ---
 
 <!-- ============================================================================
-组件规格登记表 —— devrules/workflows/design-new-component.md 的产物。
-用法：
-  1. 复制本表，按项填写（保留小节标题，八项缺一不可）。
-  2. 把「Tokens」块合入 DESIGN.md 的 front matter components:，
-     把其余 prose 合入 DESIGN.md 的 ## Components 章（新增一个 ### 小节）。
-  3. 运行 npm run design:lint 与 npm run design:sync 通过后，才允许开始写组件代码。
+组件契约 —— 复杂、复用、争议或长期维护价值较高时使用的可选模板。
+项目原生组件文档、平台 API 与 token 权威优先；不要为了填表创建变体、尺寸、
+状态、token 或 managed DESIGN.md。简单本地组合可以只留在代码和测试中。
 ============================================================================ -->
 
-### <组件名（英文，与代码文件名一致）>
+### <组件 / 模式名称>
 
-- **Anatomy**：<由哪些部分组成：容器 / 图标 / 标签 / 辅助文字 / 分隔线…及各部分间距（引用 spacing token）>
-- **Variants**：<变体清单与层级关系；每个变体一句话说明何时使用>
-- **Sizes**：<sm/md/lg 的高度、内边距、字号（全部引用 token，禁止新造数值；
-  确需新数值 → 先在 front matter 增加 token 并在对应章节写明理由）>
-- **States**：<状态矩阵，逐个写清视觉变化：
-  default / hover / active / focus-visible（必须遵守全局 ring 规则）/ disabled /
-  loading / error / selected（按需增删）>
-- **Tokens**：<front matter 中登记的键名清单，如 `x-widget(-hover/-active/-disabled)`>
-- **Behavior & A11y**：<键盘操作、aria 角色与属性、焦点管理、触摸目标 ≥ 40px 说明>
-- **Usage**：<什么时候用它、不用它用什么；与相邻组件的关系；数量/密度限制>
-- **Don't**：<本组件专属禁令（至少 2 条，具体可判定）>
+## 1. 准入依据
 
-**Tokens（合入 DESIGN.md front matter 的 components: 下）**
+- 服务的用户任务或重复问题：
+- 当前消费者 / surface：
+- 相近组件、模式与重复实现：
+- 复用阶梯结论：<复用 / 扩展 meaningful variant / 本地组合 / 新建 shared owner>
+- 为什么共享 owner 比本地组合更清晰：
+- owner 与决策状态：<canonical / deprecated / experimental / exception / accidental / 项目等价状态>
 
-```yaml
-  x-widget:
-    backgroundColor: "{colors.<...>}"
-    textColor: "{colors.<...>}"
-    typography: "{typography.<...>}"
-    rounded: "{rounded.<...>}"
-    height: <px>
-    padding: <值或 "{spacing.<...>}">
-  x-widget-hover:
-    backgroundColor: "{colors.<...>}"
+如果没有重复需要或行为 owner，新建共享组件通常不是最佳答案。
+
+## 2. 语义与边界
+
+- semantic role：
+- 什么时候使用：
+- 什么时候不使用；替代方案：
+- 这是 component 还是解决完整任务的 pattern：
+- 内容边界、真实数据与 localization expansion：
+
+## 3. Anatomy 与组合
+
+- 必需与可选部分：
+- 可组合区域：
+- 顺序、对齐、密度和内容极值：
+- 与父 pattern / surface 的责任边界：
+
+## 4. Variants、尺寸与状态
+
+只登记有真实消费者或可达行为的项目。
+
+| Variant / size / state | 使用条件 | 行为与反馈 | 视觉语义 | 消费者 |
+| --- | --- | --- | --- | --- |
+| <default / selected / loading / error / ...> | | | | |
+
+不要机械生成 `sm/md/lg` 或 hover/focus/loading/error 全套矩阵。按目标平台、
+输入方式与可达风险覆盖实际状态。
+
+## 5. Behavior 与 Accessibility
+
+- 输入方式、快捷操作、手势替代与取消/恢复：
+- focus / reading order / semantics / announcements：
+- 目标平台的控件尺寸、间距、文本缩放与对比要求：
+- Reduce Motion、Increase Contrast、RTL、appearance 等相关适配：
+- 复杂或破坏性操作的防错与反馈：
+
+使用平台和项目当前标准；不要把某一 Web/iOS 数值写成跨平台常量。
+
+## 6. Token 与资产依赖
+
+优先复用项目/平台语义。需要 token 时保持单向依赖：
+
+```text
+primitive/global -> semantic/alias -> component/control
 ```
 
-**登记前自检**
+| Purpose | Project-native semantic token / API | Component mapping | Exception reason |
+| --- | --- | --- | --- |
+| <primary action foreground> | | | |
 
-- [ ] 复用阶梯已走完：现有组件不可用、扩展 variant 不合理，才新建（结论写在 PR 描述里）
-- [ ] 所有颜色成对定义并通过对比度（design-lint 校验 backgroundColor/textColor ≥ 4.5:1）
-- [ ] 数值全部来自现有 token；新增 token 已补充到对应章节并说明理由
-- [ ] `npm run design:lint` 无 error；`npm run design:sync` 已运行且产物一并提交
+组件 token 可以引用 semantic token；semantic token 不应反向依赖组件。固定品牌
+资产、图表和平台专属值可作为有理由的例外。
+
+## 7. Consumers、迁移与退役
+
+- 代表性消费者：
+- 新旧映射与迁移范围：
+- deprecated owner 与保留例外：
+- 回退方式：
+
+## 8. 证据
+
+| Dimension | Surface / state | Method | Result | Evidence | Limitations |
+| --- | --- | --- | --- | --- | --- |
+| visual | | | pass / partial / fail / not_observed | | |
+| interaction | | | | | |
+| accessibility | | | | | |
+
+## 完成判断（按实际影响选择）
+
+- [ ] 准入基于重复用户/行为需要，而非为了填满组件库
+- [ ] 相近 owner、消费者和不使用边界清楚
+- [ ] 只覆盖真实 variant、状态、平台和内容风险
+- [ ] 语义 token/平台 API 优先，例外有明确作用
+- [ ] 项目实际采用的构建、测试、预览或检查已运行；未采用项为 N/A
+- [ ] 证据结果与限制如实记录，没有用截图代替交互或可访问性证明

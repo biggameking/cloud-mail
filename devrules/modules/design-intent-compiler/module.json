@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "design-intent-compiler",
+  "revision": 2,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/design-hub",
+  "summary": "Deterministic read-only Design Intent compilation from an authority-bound reviewed Brief, authentic content/state fixtures, project-native owners, and explicit unresolved decisions.",
+  "provides": {
+    "capabilities": [
+      "design.intent@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "design-intelligence-hub"
+    ],
+    "capabilities": [
+      "design.hub-contract@1"
+    ],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "intent-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/design-hub",
+      "files": [
+        "intent-contract.mjs",
+        "intent.mjs",
+        "preference-read.mjs"
+      ]
+    },
+    {
+      "id": "intent-contract-data",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "design-hub/intent-schema-registry.json"
+    },
+    {
+      "id": "intent-templates",
+      "kind": "template",
+      "mode": "set",
+      "source": "templates/design-hub",
+      "files": [
+        "preference-context.template.json",
+        "surface-graph.template.json",
+        "content-state-fixtures.template.json",
+        "unresolved-decision-ledger.template.json",
+        "design-intent.template.json"
+      ]
+    },
+    {
+      "id": "intent-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/design-intent-compiler.md"
+    },
+    {
+      "id": "intent-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/design-intent-compilation.md"
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "design-intelligence-hub",
+      "design-direction-exploration"
+    ],
+    "commands": [
+      "design-hub"
+    ],
+    "capabilities": [
+      "design.intent@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/design-hub-intent-contract-selftest.mjs",
+      "test:scripts/design-hub-intent-selftest.mjs",
+      "test:scripts/design-hub-intent-cli-selftest.mjs",
+      "test:scripts/design-hub-intent-module-selftest.mjs",
+      "test:scripts/design-hub-pilot-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:design-intent-compiler",
+    "sourceRevision": "revision:2",
+    "reviewedAt": "2026-08-27",
+    "evidenceRefs": [
+      "test:scripts/design-hub-intent-contract-selftest.mjs",
+      "test:scripts/design-hub-intent-selftest.mjs",
+      "test:scripts/design-hub-intent-cli-selftest.mjs",
+      "test:scripts/design-hub-intent-module-selftest.mjs",
+      "test:scripts/design-hub-pilot-selftest.mjs"
+    ]
+  }
+}

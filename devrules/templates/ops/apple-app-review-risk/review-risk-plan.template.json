@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "recordType": "apple-app-review-risk-plan",
+  "project": {
+    "id": "replace-with-project-id",
+    "displayName": "Replace With App Name"
+  },
+  "release": {
+    "candidateId": "replace-with-candidate-id",
+    "sourceCommit": ""
+  },
+  "policySnapshot": {
+    "checkedAt": "",
+    "validUntil": "",
+    "sources": []
+  },
+  "applicability": [],
+  "controlDecisions": [],
+  "evidence": []
+}

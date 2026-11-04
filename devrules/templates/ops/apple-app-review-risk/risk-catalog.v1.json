@@ -1,0 +1,1450 @@
+{
+  "schemaVersion": 1,
+  "recordType": "apple-app-review-risk-catalog",
+  "catalogVersion": "1.7.0",
+  "derivedFrom": {
+    "title": "苹果 App Store 审核拒绝风险研究报告",
+    "observedDeclaredCount": 56,
+    "normalizedUniqueControlCount": 98,
+    "note": "The source report declares 56 risks but contains 87 unique control IDs; B09, B10, B11, B12, B13, C14, C15, C16, M11, M12, and P19 were added from current Apple policy/provider guidance and production review retrospectives."
+  },
+  "policySources": [
+    {
+      "id": "app-review-guidelines",
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "software-requirements",
+      "url": "https://developer.apple.com/app-store/review/guidelines/#software-requirements",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "app-store-connect-metadata",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-app-information/",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "age-ratings",
+      "url": "https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "privacy-and-data-use",
+      "url": "https://developer.apple.com/app-store/user-privacy-and-data-use/",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "privacy-manifests",
+      "url": "https://developer.apple.com/documentation/bundleresources/privacy_manifest_files",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "third-party-sdk-requirements",
+      "url": "https://developer.apple.com/support/third-party-SDK-requirements/",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "in-app-purchase",
+      "url": "https://developer.apple.com/in-app-purchase/",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "export-compliance",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-export-compliance/",
+      "authority": "official",
+      "volatile": true
+    },
+    {
+      "id": "app-review-information",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/provide-review-information/",
+      "authority": "official",
+      "volatile": true
+    }
+  ],
+  "categories": {
+    "C": {
+      "name": "code-and-runtime",
+      "description": "Completeness, binary, dynamic-code, WebKit, and network compatibility"
+    },
+    "M": {
+      "name": "metadata",
+      "description": "Listing metadata, screenshots, seller identity, URLs, ratings, and review text"
+    },
+    "P": {
+      "name": "privacy-permissions-and-login",
+      "description": "Privacy, permissions, tracking, account deletion, login, and HealthKit"
+    },
+    "L": {
+      "name": "legal-safety-and-content",
+      "description": "UGC, children, medical, rights, brands, and regulated content"
+    },
+    "B": {
+      "name": "business-and-payments",
+      "description": "IAP, subscriptions, external links, reader and enterprise exceptions"
+    },
+    "S": {
+      "name": "security-and-regulatory",
+      "description": "ATS, encryption/export, signing identity, geography, and support"
+    },
+    "U": {
+      "name": "product-quality-and-utility",
+      "description": "Minimum functionality, spam, ads, resources, settings, and discoverability"
+    },
+    "T": {
+      "name": "third-party-sdks-and-web",
+      "description": "SDK privacy manifests, required-reason APIs, ads, and embedded web tracking"
+    },
+    "R": {
+      "name": "review-reproducibility",
+      "description": "Demo access, review steps, videos, business explanation, and consistency"
+    }
+  },
+  "statuses": [
+    "passed",
+    "blocked",
+    "awaiting_decision",
+    "stale",
+    "draft",
+    "not_applicable"
+  ],
+  "stages": [
+    "baseline",
+    "candidate",
+    "submission"
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "title": "启动即崩溃",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 App Completeness",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "登录时崩溃",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 App Completeness",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "iPad 兼容性问题",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 / 2.4.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "未处理异常导致空白页/卡死",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 App Completeness",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "直接调用私有 API",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.1 Software Requirements",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "第三方 SDK 带入私有 API",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "自定义方法名撞私有 selector",
+      "category": "C",
+      "severity": "medium",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "加壳、混淆、selector mangling",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.3.1 / 2.5",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "热更新下载执行代码",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "脚本执行改变功能",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "隐藏/休眠功能未披露",
+      "category": "C",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.3.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "非 WebKit Web 内容方案",
+      "category": "C",
+      "severity": "medium",
+      "gate": "G7",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.6",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "IPv6-only 网络不通",
+      "category": "C",
+      "severity": "high",
+      "gate": "G8",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.5.5",
+      "officialRefs": [
+        "app-review-guidelines",
+        "software-requirements"
+      ]
+    },
+    {
+      "id": "C14",
+      "title": "通用 App 缺少同一候选版本的实体 iPhone 与 iPad 证据",
+      "category": "C",
+      "severity": "high",
+      "gate": "G8",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 / 2.4.1",
+      "officialRefs": ["app-review-guidelines"]
+    },
+    {
+      "id": "C15",
+      "title": "文件查看、选取或项目文档能力未正确接入 Files/iCloud 文档，或被误判为不适用",
+      "category": "C",
+      "severity": "high",
+      "gate": "G8",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.5.15 / 2.1",
+      "officialRefs": ["app-review-guidelines", "software-requirements"]
+    },
+    {
+      "id": "C16",
+      "title": "默认启用 Designed for iPhone/iPad on Mac 或 Apple Vision Pro，但未做范围决策、候选验证与 provider 回读",
+      "category": "C",
+      "severity": "high",
+      "gate": "G8",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "2.3.1 / 2.4.1 / 2.4.5",
+      "officialRefs": ["app-review-guidelines", "app-store-connect-metadata"]
+    },
+    {
+      "id": "M01",
+      "title": "App 名称包含无关词",
+      "category": "M",
+      "severity": "medium",
+      "gate": "G3",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.3.7 / 2.3",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "副标题塞关键词或夸大表述",
+      "category": "M",
+      "severity": "medium",
+      "gate": "G3",
+      "assessment": "manual",
+      "requiredStage": "submission",
+      "guideline": "2.3.7",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "关键词堆砌或商标词",
+      "category": "M",
+      "severity": "high",
+      "gate": "G3",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.3.7",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "截图只放登录页、标题图或启动页",
+      "category": "M",
+      "severity": "medium",
+      "gate": "G3",
+      "assessment": "manual",
+      "requiredStage": "submission",
+      "guideline": "2.3.3",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "截图、描述与实际不一致",
+      "category": "M",
+      "severity": "high",
+      "gate": "G3",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "2.3.1 / 2.3.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "元数据出现其它平台名称/图标",
+      "category": "M",
+      "severity": "medium",
+      "gate": "G3",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.3.10",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Seller/Company 名称与品牌不匹配",
+      "category": "M",
+      "severity": "high",
+      "gate": "G3",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "开发者协议 / 5.2.1 / 4.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "Support URL / Privacy Policy URL 无效",
+      "category": "M",
+      "severity": "high",
+      "gate": "G3",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "1.5 / App Information",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "年龄分级未按当前能力问题、OS 与地区结果完成",
+      "category": "M",
+      "severity": "high",
+      "gate": "G3",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "2.3.6",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata",
+        "age-ratings"
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "“What’s New” 或审核备注过于笼统",
+      "category": "M",
+      "severity": "high",
+      "gate": "G3",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "2.3.12 / 2.3.1 / 2.1 Information Needed",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-store-connect-metadata"
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "多语言商店截图覆盖未按已声明的地区与设备策略闭环",
+      "category": "M",
+      "severity": "medium",
+      "gate": "G4",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "2.3.3 / screenshot localization",
+      "officialRefs": ["app-review-guidelines", "app-store-connect-metadata"]
+    },
+    {
+      "id": "M12",
+      "title": "App Accessibility 商店声明未做范围决策，或声明超出候选证据",
+      "category": "M",
+      "severity": "medium",
+      "gate": "G3",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "2.3.1 / 2.3.2 / accessibility metadata",
+      "officialRefs": ["app-review-guidelines", "app-store-connect-metadata"]
+    },
+    {
+      "id": "P01",
+      "title": "隐私政策缺失或不可访问",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "5.1.1 / 3.1.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "权限用途说明过于笼统",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1 / HIG",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "联系人权限说明不明确",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "定位用途文案与时机不清",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.5",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "后台定位无直接用户价值",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "2.5.4 / 5.1.5",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "后台定位功能位置不可复现",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "2.5.4 / 2.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "ATT 隐私标签显示在跟踪，但未弹 ATT",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.2 Data Use and Sharing",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "`NSUserTrackingUsageDescription` 导致隐私页“卡死”或强制选择",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "App Privacy 阻塞 / 5.1.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "Cookie / Web 内容会跟踪，但审核路径未先授权",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "设备指纹或持久唯一标识",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.2 / 开发者协议",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "强制收集不必要个人信息",
+      "category": "P",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "submission",
+      "guideline": "5.1.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P12",
+      "title": "账号创建后没有 app 内删除账号",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.1(v)",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P13",
+      "title": "仅用第三方登录却未提供 Sign in with Apple",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "4.8",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P14",
+      "title": "Sign in with Apple 按钮样式不规范",
+      "category": "P",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "4.8 / HIG",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P15",
+      "title": "第三方登录不满足 Apple 2024 隐私条件",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "4.8",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P16",
+      "title": "HealthKit 权限键缺失",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.1 / 权限声明",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P17",
+      "title": "HealthKit 集成未在元数据与 UI 中明确说明",
+      "category": "P",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "submission",
+      "guideline": "4.2.1 / 2.5.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P18",
+      "title": "被依赖误带入 HealthKit",
+      "category": "P",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.1 / metadata",
+      "officialRefs": [
+        "app-review-guidelines",
+        "privacy-and-data-use"
+      ]
+    },
+    {
+      "id": "P19",
+      "title": "隐私政策或使用条款内容空泛、仅本地更新或公共页面仍为旧版本",
+      "category": "P",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "5.1.1 / 3.1.2",
+      "officialRefs": ["app-review-guidelines", "privacy-and-data-use"]
+    },
+    {
+      "id": "L01",
+      "title": "UGC 无过滤、举报、拉黑",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "1.2 UGC",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "随机聊天、色情、物化、霸凌",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "1.1 / 1.2",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L03",
+      "title": "Kids Category 含第三方分析或广告",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "1.3 / 5.1.4",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L04",
+      "title": "非 Kids Category 却在元数据中写“For Kids”",
+      "category": "L",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.3.8 / 5.1.4",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L05",
+      "title": "年龄分级低估真实内容",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "2.3.6",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L06",
+      "title": "医疗虚假测量或缺少方法学/监管证明",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "1.4.1",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L07",
+      "title": "药物剂量计算器无合格主体背书",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "1.4.2",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L08",
+      "title": "版权/直播/第三方内容授权缺失",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "5.2.1 / 5.2.2 / 5.2.3",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L09",
+      "title": "品牌/商标/Copycat 问题",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "5.2.1 / 4.1",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "赌博与地域牌照不足",
+      "category": "L",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "Safety / Legal",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "B01",
+      "title": "IAP 不可见、不可购买或审核找不到",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "2.1(b) / 3.1.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "外链注册/订阅绕过 IAP",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "3.1.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "B2B / 企业例外没有解释清楚",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "3.1.1 / 3.1.3",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "订阅条款、隐私政策、EULA 链接缺失",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "3.1.2 / Paid Apps Agreement",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "使用 Apple 标准 EULA 但描述里没放功能性链接",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "3.1.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "自动续订订阅类型不适用",
+      "category": "B",
+      "severity": "medium",
+      "gate": "G6",
+      "assessment": "provider",
+      "requiredStage": "submission",
+      "guideline": "3.1.2",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "Reader app entitlement 使用错误",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "3.1.3(a) / entitlement rules",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "错把普通 app 当 Reader app / entitlement 适用范围误判",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "3.1.3(a) / entitlement",
+      "officialRefs": [
+        "app-review-guidelines",
+        "in-app-purchase"
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "将 iCloud 等 Apple 内置能力或服务本身作为付费权益",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "4.10 Hardware Compatibility",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "相同订阅权益仅周期不同却配置为不同服务层级",
+      "category": "B",
+      "severity": "high",
+      "gate": "G6",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "3.1.2(b)",
+      "officialRefs": ["app-review-guidelines", "in-app-purchase"]
+    },
+    {
+      "id": "B11",
+      "title": "正式候选包误带 StoreKit 测试配置、本地测试价格或优惠",
+      "category": "B",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "binary",
+      "requiredStage": "candidate",
+      "guideline": "2.1 / 2.3.1 / 3.1.1",
+      "officialRefs": ["app-review-guidelines", "in-app-purchase"]
+    },
+    {
+      "id": "B12",
+      "title": "正式候选包误带 AppleDouble 或桌面文件系统元数据",
+      "category": "B",
+      "severity": "high",
+      "gate": "G7",
+      "assessment": "binary",
+      "requiredStage": "candidate",
+      "guideline": "2.1 / 2.3.1 / 2.5.1",
+      "officialRefs": ["app-review-guidelines", "software-requirements"]
+    },
+    {
+      "id": "B13",
+      "title": "IAP、订阅与订阅组本地化未按已声明的发行语言策略闭环",
+      "category": "B",
+      "severity": "medium",
+      "gate": "G6",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "2.3.1 / 3.1.2 / commerce localization",
+      "officialRefs": ["app-review-guidelines", "app-store-connect-metadata", "in-app-purchase"]
+    },
+    {
+      "id": "S01",
+      "title": "ATS 任意放开但无充分理由",
+      "category": "S",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "ATS review / Security",
+      "officialRefs": [
+        "app-review-guidelines",
+        "export-compliance"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "导出合规 / 加密声明未完成",
+      "category": "S",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "Export Compliance",
+      "officialRefs": [
+        "app-review-guidelines",
+        "export-compliance"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "在描述中宣称“加密”，但未同步导出合规",
+      "category": "S",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "Export Compliance / 2.3",
+      "officialRefs": [
+        "app-review-guidelines",
+        "export-compliance"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "`ITSAppUsesNonExemptEncryption` 配置错误",
+      "category": "S",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "Compliance 阻塞",
+      "officialRefs": [
+        "app-review-guidelines",
+        "export-compliance"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "证书/品牌关系与 Wallet/通行证不一致",
+      "category": "S",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "submission",
+      "guideline": "1.5 / Wallet signing",
+      "officialRefs": [
+        "app-review-guidelines",
+        "export-compliance"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "地区限制与法律合规说明不足",
+      "category": "S",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "Legal / Safety",
+      "officialRefs": [
+        "app-review-guidelines",
+        "export-compliance"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "支持联系方式不准确",
+      "category": "S",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "provider",
+      "requiredStage": "submission",
+      "guideline": "1.5 Developer Information",
+      "officialRefs": [
+        "app-review-guidelines",
+        "export-compliance"
+      ]
+    },
+    {
+      "id": "U01",
+      "title": "纯 WebView / 网站壳",
+      "category": "U",
+      "severity": "high",
+      "gate": "G1",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "4.2 / 4.2.2",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "U02",
+      "title": "模板化/白标/马甲包",
+      "category": "U",
+      "severity": "high",
+      "gate": "G1",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "4.3 Spam / 4.2.6",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "U03",
+      "title": "贴纸/内容包型 app 被判 spam",
+      "category": "U",
+      "severity": "medium",
+      "gate": "G1",
+      "assessment": "manual",
+      "requiredStage": "submission",
+      "guideline": "4.3",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "U04",
+      "title": "广告形态不当或无法举报不适龄广告",
+      "category": "U",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "1.3 / 2.5.18",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "U05",
+      "title": "电池/资源消耗异常，或有限后台任务用途、取消与终止不合规",
+      "category": "U",
+      "severity": "high",
+      "gate": "G8",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.4.2 / 2.5.4",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "U06",
+      "title": "引导用户修改无关系统设置",
+      "category": "U",
+      "severity": "medium",
+      "gate": "G1",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.4.4",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "U07",
+      "title": "Sign in / 第三方登录在某设备上需要安装其它 app",
+      "category": "U",
+      "severity": "medium",
+      "gate": "G8",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 / UX quality",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "U08",
+      "title": "“功能存在，但审核员找不到”",
+      "category": "U",
+      "severity": "high",
+      "gate": "G1",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "2.1 Information Needed",
+      "officialRefs": [
+        "app-review-guidelines"
+      ]
+    },
+    {
+      "id": "T01",
+      "title": "SDK 行为与隐私标签不一致",
+      "category": "T",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.2 / App Privacy",
+      "officialRefs": [
+        "privacy-manifests",
+        "third-party-sdk-requirements"
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "Kids/未成年人场景接入 Firebase Analytics 等",
+      "category": "T",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "1.3 / 5.1.4",
+      "officialRefs": [
+        "privacy-manifests",
+        "third-party-sdk-requirements"
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "常用第三方 SDK 缺少 Privacy Manifest 或签名",
+      "category": "T",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "提交阻塞 / privacy requirements",
+      "officialRefs": [
+        "privacy-manifests",
+        "third-party-sdk-requirements"
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "Required Reason API 缺少声明",
+      "category": "T",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "Privacy declaration / submission warnings",
+      "officialRefs": [
+        "privacy-manifests",
+        "third-party-sdk-requirements"
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "app 层 manifest 试图替 SDK 背锅",
+      "category": "T",
+      "severity": "medium",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "提交警告/拒绝",
+      "officialRefs": [
+        "privacy-manifests",
+        "third-party-sdk-requirements"
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "广告基于敏感数据做定向",
+      "category": "T",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.5.18 / 1.3 / 5.1",
+      "officialRefs": [
+        "privacy-manifests",
+        "third-party-sdk-requirements"
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "跨域 / 外部网页请求把 Web 风险带进 app",
+      "category": "T",
+      "severity": "high",
+      "gate": "G5",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "5.1.2",
+      "officialRefs": [
+        "privacy-manifests",
+        "third-party-sdk-requirements"
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "未提供 demo 账号或 demo mode",
+      "category": "R",
+      "severity": "high",
+      "gate": "G9",
+      "assessment": "provider",
+      "requiredStage": "candidate",
+      "guideline": "2.1 App Completeness",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-review-information"
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "测试账号被第三方风控拦截",
+      "category": "R",
+      "severity": "high",
+      "gate": "G9",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 / login inaccessible",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-review-information"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "审核备注没写可复现步骤",
+      "category": "R",
+      "severity": "high",
+      "gate": "G9",
+      "assessment": "manual",
+      "requiredStage": "candidate",
+      "guideline": "2.1 Information Needed",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-review-information"
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "缺少演示视频",
+      "category": "R",
+      "severity": "medium",
+      "gate": "G9",
+      "assessment": "runtime",
+      "requiredStage": "candidate",
+      "guideline": "2.1 / review blocked",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-review-information"
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "审核员不理解业务模型/IAP 价值",
+      "category": "R",
+      "severity": "medium",
+      "gate": "G9",
+      "assessment": "provider",
+      "requiredStage": "submission",
+      "guideline": "3 Business / 2.1 Information Needed",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-review-information"
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "元数据、二进制、审核备注三方不一致",
+      "category": "R",
+      "severity": "high",
+      "gate": "G9",
+      "assessment": "heuristic",
+      "requiredStage": "baseline",
+      "guideline": "2.3 / 5.1 / 3.1",
+      "officialRefs": [
+        "app-review-guidelines",
+        "app-review-information"
+      ]
+    }
+  ]
+}

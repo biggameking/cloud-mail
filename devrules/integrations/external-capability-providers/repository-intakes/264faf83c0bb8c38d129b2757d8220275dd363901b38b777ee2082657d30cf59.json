@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:jexp/neo4jev",
+  "repository": "https://github.com/jexp/neo4jev",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/jexp/neo4jev"
+  ],
+  "disposition": "candidate",
+  "reason": "有界图搜索是可迁移的检索方法；不要求新数据库或改变现有知识权威。",
+  "reviews": [
+    {
+      "commit": "d157bbe496eb91813475156942bef1c6badfb342",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/jexp/neo4jev/blob/d157bbe496eb91813475156942bef1c6badfb342/README.md",
+        "https://github.com/jexp/neo4jev/blob/d157bbe496eb91813475156942bef1c6badfb342/src/neo4jev/navigator.py",
+        "https://github.com/jexp/neo4jev/blob/d157bbe496eb91813475156942bef1c6badfb342/src/neo4jev/neo4j_access.py",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "retrieval.bounded-graph-navigation",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills",
+            "traderules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "knowledge-graph.candidate-navigation"
+          ],
+          "triggers": [
+            "graph navigation",
+            "关系路径候选",
+            "已有知识图谱多跳查找"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "已有图谱的有来源候选边、明确目标、固定版本及检索预算。",
+          "output": "待核查的候选路径、所用边及未覆盖范围。",
+          "entrypoint": "src/neo4jev/navigator.py: one_hop / goal_view / _select_branches。",
+          "mode": "method-absorption",
+          "steps": [
+            "先确认 existing graph owner 和实际多跳瓶颈。",
+            "模型仅在已召回且允许的边中排序。",
+            "保留搜索预算、遗漏范围并通过来源读回验证终点。"
+          ],
+          "verification": "目标命中、正确路径、证据读回和召回范围；低分及预算耗尽不能被记为不存在。",
+          "fallback": "回到原图查询/全文检索；无法可靠选择时停止扩展并报告未覆盖。",
+          "evidenceRefs": [
+            "https://github.com/jexp/neo4jev/blob/d157bbe496eb91813475156942bef1c6badfb342/README.md",
+            "https://github.com/jexp/neo4jev/blob/d157bbe496eb91813475156942bef1c6badfb342/src/neo4jev/navigator.py",
+            "https://github.com/jexp/neo4jev/blob/d157bbe496eb91813475156942bef1c6badfb342/src/neo4jev/neo4j_access.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:50.834Z",
+  "updatedAt": "2026-09-20T05:16:50.834Z",
+  "digest": "sha256:e91b69282492ac9b7d4cf314ee4f3eecf35328a9cb1ec5661f5d28169a65aa1f"
+}

@@ -1,0 +1,23 @@
+{
+  "app": {
+    "name": "<app-name>",
+    "platform": "iOS",
+    "candidateIdPrefix": "<stable-product-platform-slug>",
+    "bundleId": "<bundle-id>",
+    "appStoreConnectAppId": "<optional-app-id>",
+    "teamId": "<optional-team-id>",
+    "internalGroup": "<existing-internal-group>",
+    "externalGroup": "<optional-external-group>"
+  },
+  "baseline": {
+    "marketingVersion": "1.0.0",
+    "buildNumber": 19,
+    "sourceCommit": null,
+    "comparisonCommit": "HEAD",
+    "distributionStatus": "internal-testing",
+    "qaStatus": "pending",
+    "appleBuildId": "<optional-apple-build-id>",
+    "ipaSha256": null,
+    "summary": "从当前已提交的 TestFlight Build 开始受管，更早历史不回填。"
+  }
+}

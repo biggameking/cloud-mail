@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/style-prompt-recipe.schema.json",
+  "title": "devrules Style Prompt Recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "format", "profile", "target", "style", "variables", "opening", "core", "conditional", "negative", "guardrails", "outputContract"],
+  "properties": {
+    "schemaVersion": { "enum": [1, 2] },
+    "format": { "const": "devrules-style-prompt-recipe" },
+    "profile": { "enum": ["devrules-style-prompt@1", "devrules-style-prompt@2"] },
+    "target": { "enum": ["image", "ui", "game-art"] },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "dnaDigest", "evidenceClass"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" },
+        "dnaDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "evidenceClass": { "enum": ["single-reference", "multi-image-consensus"] },
+        "independenceClass": { "enum": ["single-family", "multi-family"] }
+      }
+    },
+    "variables": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/variable" } },
+    "opening": { "$ref": "#/$defs/text" },
+    "core": { "type": "array", "items": { "$ref": "#/$defs/directive" } },
+    "conditional": { "type": "array", "items": { "$ref": "#/$defs/directive" } },
+    "negative": { "type": "array", "items": { "$ref": "#/$defs/negative" } },
+    "guardrails": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "outputContract": { "$ref": "#/$defs/text" },
+    "semantic": { "$ref": "#/$defs/semantic" }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "variable": {
+      "type": "object", "additionalProperties": false, "required": ["name", "required", "description"],
+      "properties": { "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "required": { "type": "boolean" }, "description": { "$ref": "#/$defs/text" } }
+    },
+    "directive": {
+      "type": "object", "additionalProperties": false, "required": ["axis", "key", "instruction", "observation", "evidence"],
+      "properties": {
+        "axis": { "enum": ["medium", "composition", "color", "lineShape", "lighting", "depth", "textureMaterial", "typography", "imagery", "motion", "uiLayout", "uiComponents", "camera", "silhouette", "worldbuilding", "gameplayReadability", "assetProduction", "rendering"] },
+        "key": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "instruction": { "$ref": "#/$defs/text" },
+        "observation": { "$ref": "#/$defs/text" },
+        "evidence": {
+          "type": "object", "additionalProperties": false, "required": ["confidence", "supportCount", "supportTotal", "supportRatio"],
+          "properties": { "confidence": { "type": "number", "minimum": 0, "maximum": 1 }, "supportCount": { "type": "integer", "minimum": 1 }, "supportTotal": { "type": "integer", "minimum": 1 }, "supportRatio": { "type": "number", "minimum": 0, "maximum": 1 }, "supportUnit": { "enum": ["image", "evidence-family"] } }
+        }
+      }
+    },
+    "negative": {
+      "type": "object", "additionalProperties": false, "required": ["key", "description"],
+      "properties": { "key": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }, "description": { "$ref": "#/$defs/text" } }
+    },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "slugs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
+    "texts": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profileDigest", "artifactClass", "classifications", "portableStyleName", "portableSummary", "signatureMechanisms", "exclusions", "targetFit", "selectedRecipes"],
+      "properties": {
+        "profileDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "artifactClass": { "$ref": "#/$defs/slug" },
+        "classifications": { "type": "object", "additionalProperties": { "$ref": "#/$defs/slugs" } },
+        "portableStyleName": { "$ref": "#/$defs/text" },
+        "portableSummary": { "$ref": "#/$defs/text" },
+        "signatureMechanisms": { "allOf": [{ "$ref": "#/$defs/texts" }, { "minItems": 3 }] },
+        "exclusions": { "allOf": [{ "$ref": "#/$defs/texts" }, { "minItems": 1 }] },
+        "targetFit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "rationale", "portableMechanisms", "constraints"],
+          "properties": {
+            "status": { "enum": ["primary", "supported", "conditional"] },
+            "rationale": { "$ref": "#/$defs/text" },
+            "portableMechanisms": { "allOf": [{ "$ref": "#/$defs/texts" }, { "minItems": 1 }] },
+            "constraints": { "allOf": [{ "$ref": "#/$defs/texts" }, { "minItems": 1 }] }
+          }
+        },
+        "selectedRecipes": { "allOf": [{ "$ref": "#/$defs/slugs" }, { "minItems": 1 }] }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schemaVersion": { "const": 2 } }, "required": ["schemaVersion"] },
+      "then": { "required": ["semantic"], "properties": { "profile": { "const": "devrules-style-prompt@2" } } },
+      "else": { "not": { "required": ["semantic"] }, "properties": { "profile": { "const": "devrules-style-prompt@1" }, "target": { "enum": ["image", "ui"] } } }
+    }
+  ]
+}

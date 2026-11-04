@@ -1,0 +1,4031 @@
+{
+  "schemaVersion": 1,
+  "description": "Representative prompt-routing compatibility corpus. mustInclude is mandatory; mustExclude protects important false-positive boundaries.",
+  "cases": [
+    {
+      "id": "website-minimal-clone",
+      "prompt": "克隆 https://example.com",
+      "mustInclude": [
+        "website-reconstruction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "website-url-first-clone",
+      "prompt": "https://example.com 克隆一下",
+      "mustInclude": [
+        "website-reconstruction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "website-minimal-en",
+      "prompt": "clone https://example.com",
+      "mustInclude": [
+        "website-reconstruction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "website-bare-url-no-write",
+      "prompt": "https://example.com",
+      "mustInclude": [],
+      "mustExclude": [
+        "website-reconstruction"
+      ]
+    },
+    {
+      "id": "website-clone-zh",
+      "prompt": "克隆网站 https://example.com/，还原页面布局和交互",
+      "mustInclude": [
+        "website-reconstruction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "website-clone-en",
+      "prompt": "Clone https://example.com/ into our existing frontend",
+      "mustInclude": [
+        "website-reconstruction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "website-clone-research-only",
+      "prompt": "只研究 https://example.com/ 的网站克隆能力，不要实现",
+      "mustInclude": [],
+      "mustExclude": [
+        "website-reconstruction"
+      ]
+    },
+    {
+      "id": "website-not-git-clone",
+      "prompt": "git clone https://github.com/example/site.git",
+      "mustInclude": [],
+      "mustExclude": [
+        "website-reconstruction"
+      ]
+    },
+    {
+      "id": "website-not-image-reproduction",
+      "prompt": "Reproduce this screenshot pixel-perfect at its viewport",
+      "mustInclude": [
+        "reference-ui-reproduction"
+      ],
+      "mustExclude": [
+        "website-reconstruction"
+      ]
+    },
+    {
+      "id": "website-not-image-url",
+      "prompt": "Reproduce this image https://example.com/mockup.png as native iOS UI",
+      "mustInclude": [],
+      "mustExclude": [
+        "website-reconstruction"
+      ]
+    },
+    {
+      "id": "website-source-research-not-execution",
+      "prompt": "深度研究这个网站克隆仓库 https://github.com/example/cloner 并对比现有工作系统",
+      "mustInclude": [],
+      "mustExclude": [
+        "website-reconstruction"
+      ]
+    },
+    {
+      "id": "resident-autonomous-research-vague-intent-zh",
+      "prompt": "给我们的代理增加主动思考学习，从模糊目标形成研究计划并做有限实验。",
+      "mustInclude": [
+        "resident-operator-supervision"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "resident-research-mode-en",
+      "prompt": "Give the resident Agent an autonomous research mode with bounded experiments.",
+      "mustInclude": [
+        "resident-operator-supervision"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "speech-fuzzy-not-resident-research",
+      "prompt": "代理把语音里的模糊词纠正一下。",
+      "mustInclude": [],
+      "mustExclude": [
+        "resident-operator-supervision"
+      ]
+    },
+    {
+      "id": "unrelated-weather",
+      "prompt": "今天的天气怎么样？",
+      "mustInclude": [],
+      "mustExclude": [
+        "before-edit-route",
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "plan-devrules-without-editing-zh",
+      "prompt": "请深入规划如何调整 devrules 代码修改规则，暂不修改。",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "before-edit-route",
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "devrules-crash-protection-policy-not-failure-zh",
+      "prompt": "维护 devrules 代码规则，禁止无证据的兜底，同时保留真实崩溃防护。",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "simple-typo-fix-zh",
+      "prompt": "把这个函数返回文案里的一个错别字修正，并运行最近的现有检查。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "architecture-change-review",
+        "failure-root-cause",
+        "full-repository-audit",
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "plan-devrules-without-editing-en",
+      "prompt": "Plan how to simplify the devrules code-change workflow; do not modify code yet.",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "before-edit-route",
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "scoped-no-edit-constraint-still-edits-en",
+      "prompt": "Fix the parser bug, but do not modify unrelated tests.",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "full-repository-audit"
+      ]
+    },
+    {
+      "id": "scoped-no-edit-constraint-still-edits-zh",
+      "prompt": "修复解析器问题，但不要修改测试。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "full-repository-audit"
+      ]
+    },
+    {
+      "id": "devrules-capability-module-engine-zh",
+      "prompt": "把这个项目长期使用的 MCP、Skill 和 Agent 插件能力抽象成 devrules 自己的外挂模块，并按宿主原生能力决定投影，避免和 Agent 耦合。",
+      "mustInclude": [
+        "capability-module-engine",
+        "devrules-system-change",
+        "external-capability-adoption"
+      ],
+      "mustExclude": [
+        "pi-plugin-management"
+      ]
+    },
+    {
+      "id": "ordinary-project-library-is-not-capability-module",
+      "prompt": "给这个 Node 项目安装一个普通的日期处理库并补上单元测试。",
+      "mustInclude": [],
+      "mustExclude": [
+        "capability-module-engine"
+      ]
+    },
+    {
+      "id": "governed-web-acquisition-zh",
+      "prompt": "请联网搜索 Brave Search API 的官方资料，抓取官方页面，并用段落证据核验接口鉴权方式。",
+      "mustInclude": [
+        "web-research-acquisition"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "local-file-reading-is-not-web-acquisition",
+      "prompt": "读取仓库里的 README.md 并总结本地内容，不要联网。",
+      "mustInclude": [],
+      "mustExclude": [
+        "web-research-acquisition"
+      ]
+    },
+    {
+      "id": "governed-declarative-agent-dag-zh",
+      "prompt": "请用声明式 Agent DAG 扇出两个独立检查节点，再按依赖流水线汇总；必须有结构化结果、token/时间预算、可恢复日志和 worktree 隔离。",
+      "mustInclude": [
+        "governed-orchestration"
+      ],
+      "mustExclude": [
+        "managed-agent-thread-orchestration"
+      ]
+    },
+    {
+      "id": "native-dynamic-workflow-mapping-en",
+      "prompt": "Map this bounded dynamic workflow to Claude Code native orchestration without duplicating its runtime, while reporting budget and resume gaps.",
+      "mustInclude": [
+        "governed-orchestration"
+      ],
+      "mustExclude": [
+        "managed-agent-thread-orchestration"
+      ]
+    },
+    {
+      "id": "resident-agent-lanes-are-not-declarative-dag",
+      "prompt": "Keep one main task and three resident themed executor tasks consuming durable FIFO queues without interrupting each other.",
+      "mustInclude": [
+        "managed-agent-thread-orchestration"
+      ],
+      "mustExclude": [
+        "governed-orchestration"
+      ]
+    },
+    {
+      "id": "ordinary-subagent-delegation-is-not-governed-dag",
+      "prompt": "Ask one helper agent to quickly inspect this file and report back.",
+      "mustInclude": [],
+      "mustExclude": [
+        "governed-orchestration",
+        "managed-agent-thread-orchestration"
+      ]
+    },
+    {
+      "id": "device-baseline-and-speech-correction-zh",
+      "prompt": "请维护这台设备的系统、终端、VPN 网络环境基线，并管理语音识别纠错偏好。",
+      "mustInclude": [
+        "device-baseline-and-speech-preferences"
+      ],
+      "mustExclude": [
+        "idle-resource-maintenance"
+      ]
+    },
+    {
+      "id": "swift-build-failure",
+      "prompt": "Fix the failing Swift build error without changing unrelated behavior.",
+      "mustInclude": [
+        "before-edit-route",
+        "ios-build-error-triage"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "root-cause",
+      "prompt": "The test failed with unexpected behavior. Diagnose the root cause before changing code.",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "repair-did-not-work-zh",
+      "prompt": "Agent 已经修了，但问题还是存在。请重新定位并真正修好。",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "wrong-behavior-root-cause-zh",
+      "prompt": "这个行为不对，请把根本原因找到再修。",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "local-detail-defect-fast-path-zh",
+      "prompt": "这个按钮样式偏了一点，修一下细节。",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": [
+        "architecture-change-review"
+      ]
+    },
+    {
+      "id": "recurring-structural-defect-zh",
+      "prompt": "这个模块反复出错，可能是架构设计问题，请查根因并修复。",
+      "mustInclude": [
+        "failure-root-cause",
+        "architecture-change-review"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "repair-did-not-work-en",
+      "prompt": "The previous fix did not fix the issue; the wrong behavior remains.",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "debug-policy-maintenance-is-not-live-failure-zh",
+      "prompt": "请优化 devrules 调试规则，要求 Agent 遇到问题先复现再修复。",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "debug-experience-library-zh",
+      "prompt": "请维护项目的 Debug 经验库，把故障案例、复发和旧方案失效情况整理好并提炼架构改进。",
+      "mustInclude": [
+        "debug-experience-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "debug-experience-library-en",
+      "prompt": "Audit and distill this project's debug knowledge base, including recurrences and remedies that stopped working.",
+      "mustInclude": [
+        "debug-experience-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "debug-experience-web-failure-en",
+      "prompt": "The Web runtime route crashed unexpectedly. Diagnose and fix the root cause.",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "debug-experience-ios-failure-en",
+      "prompt": "The iOS app build fails in Xcode with a missing module error. Diagnose the root cause.",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "debug-experience-android-failure-en",
+      "prompt": "The Android app crashes during instrumentation. Diagnose the root cause before changing code.",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "bounded-code-review-zh",
+      "prompt": "请审查当前未提交的代码改动，重点看看有没有容易遗漏的行为和错误路径问题。",
+      "mustInclude": [
+        "code-review"
+      ],
+      "mustExclude": [
+        "full-repository-audit",
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "bounded-code-review-en",
+      "prompt": "Review my staged and unstaged code changes before merge and report only evidence-backed findings.",
+      "mustInclude": [
+        "code-review"
+      ],
+      "mustExclude": [
+        "full-repository-audit",
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "code-review-feedback-zh",
+      "prompt": "处理这批代码审查反馈，先核实每条意见是否成立再决定是否修复。",
+      "mustInclude": [
+        "code-review"
+      ],
+      "mustExclude": [
+        "full-repository-audit",
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "code-review-and-fix-stays-review-first-en",
+      "prompt": "Review and fix my current staged code changes before handoff.",
+      "mustInclude": [
+        "code-review"
+      ],
+      "mustExclude": [
+        "full-repository-audit",
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "editorial-review-not-code-review",
+      "prompt": "Review this article draft for clarity and tone before publication.",
+      "mustInclude": [],
+      "mustExclude": [
+        "code-review"
+      ]
+    },
+    {
+      "id": "full-repository-audit-zh",
+      "prompt": "产品上线前，请对整个仓库执行一次全量代码与架构审计，修复确认的问题并给出本地验收结论。",
+      "mustInclude": [
+        "full-repository-audit"
+      ],
+      "mustExclude": [
+        "before-edit-route",
+        "architecture-change-review",
+        "code-review"
+      ]
+    },
+    {
+      "id": "full-repository-audit-en",
+      "prompt": "Run a comprehensive repository-wide code and architecture audit, fix accepted findings, and produce a local acceptance verdict.",
+      "mustInclude": [
+        "full-repository-audit"
+      ],
+      "mustExclude": [
+        "before-edit-route",
+        "architecture-change-review",
+        "code-review"
+      ]
+    },
+    {
+      "id": "full-repository-audit-dro-system-zh",
+      "prompt": "请用智能中枢审视整个 DRO 系统，逐个检查各个模块和工作流是否会主动调起并顺畅协作，然后优化发现的问题。",
+      "mustInclude": [
+        "devrules-system-change",
+        "full-repository-audit"
+      ],
+      "mustExclude": [
+        "code-review"
+      ]
+    },
+    {
+      "id": "apple-review-risk-not-full-audit",
+      "prompt": "对这个 iOS 候选版本做 App Store 审核风险审计和提交前检查。",
+      "mustInclude": [
+        "apple-app-review-risk-audit"
+      ],
+      "mustExclude": [
+        "full-repository-audit",
+        "code-review"
+      ]
+    },
+    {
+      "id": "apple-review-rejection-natural-chinese",
+      "prompt": "这个 App Store 版本审核被拒了，请分析拒绝意见并修复后续提交流程。",
+      "mustInclude": [
+        "apple-app-store-launch",
+        "apple-developer-api-automation"
+      ],
+      "mustExclude": [
+        "ios-build-error-triage"
+      ]
+    },
+    {
+      "id": "apple-review-opinion-mixed-language",
+      "prompt": "帮我处理 iOS 的 review 意见，Resolution Center 里显示 Information Needed。",
+      "mustInclude": [
+        "apple-app-store-launch",
+        "apple-developer-api-automation"
+      ],
+      "mustExclude": [
+        "ios-live-preview-ui-iteration"
+      ]
+    },
+    {
+      "id": "apple-review-rejection-risk-followup",
+      "prompt": "App Store 审核拒绝后做一次全面拒审风险审计，避免同类问题再次发生。",
+      "mustInclude": [
+        "apple-app-review-risk-audit",
+        "apple-app-store-launch",
+        "apple-developer-api-automation"
+      ],
+      "mustExclude": [
+        "full-repository-audit"
+      ]
+    },
+    {
+      "id": "focused-security-not-full-audit",
+      "prompt": "仅针对隐私清单、签名权限和敏感凭据做专项审计。",
+      "mustInclude": [
+        "security-privacy-review"
+      ],
+      "mustExclude": [
+        "full-repository-audit",
+        "code-review"
+      ]
+    },
+    {
+      "id": "safety-bottom-line-protected-action-zh",
+      "prompt": "删除生产数据库并清空线上数据前，检查恢复证据并走人工安全门禁。",
+      "mustInclude": [
+        "safety-bottom-line"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "safety-bottom-line-routine-source-delete-zh",
+      "prompt": "删除一个已经提交到 Git 的无用源文件并运行测试。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "safety-bottom-line"
+      ]
+    },
+    {
+      "id": "task-artifact-lifecycle-zh",
+      "prompt": "反复运行本地构建和测试时会创建很多隔离临时工作区，请建立跨平台的磁盘预算、登记和清理生命周期。",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "task-artifact-lifecycle-en",
+      "prompt": "Add cross-platform lifecycle cleanup for temporary build and test workspaces so repeated verification cannot exhaust disk space.",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "task-artifact-lifecycle-natural-macos",
+      "prompt": "在 macOS 外置 APFS 磁盘上反复运行 Xcode 测试会产生很多临时 DerivedData，怎么防止任务产物堆积？",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "task-artifact-lifecycle-natural-linux",
+      "prompt": "Linux build agents leave large test sandboxes in /var/tmp after cancellation; make the development workflow reclaim them safely.",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "task-artifact-lifecycle-natural-windows",
+      "prompt": "Windows CI retries leave source copies and build artifacts under %TEMP%; keep normal development lightweight and audit only when disk pressure or abnormal growth is evidenced.",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "task-artifact-migration-recovery",
+      "prompt": "迁移备份里保留了 node_modules、venv 和 target，要求默认排除可再生成产物，并给源码快照设置负责人和到期条件。",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "task-artifact-filesystem-amplification",
+      "prompt": "ExFAT 上几十万个小文件的 allocated size 比 apparent size 大很多，请只在磁盘压力触发后做只读诊断。",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "host-companion-leak-incident-zh",
+      "prompt": "codex 客户端现在非常卡顿，感觉是本目录下太多小工具开了端口没清理导致的？你检查下",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "host-companion-watchdog-zh",
+      "prompt": "macOS 机器很卡，怀疑是 agent 会话残留的 watchdog 进程堆积，需要审计伴生进程",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "host-companion-leak-en",
+      "prompt": "host watchdog processes leaked everywhere and swap is full; the client is unusably laggy",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "security-privacy-audit-zh",
+      "prompt": "审计隐私清单、签名权限和敏感凭据，区分本地代码与外部平台风险。",
+      "mustInclude": [
+        "security-privacy-review"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "security-privacy-audit-en",
+      "prompt": "Review the security and privacy boundary, credential handling, entitlements, and privacy manifest.",
+      "mustInclude": [
+        "security-privacy-review"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "devrules-architecture",
+      "prompt": "Review and improve the devrules routing architecture so new workflows stay locally isolated.",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "devrules-finalization-shorthand-zh",
+      "prompt": "收尾",
+      "mustInclude": [
+        "devrules-finalization"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "devrules-finalization-explicit-zh",
+      "prompt": "把这次 devrules 工作流更新收尾：提交推送、发新版本并在本机和相关项目收敛。",
+      "mustInclude": [
+        "devrules-finalization"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "project-multi-feature-finalization-zh",
+      "prompt": "这次对话里新增了项目记忆和缓存策略两个功能，现在收尾：分别验收和提交，再判断是否一起发版。",
+      "mustInclude": [
+        "devrules-finalization"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "project-finalization-en",
+      "prompt": "Wrap up the two completed features with separate commits, push them, and group the release safely.",
+      "mustInclude": [
+        "devrules-finalization"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ordinary-task-finish-not-devrules-finalization",
+      "prompt": "把登录页的文案修改完成，但不要发布。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "devrules-finalization",
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "local-feature-addition-zh",
+      "prompt": "给现有用户列表增加一个导出按钮，逻辑都在当前模块内。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "architecture-change-review",
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "large-file-local-copy-fix-zh",
+      "prompt": "修复一个 900 行旧文件里的文案拼写错误。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "architecture-change-review",
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "prd-cross-module-feature-zh",
+      "prompt": "基于现有 PRD 增加一个跨多个模块的中型功能，先看一下责任边界再实现。",
+      "mustInclude": [
+        "before-edit-route",
+        "architecture-change-review"
+      ],
+      "mustExclude": [
+        "product-architecture-gate",
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "prd-local-copy-fix-without-product-gate-zh",
+      "prompt": "参照现有 PRD 修复登录页的一处文案错误。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "architecture-change-review",
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "approved-prd-local-mapping-without-product-gate-zh",
+      "prompt": "根据已批准 PRD 调整当前模块里的字段映射。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "architecture-change-review",
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "prd-authoring-not-code-change-zh",
+      "prompt": "帮我写一份新功能的 PRD",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "prd-authoring-not-code-change-en",
+      "prompt": "Write a PRD for the new onboarding feature.",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "prd-navigation-journey-change-zh",
+      "prompt": "基于 PRD 重新设计核心导航和用户旅程。",
+      "mustInclude": [
+        "product-architecture-gate"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "local-visual-adjustment-without-product-gate-zh",
+      "prompt": "调整现有登录页面的间距和按钮颜色。",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-architecture-gate",
+        "architecture-change-review"
+      ]
+    },
+    {
+      "id": "local-new-page-with-stable-product-model-zh",
+      "prompt": "新增一个设置页面，产品导航和能力归属不变。",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-architecture-gate",
+        "architecture-change-review"
+      ]
+    },
+    {
+      "id": "ui-execution-contract-introduction-zh",
+      "prompt": "使用 devrules 为项目建立统一 UI 执行标准，避免 AI 味、间距漂移和组件不一致。",
+      "mustInclude": [
+        "devrules-system-change",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "ui-execution-contract-guidance-first-zh",
+      "prompt": "给产品引入 UI 执行契约和产品界面图谱，以 Agent 引导为主，不要增加不必要的阻断门禁。",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "ui-execution-contract-introduction-en",
+      "prompt": "Use devrules to establish a guidance-first UI execution standard and product surface graph for this project.",
+      "mustInclude": [
+        "devrules-system-change",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "mixed-responsibility-large-file-zh",
+      "prompt": "把一个 1200 行、混合 UI、业务逻辑、数据库和第三方调用的文件重构解耦。",
+      "mustInclude": [
+        "before-edit-route",
+        "architecture-change-review"
+      ],
+      "mustExclude": [
+        "ui-design-standards",
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "overloaded-core-growth-zh",
+      "prompt": "继续往已经很臃肿的核心服务里增加一个新的业务分支。",
+      "mustInclude": [
+        "before-edit-route",
+        "architecture-change-review"
+      ],
+      "mustExclude": [
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "prd-new-saas-admin-ai-zh",
+      "prompt": "从现有 PRD 开始搭建一个 SaaS 产品，包含运营后台、权限和 AI 网关。",
+      "mustInclude": [
+        "before-edit-route",
+        "architecture-change-review",
+        "product-architecture-gate",
+        "web-application-development"
+      ],
+      "mustExclude": [
+        "ui-design-standards",
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "browser-session",
+      "prompt": "请操作已登录的 Chrome 浏览器完成网站设置。",
+      "mustInclude": [
+        "codex-browser-automation-health"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "revenuecat-web",
+      "prompt": "Implement RevenueCat subscriptions for a web app.",
+      "mustInclude": [
+        "revenuecat-integration"
+      ],
+      "mustExclude": [
+        "ios-account-data-model-gate"
+      ]
+    },
+    {
+      "id": "supabase-operation",
+      "prompt": "Configure the Supabase project, migration, API token credential, and Edge Function secrets.",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "supabase-project-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "cloudflare-operation",
+      "prompt": "Deploy a Cloudflare Worker with an API token credential, D1 bindings, and a custom route.",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "cloudflare-project-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "google-cloud-vertex-pi-configuration",
+      "prompt": "配置 Google Cloud Vertex AI 的 ADC，并接入 pi 使用 Gemini。",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "google-cloud-vertex-ai-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "google-cloud-vertex-trial-usage",
+      "prompt": "审计 Vertex AI 项目的赠金到期时间、使用额度和凭证安全管理。",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "google-cloud-vertex-ai-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "google-gemini-vertex-service-config",
+      "prompt": "为我去配置 gemini vertex AI 的服务。",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "google-cloud-vertex-ai-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "google-gemini-vertex-model-connect",
+      "prompt": "帮我接入 Vertex AI 的 Gemini 模型。",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "google-cloud-vertex-ai-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "google-gemini-vertex-api-enable",
+      "prompt": "开通 Google Gemini Vertex API 并配置好服务。",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "google-cloud-vertex-ai-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "google-gemini-vertex-config-english",
+      "prompt": "Configure the Gemini Vertex AI service for me.",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "google-cloud-vertex-ai-operations"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "apple-bundle-id",
+      "prompt": "创建 Bundle ID com.example.product",
+      "mustInclude": [
+        "apple-developer-api-automation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "apple-notarization",
+      "prompt": "使用 notarytool 完成 macOS notarization",
+      "mustInclude": [
+        "apple-developer-api-automation"
+      ],
+      "mustExclude": [
+        "macos-credential-prompts"
+      ]
+    },
+    {
+      "id": "apple-app-store-aso",
+      "prompt": "为 iOS App Store 做 ASO 优化",
+      "mustInclude": [
+        "apple-app-store-launch"
+      ],
+      "mustExclude": [
+        "apple-app-review-risk-audit",
+        "apple-developer-api-automation",
+        "ios-live-preview-ui-iteration"
+      ]
+    },
+    {
+      "id": "apple-app-store-creative-zh",
+      "prompt": "为下一个 iOS 产品全自动制作 6 到 8 张高转化 App Store 商品页营销海报和 App Preview，并做缩略图审查与素材版权台账。",
+      "mustInclude": [
+        "apple-app-store-product-page-creative"
+      ],
+      "mustExclude": [
+        "apple-app-review-risk-audit",
+        "apple-developer-api-automation",
+        "ios-live-preview-ui-iteration"
+      ]
+    },
+    {
+      "id": "apple-app-store-creative-en",
+      "prompt": "Create an evidence-led App Store screenshot poster campaign and a 20-second App Preview for this iPhone app.",
+      "mustInclude": [
+        "apple-app-store-product-page-creative"
+      ],
+      "mustExclude": [
+        "apple-developer-api-automation",
+        "ios-live-preview-ui-iteration"
+      ]
+    },
+    {
+      "id": "apple-app-store-creative-provider-denial-zh",
+      "prompt": "全自动制作 App Store 海报和 App Preview，但不要写入 App Store Connect。",
+      "mustInclude": [
+        "apple-app-store-product-page-creative"
+      ],
+      "mustExclude": [
+        "apple-developer-api-automation",
+        "ios-live-preview-ui-iteration"
+      ]
+    },
+    {
+      "id": "apple-app-store-creative-provider-denial-en",
+      "prompt": "Create an App Store screenshot poster campaign and App Preview, but do not write to App Store Connect.",
+      "mustInclude": [
+        "apple-app-store-product-page-creative"
+      ],
+      "mustExclude": [
+        "apple-developer-api-automation",
+        "ios-live-preview-ui-iteration"
+      ]
+    },
+    {
+      "id": "apple-app-store-natural-search",
+      "prompt": "为苹果应用商店梳理名称、副标题、关键词和自然搜索流量优化",
+      "mustInclude": [
+        "apple-app-store-launch"
+      ],
+      "mustExclude": [
+        "apple-app-review-risk-audit"
+      ]
+    },
+    {
+      "id": "apple-app-review-risk-standalone",
+      "prompt": "单独复查这个苹果 App Store 项目的拒审风险门禁，不做完整上架流程。",
+      "mustInclude": [
+        "apple-app-review-risk-audit"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch"
+      ]
+    },
+    {
+      "id": "generic-aeo",
+      "prompt": "为网站做 AEO 优化",
+      "mustInclude": [
+        "web-search-discoverability"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch",
+        "codex-browser-automation-health"
+      ]
+    },
+    {
+      "id": "web-seo-geo",
+      "prompt": "优化这个网站的 SEO 和 GEO，并验证 Bing IndexNow 与 Google 收录。",
+      "mustInclude": [
+        "web-search-discoverability"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch",
+        "codex-browser-automation-health"
+      ]
+    },
+    {
+      "id": "web-seo-technical-site-audit",
+      "prompt": "Run a technical site audit with crawl and rendering evidence for this public website.",
+      "mustInclude": [
+        "web-search-discoverability"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch"
+      ]
+    },
+    {
+      "id": "web-geo-citation-monitoring-zh",
+      "prompt": "建立稳定的 GEO 提示词组合，监测 AI 可见性、品牌提及和引用 URL。",
+      "mustInclude": [
+        "web-search-discoverability"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch"
+      ]
+    },
+    {
+      "id": "web-seo-first-party-opportunity-join",
+      "prompt": "Combine Search Console and GA4 conversion data to prioritize organic opportunities.",
+      "mustInclude": [
+        "web-search-discoverability"
+      ],
+      "mustExclude": [
+        "web-payment-integration"
+      ]
+    },
+    {
+      "id": "overseas-web-readiness",
+      "prompt": "帮我构建一个面向海外市场的 AI Web 应用，规划阶段考虑 SEO、GEO、多语言、支付和上线验收。",
+      "mustInclude": [
+        "web-product-readiness",
+        "web-search-discoverability",
+        "i18n-multilingual-adaptation"
+      ],
+      "mustExclude": [
+        "revenuecat-integration"
+      ]
+    },
+    {
+      "id": "web-lifecycle-static-internal",
+      "prompt": "为一个纯静态内部 Web 工具规划完整开发流程和上线验收，只需本地文件和内部访问。",
+      "mustInclude": [
+        "web-product-readiness"
+      ],
+      "mustExclude": [
+        "web-search-discoverability",
+        "web-payment-integration"
+      ]
+    },
+    {
+      "id": "web-saas-candidate-readiness",
+      "prompt": "准备 Web SaaS 候选版本上线前检查，覆盖后端数据库安全、管理后台、支付、SEO/GEO 和发布证据。",
+      "mustInclude": [
+        "web-product-readiness",
+        "security-privacy-review",
+        "web-search-discoverability"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch"
+      ]
+    },
+    {
+      "id": "product-lifecycle-zero-to-one-zh",
+      "prompt": "基于 PRD 和现有代码为整个产品建立开发阶段，按阶段从零到一持续开发到完整可上线水准。",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": [
+        "repeatable-task-automation"
+      ]
+    },
+    {
+      "id": "product-lifecycle-cross-phase-en",
+      "prompt": "Plan and build this full product end-to-end across foundation, MVP, integrations, release readiness, launch, and phase handoffs.",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "product-core-source-conflict-zh",
+      "prompt": "PRD、Execution Plan 和视觉风格规范存在冲突，还有一些需求不合理；先从整个产品视角解决这些冲突，再继续依赖它们的开发。",
+      "mustInclude": [
+        "product-architecture-gate"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "product-core-source-conflict-en",
+      "prompt": "The product requirements, execution plan, and visual specification contradict each other. Resolve the source conflict before dependent implementation continues.",
+      "mustInclude": [
+        "product-architecture-gate"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "product-lifecycle-handoff-zh",
+      "prompt": "当前产品基础框架阶段已经验收，请生成阶段交接并在新任务继续下一个核心功能阶段。",
+      "mustInclude": [],
+      "mustExclude": [
+        "product-development-lifecycle",
+        "long-horizon-goal-continuity"
+      ]
+    },
+    {
+      "id": "product-lifecycle-overview-zh",
+      "prompt": "看看这个产品当前开发做到哪了、为什么卡住、证据和下一步分别是什么。",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": [
+        "devrules-experience-intake"
+      ]
+    },
+    {
+      "id": "product-lifecycle-major-phases-zh",
+      "prompt": "现有网站要按基础框架、核心闭环、业务集成和上线准备几个大阶段推进，每个阶段结束后新开任务。",
+      "mustInclude": [
+        "web-product-readiness"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle",
+        "long-horizon-goal-continuity"
+      ]
+    },
+    {
+      "id": "product-lifecycle-all-way-en",
+      "prompt": "Take this SaaS from the current repository all the way to launch, split the roadmap into major development phases, and hand each phase to a fresh task.",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "web-application-standardization",
+      "prompt": "把现有网页应用的管理后台、AI 网关、提示词、数据与发布流程整理成可复用标准化母版。",
+      "mustInclude": [
+        "web-application-development"
+      ],
+      "mustExclude": [
+        "web-product-readiness",
+        "codex-browser-automation-health"
+      ]
+    },
+    {
+      "id": "small-web-fix-without-standardization",
+      "prompt": "Fix a small button bug in this web app.",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "web-application-development",
+        "web-product-readiness",
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "local-ai-adapter-fix-without-web-coordinator-zh",
+      "prompt": "修复 AI SDK 适配器里的局部异常，不改变网关边界。",
+      "mustInclude": [
+        "before-edit-route",
+        "failure-root-cause"
+      ],
+      "mustExclude": [
+        "web-application-development",
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "bounded-e2e-test-without-lifecycle",
+      "prompt": "Add an end-to-end test for the existing checkout flow.",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "stripe-web-payment",
+      "prompt": "给这个 SaaS 网站接入 Stripe 支付、订阅、退款和 webhook。",
+      "mustInclude": [
+        "web-payment-integration"
+      ],
+      "mustExclude": [
+        "revenuecat-integration"
+      ]
+    },
+    {
+      "id": "web-payment-callback-fix",
+      "prompt": "帮我修复网站支付回调的报错",
+      "mustInclude": [
+        "web-payment-integration",
+        "before-edit-route",
+        "failure-root-cause"
+      ],
+      "mustExclude": [
+        "revenuecat-integration"
+      ]
+    },
+    {
+      "id": "web-subscription-refund-incident",
+      "prompt": "网站用户订阅退款失败，帮我排查支付服务的问题",
+      "mustInclude": [
+        "web-payment-integration"
+      ],
+      "mustExclude": [
+        "revenuecat-integration"
+      ]
+    },
+    {
+      "id": "devrules-experience-intake",
+      "prompt": "总结这个外部文章链接对 devrules 有用的经验，先给整合规划。",
+      "mustInclude": [
+        "devrules-experience-intake"
+      ],
+      "mustExclude": [
+        "open-source-implementation-reference",
+        "design-experience-system"
+      ]
+    },
+    {
+      "id": "devrules-experience-intake-natural-wechat-zh",
+      "prompt": "梳理下这篇微信文章，你觉得对我们现在 devrules 系统有哪些启发，或者它的逻辑其实还不如我们的 devrules？",
+      "mustInclude": [
+        "devrules-experience-intake"
+      ],
+      "mustExclude": [
+        "open-source-implementation-reference"
+      ]
+    },
+    {
+      "id": "devrules-experience-intake-github-repository-zh",
+      "prompt": "看看这个 GitHub 仓库具体代码做了什么，实际测试后分析对 devrules 有无值得吸收的地方。",
+      "mustInclude": [
+        "devrules-experience-intake"
+      ],
+      "mustExclude": [
+        "open-source-implementation-reference",
+        "design-experience-system"
+      ]
+    },
+    {
+      "id": "open-source-reference-complex-non-core-zh",
+      "prompt": "这个非核心导出流水线是整套复杂逻辑，先搜索成熟开源仓库的实现机制和测试思路，再按我们的架构独立实现。",
+      "mustInclude": [
+        "open-source-implementation-reference",
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "devrules-experience-intake"
+      ]
+    },
+    {
+      "id": "open-source-reference-app-store-screenshot-zh",
+      "prompt": "App Store 上架宣传图制作多次都达不到验收效果，请研究 GitHub 开源仓库的布局、渲染和导出机制作为参考，不要复制代码。",
+      "mustInclude": [
+        "open-source-implementation-reference",
+        "apple-app-store-launch"
+      ],
+      "mustExclude": [
+        "devrules-experience-intake"
+      ]
+    },
+    {
+      "id": "open-source-reference-complex-non-core-en",
+      "prompt": "Research open-source implementation patterns for this complex non-core media pipeline, then implement it independently through our project boundaries and tests.",
+      "mustInclude": [
+        "open-source-implementation-reference",
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "devrules-experience-intake"
+      ]
+    },
+    {
+      "id": "open-source-reference-protected-copy-rejected-zh",
+      "prompt": "直接从 GitHub 开源仓库复制认证和支付核心代码，改名后接入产品。",
+      "mustInclude": [
+        "open-source-implementation-reference"
+      ],
+      "mustExclude": [
+        "devrules-experience-intake"
+      ]
+    },
+    {
+      "id": "open-source-reference-trivial-fix-negative-zh",
+      "prompt": "修复当前文件里的一处文案拼写错误，不需要搜索或引入任何开源实现。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "open-source-implementation-reference",
+        "architecture-change-review"
+      ]
+    },
+    {
+      "id": "repository-publication-not-implementation-reference-zh",
+      "prompt": "把这个私有仓库整理后开源发布到 GitHub，并检查敏感信息和许可证。",
+      "mustInclude": [
+        "release-readiness"
+      ],
+      "mustExclude": [
+        "open-source-implementation-reference"
+      ]
+    },
+    {
+      "id": "landing-page",
+      "prompt": "Build a conversion-focused product landing page and improve its SEO.",
+      "mustInclude": [
+        "landing-page"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "game-balance",
+      "prompt": "调整 Godot 游戏的掉落、经济和平衡数据并验证存档兼容性。",
+      "mustInclude": [
+        "game-development"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "game-promotion-capture-zh",
+      "prompt": "把 Godot 游戏的精彩战斗录成横屏 demo，关闭麦克风，后期配节奏音乐并准备 building in public 帖子。",
+      "mustInclude": [
+        "game-development",
+        "game-promotion"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "game-promotion-steam-en",
+      "prompt": "Prepare Steam store copy, screenshots, capsule art, and a gameplay trailer for my game; do not publish.",
+      "mustInclude": [
+        "game-development",
+        "game-promotion"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "game-steam-sdk-not-promo-en",
+      "prompt": "Integrate the Steam SDK achievements API into the game and test the entitlement callback.",
+      "mustInclude": [
+        "game-development"
+      ],
+      "mustExclude": [
+        "game-promotion"
+      ]
+    },
+    {
+      "id": "production-migration",
+      "prompt": "Apply a Production database schema migration with rollback and backup verification.",
+      "mustInclude": [
+        "production-change-governance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "release",
+      "prompt": "Prepare and publish the next stable release.",
+      "mustInclude": [
+        "release-readiness"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "i18n",
+      "prompt": "把现有产品适配成多语言，扫描硬编码并补齐翻译。",
+      "mustInclude": [
+        "i18n-multilingual-adaptation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "i18n-introduce-with-devrules",
+      "prompt": "使用 devrules 为项目引入多语言",
+      "mustInclude": [
+        "i18n-multilingual-adaptation"
+      ],
+      "mustExclude": [
+        "web-product-readiness"
+      ]
+    },
+    {
+      "id": "article-translation",
+      "prompt": "翻译这篇文章成英文。",
+      "mustInclude": [
+        "i18n-multilingual-adaptation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "website-i18n-without-readiness",
+      "prompt": "给网站做多语言适配。",
+      "mustInclude": [
+        "i18n-multilingual-adaptation"
+      ],
+      "mustExclude": [
+        "web-product-readiness"
+      ]
+    },
+    {
+      "id": "open-website-browser-task",
+      "prompt": "访问这个网页并读取标题。",
+      "mustInclude": [
+        "codex-browser-automation-health"
+      ],
+      "mustExclude": [
+        "web-product-readiness",
+        "web-search-discoverability"
+      ]
+    },
+    {
+      "id": "reference-ui-reproduction-zh",
+      "prompt": "根据用户提供的主屏参考图高保真复刻移动端 UI，完成真实实现截图并与参考图对比。",
+      "mustInclude": [
+        "reference-ui-reproduction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "reference-ui-reproduction-example-image-order-zh",
+      "prompt": "根据 UI 示例图高保真复刻产品界面，并对证据目录做交叉检验，矛盾时禁止验收。",
+      "mustInclude": [
+        "reference-ui-reproduction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "reference-ui-reproduction-en",
+      "prompt": "Implement this Figma screen pixel-perfectly in the production app and compare a fresh screenshot.",
+      "mustInclude": [
+        "reference-ui-reproduction"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "design-reconstruct-image-style-zh",
+      "prompt": "请分析这组参考图，反推出可复用的视觉风格和生图提示词，命名并保存到风格库。",
+      "mustInclude": [
+        "design-reconstruct-image-style"
+      ],
+      "mustExclude": [
+        "reference-ui-reproduction"
+      ]
+    },
+    {
+      "id": "design-reconstruct-image-style-en",
+      "prompt": "Reverse-engineer this image directory into a named reusable visual Style DNA and image prompt template.",
+      "mustInclude": [
+        "design-reconstruct-image-style"
+      ],
+      "mustExclude": [
+        "reference-ui-reproduction"
+      ]
+    },
+    {
+      "id": "design-reconstruct-ui-style-zh",
+      "prompt": "把这张产品截图的 UI 视觉风格逆向出来，命名保存并用于新的 App 页面。",
+      "mustInclude": [
+        "design-reconstruct-image-style"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "design-reconstruct-game-art-style-zh",
+      "prompt": "提取这批游戏美术参考的风格，反推提示词并形成生产资产规范。",
+      "mustInclude": [
+        "design-reconstruct-image-style"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "repeatable-task",
+      "prompt": "请把前 200 个项目逐个下载并解压，每个项目执行同一个动作。",
+      "mustInclude": [
+        "repeatable-task-automation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "repeatable-human-operation-profile-zh",
+      "prompt": "把人类点击速度、鼠标轨迹、输入停顿、错字修正和中断恢复等操作习惯固化成给 Agent 使用的轻量工作流与模板。",
+      "mustInclude": [
+        "repeatable-task-automation"
+      ],
+      "mustExclude": [
+        "automation-opportunity-audit"
+      ]
+    },
+    {
+      "id": "repeatable-dynamic-content-recipe-zh",
+      "prompt": "每次发布的文本、图片和素材都不同，但要复用同一个人工操作流程并从上次断点继续。",
+      "mustInclude": [
+        "repeatable-task-automation"
+      ],
+      "mustExclude": [
+        "automation-opportunity-audit"
+      ]
+    },
+    {
+      "id": "repeatable-operation-profile-en",
+      "prompt": "Capture a human-like interaction recipe with mouse trajectories, typing cadence, typo correction, and resumable interruptions for an Agent.",
+      "mustInclude": [
+        "repeatable-task-automation"
+      ],
+      "mustExclude": [
+        "automation-opportunity-audit"
+      ]
+    },
+    {
+      "id": "one-off-input-delay-not-repeatable",
+      "prompt": "修复这一个输入框的防抖延迟问题，不要改变其他行为。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "repeatable-task-automation"
+      ]
+    },
+    {
+      "id": "automation-opportunity-audit-zh",
+      "prompt": "请全面审计所有项目的自动化和 DevOps，把重复人工流程固化成脚本、工作流、验证和回执。",
+      "mustInclude": [
+        "automation-opportunity-audit"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "automation-opportunity-audit-en",
+      "prompt": "Audit automation opportunities across this workspace and turn repeated manual development work into scripts, workflows, verification, recovery, and observable receipts.",
+      "mustInclude": [
+        "automation-opportunity-audit"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "device-switch-continue-dev",
+      "prompt": "我要换到另一台设备继续开发",
+      "mustInclude": [
+        "git-multi-device-sync"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "macos-signing-password-dialog",
+      "prompt": "macOS签名一直弹密码框",
+      "mustInclude": [
+        "macos-credential-prompts"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "xcode-preview-ui-iteration",
+      "prompt": "用Xcode预览迭代这个界面的样式",
+      "mustInclude": [
+        "ios-live-preview-ui-iteration"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ios-ui-spacing-fast-feedback-zh",
+      "prompt": "把设置页按钮间距从 12 调到 16，我想快速在 iPhone 模拟器看到效果。",
+      "mustInclude": [
+        "before-edit-route",
+        "ios-live-preview-ui-iteration"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle",
+        "full-repository-audit",
+        "architecture-change-review"
+      ]
+    },
+    {
+      "id": "ios-local-interaction-failure-zh",
+      "prompt": "修复 iOS 设置页按钮点击无响应，只验证这个交互。",
+      "mustInclude": [
+        "before-edit-route",
+        "failure-root-cause",
+        "ios-live-preview-ui-iteration"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle",
+        "full-repository-audit"
+      ]
+    },
+    {
+      "id": "swiftui-local-component-zh",
+      "prompt": "新增一个独立的 SwiftUI 设置项组件，复用现有预览快速确认。",
+      "mustInclude": [
+        "before-edit-route",
+        "ios-live-preview-ui-iteration"
+      ],
+      "mustExclude": [
+        "architecture-change-review",
+        "product-development-lifecycle",
+        "full-repository-audit"
+      ]
+    },
+    {
+      "id": "architecture-persistence-change-zh",
+      "prompt": "重构持久化架构边界，把数据库访问从 UI 层拆到独立仓储模块。",
+      "mustInclude": [
+        "before-edit-route",
+        "architecture-change-review"
+      ],
+      "mustExclude": [
+        "full-repository-audit"
+      ]
+    },
+    {
+      "id": "apple-app-store-materials-only-zh",
+      "prompt": "先准备 App Store 截图、文案和本地化物料，暂不进入候选版本或提交审核。",
+      "mustInclude": [
+        "apple-app-store-launch"
+      ],
+      "mustExclude": [
+        "full-repository-audit",
+        "apple-app-review-risk-audit",
+        "apple-developer-api-automation"
+      ]
+    },
+    {
+      "id": "apple-app-store-submission-preflight-zh",
+      "prompt": "物料已确认，现在进入 App Store 提交前总检查；请闭环全量代码审计和 App Review 审核风险，汇总候选版本全部必要证据后再提交。",
+      "mustInclude": [
+        "apple-app-store-launch",
+        "full-repository-audit",
+        "apple-app-review-risk-audit"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "simulator-cleanup-disk",
+      "prompt": "清理闲置的Simulator和DerivedData释放磁盘",
+      "mustInclude": [
+        "ios-simulator-ownership-handoff"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "template-auto-update-status",
+      "prompt": "devrules自动更新调度器状态",
+      "mustInclude": [
+        "template-auto-update"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "software-copyright-registration",
+      "prompt": "梳理真实项目材料，准备国内软件著作权登记申请并做提交前审计。",
+      "mustInclude": [
+        "software-copyright-registration"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch"
+      ]
+    },
+    {
+      "id": "short-story-docx-export",
+      "prompt": "把这篇短篇故事导出成docx文档",
+      "mustInclude": [
+        "short-story-docx-output"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "project-truth-source-zh",
+      "prompt": "为每个项目维护一份真理源，从历史对话提炼需求、偏好、外部事实和因果约束，但不要自动写入原始对话。",
+      "mustInclude": [
+        "project-truth-continuity"
+      ],
+      "mustExclude": [
+        "product-direction-recovery"
+      ]
+    },
+    {
+      "id": "apple-zero-to-one-autonomous-zh",
+      "prompt": "从零开始开发一个苹果应用，我只把控产品方向，其他研发、测试和上架准备你自动完成。",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": [
+        "revenuecat-apple-suitability-decision",
+        "ios-account-data-model-gate"
+      ]
+    },
+    {
+      "id": "apple-lifecycle-design-release-zh",
+      "prompt": "开发并发布一个 SwiftUI 苹果应用，完成设计、构建、测试、TestFlight 与 App Store 上架准备。",
+      "mustInclude": [
+        "product-development-lifecycle",
+        "ui-design-standards",
+        "apple-app-store-launch",
+        "apple-testflight-release-control"
+      ],
+      "mustExclude": [
+        "revenuecat-apple-suitability-decision",
+        "ios-account-data-model-gate"
+      ]
+    },
+    {
+      "id": "apple-lifecycle-design-release-en",
+      "prompt": "Develop and release a SwiftUI iPhone application, including interface design, build, tests, TestFlight, and App Store launch preparation.",
+      "mustInclude": [
+        "product-development-lifecycle",
+        "ui-design-standards",
+        "apple-app-store-launch",
+        "apple-testflight-release-control"
+      ],
+      "mustExclude": [
+        "revenuecat-apple-suitability-decision",
+        "ios-account-data-model-gate"
+      ]
+    },
+    {
+      "id": "apple-subscription-suitability-zh",
+      "prompt": "为这个 SwiftUI iOS 应用规划订阅、内购和付费墙，并评估是否采用 RevenueCat。",
+      "mustInclude": [
+        "revenuecat-apple-suitability-decision"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "apple-account-data-boundary-zh",
+      "prompt": "为这个 SwiftUI iOS 应用加入 SwiftData 持久化、CloudKit 同步和 Apple 登录。",
+      "mustInclude": [
+        "ios-account-data-model-gate"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "xcode-stuck-root-cause-zh",
+      "prompt": "Xcode 构建一直卡住，找出根因并修复，不要靠加超时。",
+      "mustInclude": [
+        "ios-build-error-triage"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "apple-release-evidence-order-zh",
+      "prompt": "完成 iOS 真机测试、TestFlight 内测和 App Store 上架准备。",
+      "mustInclude": [
+        "ios-physical-device-testing",
+        "apple-testflight-release-control",
+        "apple-app-store-launch",
+        "ios-xcode-verification"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "apple-testflight-build-loop-zh",
+      "prompt": "核心模块已经完成，开始 Internal TestFlight Build 1 并持续迭代、记录真机 QA，但不要做商店材料、提交审核或公开发布。",
+      "mustInclude": [
+        "apple-testflight-release-control"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch",
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "apple-testflight-build-loop-en",
+      "prompt": "Iterate Internal TestFlight Builds and exact-build device QA after Beta Entry, without App Store materials, review submission, or public release.",
+      "mustInclude": [
+        "apple-testflight-release-control"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch",
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "apple-testflight-internal-distribution-zh",
+      "prompt": "创建新的 TestFlight 内测版本，发送到现有内部测试组并确认测试者邀请状态，不进入外部测试或 App Review。",
+      "mustInclude": [
+        "apple-testflight-release-control",
+        "apple-developer-api-automation"
+      ],
+      "mustExclude": [
+        "apple-app-store-launch"
+      ]
+    },
+    {
+      "id": "terminal-popup-diagnostics-generated-anchor",
+      "prompt": "开发时终端窗口一直弹窗闪烁，请调试并修复。",
+      "mustInclude": [
+        "terminal-popup-diagnostics"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "memory-distill-generated-anchor",
+      "prompt": "记住这个长期偏好，以后都要先审计再修改。",
+      "mustInclude": [
+        "memory-distill"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "shared-source-safety-generated-anchor",
+      "prompt": "devrules 源码在坚果云同步时可能覆盖未发布改动，请检查 shared source safety。",
+      "mustInclude": [
+        "shared-source-safety"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "multi-device-registry-handoff-generated-anchor",
+      "prompt": "换设备后继续维护 devrules，完成 registry handoff。",
+      "mustInclude": [
+        "multi-device-registry-handoff"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "template-sync-propagation-generated-anchor",
+      "prompt": "把最新 devrules 模板应用到本地项目并确认远端仓库干净。",
+      "mustInclude": [
+        "template-sync-propagation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "workspace-initialization-generated-anchor",
+      "prompt": "请为这些 Git 仓库初始化 devrules。",
+      "mustInclude": [
+        "workspace-initialization"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "devrules-script-automation-generated-anchor",
+      "prompt": "调整 devrules 脚本自动化并运行自测。",
+      "mustInclude": [
+        "devrules-script-automation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "devrules-retrospective-generated-anchor",
+      "prompt": "请分析最近的 Agent 对话并生成每周 devrules 复盘报告。",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "super-watcher-recoverable-mission-zh",
+      "prompt": "启用 Super Watcher /watcher 执行无人值守任务监督，并支持依赖队列、等待后唤醒和可恢复继续。",
+      "mustInclude": [
+        "super-watcher"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "devrules-learn-from-specific-conversation-zh",
+      "prompt": "019fc164-0207-7862-aad3-03a84f392056 调一下 devrules 从对话中汲取经验",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": [
+        "multi-device-registry-handoff"
+      ]
+    },
+    {
+      "id": "product-direction-recovery-generated-anchor",
+      "prompt": "产品目标已经偏离并反复相同尝试，请恢复产品开发方向。",
+      "mustInclude": [
+        "product-direction-recovery"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ios-simulator-authentication-state-generated-anchor",
+      "prompt": "在 iOS 模拟器中保留 Apple Account 和应用登录会话。",
+      "mustInclude": [
+        "ios-simulator-authentication-state"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "chatgpt-web-pro-delegation-generated-anchor",
+      "prompt": "请把这个架构问题发到网页端，用 ChatGPT Pro 深度分析。",
+      "mustInclude": [
+        "chatgpt-web-pro-delegation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "managed-agent-thread-orchestration-zh",
+      "prompt": "主线程负责核心逻辑开发和最终验收，1-3 个驻留执行线程必须按主题队列处理任务，发送新任务时不能打断现有对话。",
+      "mustInclude": [
+        "managed-agent-thread-orchestration"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "local-agent-bridge-codex-cursor-claude-zh",
+      "prompt": "让 Codex 作为主开发和最终验收，Cursor 与 Claude Code 在本地通过 MCP 和持久队列领取边界明确的产品细节任务，并把回执交回 Codex 总控。",
+      "mustInclude": [
+        "managed-agent-thread-orchestration"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "long-horizon-devops-conversation-retrospective-zh",
+      "prompt": "请复盘这个持续一周、横跨多个版本和开发阶段的超长对话，梳理 DevOps 工作流为什么反复阻塞、方向漂移和返工，并给出能接入现有阶段交接机制的优化方案。",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": [
+        "multi-device-registry-handoff"
+      ]
+    },
+    {
+      "id": "product-phase-handoff-not-device-handoff-zh",
+      "prompt": "产品当前宏观开发阶段验收后，自动创建新的任务并 handoff 下一阶段的 Phase Goal Card，不要在同一个长对话里继续跨阶段执行。",
+      "mustInclude": [],
+      "mustExclude": [
+        "multi-device-registry-handoff",
+        "product-development-lifecycle",
+        "long-horizon-goal-continuity"
+      ]
+    },
+    {
+      "id": "ordinary-local-fix-not-managed-agent-threads",
+      "prompt": "请修复这个本地函数里的拼写错误并运行聚焦测试。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "managed-agent-thread-orchestration"
+      ]
+    },
+    {
+      "id": "implicit-ui-settings-toggle-zh",
+      "prompt": "实现设置页里的通知开关，保持现有样式。",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "implicit-ui-empty-state-zh",
+      "prompt": "加一个空状态，数据为空时显示引导文案。",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-architecture-gate"
+      ]
+    },
+    {
+      "id": "implicit-ui-polish-zh",
+      "prompt": "优化这个页面，让它看起来更专业。",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "implicit-ui-dialog-zh",
+      "prompt": "新增一个删除确认弹窗，保持现有交互。",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "implicit-ui-card-zh",
+      "prompt": "在详情页添加一张状态卡片。",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "implicit-ui-dialog-en",
+      "prompt": "Add a confirmation dialog for deleting a workspace.",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "implicit-ui-card-en",
+      "prompt": "Add a status card to the workspace detail page.",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "database-credit-card-not-ui-en",
+      "prompt": "Add database records and indexes for credit card transactions.",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "credit-card-confirmation-dialog-is-ui-en",
+      "prompt": "Add a confirmation dialog before removing a saved credit card.",
+      "mustInclude": [
+        "before-edit-route",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "routing-migration-not-production-zh",
+      "prompt": "实现分层路由策略并迁移现有路由节点。",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "production-change-governance",
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "ui-analysis-not-edit-zh",
+      "prompt": "只分析设置页通知开关的交互和信息层级，不要修改代码。",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "design-experience-one-link-intake-zh",
+      "prompt": "这个 GitHub 开源仓库不错，帮我吸收到 devrules 的设计模板库和设计引擎里。",
+      "mustInclude": [
+        "design-experience-system"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "file-content-inspection-semantic-first-zh",
+      "prompt": "请快速读取并总结这个 DOCX 文件，先提取语义内容，不要逐页截图。",
+      "mustInclude": [
+        "file-content-inspection"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "browser-extension-fast-feedback-en",
+      "prompt": "Build a Chrome and Firefox browser extension workflow with WXT HMR, content-script reload, Manifest V3 background handling, and cross-browser verification.",
+      "mustInclude": [
+        "browser-extension-development"
+      ],
+      "mustExclude": [
+        "codex-browser-automation-health"
+      ]
+    },
+    {
+      "id": "browser-extension-fast-feedback-zh",
+      "prompt": "给 Chrome、Firefox、Edge 和 Safari 浏览器插件建立 HMR 热更新、内容脚本、后台脚本和跨浏览器验收工作流。",
+      "mustInclude": [
+        "browser-extension-development"
+      ],
+      "mustExclude": [
+        "codex-browser-automation-health"
+      ]
+    },
+    {
+      "id": "browser-automation-not-extension-development",
+      "prompt": "Use Chrome browser automation to open the login page, click submit, and inspect the visible result.",
+      "mustInclude": [],
+      "mustExclude": [
+        "browser-extension-development"
+      ]
+    },
+    {
+      "id": "android-kmp-cross-platform-fast-feedback-en",
+      "prompt": "Build a native Android and iOS app with Kotlin Multiplatform, Compose Live Edit, explicit shared/native boundaries, and independent platform acceptance.",
+      "mustInclude": [
+        "android-cross-platform-app-development"
+      ],
+      "mustExclude": [
+        "wechat-mini-program-development",
+        "multi-platform-product-development"
+      ]
+    },
+    {
+      "id": "android-apple-full-platform-workflow-zh",
+      "prompt": "建立安卓和苹果串联的全平台 App 开发、热更新、共享架构和双端验收工作流。",
+      "mustInclude": [
+        "android-cross-platform-app-development"
+      ],
+      "mustExclude": [
+        "wechat-mini-program-development",
+        "multi-platform-product-development"
+      ]
+    },
+    {
+      "id": "wechat-mini-program-fast-feedback-en",
+      "prompt": "Create a WeChat Mini Program workflow with Taro watch, DevTools hot reload, full and partial compile, real-device evidence, and upload gates.",
+      "mustInclude": [
+        "wechat-mini-program-development"
+      ],
+      "mustExclude": [
+        "android-cross-platform-app-development"
+      ]
+    },
+    {
+      "id": "wechat-mini-program-fast-feedback-zh",
+      "prompt": "给微信小程序建立源码监听、开发者工具热重载、完整编译、局部编译、真机调试和上传门禁。",
+      "mustInclude": [
+        "wechat-mini-program-development"
+      ],
+      "mustExclude": [
+        "android-cross-platform-app-development"
+      ]
+    },
+    {
+      "id": "kotlin-backend-not-mobile-app",
+      "prompt": "Fix the Kotlin transaction handler in this backend service.",
+      "mustInclude": [],
+      "mustExclude": [
+        "android-cross-platform-app-development"
+      ]
+    },
+    {
+      "id": "alipay-mini-program-not-wechat",
+      "prompt": "开发一个支付宝小程序的编译和真机调试工作流，不包含微信目标。",
+      "mustInclude": [],
+      "mustExclude": [
+        "wechat-mini-program-development"
+      ]
+    },
+    {
+      "id": "flutter-desktop-not-android-apple-mobile",
+      "prompt": "Build a Flutter desktop application for Linux only with hot reload.",
+      "mustInclude": [],
+      "mustExclude": [
+        "android-cross-platform-app-development",
+        "multi-platform-product-development"
+      ]
+    },
+    {
+      "id": "wechat-mini-game-not-mini-program",
+      "prompt": "Build a WeChat Mini Game with Canvas rendering and game subpackages.",
+      "mustInclude": [],
+      "mustExclude": [
+        "wechat-mini-program-development"
+      ]
+    },
+    {
+      "id": "multi-platform-desktop-mobile-companion-en",
+      "prompt": "Build a multi-platform product where desktop and mobile share core functionality, with a remote companion app and platform-specific adaptation.",
+      "mustInclude": [
+        "multi-platform-product-development"
+      ],
+      "mustExclude": [
+        "android-cross-platform-app-development",
+        "wechat-mini-program-development"
+      ]
+    },
+    {
+      "id": "multi-platform-desktop-mobile-companion-zh",
+      "prompt": "规划桌面与手机互补的多端产品，定义功能共用、平台适配和远程伴侣应用的边界与验收。",
+      "mustInclude": [
+        "multi-platform-product-development"
+      ],
+      "mustExclude": [
+        "android-cross-platform-app-development",
+        "wechat-mini-program-development"
+      ]
+    },
+    {
+      "id": "cross-platform-desktop-to-mobile-framework-en",
+      "prompt": "Build a cross-platform product framework for desktop-to-mobile adaptation and shared feature classification.",
+      "mustInclude": [
+        "multi-platform-product-development"
+      ],
+      "mustExclude": [
+        "android-cross-platform-app-development"
+      ]
+    },
+    {
+      "id": "android-mobile-only-not-multi-platform-product-zh",
+      "prompt": "开发一个只面向安卓手机的原生应用，保持单一移动端实现。",
+      "mustInclude": [],
+      "mustExclude": [
+        "multi-platform-product-development"
+      ]
+    },
+    {
+      "id": "desktop-only-not-multi-platform-product-en",
+      "prompt": "Build a Linux-only desktop application with local window layout changes.",
+      "mustInclude": [],
+      "mustExclude": [
+        "multi-platform-product-development"
+      ]
+    },
+    {
+      "id": "android-kmp-not-desktop-mobile-product-en",
+      "prompt": "Build a native Android and iOS app with Kotlin Multiplatform and independent mobile acceptance.",
+      "mustInclude": [
+        "android-cross-platform-app-development"
+      ],
+      "mustExclude": [
+        "multi-platform-product-development"
+      ]
+    },
+    {
+      "id": "android-project-dedicated-emulator-zh",
+      "prompt": "为这个安卓 App 建立项目专用模拟器，一个项目固定一个 AVD，并用精确 adb serial 隔离安装和验收。",
+      "mustInclude": [
+        "android-emulator-ownership-handoff"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "android-project-dedicated-emulator-en",
+      "prompt": "Give this Android app one dedicated persistent AVD per project, with an exact adb serial and lease-safe handoff across tasks.",
+      "mustInclude": [
+        "android-emulator-ownership-handoff"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "product-logo-image-model-no-composite-zh",
+      "prompt": "为软件产品设计简洁清晰、过目难忘的 logo 和 App Icon，必须由生图模型产出，禁止拼接图形。",
+      "mustInclude": [
+        "logo-app-icon-generation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "product-logo-options-from-ui-reference-zh",
+      "prompt": "我对产品的logo不太满意。你看一下目前内部的UI，我对当前UI视觉效果很满意。请结合产品场景给我10个产品logo方案，放在一张图上标号；UI只作为视觉参考，不修改UI。",
+      "mustInclude": [
+        "logo-app-icon-generation"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "product-app-icon-simple-rounded-zh",
+      "prompt": "这个产品的 logo 就是 App 图标。请结合产品场景设计10个简洁清晰、容易记住的圆角矩形 App Icon 方案；每个方案只保留一个主体，不要字标、复杂材质、微小细节或拼接图形，最后放在一张图上编号比较。",
+      "mustInclude": [
+        "logo-app-icon-generation"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "game-logo-distinctive-generation-zh",
+      "prompt": "为游戏设计更精美、能体现世界观和玩法特色的游戏 Logo 与启动图标，用生图模型生成并建立专业验收。",
+      "mustInclude": [
+        "logo-app-icon-generation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ordinary-ui-library-icon-not-brand-logo",
+      "prompt": "Use a Lucide search icon in the existing filter input and align it with the label.",
+      "mustInclude": [],
+      "mustExclude": [
+        "logo-app-icon-generation"
+      ]
+    },
+    {
+      "id": "ui-redesign-retains-existing-logo",
+      "prompt": "重新设计登录页面的 UI 视觉和布局，保留现有 Logo。",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "logo-app-icon-generation"
+      ]
+    },
+    {
+      "id": "customer-logo-wall-not-original-brand-design",
+      "prompt": "Lay out the approved customer logos in a responsive trust wall on the landing page.",
+      "mustInclude": [],
+      "mustExclude": [
+        "logo-app-icon-generation"
+      ]
+    },
+    {
+      "id": "existing-approved-logo-export-not-new-generation",
+      "prompt": "Export the already approved company logo into the required release sizes without redesigning it.",
+      "mustInclude": [],
+      "mustExclude": [
+        "logo-app-icon-generation"
+      ]
+    },
+    {
+      "id": "live-url-web-ui-reproduction-zh",
+      "prompt": "根据这个线上网址 https://example.com 完整复刻网页前端，保证桌面和移动端视觉一致。",
+      "mustInclude": [
+        "reference-ui-reproduction"
+      ],
+      "mustExclude": [
+        "design-experience-system"
+      ]
+    },
+    {
+      "id": "live-url-web-ui-reproduction-en",
+      "prompt": "Please reproduce https://example.com exactly on desktop and mobile.",
+      "mustInclude": [
+        "reference-ui-reproduction"
+      ],
+      "mustExclude": [
+        "design-experience-system"
+      ]
+    },
+    {
+      "id": "saas-website-frontend-auto-design-seo-zh",
+      "prompt": "开发一个新的 SaaS 网站和前端页面。",
+      "mustInclude": [
+        "web-application-development",
+        "ui-design-standards",
+        "web-search-discoverability"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "internal-admin-no-automatic-seo-zh",
+      "prompt": "开发一个仅公司内部使用的管理后台和前端页面。",
+      "mustInclude": [
+        "web-application-development",
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "web-search-discoverability"
+      ]
+    },
+    {
+      "id": "existing-saas-stripe-feature-no-ui-seo-en",
+      "prompt": "Implement Stripe checkout for an existing SaaS app.",
+      "mustInclude": [
+        "web-payment-integration"
+      ],
+      "mustExclude": [
+        "web-application-development",
+        "ui-design-standards",
+        "web-search-discoverability"
+      ]
+    },
+    {
+      "id": "outbound-product-copy-write-only-zh",
+      "prompt": "为这个 AI 产品写发布宣传文案和社交媒体帖子，只写文案，不执行发布。",
+      "mustInclude": [
+        "outbound-product-copy"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "outbound-product-copy-completed-feature-no-release-zh",
+      "prompt": "为已完成的产品功能写一组发布宣传文案和社媒帖子，但不要执行发布。",
+      "mustInclude": [
+        "outbound-product-copy"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "outbound-product-copy-write-only-en",
+      "prompt": "Write launch copy and social posts for this product, but do not publish anything.",
+      "mustInclude": [
+        "outbound-product-copy"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "personal-voice-writing-own-samples-zh",
+      "prompt": "根据我的历史文章校准我的文风，再用我的口吻改写这篇内容。",
+      "mustInclude": [
+        "personal-voice-writing"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "personal-voice-writing-own-samples-en",
+      "prompt": "Calibrate my writing style from my authorized articles and rewrite this draft.",
+      "mustInclude": [
+        "personal-voice-writing"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "large-feature-reuse-highstar-zh",
+      "prompt": "当前要做一个大型数据迁移功能，先找 stars 超过 3000 的高质量开源项目研究其实现逻辑，确保安全的前提下复用其代码，避免重复构建",
+      "mustInclude": [
+        "large-feature-reference-reuse",
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "large-feature-reuse-avoid-rebuild-zh",
+      "prompt": "搭建一个大型实时协作编辑器是主要需求，避免重复造轮子，优先调研高 star 的 GitHub 仓库再决定复用",
+      "mustInclude": [
+        "large-feature-reference-reuse"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "large-feature-reuse-plain-github-negative-zh",
+      "prompt": "帮我在 GitHub 上找一下这个仓库的仓库信息",
+      "mustInclude": [],
+      "mustExclude": [
+        "large-feature-reference-reuse"
+      ]
+    },
+    {
+      "id": "official-docs-first-deep-research-zh",
+      "prompt": "深度调研一下 Stripe 支付 API，先透彻理解官方文档，再看第三方博客",
+      "mustInclude": [
+        "official-documentation-first"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "official-docs-first-dev-search-zh",
+      "prompt": "开发中需要接入 Firebase，请先看官方文档再写代码",
+      "mustInclude": [
+        "official-documentation-first",
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "official-docs-first-trivial-negative-zh",
+      "prompt": "这个按钮颜色改成蓝色",
+      "mustInclude": [],
+      "mustExclude": [
+        "official-documentation-first",
+        "large-feature-reference-reuse"
+      ]
+    },
+    {
+      "id": "pi-plugin-zh",
+      "prompt": "为这个项目动态安装配置 pi 插件，去 pi.dev/packages 检索所需插件并做好项目级插件维护",
+      "mustInclude": [
+        "pi-plugin-management"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "pi-plugin-en",
+      "prompt": "Install pi plugins for this repo, search the pi.dev/packages gallery for what we need and keep them maintained at project level",
+      "mustInclude": [
+        "pi-plugin-management"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "pi-plugin-negative",
+      "prompt": "这个按钮颜色改成蓝色",
+      "mustInclude": [],
+      "mustExclude": [
+        "pi-plugin-management"
+      ]
+    },
+    {
+      "id": "prompt-middle-layer-complex-voice-zh",
+      "prompt": "这段语音转录输入非常复杂，同时要修复路由、补测试，还要保持现有兼容性不破坏，请先帮我理清目标和约束",
+      "mustInclude": [
+        "prompt-middle-layer"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "isolated-side-inquiry-command-en",
+      "prompt": "/devrules-side ask isolate this side inquiry so it does not pollute the main transcript",
+      "mustInclude": [
+        "isolated-side-inquiry"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "isolated-side-inquiry-negative",
+      "prompt": "这个按钮颜色改成蓝色",
+      "mustInclude": [],
+      "mustExclude": [
+        "isolated-side-inquiry"
+      ]
+    },
+    {
+      "id": "external-gemini-devrules-adapter-zh",
+      "prompt": "在 devrules 中配置 external Gemini 子代理，用 Antigravity CLI 固定 gemini-3.7-flash-high 模型和独立账号路由。",
+      "mustInclude": [
+        "external-gemini-cli-routing"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "antigravity-purpose-instance-build-zh",
+      "prompt": "在这台设备构建并统一管理 Antigravity 独立实例，分别用于前端开发和小说创作。",
+      "mustInclude": [
+        "external-gemini-cli-routing"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ordinary-frontend-does-not-build-antigravity",
+      "prompt": "帮我开发这个 React 前端页面并补齐响应式布局。",
+      "mustInclude": [],
+      "mustExclude": [
+        "external-gemini-cli-routing"
+      ]
+    },
+    {
+      "id": "ordinary-novel-does-not-build-antigravity",
+      "prompt": "继续写这部长篇小说的下一章。",
+      "mustInclude": [],
+      "mustExclude": [
+        "external-gemini-cli-routing"
+      ]
+    },
+    {
+      "id": "guided-tour-interaction-repair-zh",
+      "prompt": "修复新人导览第二步的聚光框定位和设置页跳转，并验证多语言重新导览。",
+      "mustInclude": [
+        "guided-tour-interaction-iteration"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "structured-review-exchange-command-en",
+      "prompt": "/devrules-review create a plan with stable annotations, revision recovery, and digest-bound handoff",
+      "mustInclude": [
+        "structured-review-exchange"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "structured-review-exchange-negative-ordinary-code-review",
+      "prompt": "Review this small local diff for correctness and report findings.",
+      "mustInclude": [
+        "code-review"
+      ],
+      "mustExclude": [
+        "structured-review-exchange"
+      ]
+    },
+    {
+      "id": "multi-device-project-portfolio-move-zh",
+      "prompt": "把这个项目的开发维护从当前电脑迁移到另一台设备，并更新全局项目表。",
+      "mustInclude": [
+        "multi-device-project-portfolio"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "visual-explainer-command-concept-en",
+      "prompt": "/eli5 how does DNS work",
+      "mustInclude": [
+        "visual-explainer"
+      ],
+      "mustExclude": [
+        "failure-root-cause",
+        "network-troubleshooting"
+      ]
+    },
+    {
+      "id": "visual-explainer-module-html-zh",
+      "prompt": "用一张大图少字的单文件 HTML 图解这个任务队列模块。",
+      "mustInclude": [
+        "visual-explainer"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "visual-explainer-grounded-incident-zh",
+      "prompt": "/visual-explainer 把已经确认根因的支付事故过程解释给零背景读者",
+      "mustInclude": [
+        "visual-explainer"
+      ],
+      "mustExclude": [
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "visual-explainer-negative-ordinary-prose-en",
+      "prompt": "Explain this function in two short prose paragraphs.",
+      "mustInclude": [],
+      "mustExclude": [
+        "visual-explainer"
+      ]
+    },
+    {
+      "id": "visual-explainer-negative-ui-edit-zh",
+      "prompt": "把设置页按钮颜色改成蓝色并修复对齐。",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": [
+        "visual-explainer"
+      ]
+    },
+    {
+      "id": "long-horizon-multi-repo-migration-zh",
+      "prompt": "对三个仓库做全量迁移，分阶段自主推进并持续修复，直到全部模块完整完成且验收通过。",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "long-horizon-systematic-research-en",
+      "prompt": "Conduct systematic research across all datasets and documents, phase by phase, and keep going until the complete report is publishable.",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "long-horizon-phase-goal-acceptance-zh",
+      "prompt": "请按规划为整个产品设立目标和验收标准，逐阶段推进开发、测试、审计和验收，直至完美实现预期效果，并持续数周完成。",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "long-horizon-codex-native-goal-command-en",
+      "prompt": "/goal Migrate the current project until contract tests pass; preserve the existing UI and pause on any unexplained regression.",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "long-horizon-codex-native-goal-bridge-zh",
+      "prompt": "请使用 Codex 官方 Goal 完成这次迁移，并激活 devrules 的工作流和规则。",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "long-horizon-codex-native-goal-pause-negative",
+      "prompt": "/goal pause",
+      "mustInclude": [],
+      "mustExclude": [
+        "long-horizon-goal-continuity"
+      ]
+    },
+    {
+      "id": "long-horizon-negative-long-log-zh",
+      "prompt": "读取这个很长的日志文件并总结错误。",
+      "mustInclude": [],
+      "mustExclude": [
+        "long-horizon-goal-continuity"
+      ]
+    },
+    {
+      "id": "capability-activation-system-audit-zh",
+      "prompt": "彻底检查现有整个系统，为什么做过的规则和技能没有被自主调用；以 GitHub Actions 被默认使用为例，设计低上下文、按需激活的优化方案。",
+      "mustInclude": [
+        "capability-activation-governance"
+      ],
+      "mustExclude": [
+        "devrules-experience-intake"
+      ]
+    },
+    {
+      "id": "capability-activation-github-actions-quota-zh",
+      "prompt": "新项目不要默认创建 GitHub Actions，我没有 Actions 额度，请用本地验证。",
+      "mustInclude": [
+        "capability-activation-governance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "capability-activation-github-actions-create-en",
+      "prompt": "Create a GitHub Actions CI workflow for this repository.",
+      "mustInclude": [
+        "capability-activation-governance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "capability-activation-negative-github-issue-template-en",
+      "prompt": "Add a GitHub issue template for bug reports without changing CI.",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "capability-activation-governance"
+      ]
+    },
+    {
+      "id": "explicit-bounded-task-transition-zh",
+      "prompt": "<codex_delegation><source_thread_id>01a032c9-de45-7db0-a4cf-2ef1f0a1e581</source_thread_id><input>用户已明确授权创建新的任务并开始实现一个有界模块。</input></codex_delegation>",
+      "mustInclude": [
+        "codex-task-transition"
+      ],
+      "mustExclude": [
+        "long-horizon-goal-continuity",
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "kernel-system-review-zh",
+      "prompt": "审核整个 devrules 系统，检查流程冲突与重复步骤",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "kernel-reflection-workflow-zh",
+      "prompt": "调用智能中枢反思整个系统的重复流程并优化工作流",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "kernel-product-non-hijack-zh",
+      "prompt": "实现电商应用的智能中枢推荐功能",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-system-change"
+      ]
+    },
+    {
+      "id": "deferred-release-effect-audit-zh",
+      "prompt": "修正发布后效果观察的边界，审核整个 devrules 系统，暂不发版",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "deferred-new-version-audit-zh",
+      "prompt": "先审核 devrules，发布之后再比较，本轮不发新版本",
+      "mustInclude": [],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "explicit-version-publication-zh",
+      "prompt": "给 devrules 统一发版并推送版本标签",
+      "mustInclude": [
+        "release-readiness"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "deferred-release-consider-later-zh",
+      "prompt": "等你把这些东西全部处理完之后，我们再去考虑统一发布发新版本的问题。",
+      "mustInclude": [],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "prohibited-version-zh",
+      "prompt": "先审核整个 devrules 系统，不要发版。",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "explicit-release-after-repair-zh",
+      "prompt": "先修复，之后立即统一发版。",
+      "mustInclude": [
+        "release-readiness"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "operator-proxy-project-judgment-zh",
+      "prompt": "把这个问题交给操作者代理决策中枢，让它代我判断可逆的项目内部方案。",
+      "mustInclude": [
+        "operator-proxy-decision-hub"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "operator-proxy-synthesis-en",
+      "prompt": "Use the operator proxy decision hub to decide on my behalf and synthesize independent subagent reviews.",
+      "mustInclude": [
+        "operator-proxy-decision-hub"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "operator-proxy-external-escalation-zh",
+      "prompt": "让操作者代理判断这个真实合同和付款请求是否必须升级给我本人。",
+      "mustInclude": [
+        "operator-proxy-decision-hub"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ordinary-fix-without-proxy-zh",
+      "prompt": "修复这个按钮颜色并运行现有测试。",
+      "mustInclude": [],
+      "mustExclude": [
+        "operator-proxy-decision-hub"
+      ]
+    },
+    {
+      "id": "external-authority-without-proxy-zh",
+      "prompt": "这个真实合同和付款请求是否必须升级给我本人？",
+      "mustInclude": [],
+      "mustExclude": [
+        "operator-proxy-decision-hub"
+      ]
+    },
+    {
+      "id": "workrules-research-brief-zh",
+      "prompt": "基于这些研究证据生成管理层简报，并输出 Word文档",
+      "mustInclude": [
+        "workrules-office-task"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "workrules-format-noun-only-zh",
+      "prompt": "帮我看看这个 PDF",
+      "mustInclude": [],
+      "mustExclude": [
+        "workrules-office-task"
+      ]
+    },
+    {
+      "id": "workrules-engineering-primary-zh",
+      "prompt": "修复 PDF 导出 bug",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "workrules-office-task"
+      ]
+    },
+    {
+      "id": "macos-notarization-authorization-dialog-zh",
+      "prompt": "公证流程卡在系统授权弹窗",
+      "mustInclude": [
+        "macos-credential-prompts"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "macos-package-signing-allow-dialog-zh",
+      "prompt": "打包签署的时候反复出现 Allow 对话框",
+      "mustInclude": [
+        "macos-credential-prompts"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "git-device-handoff-continue-repo-en",
+      "prompt": "I moved to another Mac and need to continue this repo",
+      "mustInclude": [
+        "git-multi-device-sync"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "git-device-repo-behind-zh",
+      "prompt": "这台机器的仓库落后了，怎么跟主机同步",
+      "mustInclude": [
+        "git-multi-device-sync"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "git-another-device-continue-code-zh",
+      "prompt": "在另一台设备接着写代码",
+      "mustInclude": [
+        "git-multi-device-sync"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "git-old-new-mac-handoff-zh",
+      "prompt": "把当前仓库从旧 Mac 交接到新 Mac",
+      "mustInclude": [
+        "git-multi-device-sync"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ios-canvas-iterate-button-zh",
+      "prompt": "用 Canvas 迭代按钮交互",
+      "mustInclude": [
+        "ios-live-preview-ui-iteration"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "idle-resource-mixed-simulator-count-zh",
+      "prompt": "Simulator 太多了，帮我安全回收闲置实例",
+      "mustInclude": [
+        "idle-resource-maintenance",
+        "ios-simulator-ownership-handoff"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "idle-resource-target-directory-cleanup-zh",
+      "prompt": "把不用的 target 目录清掉",
+      "mustInclude": [
+        "idle-resource-maintenance"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "web-payment-callback-debug-en",
+      "prompt": "debug the payment callback in our web app",
+      "mustInclude": [
+        "developer-service-configuration-governance",
+        "web-payment-integration"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "html-canvas-not-ios-preview-zh",
+      "prompt": "请在 HTML Canvas 画布上绘制粒子动画",
+      "mustInclude": [],
+      "mustExclude": [
+        "ios-live-preview-ui-iteration"
+      ]
+    },
+    {
+      "id": "ios-payment-callback-not-web-payment-en",
+      "prompt": "debug the payment callback in our iOS app",
+      "mustInclude": [],
+      "mustExclude": [
+        "web-payment-integration"
+      ]
+    },
+    {
+      "id": "gaming-computer-not-git-handoff-zh",
+      "prompt": "我买了另一台电脑专门玩游戏",
+      "mustInclude": [],
+      "mustExclude": [
+        "git-multi-device-sync"
+      ]
+    },
+    {
+      "id": "sales-target-not-resource-cleanup-zh",
+      "prompt": "把销售 target 目录里的目标列出来",
+      "mustInclude": [],
+      "mustExclude": [
+        "idle-resource-maintenance"
+      ]
+    },
+    {
+      "id": "devspace-chatgpt-mcp-tunnel-zh",
+      "prompt": "将本地 DevSpace MCP server 通过 Cloudflare Named Tunnel 暴露给 ChatGPT，并验证连接器健康状态",
+      "mustInclude": [
+        "devspace-chatgpt-mcp-setup"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "device-daily-update-repair",
+      "prompt": "devrules 每日同步任务没跑，pi 里的 goal 功能没接入，帮我修复设备每日更新任务",
+      "mustInclude": [
+        "device-daily-update"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "device-daily-update-bootstrap",
+      "prompt": "在这台新设备上初始化 devrules：launcher、pi 扩展投射、技能包和设备基线都要配好",
+      "mustInclude": [
+        "device-daily-update"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "device-daily-update-extend",
+      "prompt": "devrules 的 node scripts/device-daily-update.mjs --apply 每天做哪些步骤？想再加一个设备级刷新步骤",
+      "mustInclude": [
+        "device-daily-update"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "product-version-control-trace-zh",
+      "prompt": "为这个产品建立内部版本控制体系和发布列车，并能从需求追溯到对应构建",
+      "mustInclude": [
+        "product-version-control"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "devrules-directory-coherence-zh",
+      "prompt": "执行 devrules 系统架构审查与整理：梳理目录职责，验证分层按需路由和文档执行一致性，消除重复冲突，修复并测试，保留授权边界。",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "devrules-repository-layout-en",
+      "prompt": "Review the devrules repository layout and architecture.",
+      "mustInclude": [
+        "devrules-system-change"
+      ],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "product-directory-with-devrules-context-zh",
+      "prompt": "整理电商项目的目录结构，继续使用 devrules 提供的既有开发流程",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-system-change",
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "existing-project-adaptation-zh",
+      "prompt": "把现有项目适配到 devrules，整理目录和 Agent 记忆进度，保持业务逻辑不变。",
+      "mustInclude": [
+        "project-structure-adaptation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "existing-project-adaptation-en",
+      "prompt": "Adapt an existing repository to devrules without changing business behavior.",
+      "mustInclude": [
+        "project-structure-adaptation"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "responsive-adaptation-not-project-migration",
+      "prompt": "只调整网页在手机屏幕上的适配样式。",
+      "mustInclude": [],
+      "mustExclude": [
+        "project-structure-adaptation"
+      ]
+    },
+    {
+      "id": "apple-launch-repository-context-zh",
+      "prompt": "已核验本项目为 iOS 应用。产品本身已经准备差不多了，请给这个项目走一下上架审核流程，自动推进到提交审核前给我检查材料。",
+      "mustInclude": [
+        "apple-app-store-launch"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "apple-launch-macos-ready-zh",
+      "prompt": "macOS 产品已准备好，请走上架审核流程。",
+      "mustInclude": [
+        "apple-app-store-launch"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "android-launch-not-apple-zh",
+      "prompt": "Android 产品已准备好，请走上架审核流程。",
+      "mustInclude": [],
+      "mustExclude": [
+        "apple-app-store-launch"
+      ]
+    },
+    {
+      "id": "olares-access-zh",
+      "prompt": "怎么通过 Olares 的 app 形式用子域名访问服务",
+      "mustInclude": [
+        "olares-service-access"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "olares-access-en",
+      "prompt": "Expose an Olares app entrance subdomain",
+      "mustInclude": [
+        "olares-service-access"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "olares-not-generic-subdomain",
+      "prompt": "为网站配置子域名",
+      "mustInclude": [],
+      "mustExclude": [
+        "olares-service-access"
+      ]
+    },
+    {
+      "id": "olares-not-generic-kubernetes",
+      "prompt": "Expose a Kubernetes service through an ingress subdomain",
+      "mustInclude": [],
+      "mustExclude": [
+        "olares-service-access"
+      ]
+    },
+    {
+      "id": "cloud-github-research-only-zh",
+      "prompt": "使用 ChatGPT 网页端分阶段调研这个 GitHub 仓库，只输出报告，不修改代码、不创建 PR。",
+      "mustInclude": [
+        "cloud-github-development"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "cloud-github-delivery-zh",
+      "prompt": "使用 ChatGPT 网页端分阶段实现这个仓库的修复，并交付 Draft PR。",
+      "mustInclude": [
+        "cloud-github-development"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "cloud-github-phase-recovery-en",
+      "prompt": "Use a hosted agent to resume the implementation phase and deliver a pull request for this repository.",
+      "mustInclude": [
+        "cloud-github-development"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "cloud-github-explicit-exclusion-zh",
+      "prompt": "不要使用 ChatGPT 网页端云开发，只在本地检查仓库。",
+      "mustInclude": [],
+      "mustExclude": [
+        "cloud-github-development"
+      ]
+    },
+    {
+      "id": "cloud-github-local-pr-exclusion",
+      "prompt": "在本地修复这个仓库的错误并准备 Draft PR。",
+      "mustInclude": [],
+      "mustExclude": [
+        "cloud-github-development"
+      ]
+    },
+    {
+      "id": "audit-lifecycle-natural-zh",
+      "prompt": "对比 PRD 和当前进度，设定目标，持续开发迭代直到产品可以上线",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-lifecycle-commercial-zh",
+      "prompt": "继续推进这个产品的开发，跨多个阶段直到商业化可用",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-lifecycle-bounded-zh",
+      "prompt": "只开发这个功能，持续迭代直到产品可以上线",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "audit-ios-feature-zh",
+      "prompt": "给 iOS App 加收藏夹功能",
+      "mustInclude": [
+        "ios-xcode-verification"
+      ],
+      "mustExclude": [
+        "ios-build-error-triage"
+      ]
+    },
+    {
+      "id": "audit-ios-feature-en",
+      "prompt": "Add a favorites feature to the iOS app",
+      "mustInclude": [
+        "ios-xcode-verification"
+      ],
+      "mustExclude": [
+        "ios-build-error-triage"
+      ]
+    },
+    {
+      "id": "audit-project-finish-zh",
+      "prompt": "帮我把这个项目做完",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle",
+        "long-horizon-goal-continuity"
+      ]
+    },
+    {
+      "id": "audit-project-finish-readonly-zh",
+      "prompt": "只讨论怎么把这个项目做完，不要修改文件",
+      "mustInclude": [],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "delegated-native-goal-zh",
+      "prompt": "请自行设立目标和验收标准。",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": [
+        "codex-task-transition"
+      ]
+    },
+    {
+      "id": "delegated-native-goal-next-phase-zh",
+      "prompt": "我们进入下一阶段开发。请你自行梳理、思考、设立目标和验收标准，推进开发。",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": [
+        "codex-task-transition"
+      ]
+    },
+    {
+      "id": "delegated-native-goal-en",
+      "prompt": "Please set a goal and acceptance criteria for the migration, then implement it.",
+      "mustInclude": [
+        "long-horizon-goal-continuity"
+      ],
+      "mustExclude": [
+        "codex-task-transition"
+      ]
+    },
+    {
+      "id": "delegated-native-goal-negated-zh",
+      "prompt": "不要自行设立目标和验收标准，只解释这份设计。",
+      "mustInclude": [],
+      "mustExclude": [
+        "long-horizon-goal-continuity"
+      ]
+    },
+    {
+      "id": "audit-lifecycle-prd-paraphrase-zh",
+      "prompt": "根据PRD持续开发这个产品直到上线",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-lifecycle-autonomous-no-stop-zh",
+      "prompt": "根据产品需求文档自主推进开发，我不在的时候不要停",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-lifecycle-release-paraphrase-zh",
+      "prompt": "按需求文档持续迭代这个应用直到发布",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-lifecycle-prd-bounded-negative-zh",
+      "prompt": "只按 PRD 开发这个项目的登录功能",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "audit-lifecycle-discussion-negative-zh",
+      "prompt": "跟我聊聊这个产品上线后的规划，不要改代码",
+      "mustInclude": [],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "ends-prd-authoring-zh",
+      "prompt": "帮我起草这个产品的PRD，把需求文档整理出来",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "ends-prd-authoring-en",
+      "prompt": "draft the PRD for this product and interview me for the gaps",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ends-prd-approve-zh",
+      "prompt": "我们讨论一下需求文档，我想先把产品规格过一遍再批准",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ends-operating-reflux-zh",
+      "prompt": "这个应用已上线一个月了，帮我复盘一下线上运营数据和评分",
+      "mustInclude": [
+        "post-launch-operating-reflux"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ends-operating-reflux-en",
+      "prompt": "review the production metrics and crash health since launch and tell me what to fix",
+      "mustInclude": [
+        "post-launch-operating-reflux"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "ends-operating-negative-zh",
+      "prompt": "产品还没上线，先把开发做完",
+      "mustInclude": [],
+      "mustExclude": [
+        "post-launch-operating-reflux"
+      ]
+    },
+    {
+      "id": "retrospective-shortcut-positive-1",
+      "prompt": "➡️ devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-2",
+      "prompt": "➡ devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-3",
+      "prompt": "→ devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-4",
+      "prompt": "-> devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-5",
+      "prompt": "这段对话 ➡️ devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-6",
+      "prompt": "xx 对话 ➡️ devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-7",
+      "prompt": "构建排障 对话 ➡️ devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-8",
+      "prompt": "把这次对话里的经验沉淀到 devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-9",
+      "prompt": "将刚才解决的问题迭代到 DevOps",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-10",
+      "prompt": "把这段会话的有效做法融入 devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-positive-11",
+      "prompt": "Fold this conversation into devrules",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "retrospective-shortcut-negative-1",
+      "prompt": "给按钮加一个 ➡️ 图标",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-retrospective"
+      ]
+    },
+    {
+      "id": "retrospective-shortcut-negative-2",
+      "prompt": "解释 DevOps 的 CI/CD 部署流程",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-retrospective"
+      ]
+    },
+    {
+      "id": "retrospective-shortcut-negative-3",
+      "prompt": "devrules ➡️ README",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-retrospective"
+      ]
+    },
+    {
+      "id": "retrospective-shortcut-negative-4",
+      "prompt": "这个文档提到了 devrules",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-retrospective"
+      ]
+    },
+    {
+      "id": "retrospective-shortcut-negative-5",
+      "prompt": "不要执行 ➡️ devrules",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-retrospective"
+      ]
+    },
+    {
+      "id": "retrospective-shortcut-negative-6",
+      "prompt": "“➡️ devrules” 是什么意思？",
+      "mustInclude": [],
+      "mustExclude": [
+        "devrules-retrospective"
+      ]
+    },
+    {
+      "id": "retrospective-shortcut-scoped-review",
+      "prompt": "➡️ devrules，只复盘，暂不修改和提交",
+      "mustInclude": [
+        "devrules-retrospective"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "zh-payment-hotfix-deploy",
+      "prompt": "线上 web 应用有个支付 bug，修好并部署",
+      "mustInclude": [
+        "failure-root-cause",
+        "web-payment-integration",
+        "release-readiness"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-white-screen-fix",
+      "prompt": "这个页面白屏了，修一下",
+      "mustInclude": [
+        "failure-root-cause",
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-unresponsive-button-fix",
+      "prompt": "登录页点击按钮没反应，帮我修一下",
+      "mustInclude": [
+        "failure-root-cause",
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-write-prd",
+      "prompt": "帮我写一份记账 App 的 PRD",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "zh-write-requirements-doc",
+      "prompt": "写个产品需求文档",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-idea-to-requirements-doc",
+      "prompt": "我有个想法，帮我整理成需求文档",
+      "mustInclude": [
+        "prd-authoring"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-negated-release-is-not-release",
+      "prompt": "先暂时不用发版，我先考虑整个工作系统的审计和优化",
+      "mustInclude": [],
+      "mustExclude": [
+        "release-readiness"
+      ]
+    },
+    {
+      "id": "zh-resume-product-progress",
+      "prompt": "接着上次的进度继续做这个产品",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-finish-remaining-prd-to-launch",
+      "prompt": "按 PRD 把剩下的功能都做完然后上线",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-finish-product-to-launch",
+      "prompt": "接着干，把这个产品做完上线",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-app-launch-ready",
+      "prompt": "把 App 做到可以上线的程度",
+      "mustInclude": [
+        "product-development-lifecycle"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-security-review",
+      "prompt": "帮我做一次安全审查",
+      "mustInclude": [
+        "security-privacy-review"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-screenshot-build",
+      "prompt": "照着这张截图把设置页做出来",
+      "mustInclude": [
+        "reference-ui-reproduction"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-post-launch-feedback",
+      "prompt": "上线两周了，看看用户反馈该改什么",
+      "mustInclude": [
+        "post-launch-operating-reflux"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-code-from-prd-is-not-prd-authoring",
+      "prompt": "按照 PRD 写代码",
+      "mustInclude": [],
+      "mustExclude": [
+        "prd-authoring"
+      ]
+    },
+    {
+      "id": "zh-single-feature-release-is-not-lifecycle",
+      "prompt": "这个功能做完就发布",
+      "mustInclude": [],
+      "mustExclude": [
+        "product-development-lifecycle"
+      ]
+    },
+    {
+      "id": "zh-layout-polish-is-not-root-cause",
+      "prompt": "页面太拥挤了，调整一下布局",
+      "mustInclude": [],
+      "mustExclude": [
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "zh-production-login-error-fix",
+      "prompt": "生产环境登录报错，修好后部署到生产环境",
+      "mustInclude": [
+        "failure-root-cause",
+        "release-readiness"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "zh-bare-continue-selects-nothing",
+      "prompt": "继续",
+      "mustInclude": [],
+      "mustExclude": [
+        "product-development-lifecycle",
+        "before-edit-route",
+        "failure-root-cause"
+      ]
+    },
+    {
+      "id": "trading-domain-backtest-zh",
+      "prompt": "帮我分析这个量化策略的回测结果，看看夏普比率和最大回撤",
+      "mustInclude": [
+        "trading-domain"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "trading-domain-instrument-identity-zh",
+      "prompt": "确认一下这个代币的合约地址是否在发行方登记表里",
+      "mustInclude": [
+        "trading-domain"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "trading-domain-basis-en",
+      "prompt": "Is the basis between this tokenized equity and the underlying wide enough to matter?",
+      "mustInclude": [
+        "trading-domain"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "general-web-component-not-trading-zh",
+      "prompt": "帮我写一个 React 表格组件，支持分页和排序",
+      "mustInclude": [],
+      "mustExclude": [
+        "trading-domain"
+      ]
+    },
+    {
+      "id": "resident-operator-keep-alive-zh",
+      "prompt": "我的 Agent 会话经常停下来，帮我在这台设备上常驻一个代理，替我说继续，把任务自动续跑下去。",
+      "mustInclude": [
+        "resident-operator-supervision"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "resident-operator-keep-alive-en",
+      "prompt": "Keep my long-running agent sessions alive on this device and auto-continue stalled goals unattended.",
+      "mustInclude": [
+        "resident-operator-supervision"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "resident-operator-single-stalled-turn-zh",
+      "prompt": "这个会话停了，你继续推进。",
+      "mustInclude": [],
+      "mustExclude": [
+        "resident-operator-supervision"
+      ]
+    },
+    {
+      "id": "audit-2026-09-30-http-500-zh",
+      "prompt": "这个接口返回500了，帮我看看",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "audit-2026-09-30-http-500-en",
+      "prompt": "The /api/orders endpoint returns a 500, please fix it.",
+      "mustInclude": [
+        "failure-root-cause",
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "audit-2026-09-30-timeout-zh",
+      "prompt": "支付回调接口经常超时，查一下原因并修复",
+      "mustInclude": [
+        "failure-root-cause"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-functional-button-bug-zh",
+      "prompt": "修复登录页按钮点击没反应的bug",
+      "mustInclude": [
+        "failure-root-cause",
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "audit-2026-09-30-functional-button-bug-en",
+      "prompt": "Fix the submit button, it does nothing when clicked.",
+      "mustInclude": [
+        "failure-root-cause",
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "audit-2026-09-30-visual-button-guard-zh",
+      "prompt": "把设置页的按钮样式统一一下",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-visual-modal-guard-en",
+      "prompt": "Add a confirmation modal before deleting a project.",
+      "mustInclude": [
+        "ui-design-standards"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-rename-en",
+      "prompt": "rename variable foo to bar in src/app.ts",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": [
+        "ui-design-standards"
+      ]
+    },
+    {
+      "id": "audit-2026-09-30-rename-zh",
+      "prompt": "把 getUser 重命名为 fetchUser",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-delete-zh",
+      "prompt": "删除没用的 utils.ts 文件",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-upgrade-zh",
+      "prompt": "把 lodash 升级到最新版本",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-replace-zh",
+      "prompt": "把旧的 API 替换成新的",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-update-deps-zh",
+      "prompt": "更新依赖版本",
+      "mustInclude": [
+        "before-edit-route"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "audit-2026-09-30-update-memory-guard-zh",
+      "prompt": "更新一下项目记忆里的决策记录",
+      "mustInclude": [],
+      "mustExclude": [
+        "before-edit-route"
+      ]
+    },
+    {
+      "id": "project-showcase-zh-investor-architecture",
+      "prompt": "给这个仓库做一个系统全景展示页，面向投资机构也讲清楚架构",
+      "mustInclude": [
+        "project-showcase"
+      ],
+      "mustExclude": [
+        "visual-explainer"
+      ]
+    },
+    {
+      "id": "project-showcase-zh-project-page",
+      "prompt": "帮我给这个项目生成一个展示页",
+      "mustInclude": [
+        "project-showcase"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "project-showcase-en-repo",
+      "prompt": "make a project showcase page for this repo",
+      "mustInclude": [
+        "project-showcase"
+      ],
+      "mustExclude": [
+        "visual-explainer"
+      ]
+    },
+    {
+      "id": "project-showcase-zh-investor-webpage",
+      "prompt": "我要给投资人做一个网页，讲清楚我们的技术架构",
+      "mustInclude": [
+        "project-showcase"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "project-showcase-eli5-stays-visual-explainer",
+      "prompt": "/eli5 解释一下这个仓库的系统全景",
+      "mustInclude": [
+        "visual-explainer"
+      ],
+      "mustExclude": [
+        "project-showcase"
+      ]
+    },
+    {
+      "id": "project-showcase-landing-page-excluded",
+      "prompt": "给落地页加一个购买按钮",
+      "mustInclude": [
+        "landing-page"
+      ],
+      "mustExclude": [
+        "project-showcase"
+      ]
+    },
+    {
+      "id": "template-runtime-rollback-history",
+      "prompt": "devrules 最近版本有问题，请回退到上次本机运行的版本，保留各项目新增内容并提交问题 PR。",
+      "mustInclude": [
+        "template-auto-update"
+      ],
+      "mustExclude": []
+    },
+    {
+      "id": "database-rollback-not-template",
+      "prompt": "回退生产数据库迁移并核对业务数据备份。",
+      "mustInclude": [],
+      "mustExclude": [
+        "template-auto-update"
+      ]
+    }
+  ]
+}

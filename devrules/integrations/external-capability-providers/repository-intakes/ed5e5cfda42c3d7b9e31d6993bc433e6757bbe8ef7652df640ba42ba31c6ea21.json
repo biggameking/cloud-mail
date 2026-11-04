@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:lahfir/claude-plugins",
+  "repository": "https://github.com/lahfir/claude-plugins",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/lahfir/claude-plugins/tree/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate"
+  ],
+  "disposition": "candidate",
+  "reason": "W2 registered-thread advice adapter source and synthetic native-reader tests added under existing owners; original upstream revision/license history retained. No live provider, native subagent/CLI readiness, installation or measured benefit is claimed.",
+  "reviews": [
+    {
+      "commit": "724676aa026820dc4e79466d0cc715feae2e0d5d",
+      "license": "MIT (historical fixed-source license review)",
+      "evidenceRefs": [
+        "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+        "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/LICENSE",
+        "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/README.md",
+        "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/scripts/delegate.mjs"
+      ],
+      "capabilities": [
+        {
+          "capability": "routing.delegation-advice",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "useCases": [
+            "routing.readonly-second-opinion"
+          ],
+          "triggers": [
+            "delegation advice",
+            "委派 建议",
+            "第二意见"
+          ],
+          "excludedUseCases": [
+            "routing.main-model-replacement",
+            "routing.permission-grant"
+          ],
+          "requiredProjectConstraints": [
+            "adopted-decision-service",
+            "current-host-capability-evidence"
+          ],
+          "excludedProjectConstraints": [],
+          "input": "Task outcome plus existing eligible candidate IDs and scoped capability evidence; exclude secrets and unapproved private content.",
+          "output": "One existing candidate ID or abstention with provenance; no launch or permission grant.",
+          "entrypoint": "delegate/scripts/delegate.mjs route; adapt through current Agent/thread owners, not ambient PATH or a new roster",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Resolve current session capabilities and existing explicit choices/exclusions before ranking.",
+            "Compare no-model baseline; use an already-adopted decision service only when it adds measurable value.",
+            "Reject unknown IDs, missing/invalid scores, changed availability and cancellation; return to original Agent.",
+            "Never execute returned launch strings or register imaginary internal subagents."
+          ],
+          "verification": "AC-D01–D04 in the original research: real availability, exact exclusions, valid selection, cancellation and no side effects; compare representative outcomes.",
+          "fallback": "Original Agent selects among existing eligible tools; no extra human approval for ordinary work.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+            "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/LICENSE",
+            "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/README.md",
+            "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/scripts/delegate.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "724676aa026820dc4e79466d0cc715feae2e0d5d",
+      "license": "MIT (historical fixed-source license review)",
+      "evidenceRefs": [
+        "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+        "delivery/changes/2026-09-22-agent-thread-advice/report.md",
+        "docs/agent-thread-advice.md",
+        "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/LICENSE",
+        "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/README.md",
+        "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/scripts/delegate.mjs"
+      ],
+      "capabilities": [
+        {
+          "capability": "routing.delegation-advice",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "useCases": [
+            "routing.readonly-second-opinion"
+          ],
+          "triggers": [
+            "delegation advice",
+            "委派 建议",
+            "第二意见"
+          ],
+          "excludedUseCases": [
+            "routing.main-model-replacement",
+            "routing.permission-grant"
+          ],
+          "requiredProjectConstraints": [
+            "adopted-decision-service",
+            "current-host-capability-evidence"
+          ],
+          "excludedProjectConstraints": [],
+          "input": "Main-owned read-only task, existing allowed/excluded lane IDs, current thread/bridge records and optional task-bound supplied advice; no new roster or private data egress.",
+          "output": "Prepared candidate question, one existing lane ID, or abstention; no dispatch, launch, permission grant or live-service attestation.",
+          "entrypoint": "devrules agent thread advise --input <private-request.json> --json; current adapter slice covers existing bridge-bound threads only; see docs/agent-thread-advice.md. Upstream delegate is not installed or invoked.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Read current thread and bridge records; main Agent supplies the task-eligible existing lane IDs and all exclusions.",
+            "Run agent thread advise before enqueue; registered binding, authenticated heartbeat renewal, idle state and exact task revisions are checked.",
+            "Prefer the original Agent no-model choice; an optional already-authorized service may answer the bounded question outside this command.",
+            "Consume only an exact request/snapshot/model/metric-bound answer with finite confidence under the request-specific policy; preserve explicit choices.",
+            "Re-read cancellation and current records before returning; reject stale, unknown or extended launch fields. Advice never reserves a lane.",
+            "Keep existing main-owned enqueue/dispatch and their fresh checks. Qualify real host/provider quality separately; native subagents and ambient CLIs are not implemented by this slice."
+          ],
+          "verification": "node --test scripts/agent-thread-advice-selftest.mjs checks the native reader/consumer boundary with synthetic state. Full CLI, real registered hosts, live service provenance, cancellation transport and benefit remain separately unverified.",
+          "fallback": "Original Agent selects among existing eligible tools; no extra human approval for ordinary work.",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-21-jev-followup-sources/report.md",
+            "delivery/changes/2026-09-22-agent-thread-advice/report.md",
+            "docs/agent-thread-advice.md",
+            "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/LICENSE",
+            "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/README.md",
+            "https://github.com/lahfir/claude-plugins/blob/724676aa026820dc4e79466d0cc715feae2e0d5d/delegate/scripts/delegate.mjs"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-21T16:02:13.683Z",
+  "updatedAt": "2026-09-22T02:04:09.270Z",
+  "digest": "sha256:9aa1bd239fc07fe2c69a8a5fcd7b583ef35dcbf6236cb45699eb76251f17c059"
+}

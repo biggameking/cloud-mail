@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pattern",
+  "id": "media-catalog-shell",
+  "name": "Media Catalog Shell",
+  "level": "product-shell",
+  "maturity": "reusable",
+  "source": { "url": "https://tympanus.net/codrops/2025/02/05/players-club-free-astro-template/", "role": "template", "observedAt": "2026-08-14", "rightsMode": "reference-only", "disposition": "abstract" },
+  "fit": ["artist, album, exhibition, course, or collection catalogs", "content-backed portfolio archives"],
+  "notFor": ["single-offer landing pages", "operational dashboards"],
+  "contract": {
+    "outcome": "A searchable collection leads from overview to entity and nested-item detail without losing filter or reading context.",
+    "surfaces": ["collection grid", "search and sort overlay", "entity detail", "nested item detail"],
+    "states": ["loading", "ready", "filtered", "empty", "detail", "restored", "error"],
+    "triggers": ["search", "sort", "shuffle", "open entity", "open nested item", "back navigation"],
+    "invariants": ["Structured content remains the source of truth.", "URLs address entity and nested-item detail directly.", "Focus and filter state restore after back navigation."]
+  },
+  "implementation": { "families": ["static or server-rendered HTML", "content collections", "native view transitions"], "optionalDependencies": ["Astro", "GSAP", "Lenis"] },
+  "fallbacks": { "reducedMotion": "Use direct navigation and opacity-free content replacement.", "narrow": "Use one-column results and a full-screen search sheet.", "capability": "Render normal links and server navigation when view transitions or scripts are unavailable." }
+}

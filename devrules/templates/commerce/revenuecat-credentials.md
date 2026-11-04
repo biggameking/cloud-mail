@@ -4,7 +4,7 @@ description: Conditional reference for RevenueCat MCP/REST credentials, Apple IA
 ownership: shared
 governs: external_service
 activation: conditional
-enforcement: gate
+enforcement: example
 decision_owner: user
 side_effects: external
 applies_to:
@@ -21,20 +21,25 @@ outputs:
   - non-secret credential status
   - credential failure diagnosis
 case_sources:
-  - devrules/workflows/revenuecat-integration.md
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/revenuecat-integration.md
   - devrules/workflows/developer-service-configuration-governance.md
+  - devrules/workflows/developer-service-api-credential-automation.md
+  - devrules/workflows/apple-developer-api-automation.md
   - devrules/workflows/browser-automation-fix.md
   - devrules/workflows/codex-browser-automation-fix.md
-last_reviewed: 2026-07-17
+last_reviewed: 2026-07-23
 ---
 
 # RevenueCat Credentials And Secure Upload
 
-This template adds detail to the main workflow. It never authorizes external
-mutation. Dry-run, account binding, explicit approval, and readback remain
-mandatory.
+This template adds detail to the main workflow. It does not create task
+authority by itself. Dry-run, account binding, authorization resolution through
+`../../rules/agent-access-mode-authorization.md`, and readback remain mandatory.
+Because credentials and private keys retain their own gate, unrestricted access
+alone is insufficient; an exact current request or separate approval satisfies
+that gate without a duplicate question.
 
 ## Official References
 
@@ -49,7 +54,9 @@ mandatory.
   key, webhook secret, bearer token, `.p8` contents, cookie, or signing key.
 - Never store raw secrets in source, reports, memory files, Info.plist source,
   Xcode files, package metadata, or shell scripts.
-- Add `.env.local` and local key paths to ignore rules before writing secrets.
+- Keep long-lived management values in the approved encrypted credential
+  authority. If a tool requires `.env.local`, materialize only the needed
+  variable into a task-owned ignored `600` file and remove it after use.
 - Use `700` directories and `600` temporary/key files; delete temporary request
   and config files immediately.
 - Store only non-secret names, IDs, paths, scopes, consumers, status, and last
@@ -62,15 +69,16 @@ mandatory.
 | Item | Scope | Rule |
 | --- | --- | --- |
 | RevenueCat public SDK key | One RevenueCat App/client | Intended client only; production value uses secure injection |
-| `REVENUECAT_MCP_API` | Management API account/project access | Secret; repository-root ignored `.env.local` |
+| `REVENUECAT_MCP_API` | Management API account/project access | Secret in the encrypted credential authority; inject into the bounded MCP/REST process |
 | App Store Connect API/upload key | ASC automation/upload | Not the RevenueCat Apple IAP credential |
-| Apple IAP Key ID | One IAP key | Metadata; project-scoped secret store |
-| Apple Issuer ID | Apple team/account | Metadata; validate as a clean UUID |
-| Apple `.p8` | Private signing material | Secret; secure key folder/manager, never source control |
+| Apple IAP Key ID | One account-level IAP key | Non-secret metadata in the Apple account record; projects reference the profile |
+| Apple Issuer ID | Apple team/account | Non-secret account metadata; validate as a clean UUID |
+| Apple `.p8` | Private API-key material for the exact recorded key type | Secret in the approved encrypted account-level store; registry/project files contain only `credentialRef` |
 
 Prefer team/account keys for durable integrations. Apple IAP keys may serve apps
 in one account; split by trust boundary, not mechanically per app. Record every
-consumer. Revoke/replace after leak, loss, or ownership change and rerun QA.
+consumer in the account record and each app's profile reference in its project
+binding. Revoke/replace after leak, loss, or ownership change and rerun QA.
 
 ## RevenueCat MCP And REST
 
@@ -78,11 +86,15 @@ Official endpoint: `https://mcp.revenuecat.ai/mcp`.
 
 Project-local standard:
 
-1. Read `REVENUECAT_MCP_API` from repository-root `.env.local`.
+1. Resolve the project's logical RevenueCat `credentialRef` and inject
+   `REVENUECAT_MCP_API` only into the bounded MCP/REST process without printing
+   it. Use a task-owned ignored `600` `.env.local` materialization only when
+   the selected tool cannot accept direct process injection.
 2. Never fall back silently to a globally configured RevenueCat MCP key.
 3. Smoke-read the target project/App and match account boundary, project name,
    bundle/package ID, entitlement, offering, and product IDs.
-4. Show the planned writes and obtain required external-mutation approval.
+4. Show the planned writes and resolve the retained credential-mutation gate
+   through the current request or one explicit approval; do not ask twice.
 5. Prefer official MCP only when it is proven to consume that key and target.
 6. Otherwise use Management API REST with bearer data kept out of output and
    arguments.
@@ -112,10 +124,11 @@ signature rejection while RevenueCat reports only a retryable server error.
 
 1. Confirm exact account/project/App/bundle target and approved credential trust
    boundary.
-2. Confirm mutation authority and present a dry run.
+2. Resolve the retained credential-mutation authority and present a dry run.
 3. Verify ignored secure path/secret-manager storage and permissions.
 4. Validate `.p8` locally with `openssl pkey -in <file> -noout`.
-5. Read Issuer ID and Key ID from project-scoped secure storage.
+5. Read Issuer ID and Key ID from the referenced Apple account profile and the
+   `.p8` only through its encrypted `credentialRef`.
 6. Validate shapes and filename relationship without outputting values.
 7. Build a `600` temporary request file from secure inputs.
 8. Send through proven project-local MCP/REST file-based input.

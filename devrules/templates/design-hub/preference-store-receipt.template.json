@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "storeId": "design-hub-preference-store-v1",
+  "rootDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "policyDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "eventDigests": [],
+  "activeRecordDigests": [],
+  "tombstonedRecordIds": [],
+  "eventCount": 0,
+  "activeRecordCount": 0,
+  "tombstoneCount": 0,
+  "rootPolicy": "<device-private>/design-hub/preferences",
+  "writeMode": "dry-run",
+  "projectWriteCount": 0,
+  "sharedGitWriteCount": 0,
+  "networkRequestCount": 0,
+  "status": "planned"
+}

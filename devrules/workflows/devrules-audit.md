@@ -72,6 +72,31 @@ Use this workflow to inspect whether a repository follows the devrules system.
    `readyToApply` group, or record a project-owned follow-up when durable memory
    is enabled.
 
+## PR/branch maintenance checkpoint
+
+When the audit also covers the shared `devrules` repository's remote PRs or
+branches, consume `registry/devrules-pr-branch-ledger.json` before doing a
+fresh review. The registry's `maintenance.checkpoints` array is append-only;
+`docs/devrules-pr-branch-ledger.md` is its human projection.
+
+1. Read the latest checkpoint and fresh-read the configured remote. Recompute
+   the recorded fingerprint from `main`'s exact SHA, every remote branch
+   name/head pair, the open-PR count, and the closed-unmerged PR numbers.
+2. An unchanged fingerprint means routine review is skipped for every
+   unchanged entry. Preserve its disposition and, when the ledger is in scope,
+   append an `unchanged` checkpoint; do not rewrite or delete older history.
+3. A changed fingerprint narrows work to new, changed, reopened, or missing
+   entries. A missing ref is only an observation: read back GitHub state before
+   classifying it as merged, deleted, or superseded.
+4. Revalidate retained entries when their head changes, a PR opens/reopens or
+   loses its recorded replacement, an ancestry/equivalence claim stops holding,
+   or the user explicitly requests restoration, integration, cleanup, or
+   recovery. Otherwise use the recorded `skip-merge-review` action.
+5. Never delete remote refs as part of this audit. Cleanup requires explicit
+   authorization, exact head and active-ownership checks, and post-delete
+   readback. A maintenance checkpoint never authorizes a release, runtime
+   activation, or project apply.
+
 ## Output
 
 An audit result should include:

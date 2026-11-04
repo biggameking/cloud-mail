@@ -149,7 +149,8 @@ async function testSelectiveModulesAndRollback(root) {
   assert.equal(await read(path.join(target, 'devrules/rules/shared-alpha.md')), '# project alpha edit\n');
   assert.match(await read(path.join(target, 'devrules/workflows/shared-beta.md')), /beta 1/, 'workflow must defer when core-rules is conflicted');
   assert.match(await read(path.join(target, 'devrules/profiles/shared-profile.md')), /profile 2/, 'independent modules must still advance');
-  assert.match(await read(path.join(target, 'devrules/templates/project-seed.md')), /seed 1/, 'seed upgrades must preserve the installed project copy');
+  assert.match(await read(path.join(target, 'devrules/templates/project-seed.md')), /seed 2/,
+    'an uncustomized seed in an independent module must inherit the released template update');
   state = JSON.parse(await read(path.join(target, 'devrules/.template-sync.json')));
   assert.equal(state.files['rules/shared-alpha.md'].sourceCommit, revision1Commit, 'blocked module baseline must remain unchanged');
   assert.equal(state.files['workflows/shared-beta.md'].sourceCommit, revision1Commit, 'dependency-deferred module baseline must remain unchanged');
@@ -236,6 +237,25 @@ async function testExplicitLegacyReconciliation(root) {
   assert.equal(state.files['rules/project-local.md'], undefined);
   assert.equal(state.files['rules/unknown-legacy.md'], undefined);
   assert.equal(state.files['rules/._legacy.md'], undefined);
+
+  const missingStateTarget = path.join(root, 'missing-state-target');
+  await initializeTarget(missingStateTarget);
+  await write(path.join(missingStateTarget, 'devrules/rules/shared-alpha.md'), '# pre-baseline shared customization\n');
+  await write(path.join(missingStateTarget, 'devrules/templates/project-seed.md'), '# pre-baseline project seed\n');
+  await write(path.join(missingStateTarget, 'devrules/rules/project-local.md'), '# pre-baseline local rule\n');
+  const missingStateReconciled = await syncTemplateRepository(syncOptions(template, missingStateTarget, {
+    reconcileOwnership: true,
+  }));
+  assert.equal(missingStateReconciled.applied, true,
+    'explicit reconciliation must rebuild a missing legacy baseline');
+  assert.match(await read(path.join(missingStateTarget, 'devrules/rules/shared-alpha.md')), /alpha 3/,
+    'shared content without a recorded baseline must converge to template authority');
+  assert.equal(await read(path.join(missingStateTarget, 'devrules/templates/project-seed.md')), '# pre-baseline project seed\n');
+  assert.equal(await read(path.join(missingStateTarget, 'devrules/rules/project-local.md')), '# pre-baseline local rule\n');
+  const missingState = JSON.parse(await read(path.join(missingStateTarget, 'devrules/.template-sync.json')));
+  assert.equal(missingState.files['rules/shared-alpha.md'].ownership, 'template');
+  assert.equal(missingState.files['templates/project-seed.md'].ownership, 'project');
+  assert.equal(missingState.files['rules/project-local.md'], undefined);
 
   await git(template, 'checkout', '--detach', 'HEAD');
   const fixedReleasePlan = await syncTemplateRepository(syncOptions(template, target, { apply: false }));

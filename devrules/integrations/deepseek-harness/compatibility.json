@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "capability-probed-developer-preview",
+  "devrules": {
+    "minimumVersion": "5.20.2",
+    "testedVersion": "5.21.2"
+  },
+  "upstream": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "gitCommit": "47f943859bef60e4160492346772ded9b24f765a",
+    "gitPackageVersion": "0.1.0-rc.5",
+    "npmPackage": "@deepseek-ai/dsh"
+  },
+  "verifiedRuntimes": [
+    {
+      "version": "0.1.0-rc.6",
+      "npmIntegrity": "sha512-brpZfED7ieRa2PQ5tUxMhHrM1pb2CmKFVM/f6yMULBDMicahk+Z2OsHgTwTDnoiZm23Ftu9rQz0NN4pflaoJcg==",
+      "npmShasum": "de9fbf39056c7f4e658a3e284cb1d66ebc86d040",
+      "evidence": ["runtime-composition", "goal-runtime", "goal-automation", "strict-goal-orchestration"]
+    }
+  ],
+  "capabilityContract": {
+    "schemaVersion": 1,
+    "admission": "isolated-public-seam-probe",
+    "requiredProfiles": ["web", "headless"],
+    "requiredOperations": ["version-reporting", "plugin-add", "profile-manifest-readback", "adapter-service-composition", "dump-config-composition", "plugin-remove"],
+    "requiredModules": [
+      { "role": "cordis", "package": "@deepseek-ai/cordis", "exports": ["Context"] },
+      { "role": "system-prompt", "package": "@deepseek-ai/dsh-system-prompt", "exports": ["default"] },
+      { "role": "agent", "package": "@deepseek-ai/dsh-agent", "exports": ["default"] },
+      { "role": "tools", "package": "@deepseek-ai/dsh-tools", "exports": ["default"] },
+      { "role": "goal", "package": "@deepseek-ai/dsh-goal", "exports": ["default"] },
+      { "role": "skill", "package": "@deepseek-ai/dsh-skill", "exports": ["default"] }
+    ],
+    "dumpConfigMarkers": ["id: devrules-adapter", "name: '@devrules/dsh-bundle'"],
+    "versionTimeoutMs": 10000,
+    "operationTimeoutMs": 120000,
+    "statuses": ["verified", "compatible", "incompatible", "unknown"]
+  },
+  "profiles": ["web", "headless"],
+  "bundle": {
+    "schemaVersion": 1,
+    "package": "@devrules/dsh-bundle",
+    "packageVersion": "0.1.0-private.3"
+  },
+  "sessionEvents": {
+    "devrulesGoalSchemaVersion": 1,
+    "nativeGoalChangeVersion": 1
+  },
+  "testedOperatingSystems": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v24.18.0",
+      "status": "supported"
+    }
+  ],
+  "preset": {
+    "base": "standard",
+    "managedId": "devrules-standard",
+    "strategy": "complete-source-digested-snapshot",
+    "upstreamSha256": "cb98756a9ed76ca351a45a0ba138a97bf0ab7eead4fe2f1e9d1c9f9ec97937f0",
+    "managedSha256": "9bb334a1745e1194c50e45484c20ef299ba3a1b183d1bae3a7b3c5f1e2039f20"
+  },
+  "versionPolicy": "labels-evidence-only",
+  "unknownCapabilityPolicy": "reject-activation",
+  "notes": [
+    "Git master and the published npm package have different prerelease versions; both identities are verification anchors, not an exact-version activation whitelist.",
+    "An unlisted runtime is admitted as compatible only after every required public seam passes in an isolated DSH home.",
+    "This private adapter uses only public Bundle, preset, service, event, skill provider, tool guard, and session event seams."
+  ]
+}

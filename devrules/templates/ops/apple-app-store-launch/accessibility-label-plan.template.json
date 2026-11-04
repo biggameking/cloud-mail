@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "planId": "replace-with-candidate-accessibility-label-plan-id",
+  "platform": "app-store-connect",
+  "candidateId": "replace-with-release-candidate-id",
+  "policy": {
+    "commonTasksMustAllPass": true,
+    "perDeviceEvaluationRequired": true,
+    "exactCandidateRequired": true,
+    "physicalInteractionRequired": true,
+    "ownerApprovalRequired": true,
+    "providerMutationRequiresSeparateAuthorization": true
+  },
+  "policySources": [
+    {
+      "id": "overview",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "voiceover",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voiceover-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "voice-control",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voice-control-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "larger-text",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/larger-text-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "dark-interface",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/dark-interface-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "differentiate-without-color-alone",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/differentiate-without-color-alone-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "sufficient-contrast",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/sufficient-contrast-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "reduced-motion",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/reduced-motion-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "captions",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/captions-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    },
+    {
+      "id": "audio-descriptions",
+      "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/audio-descriptions-evaluation-criteria",
+      "checkedAt": "replace-with-iso-date",
+      "validUntil": "replace-with-iso-date"
+    }
+  ],
+  "commonTasks": [
+    {
+      "id": "replace-with-common-task-id",
+      "description": "replace-with-observable-common-task-description"
+    }
+  ],
+  "devices": [
+    {
+      "deviceId": "iphone",
+      "scopeDecision": "included",
+      "responseMode": "direct",
+      "scopeOwnerApproval": "pending",
+      "exactCandidateDeviceEvidence": "missing",
+      "features": [
+        {
+          "featureId": "voiceover",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "voice-control",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "larger-text",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "dark-interface",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "differentiate-without-color-alone",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "sufficient-contrast",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "reduced-motion",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "captions",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        },
+        {
+          "featureId": "audio-descriptions",
+          "response": "pending",
+          "currentEvidenceLevel": "none",
+          "evidenceRefs": [],
+          "physicalEvidenceRefs": [],
+          "commonTaskIds": [],
+          "specialistReview": "pending",
+          "ownerApproval": "pending",
+          "rationale": "replace-with-current-assessment-and-remaining-proof"
+        }
+      ]
+    }
+  ],
+  "providerBaseline": {
+    "checkedAt": "replace-with-iso-date",
+    "noWrite": true,
+    "evidenceRef": "replace-with-provider-baseline-evidence",
+    "accessibilityState": "get-started",
+    "observedDeviceScopes": [
+      "iphone"
+    ]
+  },
+  "candidateEvidence": {
+    "candidateId": "replace-with-release-candidate-id",
+    "sourceIdentityStatus": "unfrozen",
+    "signedCandidateStatus": "missing",
+    "physicalAccessibilityStatus": "missing",
+    "evidenceRefs": []
+  },
+  "providerMutation": {
+    "status": "not-authorized",
+    "authorizationRef": "",
+    "appliedAt": ""
+  },
+  "providerReadback": {
+    "status": "blocked",
+    "evidenceRef": "",
+    "checkedAt": "",
+    "deviceResponses": {}
+  }
+}

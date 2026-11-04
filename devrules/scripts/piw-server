@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# piw-server — 由 systemd 用户服务 tmux.service 调用（不要手工运行）
+# 以 systemd 用户管理器为父进程启动 tmux 服务器，并创建常驻会话 "pi"。
+# 服务器 cgroup = user@1001.service/tmux.service，与 ssh.service 完全无关。
+set -euo pipefail
+
+# ── 分流代理兜底 ────────────────────────────────────────────────
+# systemd 用户管理器有时会带“已导出但为空串”的 HTTP_PROXY/HTTPS_PROXY；
+# 空串会让 pi 忽略 settings.json 的 httpProxy 而直连（OpenAI 403 地区限制）。
+# 说明见 ~/.config/environment.d/50-olares-netproxy.conf。
+: "${http_proxy:=http://127.0.0.1:7897}"
+: "${https_proxy:=http://127.0.0.1:7897}"
+: "${HTTP_PROXY:=$http_proxy}"
+: "${HTTPS_PROXY:=$https_proxy}"
+: "${no_proxy:=127.0.0.1,localhost,::1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,100.64.0.0/10,10.233.0.0/16,*.local,*.svc,.svc,*.lan,control-plane.minikube.internal}"
+: "${NO_PROXY:=$no_proxy}"
+export http_proxy https_proxy HTTP_PROXY HTTPS_PROXY no_proxy NO_PROXY
+
+TMUX_BIN="${TMUX_BIN:-/usr/bin/tmux}"
+PI_BIN="${PI_BIN:-$HOME/.pi/agent/bin/pi}"
+
+# 服务器已存在且已有 "pi" 会话（例如手工起过服务器）→ 不做任何事
+if "$TMUX_BIN" has-session -t '=pi' 2>/dev/null; then
+  exit 0
+fi
+
+# 创建服务器 + 常驻会话；pi 退出后落回登录 shell，窗口不会消失
+exec "$TMUX_BIN" new-session -d -s pi -c "$HOME" "$PI_BIN --continue; exec $HOME/.local/bin/pi-shell"

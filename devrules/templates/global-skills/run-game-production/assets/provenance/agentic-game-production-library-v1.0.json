@@ -1,0 +1,1286 @@
+{
+  "schemaVersion": "1.1.0",
+  "source": {
+    "package": "agentic_game_production_library_v1_0",
+    "version": "1.0",
+    "kind": "user-provided-local-research-and-skill-patch-package",
+    "locator": "user-provided-local:agentic_game_production_library_v1_0",
+    "runtimeDependency": false,
+    "fileCount": 68,
+    "includesDotFiles": true,
+    "treeDigest": {
+      "algorithm": "sha256-shasum-lines-v1",
+      "value": "5308c111ea41660416307388198290a76c0dc23df9079c7e112bee270f3a21f3"
+    }
+  },
+  "authorityPolicy": {
+    "currentDevrulesRemainsAuthoritative": true,
+    "fullPromptArchiveCopied": false,
+    "proposedSkillPatchInstalled": false,
+    "thirdPartyCodeOrAssetsCopied": false,
+    "sourceDirectoryRequiredAfterValidation": false
+  },
+  "excludedClaims": [
+    {
+      "claim": "Universal Q3 or other fixed quality score is sufficient for acceptance.",
+      "disposition": "rejected-conflict",
+      "reason": "Acceptance must use project-specific observable and experiential evidence owned by the plan/gate authority."
+    },
+    {
+      "claim": "A fixed retry or change count is safe across all tasks.",
+      "disposition": "rejected-conflict",
+      "reason": "Retry requires a declared stopping condition, known effect state and package-owned policy."
+    },
+    {
+      "claim": "Manual gates, provider execution, spending or Git mutation are implied runtime powers.",
+      "disposition": "rejected-conflict",
+      "reason": "Those actions retain their separate devrules and user authorization gates."
+    }
+  ],
+  "derivedArtifacts": [
+    {
+      "id": "ART-RUN-AUTHORITY",
+      "owner": "run-game-production",
+      "path": "templates/global-skills/run-game-production/references/authority-and-handoff.md",
+      "mechanism": "Operational authority, queue, lease, reconciliation and handoff boundaries.",
+      "verification": "sha256",
+      "sha256": "df686536e5b5b3fa0c2720c0aa6afe22d2f8e0dba0a8b961fc72c573b0f8b0ef"
+    },
+    {
+      "id": "ART-RUN-PROFILES",
+      "owner": "run-game-production",
+      "path": "templates/global-skills/run-game-production/references/production-profiles-and-compilers.md",
+      "mechanism": "FAST_DEMO, DIRECTED_SLICE and INDUSTRIAL_PRODUCTION profile semantics plus layered task compilation.",
+      "verification": "sha256",
+      "sha256": "7b8ccb649d776f35a13fc310f487fde82d9d542d11683bd7481059560c56873b"
+    },
+    {
+      "id": "ART-RUN-EVIDENCE",
+      "owner": "run-game-production",
+      "path": "templates/global-skills/run-game-production/references/evidence-cost-and-context.md",
+      "mechanism": "Deterministic evidence, critic separation, cost observation and compact context handoff.",
+      "verification": "sha256",
+      "sha256": "91fb9390b9c63d817c2fdfa659af3edd8c17a45dffa66d099eb5894ad5964c79"
+    },
+    {
+      "id": "ART-PLAN-INTENT",
+      "owner": "plan-game-production",
+      "path": "templates/global-skills/plan-game-production/assets/schemas/game-intent.schema.json",
+      "mechanism": "Plain-language GameIntent compiler contract.",
+      "verification": "sha256",
+      "sha256": "e30ec14ed4030e89bfe1bb08f2d380898bd5d78e6a0044bb8ebf4336c2c18b2f"
+    },
+    {
+      "id": "ART-PLAN-ART",
+      "owner": "plan-game-production",
+      "path": "templates/global-skills/plan-game-production/assets/schemas/art-direction.schema.json",
+      "mechanism": "Art-direction grammar and executable visual constraints.",
+      "verification": "sha256",
+      "sha256": "d8f21923d82b45a59965d318420e60fe13300195dfe0c0ae181a3da8cea4d4cf"
+    },
+    {
+      "id": "ART-PLAN-SLICE",
+      "owner": "plan-game-production",
+      "path": "templates/global-skills/plan-game-production/assets/templates/vertical-slice-contract.md",
+      "mechanism": "Vertical-slice outcome, evidence and scope contract.",
+      "verification": "sha256",
+      "sha256": "2cbd3c7ffb511aeca4592090edf360cb850ce1a85fd83ca0fdef6171b5d09571"
+    },
+    {
+      "id": "ART-DEVELOP-EVIDENCE",
+      "owner": "develop-game",
+      "path": "templates/global-skills/develop-game/references/deterministic-production-evidence.md",
+      "mechanism": "Fixed seed, scene or fixture, camera, state predicate and build/tool identity receipt fields.",
+      "verification": "sha256",
+      "sha256": "2b5850b0506b205d48cf2bd65e5ce2526b8d77dc1b73a29c482fb61c69ad0830"
+    },
+    {
+      "id": "ART-INTEGRATE-SOURCE",
+      "owner": "integrate-game-production-tools",
+      "path": "templates/global-skills/integrate-game-production-tools/references/repository-assessment.md",
+      "mechanism": "Source/claim/inference, rights and clean-room intake distinctions.",
+      "verification": "sha256",
+      "sha256": "c249ab4186e5d750e4ce44ad9ab7bc6527496ad35dd1e83acf1c6be9bcb2bba5"
+    },
+    {
+      "id": "ART-SYSTEM-WORKFLOW",
+      "owner": "devrules",
+      "path": "workflows/game-production-runtime.md",
+      "mechanism": "Cross-Skill plan, runtime, implementation, capability and acceptance choreography.",
+      "verification": "sha256",
+      "sha256": "33dfdb506772b4b6ea222e7b35642fed58d46d08cb27ccacc1b93a77f4a23308"
+    },
+    {
+      "id": "ART-PROVENANCE",
+      "owner": "devrules",
+      "path": "templates/global-skills/run-game-production/assets/provenance/agentic-game-production-library-v1.0.json",
+      "mechanism": "Exact file hashes, dispositions, exclusions and derived-artifact receipt.",
+      "verification": "structural-self-record"
+    }
+  ],
+  "files": [
+    {
+      "path": ".DS_Store",
+      "sha256": "0d0f696664e9b1ee639271a5ae96aead1ac514d83396a686a6bbb6dcdf2cf353",
+      "bytes": 6148,
+      "category": "filesystem-noise",
+      "disposition": "rejected-noise",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [],
+      "reason": "Finder metadata has no reusable production knowledge and is not distributed."
+    },
+    {
+      "path": "00_EXECUTIVE_SUMMARY.md",
+      "sha256": "61d2cb5213a63e48bcf1fbdf681c12c7edf8206243f026ded1e88b64bcbde6b9",
+      "bytes": 8322,
+      "category": "package-governance-and-synthesis",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Package-level claims, QA limits, reuse notes and synthesis are retained as receipt evidence; current devrules remains authoritative."
+    },
+    {
+      "path": "01_CASE_CATALOG.md",
+      "sha256": "aa0c187f674e69211a53b3a3ad77446abf75c89821431f95e279e34e725d2c65",
+      "bytes": 13355,
+      "category": "case-study",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE"
+      ],
+      "reason": "Cases support synthesis but their brands, assets and inferred implementation details are not generalized as production truth."
+    },
+    {
+      "path": "02_WAVE_RACER_REVERSE_ENGINEERING.md",
+      "sha256": "7d222fbf36e9098a2388857c4d858eea8681965ee5d4fb2f9c7d033e53d05a38",
+      "bytes": 9462,
+      "category": "case-study",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE"
+      ],
+      "reason": "Cases support synthesis but their brands, assets and inferred implementation details are not generalized as production truth."
+    },
+    {
+      "path": "03_SAKURA_CROSSING_REVERSE_ENGINEERING.md",
+      "sha256": "3f27f65c344b7b18e1f1d4f6b50d04c6db053d0e62561b23b237c8e54a38a0c8",
+      "bytes": 10760,
+      "category": "case-study",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE"
+      ],
+      "reason": "Cases support synthesis but their brands, assets and inferred implementation details are not generalized as production truth."
+    },
+    {
+      "path": "04_PROMPT_ARCHITECTURE.md",
+      "sha256": "60f01bb2682033bc7a0d3e993c000975991d1b9ab1463e53878b25b466385236",
+      "bytes": 9712,
+      "category": "production-compiler",
+      "disposition": "mechanism-adopted",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "The reusable mechanism is re-expressed in current contracts with independent evidence and without source-directory runtime coupling."
+    },
+    {
+      "path": "05_ART_DIRECTION_COMPILER.md",
+      "sha256": "afdece545d0854a0ee3ef621721eb37a45e0e4b2ebf89294cdc4b3cd5f8eec88",
+      "bytes": 10052,
+      "category": "art-direction-compiler",
+      "disposition": "mechanism-adopted",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE"
+      ],
+      "reason": "The reusable mechanism is re-expressed in current contracts with independent evidence and without source-directory runtime coupling."
+    },
+    {
+      "path": "06_AGENT_PRODUCTION_PIPELINE.md",
+      "sha256": "34ffb7bdf2dc37e0e74b08c26d09cc89219280cecd09601cff883964b1ef7f84",
+      "bytes": 9580,
+      "category": "production-orchestration",
+      "disposition": "mechanism-adopted",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-AUTHORITY",
+        "ART-RUN-PROFILES",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "The reusable mechanism is re-expressed in current contracts with independent evidence and without source-directory runtime coupling."
+    },
+    {
+      "path": "07_PLAIN_LANGUAGE_INTENT_COMPILER.md",
+      "sha256": "85c13f92fda58ef18b285d4a8fdc15fbd7cb305c78a77a96086ab387f0c9b9c0",
+      "bytes": 8409,
+      "category": "intent-compiler",
+      "disposition": "mechanism-adopted",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-SLICE"
+      ],
+      "reason": "The reusable mechanism is re-expressed in current contracts with independent evidence and without source-directory runtime coupling."
+    },
+    {
+      "path": "08_PLAN_GAME_PRODUCTION_INTEGRATION.md",
+      "sha256": "31a58232331baf603117ec902ec8d4b92c4a158e391f40c32337f056be31819a",
+      "bytes": 8496,
+      "category": "plan-integration",
+      "disposition": "mechanism-adopted",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "The reusable mechanism is re-expressed in current contracts with independent evidence and without source-directory runtime coupling."
+    },
+    {
+      "path": "09_ACCEPTANCE_AND_VALIDATION.md",
+      "sha256": "6d3d2c3be8fec7361cf406fbf90143eb5e33e923a625636766fa364398a1d415",
+      "bytes": 8140,
+      "category": "evidence-and-critics",
+      "disposition": "mechanism-adopted",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-EVIDENCE",
+        "ART-DEVELOP-EVIDENCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "The reusable mechanism is re-expressed in current contracts with independent evidence and without source-directory runtime coupling."
+    },
+    {
+      "path": "10_FAILURE_MODES_AND_COST_CONTROL.md",
+      "sha256": "c57df8c0d8ebd26c0827ec3f308c6140fe612ab451de6fd0426b56da1812d0f3",
+      "bytes": 7142,
+      "category": "recovery-and-cost",
+      "disposition": "mechanism-adopted",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-AUTHORITY",
+        "ART-RUN-EVIDENCE"
+      ],
+      "reason": "The reusable mechanism is re-expressed in current contracts with independent evidence and without source-directory runtime coupling."
+    },
+    {
+      "path": "Agentic_Game_Production_Handbook_CN.md",
+      "sha256": "3f90da5b0ac5c3568ba0c5d023a6417b3437d288fb89a24c2511984845078d23",
+      "bytes": 111270,
+      "category": "package-governance-and-synthesis",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Package-level claims, QA limits, reuse notes and synthesis are retained as receipt evidence; current devrules remains authoritative."
+    },
+    {
+      "path": "LICENSE_AND_REUSE_NOTES.md",
+      "sha256": "8953b3566ace0606cd54f378128b1d3b3ea06e0e839c1dab79c609424ef8f73f",
+      "bytes": 1838,
+      "category": "package-governance-and-synthesis",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Package-level claims, QA limits, reuse notes and synthesis are retained as receipt evidence; current devrules remains authoritative."
+    },
+    {
+      "path": "PACKAGE_INDEX.md",
+      "sha256": "2980c0690e9abd5fe2cb4f4826bef5b0b7a4d3552dbb93308cc37373eb349906",
+      "bytes": 6106,
+      "category": "package-governance-and-synthesis",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Package-level claims, QA limits, reuse notes and synthesis are retained as receipt evidence; current devrules remains authoritative."
+    },
+    {
+      "path": "Plan_Game_Production_Skill_Patch_Complete.md",
+      "sha256": "af8fad22a4c2323e8ea23009453f30c7357be6eec3a06ce9088ec5b0ed27939f",
+      "bytes": 30615,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "Prompt_Library_Complete_CN.md",
+      "sha256": "844fdc2834e9524a69a64b3d4f4545d34e1f7d7093d21bfdfa9d58fb4b52e2eb",
+      "bytes": 33850,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "QA_REPORT.md",
+      "sha256": "47c76d1c56124b67c6613cd6a2875eb9482b0eff7a1ebda007462f5e6d2d07d0",
+      "bytes": 2943,
+      "category": "package-governance-and-synthesis",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Package-level claims, QA limits, reuse notes and synthesis are retained as receipt evidence; current devrules remains authoritative."
+    },
+    {
+      "path": "README.md",
+      "sha256": "3a22f95edfd0f774d0f199ed13a9646f7744a8ab20e285d021c4424656e88c58",
+      "bytes": 4602,
+      "category": "package-governance-and-synthesis",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Package-level claims, QA limits, reuse notes and synthesis are retained as receipt evidence; current devrules remains authoritative."
+    },
+    {
+      "path": "VERSION.md",
+      "sha256": "f7d076a2ddd47b61a8db230dc25aaea91c0e8c88c71286ea899908a5dc4fa107",
+      "bytes": 1267,
+      "category": "package-governance-and-synthesis",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Package-level claims, QA limits, reuse notes and synthesis are retained as receipt evidence; current devrules remains authoritative."
+    },
+    {
+      "path": "prompt_library/00_INDEX.md",
+      "sha256": "29d2af876aebc2ffe9e6674fa6ee5ad905e18015114e829de5b26a4df08e9fe4",
+      "bytes": 2864,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/01_master_commission_prompt.md",
+      "sha256": "3956f1d196e5d86f7a53b6bfa579819e04e8573e9c2f842938c38ae08f16fdcf",
+      "bytes": 3467,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/02_game_intake_prompt.md",
+      "sha256": "3067d67d3e654a387359a971f55857cda8f8be4b59902da1227a47dc75b97fdf",
+      "bytes": 2219,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/03_canonical_brief_prompt.md",
+      "sha256": "aaf54eb3adf1bf70cc764f223a268567e94349d79b8d168d334dd8d850fc6b3c",
+      "bytes": 1530,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/04_architecture_contract_prompt.md",
+      "sha256": "a32fadc463263341cfd7a7b06322ba30c329bf5f1f2fa6ba0c155e43d10b8e26",
+      "bytes": 1927,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/05_art_direction_bible_prompt.md",
+      "sha256": "de4173f790c41aed3ec196366177409e125863f3896230f15b8ac034588f0de4",
+      "bytes": 2203,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/06_vertical_slice_prompt.md",
+      "sha256": "034443c362696aba7730122fb0ad4a168cd1a2c77015a428b1d5814f1322514f",
+      "bytes": 1326,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/07_subagent_orchestration_prompt.md",
+      "sha256": "e870b63121de00326d605c7adf67c6febb765870cc8f23a4fc3d89bc065f49d2",
+      "bytes": 1313,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/08_visual_critic_prompt.md",
+      "sha256": "a063e2d3b57aaeda0ff1e71f84725ce8297ec2a0d0d1c8eb07cff6f12d046b17",
+      "bytes": 1844,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/09_gameplay_critic_prompt.md",
+      "sha256": "603be8dab1b1a1d2e3bf8fd9d745a6a859ca91d09df1e74a9e6c19432393f08f",
+      "bytes": 1326,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/10_performance_auditor_prompt.md",
+      "sha256": "45561b064a591252198cdea125addce98d4e90f1d41b4e249207c9cf1379c809",
+      "bytes": 1242,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/11_asset_pipeline_prompt.md",
+      "sha256": "7a1cd3c0c53e565dca9e292cd137f3977f38f6615aedec2e9694cc46cab014a5",
+      "bytes": 1251,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/12_debug_tooling_prompt.md",
+      "sha256": "ea98969ae8812bc5f025b095016475d3022925237cb48d5158b9c916f41a8de3",
+      "bytes": 1284,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/13_bug_triage_prompt.md",
+      "sha256": "7a7cbcffab53544d49bf09a7086b0b23d55ebad3c60ce877ac76e7fa283f2888",
+      "bytes": 1144,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/14_release_readiness_prompt.md",
+      "sha256": "b217c714ae00f21a72936b9b415425cbcc7954c07352c4dbd5e8b658ea7d480e",
+      "bytes": 1132,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/15_handover_prompt.md",
+      "sha256": "7593dc06106a73a6bdb8b5551435aa77cb6aae6f070658ce8a312a17247e17b7",
+      "bytes": 1188,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/16_learning_extractor_prompt.md",
+      "sha256": "b3d82c635ee2ce443c0253bee52116c9e8937e433d21cf315eb43c2d1a9ffc7f",
+      "bytes": 715,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/17_prompt_reconstruction_prompt.md",
+      "sha256": "f30ede863d0cd815f3c4eeaef2015e8a2aa528012b559e2c628051dc77851b41",
+      "bytes": 1238,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/engine_adapters/godot.md",
+      "sha256": "e958ffe686fc34418b4123647219a4546755cc8c7af72e528bb40977612dc91c",
+      "bytes": 1051,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/engine_adapters/phaser.md",
+      "sha256": "5868df050e3cab2276a9c69581c3b9293b026ff4de8da58b32cbe1dd5a71dd96",
+      "bytes": 912,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/engine_adapters/threejs.md",
+      "sha256": "5a190e4793e42b412c0e2d221eb49684726b13a844b292488755e13de92119b3",
+      "bytes": 1332,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "prompt_library/engine_adapters/unity.md",
+      "sha256": "e1a0e261fb8ff1ae2de95d9b56986b450ee79b21b069734db24eca909b8d4cc6",
+      "bytes": 991,
+      "category": "prompt-reference-archive",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "run-game-production"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-PROFILES",
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART"
+      ],
+      "reason": "Layering and role separation are absorbed, while full prompts and engine-specific prose remain non-runtime reference material."
+    },
+    {
+      "path": "schemas/README.md",
+      "sha256": "8378dc208ead709d82db407bc082d07ff98f6d79fcd10fc9361805ec5dd7c241",
+      "bytes": 978,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-PROVENANCE"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "schemas/architecture_contract.schema.json",
+      "sha256": "f0ac05d71021dc675abafd4f95d37173a3e923b75523bbffc2cf0ff6458bb1d7",
+      "bytes": 7544,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "schemas/art_direction.schema.json",
+      "sha256": "587790059b42ae60883ac5509c175834a2ff63898f0ca8bcb68993b05310eadb",
+      "bytes": 10798,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-ART"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "schemas/evidence_manifest.schema.json",
+      "sha256": "7bf31bfd8c6b0d32ed8b96a40179cd1bb0d5d143e1781ac9fa7e0bb72170c497",
+      "bytes": 2921,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-EVIDENCE",
+        "ART-DEVELOP-EVIDENCE"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "schemas/game_intent.schema.json",
+      "sha256": "5cd826a3039f7b3407d748e0fa564e5481f9dfd031398d1afac292c3176e47ac",
+      "bytes": 9683,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "schemas/handoff.schema.json",
+      "sha256": "1c116078d3e2bb2878ad32fd770a2ca518dc9e443e59b9a68dcaf9601863ff33",
+      "bytes": 3494,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-AUTHORITY",
+        "ART-DEVELOP-EVIDENCE"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "schemas/production_task.schema.json",
+      "sha256": "7c473abf742b07fe3b0195aeaea2faade2721e15d0f1a88c2922544183f845b0",
+      "bytes": 3846,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-AUTHORITY",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "schemas/quality_report.schema.json",
+      "sha256": "b883255b053fcfc42082e69a4791b5c29978c259f71e26ae25facb665678e175",
+      "bytes": 5398,
+      "category": "schema-concept",
+      "disposition": "existing-contract-strengthened",
+      "owners": [
+        "plan-game-production",
+        "run-game-production",
+        "develop-game"
+      ],
+      "derivedArtifactIds": [
+        "ART-RUN-EVIDENCE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Field intent is reconciled with existing devrules schemas and authority boundaries instead of adopting a competing schema namespace."
+    },
+    {
+      "path": "skill_patch/plan-game-production/INTEGRATION_MANIFEST.md",
+      "sha256": "62bfb45701027e6a2de870c7fa173e38f924ef046a0f8790a214463c041f4805",
+      "bytes": 1278,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/SKILL_ADDENDUM.md",
+      "sha256": "3375433f4aebcaf888524ca768627562819511627bd22617ee512dcf6f5ae80e",
+      "bytes": 7993,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/references/agentic-game-production.md",
+      "sha256": "a83815f2a507071a579b0938704bfa2f8516643e46d121caaffbeb97eb720075",
+      "bytes": 2828,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/references/art-direction-compiler.md",
+      "sha256": "cde130b152c89fad85a34e8518731c391e12f257c5934655ae0c744f7eee19bc",
+      "bytes": 1626,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/references/plain-language-intent-compiler.md",
+      "sha256": "ed135930e0842a4a11f97e960e5c1e04eda79ae4c66374be319c899c12ed0709",
+      "bytes": 1498,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/references/visual-validation.md",
+      "sha256": "b0bded82a12588de804e23056d82e213faa1801fec80844a38fa52a3de58d992",
+      "bytes": 1236,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/templates/agent-handoff.md",
+      "sha256": "81ed1ed2c396ba03a2f39961f6fb0a2520c66d22b7b86e68981d85207f39c5d4",
+      "bytes": 543,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/templates/art-direction-bible.md",
+      "sha256": "a6674944294d4269984dd06b100695184323eca7eabaed655cebddeca83a1f79",
+      "bytes": 1383,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/templates/game-intent.md",
+      "sha256": "c722e8c58d8111d2c90a17489df5f556669f815006c874fcb1d02cb592fcfab8",
+      "bytes": 1167,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/templates/quality-gate-report.md",
+      "sha256": "7d95668f406d095688b5663dd947da929d47c7ac9c76e64dfa204cb1eb24dec2",
+      "bytes": 838,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/templates/vertical-slice-contract.md",
+      "sha256": "1ee4ff7b6ce9a0d479081266a36a6bc3260d076daeb22a48bce154bec0c2be13",
+      "bytes": 975,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/workflows/agentic-game-handoff.md",
+      "sha256": "07746543f1c9927a0d5a24404b2ea8d75bfe45193c01ad0507daa0a68a5778a1",
+      "bytes": 2169,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/workflows/agentic-vertical-slice.md",
+      "sha256": "ce7c5f23a24f6ffda37ac61a6d755c31b8537fad1a9c7e394466d1daec2fd822",
+      "bytes": 4237,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "skill_patch/plan-game-production/workflows/visual-critic-loop.md",
+      "sha256": "5080fa874b9a538ee0e86db3a31eb17bfaca58e264db2554be4631e76f5a5ded",
+      "bytes": 2472,
+      "category": "proposed-skill-patch",
+      "disposition": "reference-only-no-copy",
+      "owners": [
+        "plan-game-production",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-PLAN-INTENT",
+        "ART-PLAN-ART",
+        "ART-PLAN-SLICE",
+        "ART-SYSTEM-WORKFLOW"
+      ],
+      "reason": "Useful mechanisms are independently reconciled into current authorities; the proposed patch is not installed or copied wholesale."
+    },
+    {
+      "path": "sources/prompt_source_index.md",
+      "sha256": "111dcff60442f2d6386cef2395c0ea168470070e608d67fb9e50c46e26b5e3f9",
+      "bytes": 3306,
+      "category": "research-source-trace",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "integrate-game-production-tools",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-INTEGRATE-SOURCE",
+        "ART-PROVENANCE"
+      ],
+      "reason": "Research provenance supports claim classification but does not become a dependency, tool lock or copied implementation."
+    },
+    {
+      "path": "sources/repository_manifest.csv",
+      "sha256": "fbdb4ca193dd8533e6f654548fbf5eb3d29fb7cd98b4e6f0805d2e4e9106e0ee",
+      "bytes": 7311,
+      "category": "research-source-trace",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "integrate-game-production-tools",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-INTEGRATE-SOURCE",
+        "ART-PROVENANCE"
+      ],
+      "reason": "Research provenance supports claim classification but does not become a dependency, tool lock or copied implementation."
+    },
+    {
+      "path": "sources/repository_manifest.json",
+      "sha256": "808a22d9801c279e6b692c8e26689ac1bbf3effea0beedfe1601f9006b226684",
+      "bytes": 11575,
+      "category": "research-source-trace",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "integrate-game-production-tools",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-INTEGRATE-SOURCE",
+        "ART-PROVENANCE"
+      ],
+      "reason": "Research provenance supports claim classification but does not become a dependency, tool lock or copied implementation."
+    },
+    {
+      "path": "sources/research_notes.md",
+      "sha256": "57fd7bd31e7e05e28003e5d0b8d5af453daba7eb0128bdacd99aaa6f5e139473",
+      "bytes": 2134,
+      "category": "research-source-trace",
+      "disposition": "evidence-trace-only",
+      "owners": [
+        "integrate-game-production-tools",
+        "devrules"
+      ],
+      "derivedArtifactIds": [
+        "ART-INTEGRATE-SOURCE",
+        "ART-PROVENANCE"
+      ],
+      "reason": "Research provenance supports claim classification but does not become a dependency, tool lock or copied implementation."
+    }
+  ],
+  "intakeVerification": {
+    "schemaVersion": "1.0.0",
+    "status": "verified",
+    "validatedAt": "2026-08-21T16:39:33Z",
+    "validator": "templates/global-skills/run-game-production/scripts/validate_source_absorption.py",
+    "sourceFileCount": 68,
+    "sourceTreeDigest": "5308c111ea41660416307388198290a76c0dc23df9079c7e112bee270f3a21f3",
+    "sourceMatched": true,
+    "derivedArtifactsMatched": true,
+    "derivedArtifactSetDigest": {
+      "algorithm": "sha256-derived-artifact-lines-v1",
+      "value": "ebb53046fcf1dfa6ebd7998418da91f2478f79c5c0583d84fbf48488c8afa320"
+    },
+    "sourceDirectoryRequired": false
+  }
+}

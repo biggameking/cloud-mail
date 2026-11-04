@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": 1,
+  "id": "developer-services",
+  "description": "External developer accounts, credentials, Google Cloud/Vertex AI, Supabase, Cloudflare, Apple APIs, software registration, Web payments, and subscriptions.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 27,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Owns account, credential, and target identity prerequisites shared by provider coordinators.",
+      "requires": [],
+      "id": "developer-service-configuration-governance",
+      "routingPriority": 200,
+      "event": "external_developer_service_configuration",
+      "when": "A task creates, reuses, rotates, audits, connects, or removes developer-account apps, identifiers, credentials, products, integrations, or cross-project service configuration.",
+      "promptPatterns": [
+        "api ?(key|token)|access token|credential|token (bootstrap|creation|rotation)|密钥|凭证|令牌",
+        "开发者账号|developer account",
+        "bundle ?id|app ?identifier",
+        "service (account|binding)",
+        "(?=[\\s\\S]*(?:Google Cloud|GCP|Vertex AI|Agent Platform API|google-vertex))(?=[\\s\\S]*(?:ADC|Application Default Credentials|project|项目|credential|凭证|密钥|服务账号|service account|API|启用|enable|配置|configure|Pi|Gemini))",
+        "(?=[\\s\\S]*(?:Gemini|gemini))(?=[\\s\\S]*(?:Vertex(?: AI)?|google-vertex))(?=[\\s\\S]*(?:配置|配好|接入|开通|启用|设置|认证|调用|使用|服务|模型|API|configure|config|connect|integrat|enable|setup|provision|auth|service|model))"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/developer-service-registry-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/memory/developer-services-inventory.json",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.developer-service-configuration-governance.developer-services-inventory",
+            "equals": true
+          },
+          "note": "devrules/memory/developer-services-inventory.json when present"
+        },
+        {
+          "target": "devrules/memory/developer-services-inventory.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.developer-service-configuration-governance.developer-services-inventory",
+            "equals": true
+          },
+          "note": "devrules/memory/developer-services-inventory.md when present"
+        },
+        {
+          "target": "devrules/templates/ops/developer-services-inventory.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.developer-service-configuration-governance.developer-services-inventory",
+            "equals": true
+          },
+          "note": "devrules/templates/ops/developer-services-inventory.md when creating the inventory"
+        },
+        {
+          "target": "devrules/registry/developer-account-records/<account-record>.json",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.developer-service-configuration-governance.account-record",
+            "equals": true
+          },
+          "note": "devrules/registry/developer-account-records/<account-record>.json from the shared template registry"
+        },
+        {
+          "target": "devrules/templates/security/secrets-privacy.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.developer-service-configuration-governance.secrets-privacy",
+            "equals": true
+          },
+          "note": "devrules/templates/security/secrets-privacy.md when credentials or private keys are in scope"
+        }
+      ],
+      "run": [
+        "devrules services validate --root <workspace>",
+        "devrules services inspect --root <workspace> --project <project-id>",
+        "provider coordinator: use devrules services credential status/store/exec for an exact structured profile when value capture or activation is required",
+        "perform a bounded provider read-only identity check before any remote write"
+      ],
+      "workflows": [
+        {
+          "target": "developer-service-configuration-governance.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 28,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "developer-service-configuration-governance"
+      ],
+      "id": "supabase-project-operations",
+      "event": "supabase_project_or_database_work",
+      "when": "Supabase account/project selection, keys, database migrations, RLS, Auth, Storage, Edge Functions, cron, webhooks, backup, or environment deployment is in scope.",
+      "promptPatterns": [
+        "[Ss]upabase|\\bRLS\\b|edge function"
+      ],
+      "pathPatterns": [
+        "**/supabase/**"
+      ],
+      "commandPatterns": [
+        "\\bsupabase\\b"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/service-project-operations-core.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/supabase-project-operations.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/supabase-edge-function-deploy.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.supabase-project-operations.supabase-edge-function-deploy",
+            "equals": true
+          },
+          "note": "devrules/workflows/supabase-edge-function-deploy.md when Edge Functions are in scope"
+        },
+        {
+          "target": "devrules/workflows/backup-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.supabase-project-operations.backup-maintenance",
+            "equals": true
+          },
+          "note": "devrules/workflows/backup-maintenance.md when backup, restore, migration safety, or user data is in scope"
+        },
+        {
+          "target": "devrules/memory/developer-services-inventory.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.supabase-project-operations.developer-services-inventory",
+            "equals": true
+          },
+          "note": "devrules/memory/developer-services-inventory.md when present"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "supabase-project-operations.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "supabase-edge-function-deploy.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.supabase-project-operations.supabase-edge-function-deploy",
+            "equals": true
+          },
+          "note": "supabase-edge-function-deploy.md when Edge Functions are in scope"
+        },
+        {
+          "target": "backup-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.supabase-project-operations.backup-maintenance",
+            "equals": true
+          },
+          "note": "backup-maintenance.md when backup, restore, migration safety, or user data is in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 29,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "developer-service-configuration-governance"
+      ],
+      "id": "cloudflare-project-operations",
+      "event": "cloudflare_account_resource_or_deployment_work",
+      "when": "Cloudflare account/token selection, Workers, Pages, domains, routes, Wrangler configuration, variables/secrets, D1, R2, KV, Queues, Durable Objects, Vectorize, cron, bindings, migration, deployment, or rollback is in scope.",
+      "promptPatterns": [
+        "[Cc]loudflare|[Ww]rangler",
+        "\\b(Workers|Pages|D1|R2|KV|Durable Objects?|Vectorize|Queues)\\b"
+      ],
+      "pathPatterns": [
+        "**/wrangler.toml",
+        "**/wrangler.json",
+        "**/wrangler.jsonc"
+      ],
+      "commandPatterns": [
+        "\\bwrangler\\b"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/service-project-operations-core.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/cloudflare-project-operations.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/backup-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.cloudflare-project-operations.backup-maintenance",
+            "equals": true
+          },
+          "note": "devrules/workflows/backup-maintenance.md when stateful data recovery or risky migrations are in scope"
+        },
+        {
+          "target": "devrules/memory/developer-services-inventory.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.cloudflare-project-operations.developer-services-inventory",
+            "equals": true
+          },
+          "note": "devrules/memory/developer-services-inventory.md when present"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "cloudflare-project-operations.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "backup-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.cloudflare-project-operations.backup-maintenance",
+            "equals": true
+          },
+          "note": "backup-maintenance.md when stateful data recovery or risky migrations are in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 30,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "developer-service-configuration-governance"
+      ],
+      "id": "apple-developer-api-automation",
+      "routingPriority": 350,
+      "event": "apple_developer_api_operation",
+      "when": "A task reads or changes Apple Developer or App Store Connect account state, API keys, .p8 credentials, provisioning, metadata, TestFlight, upload, notarization, review, or reports.",
+      "promptPatterns": [
+    "^(?![\\s\\S]*(?:(?:不要|禁止|不得|无需|do not|don['’]?t|without|never)[\\s\\S]{0,160}(?:App Store Connect|Apple Developer)|(?:App Store Connect|Apple Developer)[\\s\\S]{0,160}(?:不(?:在(?:本次|本任务)?范围|要|得|可)?(?:写入|修改|上传|提交|同步)|禁止|无需|no (?:write|modify|upload|submit|sync)|not in scope)))[\\s\\S]*(?:Apple Developer|App Store Connect)",
+        "\\bBundle ?ID\\b|应用标识符",
+        "Certificates,? Identifiers (?:&|and) Profiles|APNs|Sign in with Apple|Merchant ?ID|Pass Type ?ID|App Group|iCloud container",
+        "\\.p8|Issuer ?ID|Key ?ID|Team ?ID",
+        "Transporter|iTMSTransporter|notarytool|notari[sz](?:e|ation)|公证",
+        "(?=[\\s\\S]*(?:TestFlight|测试飞行))(?=[\\s\\S]*(?:upload|processing|distribution|provider read|provider write|App Store Connect|上传|处理|分发|远端读取|远端写入))",
+        "provisioning profile|distribution certificate|开发证书|分发证书|描述文件|设备注册",
+    "^(?![\\s\\S]*(?:暂不|不进入|不要|不做|无需)[\\s\\S]{0,32}(?:候选版本|提交审核|进入审核|App Store Connect|Apple Developer))(?![\\s\\S]*(?:without|do not|don't|不要|不做|不涉及|不进入)[\\s\\S]{0,120}(?:App Store|商店)[\\s\\S]{0,120}(?:material|metadata|review|submission|release|launch|素材|元数据|审核|提交|发布|上线))(?![\\s\\S]*(?:(?:不要|禁止|不得|无需|do not|don['’]?t|without|never)[\\s\\S]{0,160}(?:App Store Connect|Apple Developer)|(?:App Store Connect|Apple Developer)[\\s\\S]{0,160}(?:不(?:在(?:本次|本任务)?范围|要|得|可)?(?:写入|修改|上传|提交|同步)|禁止|无需|no (?:write|modify|upload|submit|sync)|not in scope)))[\\s\\S]*(Apple|iOS|iPadOS|macOS|App Store).*(provisioning|certificate|profile|capabilit|metadata|TestFlight|upload|\\breview\\b|rejected|rejection|Resolution Center|Information Needed|审核|拒审|拒绝意见|review ?意见|解决中心|信息补充|自动(?:上传|提交|同步|写入)|密钥|凭证)"
+      ],
+      "commandPatterns": [
+        "xcrun\\s+(?:iTMSTransporter|notarytool)",
+        "\\biTMSTransporter\\b"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/developer-service-registry-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/apple-developer-api-automation.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/memory/developer-services-inventory.json",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-developer-api-automation.developer-services-inventory",
+            "equals": true
+          },
+          "note": "project Apple binding when present"
+        },
+        {
+          "target": "devrules/registry/developer-account-records/<apple-account>.json",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-developer-api-automation.apple-account-record",
+            "equals": true
+          },
+          "note": "account-level non-secret identity, readiness, and automation profiles"
+        },
+        {
+          "target": "devrules/templates/ops/examples/developer-service-account-apple.json",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-developer-api-automation.apple-account-template",
+            "equals": true
+          },
+          "note": "when creating the account record"
+        },
+        {
+          "target": "devrules/templates/ops/examples/developer-services-apple.json",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-developer-api-automation.apple-project-template",
+            "equals": true
+          },
+          "note": "when creating the project Apple binding"
+        }
+      ],
+      "run": [
+        "devrules services validate --root <workspace>",
+        "devrules services inspect --root <workspace> --project <project-id> --provider apple",
+        "perform a bounded App Store Connect API identity/target read before any Apple mutation"
+      ],
+      "workflows": [
+        {
+          "target": "apple-developer-api-automation.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "macos-credential-prompts.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-developer-api-automation.macos-credential-prompts",
+            "equals": true
+          },
+          "note": "macos-credential-prompts.md when local .p8 materialization, signing, Keychain, or authorization prompts are involved"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 47,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "apple-app-review-risk-audit",
+      "routingPriority": 390,
+      "event": "apple_app_review_risk_audit_request",
+      "when": "The user asks for an independent App Store rejection-risk audit, pre-submission risk gate, review-risk checklist, or a repeatable Apple review audit after another full audit.",
+      "promptPatterns": [
+        "(?:App Store|Apple|苹果).*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk)",
+        "(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk).*(?:App Store|Apple|苹果)",
+        "(?:独立|单独|重新|repeat).*(?:App Store|Apple|苹果).*(?:审核|审计|风险)",
+        "(?=[\\s\\S]*(?:App Store|Apple|iOS|苹果))(?=[\\s\\S]*(?:审核拒绝|审核被拒|被拒审|rejected|rejection|拒绝意见|review ?意见))(?=[\\s\\S]*(?:避免|防止|不再|再次发生|prevent|avoid|never again|同类问题))"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/apple-app-review-risk-audit.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ops/apple-app-review-risk/README.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules apple review-risk init --repo <repo> --candidate <candidate-id>",
+        "devrules apple review-risk scan --repo <repo> --candidate <candidate-id>",
+        "devrules apple review-risk render --repo <repo> --candidate <candidate-id> --stage baseline",
+        "devrules apple review-risk audit --repo <repo> --candidate <candidate-id> --stage baseline|candidate|submission"
+      ],
+      "workflows": [
+        {
+          "target": "apple-app-review-risk-audit.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 31,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "apple-app-store-launch",
+      "routingPriority": 375,
+      "event": "apple_app_store_launch_request",
+      "when": "The user asks for an Apple App Store formal-candidate launch, Bundle ID or Apple Developer identifiers for launch, App Store Connect assembly, capabilities, ASO/search discovery, localized listing fields, screenshots, review notes, IAP/subscriptions, submission, public release, or mainland China APP-filing/network-resource compliance concerns. Ordinary TestFlight Build iteration is owned by apple-testflight-release-control.",
+      "promptPatterns": [
+        "(?:App Store|Apple|苹果).*(?:提交前总检查|提交前总复核|submission preflight|launch readiness)",
+        "(?=[\\s\\S]*(?:App Store|苹果商店|苹果应用商店|iOS|Apple))(?=[\\s\\S]*(?:审核拒绝|审核被拒|被拒审|拒绝意见|审核意见|review ?意见|rejected|rejection|Resolution Center|Information Needed|解决中心|信息补充))",
+        "^(?![\\s\\S]*(?:without|do not|don't|不要|不做|不涉及|不进入)[\\s\\S]{0,120}(?:App Store|商店)[\\s\\S]{0,120}(?:material|metadata|review|submission|release|launch|素材|元数据|审核|提交|发布|上线))(?![\\s\\S]*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk))[\\s\\S]*App Store(?! Connect)[\\s\\S]*(?:launch|release|submit|submission|review|listing|metadata|screenshots?|preparation|上架|发布|提交|审核|商店素材|元数据|截图|准备)",
+        "App Store Connect.*(metadata|version|review|screenshot|pricing|availability|IAP|subscription|TestFlight|元数据|版本|审核|截图|定价|上架)",
+        "^(?!.*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk)).*(?:Apple|iOS|iPadOS|macOS|App Store|苹果).*(?:上架|审核|应用商店)",
+        "^(?!.*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk)).*(?:上架|提交审核|App 审核|应用审核).*(?:Apple|iOS|iPadOS|macOS|App Store|苹果)",
+        "(?:Apple|App Store|iOS|苹果).*(?:\\bASO\\b|\\bAEO\\b)|(?:\\bASO\\b|\\bAEO\\b).*(?:Apple|App Store|iOS|苹果)",
+        "(?=[\\s\\S]*(?:Apple|iOS|iPadOS|macOS|App Store|苹果商店|苹果应用商店))(?=[\\s\\S]*(?:search optimization|organic search|keyword|subtitle|product page optimization|搜索优化|自然搜索|自然流量|关键词|副标题|产品页优化|商店素材))",
+        "IAP|内购|in-app purchase"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/outcome-evidence-governance.md",
+          "activation": "always",
+          "note": "treat launch, acceptance, audit, and ASO receipts as claim-bound candidate evidence until current outcomes and contradictions are cross-validated"
+        },
+        {
+          "target": "devrules/rules/ios-account-data-model.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.ios-account-data-model",
+            "equals": true
+          },
+          "note": "devrules/rules/ios-account-data-model.md when persistence, iCloud/CloudKit, or login is in scope"
+        },
+        {
+          "target": "devrules/workflows/ios-account-data-architecture.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.ios-account-data-architecture",
+            "equals": true
+          },
+          "note": "devrules/workflows/ios-account-data-architecture.md when the current account/data decision is missing or stale"
+        },
+        {
+          "target": "project-local approved iOS account/data decision artifact when present, using the single-app path or applicable app-id path",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.apple-app-store-launch.data-decision-artifact-when-present-using-the-single-app-path-or-applicable-app-id-path",
+            "equals": true
+          }
+        },
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.developer-service-configuration-governance",
+            "equals": true
+          },
+          "note": "devrules/workflows/developer-service-configuration-governance.md when developer-account identifiers, credentials, products, or integrations are created or changed"
+        },
+        {
+          "target": "devrules/workflows/apple-developer-api-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.apple-developer-api-automation",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-developer-api-automation.md when the launch task reads or changes remote Apple state"
+        },
+        {
+          "target": "devrules/workflows/apple-app-store-launch.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-acceptance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.product-acceptance",
+            "equals": true
+          },
+          "note": "devrules/workflows/product-acceptance.md when candidate/submission preflight finds the candidate-bound product-acceptance receipt missing, stale, or failed"
+        },
+        {
+          "target": "devrules/workflows/full-repository-audit.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.full-repository-audit",
+            "equals": true
+          },
+          "note": "devrules/workflows/full-repository-audit.md when candidate/submission preflight finds the candidate-bound full-audit receipt missing, stale, or failed"
+        },
+        {
+          "target": "devrules/workflows/apple-app-review-risk-audit.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.apple-app-review-risk-audit",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-app-review-risk-audit.md before candidate/submission/live or when its candidate-bound receipt is missing, stale, or failed"
+        },
+        {
+          "target": "devrules/workflows/apple-testflight-release-control.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.testflight-release-control",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-testflight-release-control.md for TestFlight Build iteration, device QA, candidate selection, or formal-release approval tracking"
+        },
+        {
+          "target": "devrules/workflows/apple-app-store-aso.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.apple-app-store-aso",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-app-store-aso.md for naming, listing fields, localization, screenshots, store materials, or discovery work"
+        },
+        {
+          "target": "devrules/workflows/release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.release",
+            "equals": true
+          },
+          "note": "devrules/workflows/release.md when packaging or build readiness is also requested"
+        },
+        {
+          "target": "devrules/workflows/seo-optimization.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.seo-optimization",
+            "equals": true
+          },
+          "note": "devrules/workflows/seo-optimization.md when web/search content surfaces are also requested"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "ios-account-data-architecture.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.ios-account-data-architecture",
+            "equals": true
+          },
+          "note": "ios-account-data-architecture.md before App Store capability decisions when the current account/data decision is missing or stale"
+        },
+        {
+          "target": "apple-developer-api-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.apple-developer-api-automation",
+            "equals": true
+          },
+          "note": "apple-developer-api-automation.md when the launch task reads or changes remote Apple state"
+        },
+        {
+          "target": "apple-app-store-launch.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "product-acceptance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.product-acceptance",
+            "equals": true
+          },
+          "note": "product-acceptance.md when candidate/submission preflight finds the candidate-bound receipt missing, stale, or failed"
+        },
+        {
+          "target": "full-repository-audit.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.full-repository-audit",
+            "equals": true
+          },
+          "note": "full-repository-audit.md when candidate/submission preflight finds the candidate-bound receipt missing, stale, or failed"
+        },
+        {
+          "target": "apple-app-review-risk-audit.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.apple-app-review-risk-audit",
+            "equals": true
+          },
+          "note": "apple-app-review-risk-audit.md before candidate/submission/live or when its candidate-bound receipt is missing, stale, or failed"
+        },
+        {
+          "target": "apple-testflight-release-control.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.testflight-release-control",
+            "equals": true
+          },
+          "note": "apple-testflight-release-control.md for TestFlight Build iteration, device QA, candidate selection, or formal-release approval tracking"
+        },
+        {
+          "target": "apple-app-store-aso.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.apple-app-store-aso",
+            "equals": true
+          },
+          "note": "apple-app-store-aso.md for naming, listing fields, localization, screenshots, store materials, or discovery work"
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.release",
+            "equals": true
+          },
+          "note": "release.md when packaging or build readiness is also requested"
+        },
+        {
+          "target": "seo-optimization.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-app-store-launch.seo-optimization",
+            "equals": true
+          },
+          "note": "seo-optimization.md when web/search content surfaces are also requested"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 48,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "software-copyright-registration",
+      "routingPriority": 380,
+      "event": "china_software_copyright_registration_work",
+      "when": "A real software project needs China computer-software copyright registration intake, source/document identification materials, application-field drafting, ownership evidence, corrections, or pre-submission audit.",
+      "promptPatterns": [
+        "软件著作权|软著",
+        "software copyright registration"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/software-copyright-registration.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "inspect the current official form and commitment text for the exact application",
+        "run project-native source inventory and secret checks",
+        "render and visually inspect the selected program and document materials"
+      ],
+      "workflows": [
+        {
+          "target": "software-copyright-registration.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 42,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "developer-service-configuration-governance"
+      ],
+      "id": "web-payment-integration",
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredEvidence": [
+          {
+            "id": "payment-sandbox-proof",
+            "description": "Provider sandbox or test-mode and repository-native tests for the checkout, webhook and entitlement paths this change touches, including duplicate, replayed or out-of-order webhooks and an exactly-once entitlement effect, with secrets kept out of logs and fixtures.",
+            "requiredAt": "before_completion",
+            "proofKinds": [
+              "test-receipt",
+              "command-receipt"
+            ]
+          },
+          {
+            "id": "payment-production-activation",
+            "description": "Before production activation: exact account and environment readback, a user-authorized smoke payment, reconciliation evidence, monitoring with an incident owner, and a rollback or disable path.",
+            "requiredAt": "pre_release",
+            "proofKinds": [
+              "observation",
+              "decision",
+              "command-receipt"
+            ]
+          }
+        ]
+      },
+      "routingPriority": 450,
+      "event": "web_payment_billing_subscription_or_checkout_work",
+      "when": "A Web app, SaaS, website, or API product needs a direct payment processor or merchant of record, checkout, billing, subscriptions, credits, refunds, taxes, currencies, fraud/dispute handling, payment webhooks, entitlements, or provider continuity.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*RevenueCat)[\\s\\S]*(?:Stripe|PayPal|Paddle|Lemon Squeezy|Creem|merchant of record|payment gateway|payment webhook)",
+        "^(?![\\s\\S]*(?:RevenueCat|StoreKit|\\bIAP\\b|in-app purchase|内购|应用商店))[\\s\\S]*(?:SaaS|\\bWeb(?:\\s*app|site|\\s*product)?\\b|Web\\s*应用|网站|网页应用)[\\s\\S]*(?:payment|billing|checkout|subscription|credits?|支付|付款|结算|计费|收款|订阅|退款|拒付|税务|多币种)",
+        "^(?![\\s\\S]*(?:RevenueCat|StoreKit|\\bIAP\\b|in-app purchase|内购|应用商店))(?=[\\s\\S]*(?:SaaS|\\bWeb(?:\\s*app|site|\\s*product)?\\b|Web\\s*应用|网站|网页应用))(?=[\\s\\S]*(?:payment|billing|checkout|subscription|credits?|refund|支付|付款|结算|计费|收款|订阅|退款|拒付|税务|多币种))",
+        "^(?![\\s\\S]*(?:RevenueCat|StoreKit|\\bIAP\\b|in-app purchase|内购|应用商店))[\\s\\S]*(?:支付|付款|结算|计费|收款|退款|拒付|多币种|支付回调|付款回调)[\\s\\S]*(?:网站|Web|SaaS|Stripe|PayPal)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/developer-service-registry-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/web-payment-integration.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/commerce/README.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "the target repository's native billing state, webhook, entitlement, reconciliation, test-mode checkout, security, and release checks in proportion to scope"
+      ],
+      "workflows": [
+        {
+          "target": "web-payment-integration.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 32,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "developer-service-configuration-governance"
+      ],
+      "id": "revenuecat-integration",
+      "routingPriority": 400,
+      "event": "payment_or_subscription_work",
+      "when": "RevenueCat, subscriptions, premium gates, paywalls, in-app purchases, monetization, RevenueCat MCP, store credentials, or purchase QA are in scope.",
+      "promptPatterns": [
+        "(?:integrate|implement|configure|migrate|debug|remove|接入|实现|配置|迁移|调试|移除).{0,32}RevenueCat|RevenueCat.{0,32}(?:integrat|implement|configur|migrat|debug|remov|接入|实现|配置|迁移|调试|移除)",
+        "^(?![\\s\\S]*(?:Stripe|PayPal|Paddle|Lemon Squeezy|Creem|merchant of record|payment gateway|SaaS|website|网站|网页))(?=[\\s\\S]*(?:implement|integrate|configure|add|build|实现|接入|配置|新增|添加|开发))[\\s\\S]*(?:iOS|iPadOS|Android|mobile app|移动应用|手机应用|客户端).*(?:subscription|订阅|paywall|付费墙)",
+        "^(?![\\s\\S]*(?:Stripe|PayPal|Paddle|Lemon Squeezy|Creem|merchant of record|payment gateway|SaaS|website|网站|网页))(?=[\\s\\S]*(?:implement|integrate|configure|add|build|实现|接入|配置|新增|添加|开发))[\\s\\S]*(?:iOS|iPadOS|Android|mobile app|移动应用|手机应用|客户端).*(?:premium (?:gate|feature)|monetiz|付费功能)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/ios-account-data-model.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.ios-account-data-model",
+            "equals": true
+          },
+          "note": "devrules/rules/ios-account-data-model.md when RevenueCat is added to an iOS/iPadOS app"
+        },
+        {
+          "target": "devrules/workflows/ios-account-data-architecture.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.ios-account-data-architecture",
+            "equals": true
+          },
+          "note": "devrules/workflows/ios-account-data-architecture.md when an iOS/iPadOS account/data decision is missing or stale"
+        },
+        {
+          "target": "devrules/templates/ios-account-data-decision.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.ios-account-data-decision",
+            "equals": true
+          },
+          "note": "devrules/templates/ios-account-data-decision.md when an iOS/iPadOS account/data decision is missing or stale"
+        },
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/revenuecat-integration.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/supabase-project-operations.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.supabase-project-operations",
+            "equals": true
+          },
+          "note": "devrules/workflows/supabase-project-operations.md when a Supabase web backend is in scope"
+        },
+        {
+          "target": "devrules/workflows/cloudflare-project-operations.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.cloudflare-project-operations",
+            "equals": true
+          },
+          "note": "devrules/workflows/cloudflare-project-operations.md when a Cloudflare web backend is in scope"
+        },
+        {
+          "target": "devrules/workflows/apple-developer-api-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.apple-developer-api-automation",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-developer-api-automation.md for every Apple account/store read or write"
+        },
+        {
+          "target": "devrules/workflows/apple-app-store-launch.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.apple-app-store-launch",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-app-store-launch.md when Apple App Store Connect, Bundle ID, StoreKit, TestFlight, Universal Purchase, or App Store credentials are in scope"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "ios-account-data-architecture.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.ios-account-data-architecture",
+            "equals": true
+          },
+          "note": "ios-account-data-architecture.md before selecting RevenueCat App User ID behavior for an iOS/iPadOS app when the account/data decision is missing or stale"
+        },
+        {
+          "target": "revenuecat-integration.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "supabase-project-operations.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.supabase-project-operations",
+            "equals": true
+          },
+          "note": "supabase-project-operations.md when a Supabase web backend is in scope"
+        },
+        {
+          "target": "cloudflare-project-operations.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.cloudflare-project-operations",
+            "equals": true
+          },
+          "note": "cloudflare-project-operations.md when a Cloudflare web backend is in scope"
+        },
+        {
+          "target": "apple-developer-api-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.apple-developer-api-automation",
+            "equals": true
+          },
+          "note": "apple-developer-api-automation.md for every Apple account/store read or write"
+        },
+        {
+          "target": "apple-app-store-launch.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.revenuecat-integration.apple-app-store-launch",
+            "equals": true
+          },
+          "note": "apple-app-store-launch.md when Apple-specific store setup is in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 76,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "developer-service-configuration-governance"
+      ],
+      "id": "google-cloud-vertex-ai-operations",
+      "routingPriority": 365,
+      "event": "google_cloud_vertex_ai_operation",
+      "when": "Google Cloud or GCP project selection, Vertex AI or Agent Platform API enablement, Gemini through Vertex, Application Default Credentials (ADC), Google service accounts, Pi google-vertex configuration, trial-credit tracking, billing readback, usage audit, or credential-safe handoff is in scope.",
+      "promptPatterns": [
+        "(?:Google Cloud|GCP|Vertex AI|Agent Platform API|google-vertex|google-cloud:[a-z0-9-]+|GOOGLE_CLOUD_PROJECT|GOOGLE_APPLICATION_CREDENTIALS)",
+        "(?=[\\s\\S]*(?:Google Cloud|GCP|Vertex AI|Agent Platform API))(?=[\\s\\S]*(?:ADC|Application Default Credentials|Gemini|凭证|密钥|服务账号|service account|trial|赠金|usage|用量|Pi|pi|OpenCode|open[- ]?code|CC ?Switch|cc-switch|新设备|new device))",
+        "(?=[\\s\\S]*(?:Gemini|gemini))(?=[\\s\\S]*(?:Vertex(?: AI)?|google-vertex|Agent Platform API))(?=[\\s\\S]*(?:配置|配好|接入|开通|启用|设置|认证|调用|使用|服务|模型|API|configure|config|connect|integrat|enable|setup|provision|auth|service|model))",
+        "(?:Pi|pi|OpenCode|open[- ]?code|CC ?Switch|cc-switch).*(?:Google Cloud|GCP|Vertex|Gemini|google-vertex|ADC)|(?:Google Cloud|GCP|Vertex|Gemini|google-vertex|ADC).*(?:Pi|pi|OpenCode|open[- ]?code|CC ?Switch|cc-switch)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/developer-service-registry-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/google-cloud-vertex-ai-operations.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/registry/developer-account-records/<google-cloud-account>.json",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.google-cloud-vertex-ai-operations.account-record",
+            "equals": true
+          },
+          "note": "the exact non-secret Google Cloud account record when an account binding exists"
+        },
+        {
+          "target": "devrules/workflows/developer-service-api-credential-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.google-cloud-vertex-ai-operations.credential-value-capture",
+            "equals": true
+          },
+          "note": "the credential leaf only when a consumer genuinely requires value capture or protected-file activation"
+        },
+        {
+          "target": "devrules/templates/security/secrets-privacy.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.google-cloud-vertex-ai-operations.credential-security",
+            "equals": true
+          },
+          "note": "secret-boundary guidance when credential storage, transfer, rotation, or privacy handling is in scope"
+        }
+      ],
+      "run": [
+        "devrules services validate --root <workspace>",
+        "devrules services inspect --root <workspace> --account <account-ref>",
+        "gcloud services list --enabled --project <project-id>",
+        "node devrules/scripts/google-cloud-vertex-pi-configure.mjs --project <project-id> --location <region> --dry-run --json",
+        "pi auth check --provider google-vertex --json --no-refresh",
+        "pi --list-models vertex",
+        "perform bounded provider identity, API, billing, and usage readbacks before any remote write or billable model request"
+      ],
+      "workflows": [
+        {
+          "target": "google-cloud-vertex-ai-operations.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "developer-service-api-credential-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.google-cloud-vertex-ai-operations.credential-value-capture",
+            "equals": true
+          },
+          "note": "developer-service-api-credential-automation.md only after the provider/account boundary is resolved"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 102,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates a local DevSpace MCP server, a user-owned Cloudflare Named Tunnel, and ChatGPT's browser-facing remote connector surface while preserving per-device/account identity, endpoint isolation, and each provider boundary.",
+      "invocation_policy": "explicit_protected",
+      "requires": [
+        "developer-service-configuration-governance",
+        {
+          "id": "codex-browser-automation-health",
+          "domain": "browser-automation"
+        }
+      ],
+      "id": "devspace-chatgpt-mcp-setup",
+      "routingPriority": 480,
+      "event": "devspace_chatgpt_mcp_setup",
+      "when": "A task sets up, exposes, or reconnects a local DevSpace MCP server to ChatGPT through a user-owned HTTPS endpoint, Cloudflare Named Tunnel, cloudflared, or a similar reverse proxy.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:DevSpace|devspace))(?=[\\s\\S]*(?:MCP|ChatGPT|cloudflared|Cloudflare|tunnel|隧道|连接器))",
+        "(?=[\\s\\S]*(?:ChatGPT|MCP|连接器|远程 MCP))(?=[\\s\\S]*(?:DevSpace|本地开发|local DevSpace))",
+        "(?=[\\s\\S]*(?:cloudflared|Cloudflare Named Tunnel|Named Tunnel|Cloudflare 隧道|公网隧道))(?=[\\s\\S]*(?:DevSpace|MCP|ChatGPT))",
+        "(?=[\\s\\S]*(?:DevSpace|devspace|MCP|ChatGPT|连接器))(?=[\\s\\S]*(?:多台设备|多设备|不同账号|账号对齐|device.?account|multi.?account|隔离|加密|隐私|secure|private))"
+      ],
+      "commandPatterns": [
+        "\\b(?:devspace|cloudflared)\\b",
+        "\\bMCP\\b"
+      ],
+      "outputs": [
+        "verified local-to-public DevSpace MCP transport with explicit tunnel ownership",
+        "non-secret ChatGPT connector outcome and capability blocker when applicable",
+        "per-device/account profile with stable numeric deviceCode, endpoint topology, isolation decision, and transport/provider trust boundary",
+        "repeatable recovery, cleanup, and session-bound handoff record"
+      ],
+      "verification": [
+        "scripts/routing-architecture-selftest.mjs",
+        "scripts/routing-catalog.mjs audit --json",
+        "independent local/public health, MCP auth, OAuth metadata, DNS, and tunnel readback",
+        "fresh provider status plus profile/account/endpoint alignment and browser-handoff evidence"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/developer-service-configuration-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/cloudflare-project-operations.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/codex-browser-execution.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/developer-service-api-credential-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devspace-chatgpt-mcp-setup.credential-value-capture",
+            "equals": true
+          },
+          "note": "only when a tunnel or provider credential value must be captured, stored, rotated, or activated"
+        }
+      ],
+      "run": [
+        "resolve a non-secret device/account profile and endpoint topology before any external or credential mutation",
+        "node dist/cli.js doctor",
+        "node dist/cli.js config get",
+        "perform independent local/public health, MCP auth, OAuth metadata, DNS, and tunnel readbacks without printing credentials",
+        "record encrypted transport separately from Cloudflare TLS termination and OpenAI request/result visibility"
+      ],
+      "workflows": [
+        {
+          "target": "devspace-chatgpt-mcp-setup.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "codex-browser-execution.md",
+          "activation": "always",
+          "note": "the browser lane owner selects account-paired Chrome for ChatGPT web and in-app-first interaction for other sites"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "external_service",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    }
+  ]
+}

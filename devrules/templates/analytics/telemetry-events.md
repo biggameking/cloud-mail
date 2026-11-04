@@ -25,11 +25,7 @@ outputs:
   - privacy policy
   - evolution checklist
 case_sources:
-  - structureUI editor events and ops telemetry
-  - DeGit desktop event and runtime diagnostics
-  - magic-novel-forge rollout telemetry
-  - html-to-image telemetry transport
-  - AutoMedia desktop events
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

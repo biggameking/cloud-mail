@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "restored-session", "kind": "restored-session", "title": "Reduced-motion restoration", "surface": "story", "synthetic": true,
+  "viewport": { "width": 390, "height": 844 }, "reducedMotion": true,
+  "steps": [
+    { "state": "reconnecting", "actor": "system", "statusText": "Reading position is recovered without animation", "component": "recovery-notice" },
+    { "state": "restored", "actor": "system", "statusText": "Settled checkpoint restored in document order", "component": "checkpoint-panel" }
+  ]
+}

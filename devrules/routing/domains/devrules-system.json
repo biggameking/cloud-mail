@@ -1,0 +1,1306 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-system",
+  "description": "devrules initialization, template evolution, synchronization, scripts, registries, and memory.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 63,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "device-baseline-and-speech-preferences",
+      "event": "device_diagnostic_baseline_or_speech_correction",
+      "when": "A device needs an OS, terminal, devrules, proxy/VPN baseline, or the user wants a confirmed device-local correction for recurring speech-recognition errors before requirement routing.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:device|machine|设备|电脑))(?=[\\s\\S]*(?:baseline|system info|terminal|shell|proxy|VPN|Clash|Shadowrocket|基线|系统信息|终端|代理|网络环境))",
+        "(?=[\\s\\S]*(?:speech|voice|dictation|语音|听写|识别))(?=[\\s\\S]*(?:correction|mapping|preference|误识别|纠错|对照|偏好))",
+        "devrules (?:device baseline|preferences speech)"
+      ],
+      "commandPatterns": [
+        "devrules device baseline",
+        "devrules preferences speech"
+      ],
+      "pathPatterns": [
+        "workflows/device-baseline-and-speech-preferences.md",
+        "hooks/device-maintenance-bootstrap-core.mjs",
+        "scripts/devrules-lib/device-baseline*.mjs",
+        "scripts/devrules-lib/device-identity.mjs",
+        "scripts/devrules-lib/speech-preferences*.mjs",
+        "scripts/device-baseline-selftest.mjs",
+        "scripts/speech-preferences-selftest.mjs",
+        "scripts/device-local-context-selftest.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/device-baseline-and-speech-preferences.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/registry/README.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules device baseline status --json",
+        "devrules device baseline audit --json",
+        "devrules preferences speech audit --json"
+      ],
+      "workflows": [
+        {
+          "target": "device-baseline-and-speech-preferences.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "local",
+      "outputs": [
+        "redacted device evidence and confirmed speech interpretation receipt"
+      ],
+      "verification": [
+        "scripts/device-baseline-selftest.mjs",
+        "scripts/speech-preferences-selftest.mjs",
+        "scripts/device-local-context-selftest.mjs"
+      ]
+    },
+    {
+      "order": 60,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates persistent Agent tasks, durable queues, repository ownership, and acceptance across development modules.",
+      "requires": [],
+      "id": "managed-agent-thread-orchestration",
+      "event": "managed_main_and_executor_tasks_requested",
+      "when": "The user explicitly asks a main Agent task to preserve direction and core implementation while one to three persistent executor tasks consume themed non-interrupting work queues.",
+      "promptPatterns": [
+        "(?:主线程|main (?:thread|task)).*(?:执行线程|executor (?:thread|task)|子线程).*(?:队列|queue|不打断|non.?interrupt)",
+        "(?:执行线程|executor (?:thread|task)).*(?:1.?3|one to three|驻留|resident|主题|themed).*(?:队列|queue)",
+        "(?:managed|persistent|resident).*(?:agent|task|thread).*(?:queue|FIFO|non.?interrupt)",
+        "(?:Codex|Cursor|Claude Code).*(?:本地|local).*(?:通信|communicat|总控|orchestrat|MCP|bridge)",
+        "(?:agent bridge|本地 Agent 桥接).*(?:队列|queue|MCP|ack|report)"
+      ],
+      "commandPatterns": [
+        "devrules agent thread (?:init|register|enqueue|dispatch|report|decide|accept|reject|status)",
+        "devrules agent bridge (?:register|heartbeat|claim|ack|report|unregister|recover|status|adapters|sync-dispatch|sync-report|sync-decision|sync-review)"
+      ],
+      "pathPatterns": [
+        "workflows/managed-agent-thread-orchestration.md",
+        "scripts/devrules-lib/agent-thread-*.mjs",
+        "scripts/devrules-lib/agent-bridge-*.mjs",
+        "scripts/agent-thread-orchestration-selftest.mjs",
+        "scripts/agent-bridge-*-selftest.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/managed-agent-thread-orchestration.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-development-lifecycle.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/model-support.md",
+          "activation": "always",
+          "invocation_policy": "default_standard",
+          "note": "This legacy-path artifact carries the Agent/model authority boundary and is explicitly promoted from suggested-asset behavior."
+        }
+      ],
+      "run": [
+        "devrules agent thread status --json",
+        "devrules agent thread enqueue --input <json> --apply before any ordinary executor assignment",
+        "devrules agent thread dispatch --input <json> --apply only after the lane is idle and FIFO admission passes",
+        "devrules agent bridge sync-dispatch --input <json> --apply when dispatch emits sync-agent-bridge-delivery",
+        "devrules agent bridge sync-report --input <json> --apply before main-task review of a bridge result",
+        "devrules agent thread accept --input <json> --apply only after main-task review and critical verification"
+      ],
+      "workflows": [
+        {
+          "target": "managed-agent-thread-orchestration.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 57,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Protects a multi-writer mutable source before Git integration or release publication.",
+      "requires": [
+        {
+          "id": "git-multi-device-sync",
+          "domain": "core-engineering"
+        }
+      ],
+      "id": "shared-source-safety",
+      "event": "file_synchronized_mutable_source",
+      "when": "The locator-selected mutable devrules source is shared by Nutstore or another file-sync service, or a source pull/release could replace unpublished work from any device.",
+      "promptPatterns": [
+        "(?:坚果云|Nutstore|file.?sync|文件同步).*(?:devrules|源码|source)",
+        "(?:devrules|源码|source).*(?:覆盖|丢失|领先|落后|分叉|ahead|behind|diverg)",
+        "(?:多设备|multi.?device).*(?:devrules|源码|source).*(?:同步|更新|release|发布)"
+      ],
+      "commandPatterns": [
+        "devrules source (?:status|checkpoint|reconcile|publish-readiness)"
+      ],
+      "pathPatterns": [
+        "workflows/shared-source-safety.md",
+        "scripts/devrules-lib/source-safety-*.mjs",
+        "scripts/devrules-lib/source-release-plan.mjs",
+        "scripts/source-safety-selftest.mjs",
+        "scripts/source-release-plan-selftest.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/shared-source-safety.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync/carry-over-review.md",
+          "activation": "always",
+          "note": "Unfinished work after updating is settled through the persistent carry-over contract."
+        }
+      ],
+      "run": [
+        "devrules source status --fetch --json",
+        "devrules source checkpoint --apply --json whenever unique local bytes are dirty or ahead",
+        "devrules source reconcile --apply --json only when the classified plan permits integration",
+        "devrules source publish-readiness --json before release publication"
+      ],
+      "workflows": [
+        {
+          "target": "shared-source-safety.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "classify-source-state",
+            "description": "Resolve the mutable authority and classify dirty, ahead, behind, divergent, and cross-device evidence before shared-source mutation.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "shared-source-publish-readiness",
+            "description": "Reconcile checkpoint and source state before Git integration or release publication.",
+            "requiredAt": "pre_release"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "source-state-receipt",
+            "description": "Fresh source status or checkpoint receipt bound to the current mutable source revision.",
+            "requiredAt": "activation"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 2,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "multi-device-registry-handoff",
+      "event": "synced_template_on_device",
+      "when": "The shared devrules template is opened on a different device after a Git fetch/clone handoff.",
+      "promptPatterns": [
+        "multi-?device",
+        "(?=[\\s\\S]*hand ?off)(?=[\\s\\S]*(?:device|machine|computer|registry|workspace|template))",
+        "换设备|换机|多设备",
+        "another (device|machine)"
+      ],
+      "read": [
+        {
+          "target": "devrules/registry/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/scripts/runtime-location.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/multi-device-registry-handoff.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules location audit",
+        "devrules template status",
+        "devrules source status --fetch --json when the mutable source is file-synchronized",
+        "devrules source reconcile --apply --json only when its reported plan permits integration",
+        "devrules workspace git-status --root <workspace>",
+        "devrules registry inspect --root <workspace> --json",
+        "devrules registry refresh --root <workspace>",
+        "devrules workspace sync-template --registered",
+        "devrules evolution collect --root <workspace>",
+        "devrules batch readiness --root <workspace>"
+      ],
+      "workflows": [
+        {
+          "target": "multi-device-registry-handoff.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 93,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "multi-device-project-portfolio",
+      "event": "manual_project_scope_or_device_migration",
+      "when": "The user manages the global device/project table, registers or pauses a project, binds a logical device name, or moves active development to another device.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:global project|project portfolio|project table|全局项目|项目表|维护范围))(?=[\\s\\S]*(?:device|machine|设备|电脑|机器|归属|绑定|注册|添加|暂停|迁移))",
+        "(?=[\\s\\S]*(?:project|repo|repository|项目|仓库))(?=[\\s\\S]*(?:move|migrate|handoff|switch|迁移|转到|换到|另一台|其他设备))(?=[\\s\\S]*(?:device|machine|computer|设备|电脑|机器))",
+        "devrules projects (?:list|inspect|doctor|import|device-bind|add|set-status|move|ready|confirm|cancel|intent-apply|history)"
+      ],
+      "commandPatterns": [
+        "devrules projects",
+        "devrules registry inspect.*--observe"
+      ],
+      "pathPatterns": [
+        "workflows/multi-device-project-portfolio.md",
+        "registry/device-profile-records/**",
+        "registry/project-records/**",
+        "registry/project-event-records/**",
+        "registry/project-imports/**",
+        "hooks/project-portfolio-core.mjs",
+        "scripts/devrules-lib/project-portfolio-command.mjs",
+        "scripts/project-portfolio-selftest.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/registry/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "commit|push|fetch|revision|SHA|handoff|提交|推送|拉取|版本|交接"
+          },
+          "note": "Load Git handoff governance when the migration includes source publication or destination revision verification."
+        }
+      ],
+      "run": [
+        "devrules projects inspect --repo . --json",
+        "devrules projects doctor --json before and after any portfolio mutation",
+        "devrules projects history --project <project> --json before continuing an open migration"
+      ],
+      "workflows": [
+        {
+          "target": "multi-device-project-portfolio.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 3,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "template-auto-update",
+      "event": "template_release_update_or_device_scheduler",
+      "when": "A user enables, runs, audits, or repairs autonomous devrules release updates, requests version rollback of device and registered local project runtimes with diagnostic reporting, or asks whether projects converge to the latest shared template without manual propagation.",
+      "promptPatterns": [
+        "devrules.*(auto.?update|autonomous|scheduler|自动更新|自主更新|调度器)",
+        "(template|模板).*(latest|converge|update|最新|收敛|同步).*(project|项目)",
+        "(project|项目).*(template|模板).*(latest|update|最新|更新)",
+        "(devrules|共享模板|shared template).*(rollback|roll.?back|回退|回滚|降级)",
+        "(rollback|roll.?back|回退|回滚|降级).*(devrules|共享模板|shared template)"
+      ],
+      "commandPatterns": [
+        "devrules template auto-update"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/template-auto-update.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/multi-device-project-portfolio.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/decision-threshold-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync/runtime-commit-retention.md",
+          "activation": "always",
+          "note": "Runtime apply reports the device-local commit ledger and deferred authority states."
+        }
+      ],
+      "run": [
+        "devrules template auto-update status --json",
+        "devrules template auto-update agent-status --json",
+        "devrules template auto-update run --dry-run --json",
+        "devrules template auto-update ensure-agent --apply only after explicit device-local opt-in"
+      ],
+      "workflows": [
+        {
+          "target": "template-auto-update.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "release",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external"
+    },
+    {
+      "order": 22,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Publishes devrules-system changes through the shared Git release boundary.",
+      "requires": [
+        {
+          "id": "git-multi-device-sync",
+          "domain": "core-engineering"
+        }
+      ],
+      "id": "template-sync-propagation",
+      "event": "shared_template_changed",
+      "when": "A shared devrules template changes or is applied locally to Git-backed application repositories; repository publication may converge later through its own workflow.",
+      "promptPatterns": [
+        "(?:devrules|template|模板).*(?:apply|应用|同步).*(?:GitHub|remote|cloud|云端|远端|仓库干净|clean)",
+        "(?:应用|项目|repository|repo).*(?:模板|devrules).*(?:本地|云端|远端|local|remote).*(?:同步|最新|干净|sync|current|clean)"
+      ],
+      "commandPatterns": [
+        "devrules (?:repo|batch|workspace) sync-template.*--apply",
+        "devrules init.*--sync-template.*--apply"
+      ],
+      "pathPatterns": [
+        "workflows/**",
+        "rules/**",
+        "templates/**",
+        "scripts/**",
+        "hooks/**",
+        "routing/**",
+        "profiles/**",
+        "always-readme.md",
+        "design-readme.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/devrules-template-promotion.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/scripts/README.md",
+          "activation": "always",
+          "invocation_policy": "suggested_asset",
+          "note": "command reference, not a required read: locate the needed section with rg and read only that range"
+        }
+      ],
+      "run": [
+        "devrules registry refresh --root <workspace> --apply",
+        "let the automatic updater apply governed devrules paths through its local-only transaction without requiring commit/push authority",
+        "devrules workspace sync-template --registered",
+        "devrules workspace sync-template --registered --apply after reviewing dry-run copy/conflict summary",
+        "semantically merge baseline/project/template conflicts and rerun project-native checks",
+        "when the repository later publishes, run devrules repo publish-readiness --repo <repo> --fetch --verify-host before the focused commit/push",
+        "push through the exact registered repository binding, fetch again, and require ahead=0, behind=0, and empty git status --short",
+        "devrules batch readiness --root <workspace>"
+      ],
+      "workflows": [
+        {
+          "target": "devrules-template-promotion.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules-script-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.template-sync-propagation.devrules-script-automation",
+            "equals": true
+          },
+          "note": "devrules-script-automation.md when scripts changed"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "release",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "external"
+    },
+    {
+      "order": 23,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "workspace-initialization",
+      "event": "devrules_workspace_initialization",
+      "when": "The user asks to initialize or upgrade sibling Git repositories from a shared devrules template directory.",
+      "promptPatterns": [
+        "devrules (init|initiali[sz]e)",
+        "初始化.*devrules|devrules.*初始化",
+        "adopt (this|the) (system|template)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/devrules-initialize.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/workspace-initialization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/system-maturity.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules workspace readiness"
+      ],
+      "workflows": [
+        {
+          "target": "devrules-initialize.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 24,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "devrules-script-automation",
+      "event": "script_automation",
+      "when": "An Agent adds, changes, or runs scripts under devrules/scripts.",
+      "promptPatterns": [
+        "devrules.*(script|脚本|自动化)"
+      ],
+      "pathPatterns": [
+        "devrules/scripts/**"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-script-automation.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/script-automation.md",
+          "activation": "always"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "devrules-script-automation.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 66,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates multi-feature closure, recoverable Git publication, and release adapters.",
+      "requires": [
+        {
+          "domain": "core-engineering",
+          "id": "git-multi-device-sync"
+        }
+      ],
+      "id": "devrules-finalization",
+      "invocation_policy": "explicit_protected",
+      "event": "task_finalization_requested",
+      "when": "The user asks to 收尾, finalize, or wrap up implemented features with per-feature commits and push; parallel devrules tasks checkpoint independently, and only the final converging task publishes the accumulated release.",
+      "promptPatterns": [
+        "收尾(?:工作)?|[Ff]inalize|[Ww]rap up",
+        "(?=[\\s\\S]*(?:项目|功能|需求|devrules|DevOps|Dell Ross|共享模板|规则|工作流|模板))(?=[\\s\\S]*(?:收尾|finalize|wrap up|完成发布))",
+        "(?=[\\s\\S]*(?:收尾|finalize|wrap up))(?=[\\s\\S]*(?:提交|推送|版本|发布|tag|收敛|应用到项目))"
+      ],
+      "commandPatterns": [],
+      "pathPatterns": [],
+      "read": [
+        {
+          "target": "devrules/workflows/devrules-finalization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/release.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ops/finalization/README.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules finalize inspect --repo <repo> --json",
+        "devrules finalize plan --repo <repo> --input <manifest.json> --json",
+        "devrules finalize audit --repo <repo> --input <manifest.json> --json",
+        "devrules finalize apply --repo <repo> --input <manifest.json> --expected-plan-digest <digest> --apply --push --json",
+        "for devrules request release.mode=auto: excluded parallel delta resolves to checkpoint without --converge; only a no-exclusion auto plan materializes version, revision, CLI, and changelog metadata and adds --converge"
+      ],
+      "workflows": [
+        {
+          "target": "devrules-finalization.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "release.md",
+          "activation": "always"
+        },
+        {
+          "target": "git-multi-device-sync.md",
+          "activation": "always"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "release",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external",
+      "outputs": [
+        "task-scoped commit and verified branch push",
+        "parallel checkpoint deferral or accumulated release decision",
+        "when selected, published version/tag plus release audit and publishing-device convergence evidence"
+      ],
+      "verification": [
+        "scripts/routing-benchmark-corpus.json",
+        "scripts/global-devrules-selftest.mjs"
+      ]
+    },
+    {
+      "order": 86,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Defines the shared static abstraction and host-projection boundary used by plugins, MCP servers, Skills, workflows, connectors, and capability Kernels across Agent hosts.",
+      "requires": [
+        "devrules-system-change"
+      ],
+      "id": "capability-module-engine",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 650,
+      "event": "devrules_capability_module_engine_change_or_resolution",
+      "when": "A task abstracts a durable plugin, MCP, Skill, workflow, connector, or Kernel into devrules; changes a module manifest/compiler/projector; resolves a module for an Agent host; or audits generated module compatibility artifacts.",
+      "promptPatterns": [
+        "\\b(?:DevRules Capability Module Engine|DCME|devrules module)\\b",
+        "(?=[\\s\\S]*(?:devrules|DevRules))(?=[\\s\\S]*(?:plugin|extension|MCP(?: server)?|Skill|workflow|connector|外挂|插件|扩展|能力模块|工作流|连接器))(?=[\\s\\S]*(?:abstract|decouple|module|project|resolve|audit|compile|抽象|解耦|模块化|投影|解析|审计|编译))",
+        "(?=[\\s\\S]*(?:Agent|宿主|host))(?=[\\s\\S]*(?:plugin|MCP|Skill|workflow|connector|外挂|插件|能力))(?=[\\s\\S]*(?:portable|cross-host|Agent-neutral|通用|跨宿主|解耦|抽象))"
+      ],
+      "commandPatterns": [
+        "\\bdevrules module (?:catalog|resolve|projection|audit|compile)\\b"
+      ],
+      "pathPatterns": [
+        "modules/*/module.json",
+        "modules/README.md",
+        "workflows/capability-module-engine.md",
+        "scripts/devrules-lib/modules/*.mjs",
+        "scripts/devrules-lib/module-command.mjs",
+        "scripts/capability-module-*-selftest.mjs",
+        "docs/devrules-capability-module-engine-*.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/capability-module-engine.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/modules/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/external-capability-adoption.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.capability-module-engine.external-origin",
+            "equals": true
+          },
+          "note": "when the module candidate originates in a project plugin, package, Skill, MCP server, or connector"
+        },
+        {
+          "target": "devrules/references/capability-evolution.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.capability-module-engine.lifecycle",
+            "equals": true
+          },
+          "note": "when a promoted implementation gains or changes a lifecycle link"
+        }
+      ],
+      "run": [
+        "devrules module catalog --json before adding or changing a module owner",
+        "devrules module resolve --host <host> --module <id> --json to inspect the bounded dependency and capability slice",
+        "devrules module projection --host <host> --channel <channel> --json to inspect the read-only host delta",
+        "devrules module compile --json before updating engine-owned compatibility artifacts",
+        "devrules module audit --json after any manifest, projector, generated artifact, adoption bridge, lifecycle link, or installer-consumer change"
+      ],
+      "outputs": [
+        "one reconciled static module owner or an explicit no-module decision",
+        "bounded host resolution and deterministic projection plan",
+        "cross-authority audit evidence without external install or automatic promotion"
+      ],
+      "verification": [
+        "scripts/capability-module-engine-selftest.mjs",
+        "scripts/capability-module-archetypes-selftest.mjs",
+        "scripts/capability-module-adoption-lifecycle-selftest.mjs",
+        "scripts/module-command-selftest.mjs",
+        "scripts/routing-catalog-selftest.mjs",
+        "scripts/routing-surface-parity-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "capability-module-engine.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 25,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "devrules-system-change",
+      "invocation_policy": "default_standard",
+      "event": "devrules_system_change",
+      "when": "A task adds, changes, reclassifies, or reviews devrules rules, workflows, hooks, templates, routing architecture, route correction, lateral exploration, backtracking, or evolution suggestions collected across projects; this includes 分形路由架构、路由纠错、横向探索或回退重选。 Includes explicit devrules directory/architecture organization and layered activation audits; general product architecture does not select this owner.",
+      "promptPatterns": [
+        "devrules.*(rule|workflow|hook|template|evolution|规则|工作流|模板)",
+        "(rule|workflow|hook|template|规则|工作流|模板).*devrules",
+        "devrules.*(?:UI\\s*execution|UI\\s*standard|interface contract|product surface graph|UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树)",
+        "(?:UI\\s*execution|UI\\s*standard|interface contract|product surface graph|UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树).*devrules",
+        "evolution suggestion|模板演进|演进建议",
+        "(?:整体|全面|系统性)(?:审计|审查|审核)(?:一下|下)?(?:这个|这套|当前的?|现有的?)(?:Agent\\s*)?(?:产品)?开发(?:工作)?系统|(?:这个|这套|当前的?|现有的?)(?:Agent\\s*)?(?:产品)?开发(?:工作)?系统[^\\n，。；;.!?]{0,20}(?:整体|全面|系统性)(?:审计|审查|审核)",
+        "(改|更新|新增|调整).*(工作流|规则|模板)系统",
+        "(?=[\\s\\S]*\\bdevrules\\b)(?=[\\s\\S]*(?:audit|review|审计|审查|整体审核|审核整个|系统审核|效率|冗余|功能协作|流程冲突))",
+        "(?=[\\s\\S]*(?:智能中枢|intelligence kernel))(?=[\\s\\S]*(?:devrules|反思|复盘|工作流|规则系统))",
+        "\\bdevrules\\b[^\\n，。；:：;.!?]{0,48}(?:系统架构|目录结构|目录职责|工作区目录|分层按需|系统性梳理|结构整理|architecture|directory (?:structure|layout)|repository (?:structure|layout)|structural (?:audit|review))"
+      ],
+      "pathPatterns": [
+        "devrules/rules/**",
+        "devrules/workflows/**",
+        "devrules/hooks/**",
+        "devrules/templates/**",
+        "devrules/memory/evolution-suggestions.md",
+        "devrules/always-readme.md",
+        "scripts/devrules-lib/intelligence-kernel/**",
+        "modules/devrules-intelligence-kernel/**"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/workflow-management.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-evolution-review.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/memory-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/system-map.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-system-change.system-map",
+            "equals": true
+          },
+          "note": "devrules/system-map.md for subsystem orientation when the maintainer is new to the template structure"
+        },
+        {
+          "target": "devrules/workflows/devrules-template-promotion.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-system-change.devrules-template-promotion",
+            "equals": true
+          },
+          "note": "devrules/workflows/devrules-template-promotion.md when an accepted improvement should graduate into the shared template"
+        }
+      ],
+      "run": [
+        "Use the Intelligence Kernel read-only assessment and exact activation gate for a proposed implementation; reuse current task authority and do not create a background observer or release.",
+        "devrules evolution collect --root <parent> --dry-run during explicit template maintenance"
+      ],
+      "workflows": [
+        {
+          "target": "devrules-intelligence-kernel.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules-template-promotion.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-system-change.devrules-template-promotion",
+            "equals": true
+          },
+          "note": "devrules-template-promotion.md when an accepted improvement should graduate into the shared template"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "commandPatterns": [
+        "\\bdevrules intelligence\\b",
+        "\\bnode\\s+(?:\\S*/)?scripts/intelligence-kernel\\.mjs\\b"
+      ],
+      "verification": [
+        "scripts/routing-architecture-selftest.mjs",
+        "scripts/system-audit-routing-selftest.mjs"
+      ]
+    },
+    {
+      "order": 43,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "devrules-experience-intake",
+      "routingPriority": 500,
+      "event": "external_source_experience_review_or_devrules_integration",
+      "when": "The user provides or refers to an external URL, article, paper, repository, report, or talk and asks devrules to summarize useful experience, inspect gaps, produce an integration plan, or implement approved improvements.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:article|URL|link|external source|文章|链接|外部经验))(?=[\\s\\S]*(?:devrules|工作系统|规则系统|工作流))(?=[\\s\\S]*(?:summari|review|analy|compar|learn|inspir|integrat|absorb|总结|梳理|分析|比较|对比|启发|借鉴|规划|整合|吸收|优化))",
+        "(?:devrules).*(?:article|URL|link|external source|文章|链接|外部经验).*(?:summari|review|integrat|absorb|总结|梳理|规划|整合|吸收)",
+        "(?:article|URL|link|external source|文章|链接|外部经验).*(?:summari|review|integrat|absorb|总结|梳理|规划|整合|吸收).*(?:devrules)",
+        "(?:外部文章|文章链接|外部链接|网页经验|微信文章|公众号文章).*(?:工作系统|规则系统|工作流|devrules).*(?:优化|规划|整合|吸收)",
+        "(?=[\\s\\S]*(?:https?://[^\\s]+|外部仓库|开源项目|external repository|open.source project|provided repository|这个.{0,8}(?:GitHub|仓库)|(?:GitHub|仓库).{0,8}(?:吸收|借鉴)))(?=[\\s\\S]*(?:devrules|工作系统|规则系统|工作流))(?=[\\s\\S]*(?:review|analy|compar|learn|inspir|integrat|absorb|总结|梳理|分析|比较|对比|启发|借鉴|整合|吸收|优化))",
+        "(?=[\\s\\S]*(?:github\\.com|GitHub|repository|repo|仓库|开源项目))(?=[\\s\\S]*(?:继续下一个|下一个|next one|another one|放库里|候选库|吸收引擎))(?=[\\s\\S]*(?:review|analy|learn|absorb|梳理|分析|吸收|借鉴|沉淀|优化))",
+        "(?=[\\s\\S]*(?:https?://github\\.com/[^\\s/]+/[^\\s/]+|(?:吸收|absorb)\\s*(?:这个|该|this|the)?\\s*GitHub\\s*(?:仓库|repo(?:sitory)?)))(?=[\\s\\S]*(?:吸收|absorb))"
+      ],
+      "pathPatterns": [
+        "devrules/rules/external-evidence-governance.md",
+        "devrules/workflows/devrules-experience-intake.md",
+        "devrules/templates/devrules/experience-intake-report.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/external-evidence-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-experience-intake.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/experience-intake-report.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/memory-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/retrospective-evidence-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-experience-intake.retrospective",
+            "equals": true
+          },
+          "note": "when external candidates are compared with private retrospective recurrence evidence"
+        }
+      ],
+      "run": [
+        "devrules location source --json",
+        "devrules skills manifest status --json",
+        "devrules skills list --json",
+        "devrules skills recommend --query <source-task> --json",
+        "devrules skills route --repo <repo> --query <source-task> --json",
+        "devrules skills resolve --skill article-internalizer --json for WeChat URLs",
+        "devrules skills resolve --skill agent-reach --json for GitHub repository URLs",
+        "node scripts/routing-query.mjs --prompt <representative-prompt> --json"
+      ],
+      "workflows": [
+        {
+          "target": "devrules-experience-intake.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules-evolution-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-experience-intake.shared-promotion",
+            "equals": true
+          },
+          "note": "when an accepted candidate changes the shared template"
+        },
+        {
+          "target": "devrules-retrospective.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-experience-intake.retrospective",
+            "equals": true
+          },
+          "note": "when later private recurrence evidence is used for monitoring"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 39,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "devrules-retrospective",
+      "event": "local_agent_conversation_retrospective",
+      "when": "The user asks devrules to analyze local Coding Agent conversations, run the daily metadata or weekly retrospective cadence, discover improvement candidates from transcript evidence, maintain the change timeline, or measure whether prior workflow and rule changes helped. A direct current/named-conversation shortcut (➡️ devrules), or a request to fold conversation lessons into devrules, selects the same targeted review and authorized cloud delivery procedure; DevOps means devrules only when current context establishes that intent.",
+      "promptPatterns": [
+        "devrules.*(retrospective|复盘|周报|对话分析|持续迭代)",
+        "devrules.*(?:从|在).{0,12}(?:对话|任务|会话).{0,20}(?:汲取|提炼|吸取|总结).{0,8}(?:经验|教训|改进)",
+        "(Agent|Codex|Claude|Cursor|OpenCode).*(conversation|transcript|对话|记录).*(analy|review|分析|复盘)",
+        "(weekly|每周|周度).*(development|coding|Agent|开发).*(report|review|报告|复盘)",
+        "(project context|product intent history|conversation requirements|项目真实需求|核心需求).*(history|conversation|retrieve|历史|对话|回顾|检索)",
+        "(?=[\\s\\S]*(?:devrules|DevOps|开发工作流|自动化工作流))(?=[\\s\\S]*(?:long[- ](?:running|horizon)|week[- ]scale|cross[- ]phase|超长|长对话|长期目标|跨阶段|持续.{0,8}(?:一周|多天)))(?=[\\s\\S]*(?:retrospective|review|analy|improv|复盘|梳理|分析|优化|问题))",
+        "^\\s*(?:(?:请|麻烦)(?:帮我|看下|处理)?[，,：:\\s]*|Could you help:\\s*)?(?:(?:这段|这个|当前|本次|[\\w\\u3400-\\u9fff「」“” -]+)\\s*(?:对话|会话|任务)\\s*)?(?:➡\\ufe0f?|→|->)\\s*devrules\\s*(?:[。.!！]|[，,；;][\\s\\S]*)?\\s*$",
+        "(?=[\\s\\S]*(?:对话|会话|这次|本次|刚才|conversation|session))(?=[\\s\\S]*(?:沉淀|吸收|迭代|改进|完善|提炼|融入|incorporat|fold|feed))(?=[\\s\\S]*(?:devrules|DevOps))"
+      ],
+      "commandPatterns": [
+        "devrules retrospective",
+        "devrules change-timeline"
+      ],
+      "pathPatterns": [
+        "devrules/rules/retrospective-evidence-governance.md",
+        "devrules/workflows/devrules-retrospective.md",
+        "devrules/scripts/**/retrospective*.mjs",
+        "devrules/scripts/**/change-effectiveness*.mjs",
+        "devrules/registry/change-effectiveness-ledger.json",
+        "devrules/docs/change-effectiveness-timeline.md",
+        "devrules/templates/devrules/retrospective-report.template.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/retrospective-evidence-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-retrospective.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/memory-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-retrospective.script-automation",
+            "equals": true
+          },
+          "note": "script-governance.md when the retrospective CLI or scheduler changes"
+        }
+      ],
+      "run": [
+        "devrules retrospective sources --json",
+        "devrules retrospective status --json",
+        "devrules retrospective project-context --repo <repo> --json",
+        "devrules retrospective run --dry-run --json",
+        "devrules retrospective backfill --dry-run --json",
+        "devrules retrospective agent-status --json",
+        "devrules change-timeline audit --repo <devrules-root> --json"
+      ],
+      "workflows": [
+        {
+          "target": "devrules-retrospective.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules-script-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.devrules-retrospective.script-automation",
+            "equals": true
+          },
+          "note": "devrules-script-automation.md when implementation changes scripts"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 104,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "super-watcher",
+      "event": "explicit_recoverable_mission_supervision",
+      "when": "The user explicitly asks for Super Watcher, /watcher, unattended mission supervision, recoverable work selection, or durable wait/wake continuation.",
+      "promptPatterns": [
+        "(?:Super Watcher|super-watcher|/watcher|无人值守模式|任务监督器)",
+        "(?=[\\s\\S]*(?:mission|任务|计划))(?=[\\s\\S]*(?:recover|resume|wait|wake|恢复|继续|等待|唤醒))(?=[\\s\\S]*(?:watcher|supervisor|监督|值守))"
+      ],
+      "commandPatterns": [
+        "devrules watcher"
+      ],
+      "pathPatterns": [
+        "devrules/docs/super-watcher.md",
+        "devrules/modules/super-watcher/**",
+        "devrules/hooks/pi-super-watcher-extension.ts",
+        "devrules/scripts/**/watcher*.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/docs/super-watcher.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/managed-agent-thread-orchestration.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules watcher doctor --json",
+        "devrules watcher status --mission <id> --json before mutation",
+        "treat tick output as dispatch intent and retain the existing Goal, execution-transport, and acceptance owners",
+        "require --apply for every mission mutation and preserve device-private state"
+      ],
+      "workflows": [
+        {
+          "target": "managed-agent-thread-orchestration.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 89,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "devrules configuration requests can explicitly select an external model route while the canonical provider-specific contract remains owned by core engineering.",
+      "requires": [
+        {
+          "id": "external-gemini-cli-routing",
+          "domain": "core-engineering"
+        }
+      ],
+      "id": "external-gemini-cli-routing-devrules-adapter",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 631,
+      "event": "external_gemini_cli_route_or_provisioning",
+      "when": "A devrules task explicitly requests an external Gemini or fixed Claude Opus/Antigravity CLI, purpose-scoped instance construction or management for frontend development or novel creation, independent account provisioning, cross-device setup, or a persistent Gemini frontend executor.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b|Gemini|gemini|Claude Opus|claude-opus|谷歌模型|独立实例|指定账号))(?=[\\s\\S]*(?:CLI|模型|账号|账户|登录|路由|子代理|frontend|前端|provision|配置|调用))",
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b))(?=[\\s\\S]*(?:独立实例|实例管理|instance|构建|初始化|收编|配置))(?=[\\s\\S]*(?:前端|frontend|web|小说|novel|创作|creative))",
+        "(?=[\\s\\S]*(?:external Gemini|外部 Gemini|Gemini 子代理|Gemini 前端|Claude Opus|Opus|claude-opus-4-6-thinking|gemini-3\\.7-flash-high|固定模型实例))(?=[\\s\\S]*(?:配置|测试|对比|执行|设置|route|run|compare|bakeoff))",
+        "\\b(?:devrules antigravity|antigravity-gemini-route|antigravity-model-instance)\\b"
+      ],
+      "commandPatterns": [
+        "devrules antigravity",
+        "antigravity-gemini-route",
+        "antigravity-model-instance",
+        "gemini-3\\.7-flash-high",
+        "claude-opus-4-6-thinking"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/external-gemini-cli-routing.md",
+        "devrules/templates/devrules/external-gemini-route.template.json",
+        "devrules/scripts/antigravity-gemini-route*.mjs",
+        "devrules/scripts/antigravity-model-instance*.mjs",
+        "devrules/scripts/antigravity-instance-command-selftest.mjs",
+        "devrules/scripts/devrules-lib/antigravity-instance-command.mjs",
+        "devrules/scripts/devrules-lib/antigravity-purpose-contract.mjs",
+        "**/.config/devrules/external-agents/opus/model-selection.json",
+        "**/.config/devrules/external-agents/antigravity-instances.json"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/external-gemini-cli-routing.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "run devrules antigravity status --json without mutation before considering device-local construction",
+        "only after an explicit user request naming Antigravity construction and frontend, novel, or both, dry-run devrules antigravity ensure and then apply the selected purposes",
+        "never construct from ordinary frontend/novel work, SessionStart, dashboard refresh, template activation, project initialization, or Skill dispatch",
+        "resolve the explicit account-label boundary before creating any device-local overlay",
+        "delegate the canonical route and preflight contract to core-engineering/external-gemini-cli-routing",
+        "keep frontend and novel selections independent; use one explicit frontend route per launch and the serialized novel pool for creative calls",
+        "keep the persistent frontend lane disabled until the same-task bakeoff is actually executed and explicitly accepted"
+      ],
+      "outputs": [
+        "devrules-system route handoff to the canonical external Gemini workflow",
+        "purpose-aware read-only status plus an explicit dry-run/apply construction boundary",
+        "explicit account-selection, platform adapter, or dedicated-session provisioning blocker"
+      ],
+      "verification": [
+        "scripts/antigravity-gemini-route-selftest.mjs",
+        "scripts/antigravity-model-instance-selftest.mjs",
+        "scripts/antigravity-instance-command-selftest.mjs",
+        "scripts/cli-command-registry-selftest.mjs",
+        "scripts/routing-architecture-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "external-gemini-cli-routing.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 97,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Defines how every durable rule, workflow, Skill, module, gate, and host capability remains low-cost while still becoming autonomously selectable and enforceable when its exact evidence appears.",
+      "requires": [
+        "devrules-system-change"
+      ],
+      "id": "capability-activation-governance",
+      "invocation_policy": "default_standard",
+      "routingPriority": 720,
+      "event": "capability_activation_gap_or_hosted_automation_policy",
+      "when": "A durable devrules asset exists but is not selected or enforced when expected; the user asks for silent-by-default autonomous activation or low-context on-demand loading; or GitHub Actions is proposed, created, or discovered in a devrules-managed repository.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:system|系统|devrules|规则|工作流|技能|skills?|capabilit|能力))(?=[\\s\\S]*(?:autonom|自主|(?:自动|按需)\\S{0,4}(?:触发|调用|激活|加载|路由|选用|使用)|按需加载|on.?demand|trigger|触发|激活|activat|静默|silent|低上下文|low.?context))(?=[\\s\\S]*(?:missing|missed|没有|没被|未能|未被|失效|沉淀|用不上|低上下文|context|silent|静默|优化|audit|审计))",
+        "(?=[\\s\\S]*(?:GitHub Actions?|\\.github/workflows))(?=[\\s\\S]*(?:default|默认|avoid|不用|禁止|额度|quota|workflow|CI|create|新增|生成|检查|audit))",
+        "(?=[\\s\\S]*(?:rule|workflow|skill|module|gate|规则|工作流|技能|模块|门禁))(?=[\\s\\S]*(?:exists?|已有|做了|沉淀))(?=[\\s\\S]*(?:unused|not used|not called|用不上|没有调用|未触发|未激活))"
+      ],
+      "commandPatterns": [
+        "activation-health\\.mjs"
+      ],
+      "pathPatterns": [
+        "workflows/capability-activation-governance.md",
+        "rules/hosted-automation-policy.md",
+        "registry/activation-incidents.json",
+        "scripts/activation-health*.mjs",
+        "scripts/devrules-lib/skills-dispatch-command.mjs",
+        "scripts/devrules-lib/skills-router.mjs",
+        "hooks/skill-dispatch.mjs",
+        "hooks/gate-registry.json"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/capability-activation-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/hosted-automation-policy.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.capability-activation-governance.hosted-automation",
+            "equals": true
+          },
+          "note": "when GitHub Actions or .github/workflows is in scope"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/activation-health.mjs --repo <repo> --json before and after activation-system maintenance",
+        "add every reproduced false negative or false positive to registry/activation-incidents.json, the routing or Skill corpus, and the closest runtime regression",
+        "keep no-match behavior silent and resolve only the selected sealed owner"
+      ],
+      "outputs": [
+        "activation-class inventory for rules, routes, Skills, hosts, gates, and inspected repositories",
+        "bounded findings for missing triggers, missing enforcement, context over-budget, dormant or unavailable Skills, and forbidden hosted automation",
+        "incident-linked positive, negative, and runtime regression evidence"
+      ],
+      "verification": [
+        "scripts/activation-health-selftest.mjs",
+        "scripts/fractal-routing-runtime-selftest.mjs",
+        "scripts/routing-coverage-selftest.mjs",
+        "scripts/skill-dispatch-selftest.mjs",
+        "scripts/skills-profile-selftest.mjs",
+        "scripts/routing-surface-parity-selftest.mjs",
+        "scripts/global-devrules-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "capability-activation-governance.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "hard",
+      "decision_owner": "devrules",
+      "side_effects": "none"
+    },
+    {
+      "order": 103,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "device-daily-update",
+      "event": "device_daily_update_or_bootstrap",
+      "when": "A user enables, repairs, extends, or audits the daily device-update task, bootstraps devrules on a new device (runtime locator, launcher, agent surfaces, skill governance, device baseline), or asks why a governed agent-surface capability such as the pi Goal extension is missing from the host while the module catalog is healthy.",
+      "promptPatterns": [
+        "(daily|每日|每天|定时).*(sync|同步|任务|更新|调度)",
+        "(new device|新设备|新机器|设备初始化|bootstrap)",
+        "(goal|能力|extension|扩展|投射|projection).*(missing|缺失|没接入|未接入|接入|安装)",
+        "(pi|agent surface|设备面).*(install|安装|投射|projection|同步)",
+        "device-daily-update"
+      ],
+      "commandPatterns": [
+        "device-daily-update",
+        "global-devrules install"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/device-daily-update.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/template-auto-update.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync/runtime-commit-retention.md",
+          "activation": "always",
+          "note": "Runtime apply reports the device-local commit ledger and deferred authority states."
+        },
+        {
+          "target": "devrules/workflows/device-baseline-and-speech-preferences.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "baseline|基线|speech|语音"
+          },
+          "note": "device baseline guidance only when the prompt touches baseline or speech state"
+        }
+      ],
+      "run": [
+        "node scripts/device-daily-update.mjs (dry-run plan first; --apply after review)",
+        "node scripts/global-devrules.mjs audit --surface pi --json",
+        "devrules location show --json",
+        "devrules skills dispatch index --json"
+      ],
+      "workflows": [
+        {
+          "target": "device-daily-update.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "local"
+    }
+  ]
+}

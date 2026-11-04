@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pattern",
+  "id": "persistent-page-transition",
+  "name": "Persistent Page Transition",
+  "level": "scene",
+  "maturity": "reusable",
+  "source": { "url": "https://tympanus.net/codrops/2026/06/30/building-persistent-page-transitions-with-webgpu-and-vanilla-javascript/", "role": "tutorial", "observedAt": "2026-08-14", "rightsMode": "demo-mit-default", "disposition": "abstract" },
+  "fit": ["media-led detail navigation", "portfolios where one visual persists across routes"],
+  "notFor": ["navigation that must wait for an optional renderer", "dense repeated operations"],
+  "contract": {
+    "outcome": "A selected visual maintains continuity across route changes while the route and document remain authoritative.",
+    "surfaces": ["source collection", "transition layer", "destination detail"],
+    "states": ["idle", "captured", "transitioning", "settled", "interrupted", "restored"],
+    "triggers": ["navigate", "back", "cancel", "resize"],
+    "invariants": ["Route commitment never depends on the renderer.", "Source and destination identities are explicit.", "A second navigation cancels or completes the first transition deterministically."]
+  },
+  "implementation": { "families": ["View Transitions API", "DOM overlay"], "optionalDependencies": ["WebGL", "WebGPU", "GSAP"] },
+  "fallbacks": { "reducedMotion": "Commit the route immediately and render the destination settled state.", "narrow": "Prefer short opacity or clip continuity without large spatial travel.", "capability": "Use ordinary route navigation when capture, GPU, or transition APIs are unavailable." }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "topology": "parity-adaptive",
+  "platforms": [
+    "desktop",
+    "android",
+    "ios"
+  ],
+  "capabilities": {
+    "sharedContracts": true,
+    "dataSync": false,
+    "remoteCommand": false,
+    "commerceEntitlement": false,
+    "uiAdaptation": true
+  },
+  "contractDocument": "docs/architecture/multi-platform-product-contract.md"
+}

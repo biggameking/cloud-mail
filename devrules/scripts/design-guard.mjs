@@ -278,7 +278,7 @@ function runInventory(files, root) {
     process.stdout.write(JSON.stringify(result, null, 2) + '\n');
     return;
   }
-  process.stdout.write(`[design-guard --inventory] 扫描 ${files.length} 个文件。用于逆向沉淀（design-adopt-existing-project）与漂移审计（design-audit）：\n`);
+  process.stdout.write(`[design-guard --inventory] 扫描 ${files.length} 个文件。用于逆向沉淀（design-system-adoption 收编模式）与漂移审计（design-audit）：\n`);
   for (const [title, list] of [
     ['Hex 颜色（按出现次数）', result.hexColors],
     ['颜色函数字面量', result.colorFns],

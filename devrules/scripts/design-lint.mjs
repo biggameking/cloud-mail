@@ -17,7 +17,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { loadConfig, resolveFromRoot } from './design-lib/config.mjs';
-import { extractFrontMatter, parseYamlSubset, resolveRefs, extractSections, getPath, isTokenRef, refPath } from './design-lib/frontmatter.mjs';
+import { loadDesignSource } from './design-lib/design-source.mjs';
+import { resolveRefs, extractSections, getPath, isTokenRef, refPath } from './design-lib/frontmatter.mjs';
 import { contrastRatio, parseColor } from './design-lib/colors.mjs';
 import { printFindings, exitCode, parseArgs } from './design-lib/report.mjs';
 
@@ -45,14 +46,29 @@ function main() {
   const findings = [];
 
   if (!fs.existsSync(designPath)) {
-    findings.push({ severity: 'error', rule: 'lint', file: relPath, message: '找不到 DESIGN.md。请先按 devrules/workflows/design-init-new-project.md 或 design-adopt-existing-project.md 建立设计事实源' });
+    findings.push({ severity: 'error', rule: 'lint', file: relPath, message: '找不到 DESIGN.md。请先按 devrules/workflows/design-system-adoption.md（初始化或收编模式） 建立设计事实源' });
     return finish(findings);
   }
-  const text = fs.readFileSync(designPath, 'utf8');
+  // ---------- 解析（A/B/C 共用） ----------
+  let source = null;
+  let raw = null;
+  let body = '';
+  let bodyStartLine = 1;
+  try {
+    source = loadDesignSource(designPath);
+    raw = source.raw;
+    body = source.body;
+    bodyStartLine = source.bodyStartLine;
+    for (const warning of source.warnings) {
+      findings.push({ severity: 'warn', rule: 'frontmatter', file: relPath, line: warning.line ?? undefined, message: warning.message });
+    }
+  } catch (err) {
+    findings.push({ severity: 'error', rule: 'design-source', file: relPath, message: err.message });
+  }
 
   // ---------- A. 官方 CLI ----------
   let officialRan = false;
-  if (flags.online && !flags.offline) {
+  if (flags.online && !flags.offline && source?.mode === 'v1') {
     const official = runOfficialLint(designPath);
     if (official.ok) {
       officialRan = true;
@@ -67,27 +83,8 @@ function main() {
     } else {
       findings.push({ severity: 'info', rule: 'lint', message: `显式选择的官方 designmd CLI 不可用（${official.reason}），使用本地兜底检查。确认联网与依赖策略后可运行: npx -p @google/design.md designmd lint ${relPath}` });
     }
-  }
-
-  // ---------- 解析（B/C 共用） ----------
-  let raw = null;
-  let body = '';
-  let bodyStartLine = 1;
-  try {
-    const fm = extractFrontMatter(text);
-    body = fm.body;
-    if (fm.hasFrontMatter) {
-      const parsed = parseYamlSubset(fm.yaml, fm.yamlStartLine);
-      raw = parsed.data;
-      bodyStartLine = fm.yamlStartLine + fm.yaml.split('\n').length + 1;
-      for (const w of parsed.warnings) {
-        findings.push({ severity: 'warn', rule: 'frontmatter', file: relPath, line: w.line ?? undefined, message: w.message });
-      }
-    } else {
-      findings.push({ severity: 'error', rule: 'frontmatter', file: relPath, message: '缺少 YAML front matter（--- 包围的 token 区）' });
-    }
-  } catch (err) {
-    findings.push({ severity: 'error', rule: 'frontmatter', file: relPath, message: err.message });
+  } else if (flags.online && !flags.offline && source?.mode === 'v2') {
+    findings.push({ severity: 'info', rule: 'lint', file: relPath, message: '外置 DTCG Token 由 devrules 本地验证器校验；官方 designmd CLI 仅适用于 v1 内联 front matter。' });
   }
 
   // ---------- B. 本地兜底（官方没跑成时） ----------

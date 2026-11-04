@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "profile": "industrial",
+  "project_id": "{{PROJECT_ID}}",
+  "project_name": "{{PROJECT_NAME}}",
+  "package_version": "0.1.0",
+  "status": "Candidate",
+  "acceptance_evidence": [],
+  "generated_date": "{{GENERATED_DATE}}",
+  "authority_roots": [
+    "docs/game",
+    "docs/execution-plan",
+    "docs/design-materials",
+    "project-state"
+  ],
+  "source_roots": [
+    "docs/game",
+    "docs/execution-plan",
+    "docs/design-materials",
+    "docs/handoff",
+    "docs/industrial-package",
+    "data",
+    "project-state",
+    "tools",
+    "validation"
+  ],
+  "deliverables_root": "deliverables",
+  "validation_root": "validation",
+  "required_registers": [
+    "data/authoring/product-goals.csv",
+    "data/authoring/requirements.csv",
+    "data/authoring/parameters.csv",
+    "data/authoring/content-register.csv",
+    "data/authoring/qa-cases.csv",
+    "data/authoring/telemetry-events.csv",
+    "data/authoring/simulation-scenarios.csv",
+    "data/dataset-registry.csv",
+    "data/source-register.csv",
+    "data/authoring/gate-decisions.csv",
+    "docs/execution-plan/traceability.csv",
+    "deliverables/deliverable-register.csv"
+  ],
+  "requested_output_formats": ["md", "csv", "json", "schema", "xlsx", "docx", "pdf", "zip"],
+  "engine": "project-selected",
+  "conditional_lanes": {
+    "commercial_market": "Review",
+    "monetization": "Review",
+    "live_operations": "Review",
+    "multiplayer_networking": "Review",
+    "narrative_localization": "Review",
+    "telemetry_analytics": "Review",
+    "platform_store": "Review"
+  },
+  "evidence_boundary": "Design and package structure remain Candidate until their declared acceptance evidence exists."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Efficient File Inspection"
+  short_description: "Read documents semantically before visual review"
+  default_prompt: "Use $inspect-files-efficiently to inspect this file with semantic-first, bounded reading."

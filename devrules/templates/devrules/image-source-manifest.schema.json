@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/image-source-manifest.schema.json",
+  "title": "devrules Public Image Style Source Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "generatedBy", "source", "summary", "images", "publication"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "const": "devrules-image-style-source-manifest" },
+    "generatedBy": { "const": "devrules design-style-library image-publication@1" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "canonicalUrl", "revision", "rightsMode", "fingerprint"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "canonicalUrl": { "type": "string", "maxLength": 2048 },
+        "revision": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "rightsMode": { "enum": ["original", "reference-only", "licensed-reuse"] },
+        "fingerprint": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["imageCount", "formats", "embeddedMetadata", "generationTools"],
+      "properties": {
+        "imageCount": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "formats": { "$ref": "#/$defs/counts" },
+        "embeddedMetadata": { "$ref": "#/$defs/counts" },
+        "generationTools": { "$ref": "#/$defs/counts" }
+      }
+    },
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/image" }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rawImagesIncluded", "exactEmbeddedPromptsIncluded", "generatorParameterValuesIncluded", "absolutePathsIncluded", "reviewRequired"],
+      "properties": {
+        "rawImagesIncluded": { "const": false },
+        "exactEmbeddedPromptsIncluded": { "const": false },
+        "generatorParameterValuesIncluded": { "const": false },
+        "absolutePathsIncluded": { "const": false },
+        "reviewRequired": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "optionalSha256": { "type": "string", "pattern": "^(?:[a-f0-9]{64})?$" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256", "format", "width", "height", "aspectRatio", "hasAlpha", "generationEvidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "format": { "enum": ["png", "jpeg", "webp"] },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "aspectRatio": { "type": "string", "pattern": "^[1-9][0-9]*:[1-9][0-9]*$" },
+        "hasAlpha": { "type": "boolean" },
+        "generationEvidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "tool", "positivePromptSha256", "negativePromptSha256", "rawMetadataSha256", "parameterNames"],
+          "properties": {
+            "status": { "enum": ["none", "found", "unparsed"] },
+            "tool": { "type": "string", "maxLength": 64 },
+            "positivePromptSha256": { "$ref": "#/$defs/optionalSha256" },
+            "negativePromptSha256": { "$ref": "#/$defs/optionalSha256" },
+            "rawMetadataSha256": { "$ref": "#/$defs/optionalSha256" },
+            "parameterNames": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 64 } }
+          }
+        }
+      }
+    }
+  }
+}

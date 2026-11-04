@@ -17,9 +17,10 @@ repository- or tool-specific guidance; devrules must never depend on an entry
 file for its shared rule bodies.
 
 This rule must stay portable across Agent systems. The user and current host
-select the active Agent surface; Codex, Claude Code, Cursor, Windsurf, and other
-configured tools all enter the same repository-local
-`devrules/always-readme.md` without devrules declaring one of them the default.
+select the active Agent surface; Codex, Claude Code, Cursor, Windsurf, Droid,
+Antigravity, OpenCode, Pi, and other configured tools all enter the same
+repository-local `devrules/always-readme.md` without devrules declaring one of
+them the default.
 
 Scope matters: official entry files belong to concrete project repositories. A
 workspace parent selected by the runtime locator is not an entry surface. Do
@@ -37,6 +38,9 @@ legacy co-located layout.
 - Place the managed block near the top so it is read before lower-priority project details.
 - Configure additional Agent entry files in `devrules/config.json`; do not hard-code tool-specific forks into the orchestration layer.
 - Keep the same managed block semantics across Agent surfaces; the only tool-specific difference should be the official filename and native frontmatter format.
+- Keep volatile project state out of high-level entry files. The generated
+  domain card and leaf routing decide whether an Agent needs project truth,
+  phase, design, architecture, evidence, or another lower-level context.
 - Apply this policy inside repository instances, not at a shared workspace parent.
 
 ## Managed Block
@@ -47,9 +51,9 @@ Use this exact marker shape so automation can update it idempotently:
 <!-- DEVRULES:ENTRY-START -->
 ## devrules Priority Context
 
-Read `devrules/always-readme.md` before applying the project-specific guidance below. devrules is the authoritative shared engineering context; this entry file is an Agent adapter and may add only repository- or tool-specific instructions.
+If `devrules/always-readme.md` exists on this device, read it before applying the project-specific guidance below. When the device-local devrules instance is absent, continue with this repository's tracked guidance; do not fetch a private template or block ordinary open-source work. A device owner may initialize devrules separately.
 
-This managed block may be updated by `devrules/scripts/devrules.mjs`; preserve the surrounding official entry content.
+When installed, devrules is the authoritative shared engineering context. This entry file is an Agent adapter and may add only repository- or tool-specific instructions. The managed block may be updated by `devrules/scripts/devrules.mjs`; preserve the surrounding official Agent entry content.
 <!-- DEVRULES:ENTRY-END -->
 ```
 
@@ -61,30 +65,41 @@ When initializing or auditing:
    workspace parent.
 2. If an entry file exists in the project repository, insert or update only the managed block.
 3. If `AGENTS.md` is missing in the project repository, create a minimal Codex entry file with the managed block and a placeholder for project-specific content.
-4. If `.cursor/rules/devrules.mdc` is missing in the project repository, create a minimal Cursor rule with native frontmatter (`alwaysApply: true`) and the managed block, then refresh its routing card.
-5. Do not create `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, or other IDE rule files unless they already exist, the user asks for them, or `devrules/config.json` explicitly lists them under `entryFiles.create`.
-6. Existing files listed under `entryFiles.bindIfPresent` receive the managed block when present and are skipped when absent.
-7. Never remove existing commands, architecture notes, PR instructions, or conventions.
+4. If `CLAUDE.md` is missing in the project repository, create a minimal Claude Code entry file with the same managed block and a placeholder for project-specific content.
+5. If `.cursor/rules/devrules.mdc` is configured under `entryFiles.create`, create it with native frontmatter (`alwaysApply: true`) and the managed block, then refresh its routing card. When it is only listed under `entryFiles.bindIfPresent`, update it when present and skip it when absent.
+6. Existing `.cursorrules`, `.windsurfrules`, and other files listed under `entryFiles.bindIfPresent` receive the managed block when present and are skipped when absent.
+7. Do not mirror current phase, outcome, gaps, ledger entries, evidence, or
+   other volatile project state into an entry file. The entry's generated
+   domain card routes to the owning leaf; that leaf may read only the Active
+   Snapshot first and expand lower-level context when the task requires it.
+8. Refresh entries when entry configuration, routing domains, or local routes
+   change. A phase transition updates project truth, not every high-level Agent
+   file.
+9. Never remove existing commands, architecture notes, PR instructions, or conventions.
 
 ## Default Entry Configuration
 
-Template instances should start with this Cursor-aware policy:
+Template instances should start with this host-neutral baseline:
 
 ```json
 {
   "entryFiles": {
     "create": [
       "AGENTS.md",
-      ".cursor/rules/devrules.mdc"
+      "CLAUDE.md"
     ],
     "bindIfPresent": [
-      "CLAUDE.md",
+      ".cursor/rules/devrules.mdc",
       ".cursorrules",
       ".windsurfrules"
     ]
   }
 }
 ```
+
+Configuration normalization treats `AGENTS.md` and `CLAUDE.md` as required even
+when an older project configuration omits them or lists `CLAUDE.md` under
+`entryFiles.bindIfPresent`.
 
 Project instances may add more entries, but every entry must point to the same `devrules/always-readme.md`.
 
@@ -95,8 +110,8 @@ Shared template workspaces should usually have no official Agent entry file (`AG
 The managed block should be near the top of the entry file, but it should not replace native tool instructions. Use this policy:
 
 - Codex: create `AGENTS.md` if missing and place the managed block before project-specific guidance.
-- Claude Code: update `CLAUDE.md` only when it already exists or is configured for creation.
-- Cursor: create `.cursor/rules/devrules.mdc` when missing, preserve native YAML frontmatter, keep the managed block after frontmatter, and refresh the generated routing card.
+- Claude Code: create `CLAUDE.md` if missing and place the same managed block before project-specific guidance.
+- Cursor: create `.cursor/rules/devrules.mdc` only when configured under `entryFiles.create`; otherwise update it when present, preserve native YAML frontmatter, keep the managed block after frontmatter, and refresh the generated routing card.
 - Template sync: after an unblocked sync, refresh configured root entries and the Cursor routing card; if only the entry layer drifted, use `devrules repo refresh-entries --repo <repo> --apply`.
 - Windsurf/other IDE files: preserve frontmatter, rule metadata, and file format; insert the managed pointer in the closest valid markdown/rule section.
 - Future Agents: add their entry file path to `devrules/config.json`; do not add a second orchestration root.
@@ -121,4 +136,4 @@ Only create an entry file at that parent if all of these are true:
 2. The user explicitly wants the parent to be a managed project instance.
 3. The parent has its own project-local `devrules/` instance or a documented reason to bind to the shared template.
 
-Last updated: 2026-07-16
+Last updated: 2026-08-27

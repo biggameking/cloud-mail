@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "happy-path",
+  "kind": "happy-path",
+  "title": "Guardrailed Generative Dashboard: Happy Path",
+  "surface": "dashboard",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "idle",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Idle",
+      "component": "metric-grid"
+    },
+    {
+      "state": "queued",
+      "actor": "agent",
+      "statusText": "Guardrailed Generative Dashboard — Queued",
+      "component": "metric-grid"
+    },
+    {
+      "state": "connecting",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Connecting",
+      "component": "metric-grid"
+    },
+    {
+      "state": "streaming",
+      "actor": "agent",
+      "statusText": "Guardrailed Generative Dashboard — Streaming",
+      "component": "metric-grid"
+    },
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Executing",
+      "component": "metric-grid",
+      "action": "generate"
+    },
+    {
+      "state": "succeeded",
+      "actor": "agent",
+      "statusText": "Guardrailed Generative Dashboard — Succeeded",
+      "component": "metric-grid",
+      "renderer": "chart-card"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "delivery-validation-lanes",
+  "revision": 2,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/delivery",
+  "summary": "Separate cloud continuation from repository-local, private-project, device, browser, GPU, signing and release acceptance obligations, bind stacked children to the current pull request rather than an older dependency, and preserve final acceptance and merge gates.",
+  "provides": {
+    "capabilities": [
+      "delivery.validation-lanes@1"
+    ]
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "validation-lanes-runtime",
+      "kind": "kernel",
+      "mode": "file",
+      "source": "scripts/devrules-lib/delivery/validation-lanes.mjs"
+    },
+    {
+      "id": "validation-lanes-internals",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/delivery",
+      "files": [
+        "validation-lanes-contract.mjs",
+        "validation-lanes-evaluate.mjs",
+        "validation-lanes-legacy.mjs"
+      ]
+    },
+    {
+      "id": "validation-lanes-command",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "scripts/delivery-validation-lanes.mjs"
+    },
+    {
+      "id": "validation-lanes-route",
+      "kind": "route",
+      "mode": "file",
+      "source": "hooks/hooks.delivery-validation.module.json"
+    },
+    {
+      "id": "validation-lanes-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/delivery-validation-lanes.md"
+    },
+    {
+      "id": "validation-lanes-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/delivery-validation-lanes.md"
+    },
+    {
+      "id": "validation-lanes-status",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "docs/delivery/validation-lanes-status.md"
+    },
+    {
+      "id": "validation-lanes-template",
+      "kind": "template",
+      "mode": "file",
+      "source": "templates/delivery/validation-lanes.template.json"
+    },
+    {
+      "id": "validation-lanes-reference",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "docs/delivery/validation-lanes.md"
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "delivery-validation-lanes"
+    ],
+    "commands": [
+      "delivery-validation-lanes"
+    ],
+    "capabilities": [
+      "delivery.validation-lanes@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/delivery-validation-lanes-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-stack-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-cli-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-routing-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-module-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-intake-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-phase4-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:delivery-validation-lanes",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-30",
+    "evidenceRefs": [
+      "test:scripts/delivery-validation-lanes-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-stack-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-cli-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-routing-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-module-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-intake-selftest.mjs",
+      "test:scripts/delivery-validation-lanes-phase4-selftest.mjs"
+    ]
+  }
+}

@@ -23,11 +23,7 @@ outputs:
   - handoff notes
   - benchmark/probe record
 case_sources:
-  - AutoMedia desktop completion audit
-  - SetMail release runbook
-  - NovelEditor benchmark probe artifacts
-  - DeGit phase verification reports
-  - magic-novel-forge rollout reports
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
   - devrules/workflows/documentation-update.md

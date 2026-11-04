@@ -26,15 +26,11 @@ outputs:
   - stale-key report
   - approval and review checklist
 case_sources:
-  - magic-novel-forge/docs/templates early i18n automation experience
-  - planner-v0/lib/i18n/script-runner.ts
-  - planner-v0/lib/i18n/script-definitions.ts
-  - DeGit/src/i18n/locales
-  - FrameCast/src/shared/i18n
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/i18n-multilingual-adaptation.md
   - devrules/workflows/documentation-update.md
-last_reviewed: 2026-07-09
+last_reviewed: 2026-07-30
 ---
 
 # i18n Content Change Detection
@@ -196,19 +192,26 @@ Keep paths repository-relative.
 ```json
 {
   "i18n": {
+    "enabled": true,
     "sourceLocale": "en",
     "requiredLocales": ["en", "ja", "zh-Hans"],
+    "platforms": ["web"],
+    "frameworks": ["react"],
     "resourceFiles": ["src/i18n/**/*.json"],
     "sourceRoots": ["src", "content"],
     "sourceGlobs": ["src/**/*.{ts,tsx}", "content/**/*.md"],
     "excludeGlobs": ["**/*.test.*", "**/*.spec.*"],
     "maxFiles": 20000,
     "maxFileBytes": 1048576,
+    "maxKeysPerResourceFile": 1000,
     "generatedInventory": "devrules/reports/i18n/source-units.json",
     "approvedInventory": "devrules/reports/i18n/source-units.approved.json",
     "diffReport": "devrules/reports/i18n/content-diff.json",
     "validationReport": "devrules/reports/i18n/validation-report.json",
     "jobPlan": "devrules/reports/i18n/translation-jobs.json",
+    "surfaceTree": "devrules/reports/i18n/product-surface-tree.json",
+    "runtimeEvidenceReport": "devrules/reports/i18n/runtime-evidence.json",
+    "auditReport": "devrules/reports/i18n/audit-report.json",
     "reportDir": "devrules/reports/i18n",
     "reviewRiskKinds": ["legal", "billing", "privacy", "security", "brand"]
   }
@@ -221,11 +224,11 @@ system when one already exists.
 The shared template ships a conservative zero-dependency runner:
 
 ```bash
-node devrules/scripts/i18n-maintenance.mjs scan --repo <repo>
-node devrules/scripts/i18n-maintenance.mjs diff --repo <repo>
-node devrules/scripts/i18n-maintenance.mjs plan --repo <repo>
-node devrules/scripts/i18n-maintenance.mjs validate --repo <repo>
-node devrules/scripts/i18n-maintenance.mjs approve --repo <repo> --apply
+devrules i18n scan --repo <repo> --apply --json
+devrules i18n diff --repo <repo> --apply --json
+devrules i18n plan --repo <repo> --apply --json
+devrules i18n validate --repo <repo> --apply --json
+devrules i18n approve --repo <repo> --apply --json
 ```
 
 All mutating report writes require `--apply`. The runner does not call a

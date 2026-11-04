@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/web-operations-control-plane.schema.json",
+  "title": "Web Operations Control Plane",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "architecture",
+    "coreCapabilities",
+    "optionalCapabilityPacks",
+    "modules",
+    "resources",
+    "acceptance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principle", "moduleAuthority", "resourceAuthority", "accessAuthority"],
+      "properties": {
+        "principle": {
+          "const": "control-plane-defines-architecture"
+        },
+        "moduleAuthority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resourceAuthority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessAuthority": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "coreCapabilities": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "decision", "owner", "evidence"],
+        "properties": {
+          "id": {
+            "enum": [
+              "control-plane-scope",
+              "identity-access-entitlement",
+              "resource-operations-workbench",
+              "service-queue-operations",
+              "analytics-observability",
+              "risk-safety-compliance",
+              "configuration-change-release",
+              "data-lifecycle-resilience"
+            ]
+          },
+          "decision": {
+            "enum": ["self-built", "integrated", "N/A"]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "optionalCapabilityPacks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "decision", "owner"],
+        "properties": {
+          "id": {
+            "enum": [
+              "ai-model-prompt",
+              "content-community",
+              "commerce-revenue",
+              "workflow-integrations",
+              "growth-marketing",
+              "marketplace-supply"
+            ]
+          },
+          "decision": {
+            "enum": ["selected", "deferred", "N/A"]
+          },
+          "owner": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "domainKernel",
+          "productProjection",
+          "operatorProjection",
+          "apiBoundary",
+          "dataOwner"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domainKernel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "productProjection": {
+            "type": ["string", "null"]
+          },
+          "operatorProjection": {
+            "type": ["string", "null"]
+          },
+          "apiBoundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataOwner": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "moduleId", "scope", "actions", "risk"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "moduleId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": ["read", "operate", "approve", "export", "restore", "purge", "configure"]
+            }
+          },
+          "risk": {
+            "enum": ["standard", "elevated", "critical"]
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["focusedContracts", "fullPreflight", "denialPaths", "recoveryEvidence"],
+      "properties": {
+        "focusedContracts": {
+          "enum": ["pending", "passed", "failed"]
+        },
+        "fullPreflight": {
+          "enum": ["pending", "passed", "failed"]
+        },
+        "denialPaths": {
+          "enum": ["pending", "passed", "failed", "N/A"]
+        },
+        "recoveryEvidence": {
+          "enum": ["pending", "passed", "failed", "N/A"]
+        }
+      }
+    }
+  }
+}

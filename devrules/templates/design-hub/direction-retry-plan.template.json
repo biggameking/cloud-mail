@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "retryId": "retry-direction-set-template",
+  "candidateSetDigest": "sha256:ffc7ce03d8058aafb9f2f9876414f580995dabb83912c02761d7d643381f0955",
+  "reason": "Both directions fail to preserve the required product-specific interaction hierarchy.",
+  "rejectedCandidateIds": [
+    "focused-stage",
+    "collection-shelf"
+  ],
+  "preservedLocks": {
+    "contentLockDigest": "sha256:21fd9f649357915f75e9b013610305b4af7f093418fc8c074eafdd4ccab1b4d2",
+    "intentDigest": "sha256:bafa935b122573eb8c492efc3cd666757e11e62e88ecaa924590983247bda9a4",
+    "knowledgeReceiptDigest": "sha256:3dd28b472360fd13a9500701586491b291baba1c376982b272d505eac2d0770e"
+  },
+  "requiredChanges": [
+    "Change the macrostructure family.",
+    "Retain the same content and authority locks."
+  ],
+  "status": "retry-required"
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "authorship": "Original devrules synthesis with no copied source bytes or external assets.",
+  "method": "Task-first synthesis around instruction, practice, feedback, progress, and return loops.",
+  "sources": [{ "name": "devrules design principles", "revision": "playful-learning-v1", "relationship": "internal-authority" }],
+  "portableDecisions": [
+    { "decision": "Use friendly geometry with a disciplined semantic palette.", "reason": "Optimism remains usable when color roles are predictable." },
+    { "decision": "Make progress legible without motion.", "reason": "Supports reduced motion and interrupted sessions." },
+    { "decision": "Keep feedback close to its cause.", "reason": "Reinforces learning without disorienting celebration." }
+  ],
+  "excluded": ["brand mascots", "copied illustration", "remote fonts", "game-specific reward economics"]
+}

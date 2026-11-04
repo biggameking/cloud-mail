@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "sources": [{ "name": "Codrops public pattern census", "revision": "2026-08-14", "rights": "reference-only" }],
+  "decisions": [
+    { "id": "checkpoint-contract", "disposition": "retain", "reason": "Express progressive narrative as original states with observable entry, active, settled, interrupted, and restored outcomes." },
+    { "id": "motion-independent-meaning", "disposition": "retain", "reason": "Every state remains understandable when interpolation is removed." },
+    { "id": "identity-source-and-assets", "disposition": "reject", "reason": "Exclude upstream code, composition, copy, screenshots, fonts, media, trademarks, and library-specific APIs." }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "fresh-diagnostic-scout": {
+      "provider": "<device-local-provider>",
+      "modelId": "<high-reasoning-model-id>",
+      "thinkingLevel": "high"
+    },
+    "fresh-diagnostic-adjudicator": {
+      "provider": "<device-local-provider>",
+      "modelId": "<strongest-available-model-id>",
+      "thinkingLevel": "xhigh"
+    }
+  }
+}

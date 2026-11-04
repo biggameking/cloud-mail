@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "pack_id": "infiplot.state-and-fallback-patterns",
+  "pack_version": "1.0.0",
+  "capability_id": "infiplot.state-and-fallback-patterns",
+  "lifecycle_status": "trusted",
+  "summary": "A code-independent narrative-production method that makes story state, beats, scenes, world constraints, parallel candidates, fallback, and continuity evidence explicit before any provider or runtime execution.",
+  "source": {
+    "integration_id": "github:zonghaoyuan/infiplot",
+    "repository_url": "https://github.com/zonghaoyuan/infiplot",
+    "reviewed_commit": "a60e18bc663caaa134d9323a2b89159b7cc9bd05",
+    "tree_hash": "4ab6e3e67ddc91b7dbfff1226d125165d755870b",
+    "license_evidence_hash": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+    "reviewed_at": "2026-08-10"
+  },
+  "inputs": ["Accepted narrative/content package", "Explicit pre-scene story state and world constraints", "Branch purpose, convergence rule, continuity checks, and fallback policy"],
+  "outputs": ["Parallel candidate beat/scene plans", "State-delta and continuity evidence", "Typed fallback result that remains outside canonical story state until accepted"],
+  "assumptions": ["No upstream AGPL code is copied or executed by this method pack", "Provider use and story data exposure are separately reviewed"],
+  "failure_modes": ["Fallback silently enters canonical narrative state", "Parallel branches mutate one shared state without identity or convergence", "Provider output substitutes for narrative/content acceptance"],
+  "required_approvals": ["AGPL-review", "provider-review", "data-minimization"],
+  "downstream_uses": [
+    {"surface": "workflow", "effect": "Strengthens branching narrative experiments with explicit state and fallback boundaries."},
+    {"surface": "template", "effect": "Adds pre-state, beat/scene, branch, delta, convergence, continuity, and fallback fields."},
+    {"surface": "execution", "effect": "Allows bounded narrative prototypes to return candidate evidence without mutating canonical story state."}
+  ],
+  "artifacts": [
+    {"path": "method.md", "role": "method-contract", "media_type": "text/markdown"},
+    {"path": "transformation-ledger.json", "role": "transformation-ledger", "media_type": "application/json"},
+    {"path": "lifecycle-ledger.json", "role": "lifecycle-ledger", "media_type": "application/json"}
+  ],
+  "pack_digest": "sha256:5ac3adf3b26b33448176556e72eea9dd04b2a3bb1d30f5600553c5a32fb72001"
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "project-directory-contracts",
+  "revision": 3,
+  "archetypes": [
+    "workflow"
+  ],
+  "owner": "workflows/project-directory-contracts.md",
+  "summary": "Versioned technology-stack directory contracts, repository-bound Agent write guards, non-destructive apply convergence, reusable execution fingerprints, and evidence-gated profile evolution. Existing-project inventory, reviewed relocation plans, guarded transactions and recovery preserve selected project contracts.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/project-directory-contracts.md"
+    },
+    {
+      "id": "rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/project-directory-contracts.md"
+    },
+    {
+      "id": "catalog",
+      "kind": "template",
+      "mode": "tree",
+      "source": "templates/project-directory-contracts",
+      "extensions": [
+        ".json"
+      ]
+    },
+    {
+      "id": "adaptation-guide",
+      "kind": "workflow",
+      "mode": "tree",
+      "source": "docs/project-adaptation",
+      "extensions": [
+        ".md"
+      ]
+    }
+  ],
+  "projections": {
+    "generic": {
+      "strategy": "resource",
+      "channel": "workflow-bundle",
+      "distribution": "on-demand",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "workflow",
+          "target": "project-directory-contracts.md"
+        },
+        {
+          "resource": "rule",
+          "target": "rules/project-directory-contracts.md"
+        },
+        {
+          "resource": "catalog",
+          "target": "project-directory-contracts"
+        },
+        {
+          "resource": "adaptation-guide",
+          "target": "docs/project-adaptation"
+        }
+      ],
+      "limitations": [
+        "project-local-only",
+        "non-destructive-migration-plan",
+        "human-approved-catalog-promotion"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "before-edit-route",
+      "project-structure-adaptation"
+    ],
+    "commands": [
+      "directory"
+    ],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/project-directory-contract-selftest.mjs",
+      "test:scripts/capability-module-engine-selftest.mjs",
+      "test:scripts/project-adaptation-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "workflow": {
+      "id": "project-directory-contracts",
+      "resource": "workflow",
+      "routes": [
+        "before-edit-route",
+        "project-structure-adaptation"
+      ]
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:project-directory-contracts",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-28",
+    "evidenceRefs": [
+      "test:scripts/project-directory-contract-selftest.mjs"
+    ]
+  }
+}

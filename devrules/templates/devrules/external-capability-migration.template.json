@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "mappings": [
+    {
+      "source": "npm:replace-package@1.0.0",
+      "capabilities": ["web.search@1"],
+      "reason": "Replace with the reviewed reason this external dependency remains necessary.",
+      "expectedUseCases": []
+    }
+  ]
+}

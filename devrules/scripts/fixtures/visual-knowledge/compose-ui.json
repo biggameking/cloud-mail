@@ -1,0 +1,13 @@
+{
+  "product": "an offline field-research notebook",
+  "surface": "specimen comparison workspace",
+  "user_goal": "compare two observations and record a verified difference",
+  "platform": "responsive Web",
+  "implementation_stack": "project-native semantic HTML and CSS",
+  "reference_identity": "sha256-bound authorized reference set",
+  "target_surface": "comparison workspace",
+  "fidelity_scope": "macrostructure, type hierarchy, material language, and responsive behavior",
+  "viewports": ["1440x1000", "390x844"],
+  "states": ["populated", "empty", "validation error"],
+  "allowed_assets": "original local assets only"
+}

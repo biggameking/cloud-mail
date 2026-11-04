@@ -1,0 +1,195 @@
+{
+  "scope": {
+    "coverageMode": "explicit",
+    "surfaceIds": [
+      "replace-with-stable-surface-id"
+    ],
+    "basis": "affected-surface-change",
+    "notes": "Do not expand this focused evidence into a product-wide claim."
+  },
+  "runtime": {
+    "target": "replace-with-platform-device-or-viewport",
+    "sourceRevision": "replace-with-current-commit-or-source-revision",
+    "artifactIdentity": "replace-with-build-bundle-package-or-web-artifact-id",
+    "processIdentity": "replace-with-observed-process-or-runtime-id",
+    "instanceIdentity": "replace-with-observed-instance-session-or-tab-id",
+    "launchState": "replace-with-fresh-launch-or-reload-state",
+    "captureSource": "replace-with-target-runtime-capture-source",
+    "staleInstanceCheck": "replace-with-result",
+    "restartCheck": "replace-with-result"
+  },
+  "coverage": {
+    "fullContentRange": true,
+    "observedExtremes": [
+      "start",
+      "end"
+    ],
+    "notes": "Describe scroll/content-range boundaries actually exercised."
+  },
+  "review": {
+    "status": "pass",
+    "producerId": "replace-with-producer-role-or-agent-id",
+    "evaluatorId": "replace-with-evaluator-role-or-agent-id",
+    "gateId": "replace-with-gate-role-or-agent-id",
+    "independence": "independent",
+    "largestResidual": "State the largest remaining visible, semantic, or behavioral residual.",
+    "nextRepairHypothesis": "State the next repair or why none is required.",
+    "contradictions": []
+  },
+  "constraintChecks": [
+    {
+      "constraintId": "replace-with-every-active-hard-constraint-id",
+      "result": "pass",
+      "evidenceRefs": [
+        "replace-with-bound-artifact-or-runtime-reference"
+      ],
+      "notes": "Explain the observed result without changing the constraint."
+    }
+  ],
+  "variantComparison": null,
+  "observations": [
+    {
+      "dimension": "visual",
+      "platform": "replace-with-platform",
+      "surfaceIds": [
+        "replace-with-stable-surface-id"
+      ],
+      "state": "default",
+      "viewportOrDevice": "replace-with-device-or-viewport",
+      "appearance": "replace-with-appearance",
+      "locale": "replace-with-locale",
+      "command": "replace-with-repeatable-render-command-or-procedure",
+      "method": "rendered_capture",
+      "evidence": "replace-with-repository-relative-render-artifact.png",
+      "evidenceSha256": "sha256:replace-with-64-lowercase-hex",
+      "result": "pass",
+      "notes": "",
+      "limitations": []
+    },
+    {
+      "dimension": "interaction",
+      "platform": "replace-with-platform",
+      "surfaceIds": [
+        "replace-with-stable-surface-id"
+      ],
+      "state": "primary-path",
+      "viewportOrDevice": "replace-with-device-or-viewport",
+      "appearance": "replace-with-appearance",
+      "locale": "replace-with-locale",
+      "command": "replace-with-repeatable-interaction-run",
+      "method": "interaction_run",
+      "evidence": "replace-with-repository-relative-run-artifact.json",
+      "evidenceSha256": "sha256:replace-with-64-lowercase-hex",
+      "result": "pass",
+      "notes": "",
+      "anchorAssertions": [
+        {
+          "contractId": "replace-with-anchored-interaction-contract-id",
+          "position": "top",
+          "direction": "below",
+          "coordinateSpace": "presentation-host-local",
+          "attachmentMode": "connector",
+          "triggerFrame": { "x": 0, "y": 0, "width": 100, "height": 40 },
+          "triggerFrameAfter": { "x": 0, "y": 0, "width": 100, "height": 40 },
+          "menuFrame": { "x": 0, "y": 46, "width": 240, "height": 180 },
+          "result": "pass",
+          "notes": "Record top, middle, and bottom trigger positions from the target presentation host."
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "dimension": "semantic",
+      "platform": "replace-with-platform",
+      "surfaceIds": [
+        "replace-with-stable-surface-id"
+      ],
+      "state": "primary-path",
+      "viewportOrDevice": "replace-with-device-or-viewport",
+      "appearance": "replace-with-appearance",
+      "locale": "replace-with-locale",
+      "command": "replace-with-runtime-visible-copy-accessibility-tree-and-reachability-review",
+      "method": "semantic_runtime_review",
+      "basis": "rendered_product_semantics non_live_data_disclosed",
+      "evidence": "replace-with-repository-relative-semantic-review-artifact.json",
+      "evidenceSha256": "sha256:replace-with-64-lowercase-hex",
+      "result": "pass",
+      "notes": "Always include rendered_product_semantics. For synthetic/fixture/sandbox data include non_live_data_disclosed or non_live_data_not_rendered. For live data include live_data_source_readback or live_data_not_rendered. Add recovery_not_applicable only when the semantic-check notes explain why no recovery applies.",
+      "limitations": []
+    },
+    {
+      "dimension": "accessibility",
+      "platform": "replace-with-platform",
+      "surfaceIds": [
+        "replace-with-stable-surface-id"
+      ],
+      "state": "primary-path",
+      "viewportOrDevice": "replace-with-device-or-viewport",
+      "appearance": "replace-with-appearance",
+      "locale": "replace-with-locale",
+      "command": "replace-with-accessibility-method",
+      "method": "accessibility_run",
+      "evidence": "replace-with-repository-relative-accessibility-artifact.json",
+      "evidenceSha256": "sha256:replace-with-64-lowercase-hex",
+      "result": "pass",
+      "notes": "",
+      "limitations": []
+    },
+    {
+      "dimension": "performance",
+      "platform": "replace-with-platform",
+      "surfaceIds": [
+        "replace-with-stable-surface-id"
+      ],
+      "state": "primary-path",
+      "viewportOrDevice": "replace-with-device-or-viewport",
+      "appearance": "replace-with-appearance",
+      "locale": "replace-with-locale",
+      "command": "",
+      "method": "performance_run",
+      "basis": "target_budget_pass",
+      "evidence": "",
+      "evidenceSha256": "",
+      "result": "not_observed",
+      "notes": "Change to pass with a repeatable command and structured artifact for release-candidate or production surface approval; otherwise keep not_observed with this limitation.",
+      "limitations": [
+        "Performance evidence is mandatory only for release-candidate or production UI maturity."
+      ]
+    }
+  ],
+  "semanticChecks": [
+    {
+      "surfaceId": "replace-with-stable-surface-id",
+      "result": "pass",
+      "audiencesObserved": [
+        "business_user"
+      ],
+      "technicalDetailPolicyObserved": "hidden",
+      "visibleTechnicalConcepts": [],
+      "unjustifiedTechnicalConcepts": [],
+      "renderedDevelopmentMarkers": [],
+      "dataModeObserved": "fixture",
+      "primaryTaskUnderstandable": true,
+      "userLanguageObserved": true,
+      "recoveryPathApplicable": true,
+      "recoveryPathObserved": true,
+      "progressiveDisclosureObserved": false,
+      "technicalContentTaskRelevant": false,
+      "developerSurfaceIsolation": "not_applicable",
+      "evidenceRefs": [
+        "replace-with-repository-relative-semantic-review-artifact.json"
+      ],
+      "notes": "State what was inspected in rendered pixels, visible copy, the accessibility tree, interaction trace, data labels, route reachability, and recovery. When recovery is not applicable, set recoveryPathApplicable to false, keep recoveryPathObserved false, include recovery_not_applicable in the linked semantic observation, and explain why here."
+    }
+  ],
+  "criterionChecks": [
+    {
+      "criterionId": "replace-with-every-acceptance-or-regression-criterion-id",
+      "result": "pass",
+      "evidenceRefs": [
+        "replace-with-current-passing-artifact-path"
+      ],
+      "notes": "Bind the observed claim and declared evidence dimensions, not a command or baseline-only artifact."
+    }
+  ]
+}

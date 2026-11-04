@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/ui-refinement.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scope",
+    "trigger",
+    "reflection",
+    "standard",
+    "standardDecision",
+    "direction",
+    "axes",
+    "findings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "scope": {
+      "enum": [
+        "affected",
+        "product"
+      ]
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reflection": {
+      "type": "string",
+      "minLength": 1
+    },
+    "standard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "standardDecision": {
+      "enum": [
+        "retain",
+        "refine",
+        "establish"
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consistency",
+        "aesthetics"
+      ],
+      "properties": {
+        "consistency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "observation",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "issue",
+                "sound"
+              ]
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^sha256:[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "aesthetics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "observation",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "issue",
+                "sound"
+              ]
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^sha256:[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "axis",
+          "surfaceIds",
+          "ownerPaths",
+          "cause",
+          "remedy",
+          "action",
+          "regressionCheck",
+          "criterionRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "axis": {
+            "enum": [
+              "consistency",
+              "aesthetics"
+            ]
+          },
+          "surfaceIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "ownerPaths": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "cause": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remedy": {
+            "enum": [
+              "standard",
+              "shared-owner",
+              "composition",
+              "asset-production",
+              "interaction",
+              "platform"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regressionCheck": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterionRefs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "revisionReason": {
+      "type": "string"
+    },
+    "noChangeReason": {
+      "type": "string"
+    }
+  }
+}

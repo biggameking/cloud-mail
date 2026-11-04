@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:devagrawal09/jev-review",
+  "repository": "https://github.com/devagrawal09/jev-review",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/devagrawal09/jev-review"
+  ],
+  "disposition": "candidate",
+  "reason": "阶段化预筛与审阅分派方法可减少无效阅读；保持既有完整性要求。",
+  "reviews": [
+    {
+      "commit": "31f89602797fb7bea007f8a480bf368bf564954e",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/devagrawal09/jev-review/blob/31f89602797fb7bea007f8a480bf368bf564954e/README.md",
+        "https://github.com/devagrawal09/jev-review/blob/31f89602797fb7bea007f8a480bf368bf564954e/src/review/workflow.ts",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "review.risk-pretriage",
+          "domains": [
+            "devrules"
+          ],
+          "platforms": [
+            "any"
+          ],
+          "useCases": [
+            "code-review.pretriage"
+          ],
+          "triggers": [
+            "review risk triage",
+            "代码审阅预筛",
+            "风险文件排序"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [],
+          "excludedProjectConstraints": [],
+          "input": "固定提交/差异、语言范围、变更与必要上下文、既定必查清单。",
+          "output": "风险排序、待复核发现、未覆盖清单和对应证据引用。",
+          "entrypoint": "src/review/workflow.ts 的阶段编排；接入现有审阅 owner 的候选阶段。",
+          "mode": "method-absorption",
+          "steps": [
+            "构造固定含真实或注入缺陷的评测集。",
+            "预筛只排序，不删除必查范围。",
+            "将发现交给原审阅流程复核并记录漏检。"
+          ],
+          "verification": "高风险缺陷召回、误报与复核时间、未覆盖列表、原必查项保留。",
+          "fallback": "原审阅与 code-health 流程继续，不以模型低分减免审计。",
+          "evidenceRefs": [
+            "https://github.com/devagrawal09/jev-review/blob/31f89602797fb7bea007f8a480bf368bf564954e/README.md",
+            "https://github.com/devagrawal09/jev-review/blob/31f89602797fb7bea007f8a480bf368bf564954e/src/review/workflow.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:50.149Z",
+  "updatedAt": "2026-09-20T05:16:50.149Z",
+  "digest": "sha256:b6059f2677d1659f4a14a76af9248a5bf27640df340338e4fb9f5f187d8ad089"
+}

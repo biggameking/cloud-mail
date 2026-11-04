@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "eventId": "preference-event-example",
+  "userRef": "user-1111111111111111",
+  "action": "observation-append",
+  "recordId": "",
+  "observationDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "previousRecordDigest": "",
+  "nextRecordDigest": "",
+  "record": null,
+  "actorType": "user",
+  "reason": "Preserve one scoped preference observation in the device-private event store.",
+  "createdAt": "2026-08-30T09:00:00Z",
+  "status": "planned"
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "project-memory",
+  "revision": 4,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/project-memory",
+  "summary": "Cache-stable canonical memory loadout with append-only scoped observations, candidate-only game.production provenance bridging, deterministic six-lane task packets, bounded reflection epochs, and authority-labelled retrieval without automatic truth promotion.",
+  "provides": {
+    "capabilities": [
+      "memory.project@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "capability-runtime-foundation"
+    ],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/project-memory",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-project-memory-extension.ts"
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-project-memory-registration.ts"
+    },
+    {
+      "id": "truth-ledger",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "scripts/devrules-lib/project-truth-ledger.mjs"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/project-memory",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "memory.project@1"
+      ],
+      "requiredEvents": [
+        "onPrompt",
+        "injectContext"
+      ],
+      "requiresModules": [
+        "capability-runtime-foundation",
+        "routing-runtime"
+      ],
+      "requiresCapabilities": [
+        "routing.context-injection@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "project-memory"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": "pi-project-memory-extension.ts"
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-project-memory-registration.ts"
+        },
+        {
+          "resource": "truth-ledger",
+          "target": "project-truth-ledger.mjs"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "project-memory",
+        "after": [
+          "routing-runtime"
+        ]
+      },
+      "limitations": [
+        "pi-only-default-runtime-adapter",
+        "device-private-candidate-storage",
+        "anonymous-thread-scope-isolation",
+        "model-derived-reflections-remain-candidate-only",
+        "no-automatic-repository-truth-promotion"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [],
+    "commands": [],
+    "capabilities": [
+      "memory.project@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/project-memory-selftest.mjs",
+      "test:scripts/game-production-memory-selftest.mjs",
+      "test:scripts/game-context-packet-selftest.mjs",
+      "test:scripts/pi-project-memory-extension-selftest.mjs",
+      "test:scripts/pi-context-management-runtime-smoke.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:project-memory",
+    "sourceRevision": "revision:4",
+    "reviewedAt": "2026-10-08",
+    "evidenceRefs": [
+      "repo:templates/ai/governed-agent-memory.md",
+      "test:scripts/project-memory-selftest.mjs",
+      "test:scripts/game-production-memory-selftest.mjs",
+      "test:scripts/game-context-packet-selftest.mjs"
+    ]
+  }
+}

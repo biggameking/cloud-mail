@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pack",
+  "id": "research-trace",
+  "name": "Research Trace",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "An observable browser and research workspace with action history, source evidence, before-after state, replay, and deliverables.",
+  "layout": "trace",
+  "tags": [
+    "research",
+    "browser",
+    "trace",
+    "replay"
+  ],
+  "suitableFor": [
+    "deep research",
+    "browser agents",
+    "computer-use review"
+  ],
+  "notFor": [
+    "opaque autonomous browsing",
+    "uncited reports"
+  ],
+  "platforms": [
+    "web",
+    "native"
+  ],
+  "rights": {
+    "mode": "original",
+    "assetPolicy": "original-structure-and-synthetic-data-only"
+  },
+  "sources": [
+    {
+      "name": "UI-TARS Desktop",
+      "revision": "c2ad42e3eb9b27830db41a3e6f51ca7179d9b168"
+    },
+    {
+      "name": "Open Design",
+      "revision": "dceac12f70df2b9eb0fae9c90aff1fe75da309c0"
+    }
+  ],
+  "files": {
+    "catalog": "catalog.json",
+    "evidence": "evidence.json",
+    "application": "application.md",
+    "scenarios": "scenarios",
+    "manifest": "dist/manifest.json",
+    "blueprint": "dist/blueprint.json",
+    "css": "dist/experience.css",
+    "variables": "dist/variables.css",
+    "previews": "dist/scenarios"
+  },
+  "surfaceContract": {
+    "entrySurface": "research-workspace",
+    "surfaces": [
+      {
+        "id": "research-workspace",
+        "role": "observable research workspace",
+        "regions": [
+          "query",
+          "browser",
+          "sources",
+          "trace"
+        ],
+        "primaryActions": [
+          "start-research",
+          "open-source"
+        ]
+      },
+      {
+        "id": "report",
+        "role": "source-bound research deliverable",
+        "regions": [
+          "outline",
+          "claims",
+          "citations"
+        ],
+        "primaryActions": [
+          "inspect-report"
+        ]
+      }
+    ]
+  },
+  "stateModel": {
+    "states": [
+      {
+        "id": "idle",
+        "phase": "idle",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "queued",
+        "phase": "queued",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "connecting",
+        "phase": "connecting",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "streaming",
+        "phase": "streaming",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "executing",
+        "phase": "executing",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "awaiting-user",
+        "phase": "awaiting-user",
+        "terminal": false,
+        "requiresResolution": true
+      },
+      {
+        "id": "approved",
+        "phase": "recovery",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "denied",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "succeeded",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "failed",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "canceled",
+        "phase": "terminal",
+        "terminal": true,
+        "requiresResolution": false
+      },
+      {
+        "id": "restored",
+        "phase": "recovery",
+        "terminal": false,
+        "requiresResolution": false
+      },
+      {
+        "id": "reconnecting",
+        "phase": "connecting",
+        "terminal": false,
+        "requiresResolution": false
+      }
+    ],
+    "transitions": [
+      {
+        "from": "idle",
+        "event": "start",
+        "to": "queued"
+      },
+      {
+        "from": "queued",
+        "event": "connect",
+        "to": "connecting"
+      },
+      {
+        "from": "connecting",
+        "event": "receive",
+        "to": "streaming"
+      },
+      {
+        "from": "streaming",
+        "event": "arguments-complete",
+        "to": "executing"
+      },
+      {
+        "from": "executing",
+        "event": "request-approval",
+        "to": "awaiting-user"
+      },
+      {
+        "from": "awaiting-user",
+        "event": "approve",
+        "to": "approved"
+      },
+      {
+        "from": "awaiting-user",
+        "event": "deny",
+        "to": "denied"
+      },
+      {
+        "from": "approved",
+        "event": "continue",
+        "to": "executing"
+      },
+      {
+        "from": "executing",
+        "event": "complete",
+        "to": "succeeded"
+      },
+      {
+        "from": "executing",
+        "event": "error",
+        "to": "failed"
+      },
+      {
+        "from": "executing",
+        "event": "cancel",
+        "to": "canceled"
+      },
+      {
+        "from": "failed",
+        "event": "retry",
+        "to": "queued"
+      },
+      {
+        "from": "connecting",
+        "event": "disconnect",
+        "to": "reconnecting"
+      },
+      {
+        "from": "reconnecting",
+        "event": "restore",
+        "to": "restored"
+      },
+      {
+        "from": "restored",
+        "event": "continue",
+        "to": "executing"
+      }
+    ],
+    "coverage": {
+      "idle": "idle",
+      "queued": "queued",
+      "connecting": "connecting",
+      "streaming": "streaming",
+      "executing": "executing",
+      "awaiting-user": "awaiting-user",
+      "approved": "approved",
+      "denied": "denied",
+      "succeeded": "succeeded",
+      "failed": "failed",
+      "canceled": "canceled",
+      "restored": "restored",
+      "reconnecting": "reconnecting"
+    }
+  }
+}

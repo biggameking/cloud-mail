@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-01-01T00:00:00.000Z",
+  "parentObservationId": "",
+  "routeClass": "external-source",
+  "lanes": [
+    "in-app-browser"
+  ],
+  "outcome": "succeeded",
+  "durationMs": 0,
+  "stepCount": 0,
+  "navigationCount": 0,
+  "retryCount": 0,
+  "stallSignalCount": 0,
+  "fallbackClass": "none",
+  "signals": [],
+  "verificationOutcome": "passed",
+  "cleanupOutcome": "complete"
+}

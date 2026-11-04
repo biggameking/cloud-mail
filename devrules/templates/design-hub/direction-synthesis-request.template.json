@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "requestId": "direction-request-template",
+  "candidateSetId": "direction-set-template",
+  "intentDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "knowledgeReceiptDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "candidateCount": 2,
+  "contentLock": {
+    "surfaceIds": ["surface-home"],
+    "fixtureIds": ["fixture-default"],
+    "states": ["default", "empty", "error"],
+    "viewports": ["390x844"],
+    "locale": "en",
+    "appearance": "light",
+    "contentDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "behaviorDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "approvedLiteralMetrics": []
+  },
+  "antiReferences": [
+    {
+      "id": "no-generic-saas",
+      "description": "Do not use a generic hero, dual CTA, three equal cards or ornamental metrics."
+    },
+    {
+      "id": "no-container-nesting",
+      "description": "Do not wrap direct content in repeated cards, panels and surfaces."
+    }
+  ],
+  "candidateSeeds": [
+    {
+      "id": "focused-stage",
+      "name": "Focused Stage",
+      "thesis": "Make the current primary task the visible center of gravity and reveal secondary tools only when the task state requires them.",
+      "axes": {
+        "macrostructure": {
+          "strategy": "single-focus-stage",
+          "description": "One edge-to-edge task stage with a restrained contextual rail instead of a dashboard grid.",
+          "signals": ["edge-to-edge-stage", "contextual-rail"]
+        },
+        "hierarchy": {
+          "strategy": "task-first",
+          "description": "The active task and its current state precede history, settings and supporting explanation.",
+          "signals": ["primary-task-first", "progressive-disclosure"]
+        },
+        "typography": {
+          "strategy": "restrained-sans",
+          "description": "A compact sans hierarchy uses scale and weight before containers to separate task, evidence and controls.",
+          "signals": ["weight-hierarchy", "compact-labels"]
+        },
+        "palette": {
+          "strategy": "neutral-signal",
+          "description": "Neutral surfaces carry reading while one semantic signal color marks actionable state changes.",
+          "signals": ["neutral-field", "single-signal-accent"]
+        },
+        "componentVoice": {
+          "strategy": "direct-content",
+          "description": "Content sits directly on the page; bounded controls appear only where interaction or state requires an edge.",
+          "signals": ["direct-content-layout", "bounded-controls"]
+        },
+        "materialImagery": {
+          "strategy": "quiet-flat",
+          "description": "Material remains visually quiet so authentic content and task progress retain priority.",
+          "signals": ["low-noise-surface", "content-led-material"]
+        },
+        "motion": {
+          "strategy": "state-continuity",
+          "description": "Short spatial transitions explain task-state changes and preserve meaning with reduced motion enabled.",
+          "signals": ["state-continuity", "reduced-motion-fallback"]
+        },
+        "navigationInteraction": {
+          "strategy": "bottom-action-rail",
+          "description": "A persistent bottom action rail keeps the primary action reachable without competing with content hierarchy.",
+          "signals": ["thumb-reachable-action", "contextual-secondary-actions"]
+        }
+      },
+      "paletteGovernance": {
+        "gradientUsed": false,
+        "gradientHues": [],
+        "semanticRole": "none",
+        "rationale": ""
+      },
+      "containerGovernance": {
+        "surfaceStrategy": "direct-content",
+        "maxContainmentDepth": 1,
+        "containerBudget": 2,
+        "rationale": "Only the task control cluster and exceptional state require bounded surfaces."
+      },
+      "signatureMove": {
+        "id": "state-edge",
+        "description": "The task stage changes its edge treatment as the real workflow moves between ready, working and resolved states.",
+        "productRationale": "The product is defined by completing one current task, so state should be legible without adding dashboard chrome."
+      },
+      "antiReferenceResponses": [
+        {
+          "antiReferenceId": "no-generic-saas",
+          "response": "Use no hero marketing block, dual CTA row, equal feature cards or fabricated metrics."
+        },
+        {
+          "antiReferenceId": "no-container-nesting",
+          "response": "Keep task content on the base surface and limit bounded regions to controls with real interaction boundaries."
+        }
+      ],
+      "ownerMappings": [
+        {
+          "id": "primary-view",
+          "kind": "component",
+          "disposition": "extend",
+          "source": "src/components/PrimaryView.tsx",
+          "rationale": "Extend the current primary owner rather than introducing a parallel page framework."
+        }
+      ],
+      "assetGaps": [],
+      "implementationRisk": {
+        "complexity": "medium",
+        "risks": ["The contextual rail must not hide required states."],
+        "performance": ["Transitions must avoid full-page layout thrash."],
+        "accessibility": ["State changes require text and accessibility announcements."],
+        "fallback": ["Reduced-motion mode replaces spatial transitions with immediate state and focus updates."]
+      },
+      "mechanismRefs": ["project-product-structure", "recipe-production-ui-surface"]
+    },
+    {
+      "id": "collection-shelf",
+      "name": "Collection Shelf",
+      "thesis": "Treat the user’s current objects as a browsable working collection, with the active object opening into a focused task layer.",
+      "axes": {
+        "macrostructure": {
+          "strategy": "collection-shelf",
+          "description": "A horizontal collection shelf establishes object context before the selected object expands into its work surface.",
+          "signals": ["object-shelf", "expand-in-place"]
+        },
+        "hierarchy": {
+          "strategy": "object-first",
+          "description": "Object identity and status lead, followed by the selected object’s task and contextual actions.",
+          "signals": ["object-context-first", "selected-item-emphasis"]
+        },
+        "typography": {
+          "strategy": "editorial-labeling",
+          "description": "Editorial labels and measured contrast distinguish collection metadata from the active task narrative.",
+          "signals": ["editorial-labels", "metadata-caption-system"]
+        },
+        "palette": {
+          "strategy": "warm-object-coding",
+          "description": "Warm neutral foundations let restrained object-specific accents communicate category and state.",
+          "signals": ["warm-neutral-field", "object-accent-coding"]
+        },
+        "componentVoice": {
+          "strategy": "sectional-rules",
+          "description": "Rules, spacing and object boundaries organize the shelf without turning every item into a floating card.",
+          "signals": ["rule-separated-regions", "object-boundaries"]
+        },
+        "materialImagery": {
+          "strategy": "tactile-object",
+          "description": "Subtle material cues make each object feel handled while preserving legibility and platform behavior.",
+          "signals": ["tactile-object-cue", "restrained-depth"]
+        },
+        "motion": {
+          "strategy": "object-handoff",
+          "description": "The selected object expands into the task layer with a direct reduced-motion replacement.",
+          "signals": ["object-to-task-handoff", "reduced-motion-replacement"]
+        },
+        "navigationInteraction": {
+          "strategy": "object-led-navigation",
+          "description": "Selection begins from the object collection, while global navigation remains visually subordinate.",
+          "signals": ["object-led-entry", "subordinate-global-navigation"]
+        }
+      },
+      "paletteGovernance": {
+        "gradientUsed": false,
+        "gradientHues": [],
+        "semanticRole": "none",
+        "rationale": ""
+      },
+      "containerGovernance": {
+        "surfaceStrategy": "mixed",
+        "maxContainmentDepth": 1,
+        "containerBudget": 3,
+        "rationale": "Object boundaries and the active task layer are the only bounded regions."
+      },
+      "signatureMove": {
+        "id": "object-handoff",
+        "description": "The selected object retains its identity while opening into the task layer, making context continuous instead of replacing the screen.",
+        "productRationale": "The product’s value accumulates across user-owned objects, so continuity between collection and action should be memorable."
+      },
+      "antiReferenceResponses": [
+        {
+          "antiReferenceId": "no-generic-saas",
+          "response": "Organize authentic objects rather than marketing claims, feature cards or decorative performance numbers."
+        },
+        {
+          "antiReferenceId": "no-container-nesting",
+          "response": "Use spacing and rules for the shelf, with one active task boundary rather than layered card shells."
+        }
+      ],
+      "ownerMappings": [
+        {
+          "id": "primary-view",
+          "kind": "component",
+          "disposition": "extend",
+          "source": "src/components/PrimaryView.tsx",
+          "rationale": "Extend the current owner with an object-selection mode and preserve established behavior."
+        }
+      ],
+      "assetGaps": [
+        {
+          "id": "object-state-markers",
+          "kind": "iconography",
+          "reason": "The collection needs a small original marker family for object states without generic badge saturation.",
+          "rightsMode": "original-required",
+          "blocking": false
+        }
+      ],
+      "implementationRisk": {
+        "complexity": "high",
+        "risks": ["Collection and active-task focus order must remain predictable."],
+        "performance": ["Object handoff should avoid large image or layout reallocations."],
+        "accessibility": ["Selection and expansion require stable focus and announced context."],
+        "fallback": ["Reduced-motion mode opens the task layer immediately while preserving object title and back context."]
+      },
+      "mechanismRefs": ["project-product-structure", "experience-artifact-studio"]
+    }
+  ],
+  "selectionPolicy": {
+    "status": "unselected",
+    "selectionOwner": "user",
+    "rejectBothAllowed": true
+  },
+  "writePolicy": {
+    "projectWrites": "forbidden",
+    "authorityPromotion": "forbidden",
+    "candidateWorkspace": "device-private-only"
+  }
+}

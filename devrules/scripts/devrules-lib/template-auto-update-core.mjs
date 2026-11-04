@@ -1,20 +1,24 @@
-import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { promisify } from 'node:util';
-import { pathToFileURL } from 'node:url';
-
-import { resolveRuntimeLocation, runRuntimeLocationCommand } from './runtime-location.mjs';
+import { resolveRuntimeLocation } from './runtime-location.mjs';
 import { atomicWriteFile, withFileLock } from './safe-files.mjs';
+import { deviceUpdateTask } from './device-update-task.mjs';
+import { observeAndRecordDeviceCommits, resolveDeviceCommitRepositories } from './device-commit-intake.mjs';
+import { convergeInstalledTemplateProjects } from './template-auto-update-installed-projects.mjs';
+import { appendTemplateAutoUpdateHistory, defaultTemplateAutoUpdateHistoryPath, readTemplateAutoUpdateHistory } from './template-auto-update-history.mjs';
 import { recoverAbandonedTemplateAutoUpdateLock } from './template-auto-update-lock.mjs';
-import { installPreparedTemplateRelease, prepareTemplateReleaseUpdate, removePreparedTemplateRelease } from './template-auto-update-release.mjs';
+import { inspectRuntimeTemplateRelease, installPreparedTemplateRelease, prepareTemplateReleaseUpdate, removePreparedTemplateRelease, resolveTemplateAutoUpdateReleasesDirectory } from './template-auto-update-release.mjs';
+import { rollbackTemplateProjects } from './template-rollback-projects.mjs';
+import { readTemplateReleasePin, rollbackTemplateRelease } from './template-release-controls.mjs';
 import { registeredTemplateProjects, syncRegisteredTemplateProjects } from './template-auto-update-projects.mjs';
+import { syncMaintainedSkillsBundle } from './maintained-skills-sync.mjs';
+import { env, refreshSurfaces } from './template-auto-update-refresh.mjs';
+import { activationRefreshDisposition, release, surface, surfaceFromRefresh, projectSurface, activationSentinel, failedActivationSentinel, verifyActivatedRuntime, switchRuntime, rollback } from './template-auto-update-activation.mjs';
+export { refreshInstalledMaintenanceAgent, refreshInstalledAutoUpdateAgent, refreshConfiguredRetrospectiveAgent } from './template-auto-update-refresh.mjs';
+export { activationRefreshDisposition } from './template-auto-update-activation.mjs';
 
-const execFileAsync = promisify(execFile);
 const STATUS_KIND = 'devrules-template-auto-update-status';
-
-function env(options) { return options.env || process.env; }
 
 export function defaultTemplateAutoUpdateStatusPath(options = {}) {
   return path.resolve(env(options).DEVRULES_TEMPLATE_AUTO_UPDATE_STATUS
@@ -26,11 +30,48 @@ export function defaultTemplateAutoUpdateLockPath(options = {}) {
     || path.join(options.homeDir || os.homedir(), '.config', 'devrules', 'template-auto-update.lock'));
 }
 
+export { defaultTemplateAutoUpdateHistoryPath, readTemplateAutoUpdateHistory };
+
 function now(options) { return (options.now || (() => new Date()))().toISOString(); }
+
 function envelope(status, options, additions = {}) {
   return { schemaVersion: 1, kind: STATUS_KIND, status, checkedAt: now(options), ...additions };
 }
+
 async function persist(filePath, value) { await atomicWriteFile(filePath, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o644 }); }
+
+/**
+ * Surface a long-lived deferred authority state in the device update receipt.
+ * The observation lane already recognized the state on every run; what was
+ * missing was any statement about how long it had persisted and whether remote
+ * publication from this authority was still defensible. This reports that; it
+ * deliberately does not change whether runtime convergence proceeds, because
+ * that remains independent of the mutable source clone.
+ */
+function deviceAuthority(deviceCommits) {
+  const summary = deviceCommits?.summary || {};
+  return {
+    status: deviceCommits?.status || 'unknown',
+    publicationGate: summary.publicationGate || 'open',
+    highestDeferredLevel: summary.highestDeferredLevel || 'none',
+    escalatedDeferredCount: summary.escalatedDeferredCount || 0,
+    unclassifiedDeferredCount: summary.unclassifiedDeferredCount || 0,
+    oldestDeferredAgeHours: summary.oldestDeferredAgeHours ?? null,
+    oldestDeferredSince: summary.oldestDeferredSince || '',
+    escalations: (deviceCommits?.escalations || []).filter((entry) => entry.applicable && entry.level !== 'none'),
+  };
+}
+
+function deviceAuthorityReason(deviceAuthority_, fallback) {
+  if (deviceAuthority_.status === 'pass') return '';
+  const detail = deviceAuthority_.escalations.length
+    ? deviceAuthority_.escalations.map((entry) => `${entry.id} ${entry.level} (since ${entry.deferredSince || 'unrecorded'})`).join('; ')
+    : 'no aged deferred episode is recorded';
+  const gate = deviceAuthority_.publicationGate === 'hold'
+    ? 'remote publication from this authority is not defensible until convergence is restored'
+    : 'remote publication remains open';
+  return `${fallback}; escalation: ${detail}; ${gate}`;
+}
 
 export async function readTemplateAutoUpdateStatus(options = {}) {
   const statusPath = options.statusPath || defaultTemplateAutoUpdateStatusPath(options);
@@ -57,14 +98,24 @@ function plannedProjects(registration) {
       discoveredCount: workspace.projects.length,
       appliedCount: 0,
       currentCount: 0,
-      uncheckedCount: unavailable ? 0 : workspace.projects.length,
+      uncheckedCount: unavailable ? 0 : workspace.projects
+        .filter((project) => project.automatic !== false || project.automaticInitialization === true).length,
       deferredCount: unavailable ? workspace.projects.length : 0,
+      manualOnlyCount: unavailable ? 0 : workspace.projects
+        .filter((project) => project.automatic === false && project.automaticInitialization !== true).length,
       partialAppliedCount: 0,
       projects: workspace.projects.map((project) => unavailable
         ? { ...project, status: 'deferred', applied: false, current: false, unchecked: false,
           deferred: true, reason: workspace.reason || 'workspace is unavailable during dry-run planning' }
-        : { ...project, status: 'unchecked', applied: false, current: false, unchecked: true,
-          deferred: false, reason: 'dry-run lists enrollment only; project Git state and convergence were not checked' }),
+        : project.automatic === false && project.automaticInitialization !== true
+          ? { ...project, status: 'manual-only', applied: false, current: false, unchecked: false,
+            deferred: false, manualOnly: true, reason: registration.projectSelection?.scope === 'manual-global-portfolio'
+              ? 'project is paused in the manual global portfolio'
+              : 'explicit observation did not select this project' }
+          : { ...project, status: 'unchecked', applied: false, current: false, unchecked: true,
+            deferred: false, reason: project.automaticInitialization
+              ? 'new or incomplete workspace GitHub repository is an automatic initialization candidate; Git eligibility is checked only in apply mode'
+              : 'active-project template convergence is selected; project Git state is checked only in apply mode' }),
     };
   });
   return {
@@ -74,6 +125,10 @@ function plannedProjects(registration) {
     discoveredCount: registration.projectCount,
     discoveryExcludedCount: registration.discoveryExcludedCount || 0,
     enrolledProjectCount: registration.projectCount,
+    automaticProjectCount: registration.automaticProjectCount || 0,
+    automaticInitializationCount: registration.automaticInitializationCount || 0,
+    manualOnlyProjectCount: registration.manualOnlyProjectCount || 0,
+    projectSelection: registration.projectSelection,
     appliedCount: 0,
     currentCount: 0,
     uncheckedCount: workspaces.reduce((total, workspace) => total + workspace.uncheckedCount, 0),
@@ -83,114 +138,47 @@ function plannedProjects(registration) {
   };
 }
 
-function release(releaseValue) {
-  if (!releaseValue) return null;
-  const source = releaseValue.source;
-  return { templateId: source.templateId, version: source.version, revision: source.revision, commit: source.commit,
-    tagName: source.tagName, tagObject: source.tagObject };
+async function convergeProjects(registration, options, convergenceOptions) {
+  return syncRegisteredTemplateProjects(registration, convergenceOptions);
 }
 
-async function runJson(script, args, options) {
-  try {
-    const result = await execFileAsync(process.execPath, [script, ...args, '--json'], {
-      encoding: 'utf8', env: options.env, timeout: options.timeout || 120_000, maxBuffer: 8 * 1024 * 1024, windowsHide: true,
-    });
-    return JSON.parse(result.stdout);
-  } catch (error) {
-    throw new Error(String(error?.stderr || error?.stdout || error?.message || error).trim() || `refresh failed: ${path.basename(script)}`);
-  }
-}
-
-async function refreshGlobal(templateRoot, runtime, options) {
-  if (options.refreshGlobalAssets) return options.refreshGlobalAssets({ templateRoot, runtime });
-  const result = await runJson(path.join(templateRoot, 'scripts', 'global-devrules.mjs'), ['install', '--apply'], {
-    env: { ...env(options), DEVRULES_RUNTIME_CONFIG: runtime.configPath, DEVRULES_TEMPLATE_ROOT: templateRoot },
-    timeout: options.deviceRefreshTimeout,
+async function deviceCommitReport(runtime, options) {
+  const resolved = await resolveDeviceCommitRepositories(runtime, runtime.templateRoot, options);
+  return observeAndRecordDeviceCommits({
+    ...options,
+    repositories: resolved.repositories,
+    issues: resolved.issues,
   });
-  if (result.status !== 'pass') throw new Error(`global devrules refresh returned ${result.status || 'unknown'}`);
-  return result;
 }
 
-export async function refreshInstalledMaintenanceAgent(templateRoot, runtime, options = {}) {
-  if (options.refreshMaintenanceAgent) return options.refreshMaintenanceAgent({ templateRoot, runtime });
-  const status = options.queryMaintenanceAgentStatus
-    ? await options.queryMaintenanceAgentStatus({ templateRoot, runtime })
-    : await runJson(path.join(templateRoot, 'scripts', 'idle-resource-maintenance.mjs'), ['agent-status'], {
-      env: { ...env(options), DEVRULES_RUNTIME_CONFIG: runtime.configPath, DEVRULES_TEMPLATE_ROOT: templateRoot },
-      timeout: options.deviceRefreshTimeout,
-    });
-  if (status.installed !== true) {
-    return { status: 'skipped', scheduler: status.scheduler, healthy: false, actions: [], reason: 'idle maintenance agent is not installed; auto-update will not opt it in' };
-  }
-  if (options.ensureMaintenanceAgent) return options.ensureMaintenanceAgent({ templateRoot, runtime, status });
-  const result = await runJson(path.join(templateRoot, 'scripts', 'idle-resource-maintenance.mjs'), ['ensure-agent', '--apply'], {
-    env: { ...env(options), DEVRULES_RUNTIME_CONFIG: runtime.configPath, DEVRULES_TEMPLATE_ROOT: templateRoot },
-    timeout: options.deviceRefreshTimeout,
-  });
-  if (!['pass', 'skipped'].includes(result.status)) throw new Error(`maintenance refresh returned ${result.status || 'unknown'}`);
-  return result;
+function projectRegistrationOptions(templateRoot, templateRealpath, templateId, runtime, options) {
+  return {
+    templateRoot, templateRealpath, templateId, deviceId: options.deviceId,
+    registryRoot: options.registryRoot || runtime.sourceRoot || templateRoot,
+    runtimeWorkspaceRoots: runtime.workspaceRoots,
+    homeDir: options.homeDir, env: env(options), platform: options.platform,
+  };
 }
 
-function autoUpdateWrapperPath(options = {}) {
-  const platform = options.platform || process.platform;
-  const configDir = path.join(options.homeDir || os.homedir(), '.config', 'devrules');
-  if (platform === 'darwin') return path.join(configDir, 'template-auto-update-agent.sh');
-  if (platform === 'win32') return path.join(configDir, 'template-auto-update-agent.ps1');
-  return '';
-}
-
-export async function refreshInstalledAutoUpdateAgent(templateRoot, runtime, options = {}) {
-  if (options.refreshAutoUpdateAgent) return options.refreshAutoUpdateAgent({ templateRoot, runtime });
-  const modulePath = path.join(templateRoot, 'scripts', 'devrules-lib', 'template-auto-update-agent.mjs');
-  const moduleStat = await fs.lstat(modulePath).catch((error) => error?.code === 'ENOENT' ? null : Promise.reject(error));
-  if (!moduleStat) {
-    const wrapper = autoUpdateWrapperPath(options);
-    const installed = wrapper ? await fs.lstat(wrapper).then(() => true).catch(() => false) : false;
-    if (installed) throw new Error('installed template auto-update agent cannot be refreshed because the active release lacks its agent module');
-    return { status: 'skipped', scheduler: options.platform || process.platform, healthy: false, actions: [],
-      reason: 'template auto-update agent is not installed; release activation will not opt this device in' };
-  }
-  if (!moduleStat.isFile() || moduleStat.isSymbolicLink()) {
-    throw new Error('template auto-update agent module is not a regular release file');
-  }
-  // Load the implementation from the verified candidate release, not from the
-  // old updater process, so the installed scheduler files converge forward.
-  const agentModule = await import(pathToFileURL(modulePath).href);
-  if (typeof agentModule.refreshInstalledTemplateAutoUpdateAgent !== 'function') {
-    throw new Error('template auto-update agent module does not export its refresh operation');
-  }
-  const result = await agentModule.refreshInstalledTemplateAutoUpdateAgent({
-    env: env(options),
-    platform: options.platform,
-    homeDir: options.homeDir,
-  });
-  if (!['pass', 'skipped'].includes(result.status)) {
-    throw new Error(`template auto-update agent refresh returned ${result.status || 'unknown'}${result.reason ? `: ${result.reason}` : ''}`);
-  }
-  return result;
-}
-
-async function refreshSurfaces(templateRoot, runtime, options) {
-  const global = await refreshGlobal(templateRoot, runtime, options);
-  const maintenance = await refreshInstalledMaintenanceAgent(templateRoot, runtime, options);
-  const autoUpdate = await refreshInstalledAutoUpdateAgent(templateRoot, runtime, options);
-  return { globalAssets: { status: global.status, actions: global.actions || [] },
-    maintenanceAgent: { status: maintenance.status, scheduler: maintenance.scheduler, healthy: maintenance.healthy, actions: maintenance.actions || [] },
-    autoUpdateAgent: { status: autoUpdate.status, scheduler: autoUpdate.scheduler, healthy: autoUpdate.healthy, actions: autoUpdate.actions || [] } };
-}
-
-async function switchRuntime(runtime, templateRoot, options) {
-  if (options.switchRuntime) return options.switchRuntime({ runtime, templateRoot });
-  return runRuntimeLocationCommand('configure', {
-    configPath: runtime.configPath, templateRoot, workspaceRoots: runtime.workspaceRoots, apply: true,
-  }, { env: env(options), platform: options.platform, homeDir: options.homeDir, cwd: options.cwd, fallbackTemplateRoot: templateRoot });
-}
-
-async function rollback(runtime, previousRoot, options) {
-  const result = { attempted: true, runtime: false, deviceSurfaces: false, errors: [] };
-  try { await switchRuntime(runtime, previousRoot, options); result.runtime = true; } catch (error) { result.errors.push(`runtime rollback failed: ${error.message}`); }
-  try { await refreshSurfaces(previousRoot, runtime, options); result.deviceSurfaces = true; } catch (error) { result.errors.push(`surface rollback failed: ${error.message}`); }
-  return result;
+function projectConvergenceOptions(templateRoot, verifiedTemplateAuthority, options) {
+  return {
+    templateRoot, templateVersion: verifiedTemplateAuthority.version,
+    verifiedTemplateAuthority, fetchTimeout: options.projectFetchTimeout,
+    reconcileOwnership: options.reconcileOwnership,
+    inspectRepository: options.inspectRepository, isExactWorktree: options.isExactWorktree,
+    auditRepository: options.auditRepository, initializeRepository: options.initializeRepository,
+    syncRepository: options.syncRepository, captureRepositoryState: options.captureRepositoryState,
+    settleTemplate: options.settleTemplate, settleTemplateRepository: options.settleTemplateRepository,
+    projectStatePath: options.projectStatePath, homeDir: options.homeDir, platform: options.platform,
+    skillsBundlePolicyPath: options.skillsBundlePolicyPath, skillsBundleRepo: options.skillsBundleRepo,
+    skillsBundleStatePath: options.skillsBundleStatePath, syncMaintainedSkillsBundle: options.syncMaintainedSkillsBundle,
+    probeFilesystemMode: options.probeFilesystemMode, env: env(options), now: options.now,
+    readProjectStatus: options.readProjectStatus, projectRoundBudgetMs: options.projectRoundBudgetMs,
+    clockMs: options.clockMs, projectQueueId: options.projectQueueId,
+    historyBootstrap: options.historyBootstrap === true, retrospectiveDataRoot: options.retrospectiveDataRoot,
+    retrospectiveConfigRoot: options.retrospectiveConfigRoot, projectContextProvider: options.projectContextProvider,
+    retrospectiveRunner: options.retrospectiveRunner,
+  };
 }
 
 async function runtimeLocation(options) {
@@ -203,95 +191,187 @@ async function perform(options, writeStatus) {
   const apply = options.apply === true;
   const runtime = await runtimeLocation(options);
   const base = { apply, authorization: options.invocation === 'agent' ? 'device-opt-in' : apply ? 'manual-apply' : 'dry-run',
-    policy: { allowMajor: options.allowMajor === true, reconcileOwnership: options.reconcileOwnership === true },
-    runtime: { configPath: runtime.configPath, source: runtime.source, templateRoot: runtime.templateRoot, workspaceRoots: runtime.workspaceRoots } };
+    deviceUpdateTask: deviceUpdateTask(options.schedule || ''),
+    policy: {
+      allowMajor: options.allowMajor === true,
+      reconcileOwnership: options.reconcileOwnership === true,
+      projectApply: 'maintaining-device',
+      projectScope: 'manual-global-portfolio',
+      repositoryPublication: 'template-owned-settlement',
+      deviceCommitIntegration: 'observe-and-record-only',
+    },
+    runtime: {
+      configPath: runtime.configPath,
+      source: runtime.source,
+      sourceRoot: runtime.sourceRoot,
+      templateRoot: runtime.templateRoot,
+      workspaceRoots: runtime.workspaceRoots,
+    } };
   if (apply && runtime.source !== 'config') {
     const result = envelope('blocked', options, { ...base,
       reason: 'runtime activation requires device-local runtime.json; environment/fallback roots cannot be switched atomically' });
     if (writeStatus) await persist(options.statusPath, result);
     return result;
   }
-  let prepared, switched = false;
+  let prepared, installed, releases, deviceCommits, switched = false;
   try {
-    prepared = await prepareTemplateReleaseUpdate({ templateRoot: runtime.templateRoot, apply,
+    deviceCommits = await deviceCommitReport(runtime, options);
+    const pin = await readTemplateReleasePin(options);
+    prepared = await prepareTemplateReleaseUpdate({ templateRoot: runtime.templateRoot,
+      sourceRoot: runtime.sourceRoot, apply,
       releasesDirectory: options.releasesDirectory, temporaryDirectory: options.temporaryDirectory,
-      downloadTimeout: options.downloadTimeout, includePrerelease: options.includePrerelease, allowMajor: options.allowMajor });
-    const registration = await registeredTemplateProjects({ templateRoot: runtime.templateRoot, templateRealpath: runtime.templateRealpath,
-      templateId: prepared.current.source.templateId, deviceId: options.deviceId, runtimeWorkspaceRoots: runtime.workspaceRoots,
-      discoverRepositories: options.discoverRepositories });
+      downloadTimeout: options.downloadTimeout, includePrerelease: options.includePrerelease, allowMajor: options.allowMajor,
+      pinnedVersion: pin?.version || '' });
+    const resolveRegisteredProjects = options.resolveRegisteredProjects || registeredTemplateProjects;
+    const registration = await resolveRegisteredProjects(projectRegistrationOptions(runtime.templateRoot, runtime.templateRealpath,
+      prepared.current.source.templateId, runtime, options));
     const projects = plannedProjects(registration);
-    const releases = { current: release(prepared.current), candidate: release(prepared.candidate), rejected: prepared.rejected,
-      blockedMajor: prepared.blockedMajor || [] };
+    releases = { current: release(prepared.current), candidate: release(prepared.candidate), rejected: prepared.rejected,
+      blockedMajor: prepared.blockedMajor || [], withdrawn: prepared.withdrawn || [], abovePin: prepared.abovePin || [],
+      pin: pin || null, currentWithdrawn: prepared.currentWithdrawn || null };
     if (!prepared.candidate) {
-      const convergence = apply ? await syncRegisteredTemplateProjects(registration, {
-        templateRoot: runtime.templateRoot,
-        templateVersion: prepared.current.source.version,
-        fetchTimeout: options.projectFetchTimeout,
-        reconcileOwnership: options.reconcileOwnership,
-        inspectRepository: options.inspectRepository,
-        isExactWorktree: options.isExactWorktree,
-        auditRepository: options.auditRepository,
-        initializeRepository: options.initializeRepository,
-        syncRepository: options.syncRepository,
-        captureRepositoryState: options.captureRepositoryState,
-        projectStatePath: options.projectStatePath,
-        homeDir: options.homeDir,
-        platform: options.platform,
-        probeFilesystemMode: options.probeFilesystemMode,
-        env: env(options),
-        now: options.now,
-        readProjectStatus: options.readProjectStatus,
-        projectRoundBudgetMs: options.projectRoundBudgetMs,
-        clockMs: options.clockMs,
-        projectQueueId: options.projectQueueId,
-      }) : projects;
+      const maintainedSkills = apply
+        ? await syncMaintainedSkillsBundle(runtime.templateRoot, { ...options, apply: true })
+        : { status: 'skipped', mode: 'skipped', actions: [], reason: 'dry-run does not apply maintained Skill projections' };
+      const convergence = apply ? await convergeProjects(registration, options,
+        projectConvergenceOptions(runtime.templateRoot, prepared.current.source, options)) : projects;
+      const sentinel = apply ? activationSentinel([
+        surface('runtime', 'pass', releases.current, releases.current, 'verified-current-release'),
+        surface('global-assets', 'not-applicable', releases.current, null, 'no-release-change'),
+        surfaceFromRefresh('maintained-skills', maintainedSkills, releases.current),
+        surface('maintenance-agent', 'not-applicable', releases.current, null, 'no-release-change'),
+        surface('auto-update-agent', 'not-applicable', releases.current, null, 'no-release-change'),
+        surface('retrospective-agent', 'not-applicable', releases.current, null, 'no-release-change'),
+        projectSurface(convergence, releases.current),
+      ]) : null;
       const resultStatus = prepared.blockedMajor?.length ? 'blocked-major'
-        : prepared.rejected?.length ? 'failed'
-          : convergence.deferredCount || convergence.deferredWorkspaceCount ? 'deferred' : 'up-to-date';
+        : prepared.rejected?.length || sentinel?.status === 'fail' ? 'failed'
+          : prepared.currentWithdrawn || deviceCommits.status !== 'pass' || sentinel?.status === 'deferred'
+            || maintainedSkills.status === 'blocked' || convergence.maintainedSkills?.status === 'blocked'
+            || convergence.deferredCount || convergence.deferredWorkspaceCount ? 'deferred' : 'up-to-date';
+      const authority = deviceAuthority(deviceCommits);
       const result = envelope(resultStatus, options, { ...base,
-        updateApplied: false, releases, projects: convergence,
+        updateApplied: false, releases, deviceCommits, deviceAuthority: authority, maintainedSkills, projects: convergence,
+        ...(sentinel ? { activation: { runtimeSwitched: false, sentinel } } : {}),
         ...(prepared.blockedMajor?.length ? { reason: 'newer major release requires allow-major' }
-          : prepared.rejected?.length ? { reason: 'newer release candidates failed verification; automatic convergence will retry' } : {}) });
+          : prepared.rejected?.length ? { reason: 'newer release candidates failed verification; automatic convergence will retry' }
+            : prepared.currentWithdrawn ? { reason: `active release v${prepared.currentWithdrawn.version} is withdrawn (${prepared.currentWithdrawn.reason}); roll back with \`devrules template auto-update rollback --to <installed version> --apply\` or wait for a fixed release` }
+            : prepared.abovePin?.length ? { reason: `updates are pinned at v${pin.version}; ${prepared.abovePin.length} newer release(s) wait until \`devrules template auto-update unpin --apply\`` }
+            : sentinel?.status === 'fail' ? { reason: 'one or more current-release activation surfaces failed deterministic readback' }
+              : deviceCommits.status !== 'pass' ? { reason: deviceAuthorityReason(authority, 'device-local authority commit observation requires review; runtime convergence remains independent') }
+              : maintainedSkills.status === 'blocked' || convergence.maintainedSkills?.status === 'blocked' ? { reason: 'maintained Skill authority or projections are blocked; no local drift was overwritten' }
+                : sentinel?.status === 'deferred' ? { reason: 'current-release activation surfaces remain deferred' } : {}) });
       if (writeStatus) await persist(options.statusPath, result);
       return result;
     }
-    if (!apply) return envelope('update-available', options, { ...base, updateApplied: false, releases,
+    if (!apply) return envelope('update-available', options, { ...base, updateApplied: false, releases, deviceCommits,
       plannedReleasePath: prepared.releasePath, projects });
-    const installed = await installPreparedTemplateRelease(prepared);
+    installed = await installPreparedTemplateRelease(prepared);
     await switchRuntime(runtime, installed.path, options); switched = true;
-    let surfaces;
-    try { surfaces = await refreshSurfaces(installed.path, runtime, options); }
-    catch (error) {
-      const rollbackResult = await rollback(runtime, runtime.templateRoot, options); switched = !rollbackResult.runtime;
-      throw Object.assign(new Error(`device activation failed: ${error.message}`), { rollback: rollbackResult });
+    let runtimeSurface, surfaces, convergence, sentinel;
+    try {
+      runtimeSurface = await verifyActivatedRuntime(installed, releases.candidate, runtime, options);
+      surfaces = await refreshSurfaces(installed.path, runtime, options);
+      const installedRealpath = await fs.realpath(installed.path);
+      try {
+        convergence = await convergeInstalledTemplateProjects(installed.path,
+          projectRegistrationOptions(installed.path, installedRealpath, prepared.candidate.source.templateId,
+            runtime, options),
+          projectConvergenceOptions(installed.path, prepared.candidate.source, options), options);
+      } catch (error) {
+        error.activationSurface = 'projects';
+        error.completedSurfaces = surfaces;
+        throw error;
+      }
+      sentinel = activationSentinel([
+        runtimeSurface,
+        surfaceFromRefresh('global-assets', surfaces.globalAssets, releases.candidate),
+        surfaceFromRefresh('maintained-skills', surfaces.maintainedSkills, releases.candidate),
+        surfaceFromRefresh('maintenance-agent', surfaces.maintenanceAgent, releases.candidate),
+        surfaceFromRefresh('auto-update-agent', surfaces.autoUpdateAgent, releases.candidate),
+        surfaceFromRefresh('retrospective-agent', surfaces.retrospectiveAgent, releases.candidate),
+        projectSurface(convergence, releases.candidate),
+      ]);
+      if (sentinel.status === 'fail') {
+        throw Object.assign(new Error('one or more activation surfaces failed deterministic readback'), {
+          activationSentinel: sentinel,
+        });
+      }
     }
-    const convergence = await syncRegisteredTemplateProjects(registration, {
-      templateRoot: installed.path, templateVersion: prepared.candidate.source.version, fetchTimeout: options.projectFetchTimeout,
-      inspectRepository: options.inspectRepository, isExactWorktree: options.isExactWorktree,
-      auditRepository: options.auditRepository, initializeRepository: options.initializeRepository, syncRepository: options.syncRepository,
-      captureRepositoryState: options.captureRepositoryState, projectStatePath: options.projectStatePath,
-      homeDir: options.homeDir, platform: options.platform, probeFilesystemMode: options.probeFilesystemMode,
-      env: env(options), now: options.now, readProjectStatus: options.readProjectStatus,
-      projectRoundBudgetMs: options.projectRoundBudgetMs, clockMs: options.clockMs,
-      projectQueueId: options.projectQueueId,
-      reconcileOwnership: options.reconcileOwnership,
-    });
-    const result = envelope(convergence.deferredCount || convergence.deferredWorkspaceCount ? 'deferred' : 'pass', options, { ...base, updateApplied: true,
-      releases, installedRelease: installed, activation: { runtimeSwitched: true, templateRoot: installed.path, deviceSurfaces: surfaces }, projects: convergence });
-    await persist(options.statusPath, result);
+    catch (error) {
+      const failureSentinel = error.activationSentinel || sentinel
+        || failedActivationSentinel(releases.candidate, runtimeSurface, error);
+      if (activationRefreshDisposition(error) === 'reobserve') {
+        throw Object.assign(new Error(`device activation refresh reached its observation deadline; preserve the new runtime and re-observe before rollback: ${error.message}`), {
+          observationTimeout: true,
+          preserveRuntime: true,
+          activationSentinel: failureSentinel,
+        });
+      }
+      const rollbackResult = await rollback(runtime, runtime.templateRoot, options); switched = !rollbackResult.runtime;
+      throw Object.assign(new Error(`device activation failed: ${error.message}`), {
+        rollback: rollbackResult,
+        activationSentinel: failureSentinel,
+      });
+    }
+    const resultStatus = sentinel.status === 'deferred' || deviceCommits.status !== 'pass' ? 'deferred' : 'pass';
+    const authority = deviceAuthority(deviceCommits);
+    const result = envelope(resultStatus, options, { ...base, updateApplied: true,
+      releases, deviceCommits, deviceAuthority: authority, installedRelease: installed,
+      activation: { runtimeSwitched: true, templateRoot: installed.path, deviceSurfaces: surfaces, sentinel },
+      projects: convergence,
+      ...(deviceCommits.status !== 'pass'
+        ? { reason: deviceAuthorityReason(authority, 'device-local authority commit observation requires review; runtime convergence remains independent') }
+        : surfaces.maintainedSkills?.status === 'blocked' || convergence.maintainedSkills?.status === 'blocked'
+          ? { reason: 'maintained Skill authority or projections are blocked; no local drift was overwritten' } : {}) });
+    if (writeStatus) await persist(options.statusPath, result);
     return result;
   } catch (error) {
-    const result = envelope('failed', options, { ...base, updateApplied: false, reason: error.message,
-      activation: { runtimeSwitched: switched, rollback: error.rollback || null } });
+    const result = envelope('failed', options, { ...base, updateApplied: switched, reason: error.message,
+      ...(releases ? { releases } : {}),
+      ...(deviceCommits ? { deviceCommits } : {}),
+      ...(installed ? { installedRelease: installed } : {}),
+      activation: {
+        runtimeSwitched: switched,
+        rollback: error.rollback || null,
+        ...(error.activationSentinel ? { sentinel: error.activationSentinel } : {}),
+      } });
     if (writeStatus) await persist(options.statusPath, result);
     return result;
   } finally { await removePreparedTemplateRelease(prepared).catch(() => {}); }
 }
 
+async function persistAppliedAttempt(result, context) {
+  try {
+    const appended = await appendTemplateAutoUpdateHistory(result, context);
+    const completed = {
+      ...result,
+      attemptHistory: {
+        status: 'pass',
+        sequence: appended.sequence,
+        entryDigest: appended.entryDigest,
+      },
+    };
+    await persist(context.statusPath, completed);
+    return completed;
+  } catch {
+    const failure = {
+      ...result,
+      status: 'failed',
+      checkedAt: now(context),
+      reason: 'template auto-update attempt history could not be recorded safely',
+      attemptHistory: { status: 'invalid' },
+    };
+    await persist(context.statusPath, failure);
+    return failure;
+  }
+}
+
 export async function runTemplateAutoUpdate(options = {}) {
   const statusPath = path.resolve(options.statusPath || defaultTemplateAutoUpdateStatusPath(options));
   const lockPath = path.resolve(options.lockPath || defaultTemplateAutoUpdateLockPath(options));
-  const context = { ...options, statusPath, lockPath };
+  const historyPath = path.resolve(options.historyPath || defaultTemplateAutoUpdateHistoryPath(options));
+  const context = { ...options, statusPath, lockPath, historyPath };
   if (context.apply === true && context.invocation === 'agent' && context.deviceOptIn !== true) {
     return envelope('opt-in-required', context, { apply: true, statusPath, lockPath, reason: 'scheduled updates require installed device opt-in' });
   }
@@ -299,17 +379,60 @@ export async function runTemplateAutoUpdate(options = {}) {
   try {
     await recoverAbandonedTemplateAutoUpdateLock(lockPath);
     return await withFileLock(lockPath, async () => {
-      await persist(statusPath, envelope('running', context, { apply: true, authorization: context.invocation === 'agent' ? 'device-opt-in' : 'manual-apply' }));
-      try {
-        return await perform(context, true);
-      } catch (error) {
-        const failure = envelope('failed', context, { apply: true, updateApplied: false, reason: error.message });
-        await persist(statusPath, failure);
-        return failure;
+      const history = await readTemplateAutoUpdateHistory({ ...context, limit: 0 });
+      if (history.status === 'invalid') {
+        const blocked = envelope('blocked', context, {
+          apply: true,
+          authorization: context.invocation === 'agent' ? 'device-opt-in' : 'manual-apply',
+          updateApplied: false,
+          reason: 'template auto-update attempt history is invalid; preserve it and repair the ledger before applying another release',
+          attemptHistory: { status: 'invalid' },
+        });
+        await persist(statusPath, blocked);
+        return blocked;
       }
+      await persist(statusPath, envelope('running', context, { apply: true, authorization: context.invocation === 'agent' ? 'device-opt-in' : 'manual-apply' }));
+      let result;
+      try {
+        result = await perform(context, false);
+      } catch (error) {
+        result = envelope('failed', context, {
+          apply: true,
+          authorization: context.invocation === 'agent' ? 'device-opt-in' : 'manual-apply',
+          updateApplied: false,
+          reason: error.message,
+        });
+      }
+      return persistAppliedAttempt(result, context);
     });
   } catch (error) {
     if (/another devrules operation holds lock/.test(error.message)) return envelope('locked', context, { apply: true, statusPath, lockPath, reason: error.message });
     throw error;
   }
+}
+
+// Rollback to an installed immutable release holds the same lock as an update
+// run, so a scheduled update cannot interleave with the switch.
+export async function runTemplateReleaseRollback(options = {}) {
+  const lockPath = path.resolve(options.lockPath || defaultTemplateAutoUpdateLockPath(options));
+  const execute = () => rollbackTemplateRelease({
+    ...options,
+    resolveRuntime: () => runtimeLocation(options),
+    resolveReleasesDirectory: (templateRoot) => resolveTemplateAutoUpdateReleasesDirectory(templateRoot, options.releasesDirectory),
+    inspectRelease: options.inspectRelease || ((releaseRoot) => inspectRuntimeTemplateRelease(releaseRoot)),
+    activate: options.activate || (async (runtime, targetRoot, recoveryOptions) => {
+      const result = await rollback(runtime, targetRoot, { ...options, ...recoveryOptions });
+      if (result.runtime) {
+        try {
+          const inspected = await inspectRuntimeTemplateRelease(targetRoot);
+          result.readback = await verifyActivatedRuntime({ path: targetRoot }, release(inspected), runtime, options);
+        } catch (error) { result.runtime = false; result.errors.push(error.message); }
+      }
+      return result;
+    }),
+    convergeProjects: options.convergeProjects || rollbackTemplateProjects,
+  });
+  if (options.apply !== true) return execute();
+  await recoverAbandonedTemplateAutoUpdateLock(lockPath);
+  return withFileLock(lockPath, execute);
 }

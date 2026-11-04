@@ -18,7 +18,7 @@ short reason.
 ## 0. Activation, applicability, and status
 
 - Activation signal: <capability / journey / entry point / navigation /
-  surface ownership / product data ownership / visible state>
+  surface ownership / product data ownership / visible state / core-source conflict>
 - Applicability: <required / not_required>
 - Applicability evidence:
 - Risk tier: <light / standard / full / N/A>
@@ -68,14 +68,19 @@ raise the tier.
 All tiers complete this section with representative content on the target
 platform or channel.
 
-## 4. Sources and material conflicts
+## 4. Core-source coherence and material conflicts
 
-| Source or current behavior | Authority/confidence | Material conflict or assumption | Impact | Recommendation | Decision owner | Gate effect |
+| Affected sources or behavior | Conflicting claims or unsupported assumption | Product-level impact | Resolution class | Decision and evidence | Source updates | Gate effect |
 | --- | --- | --- | --- | --- | --- | --- |
-| <source> | <owner; high/medium/low> | <conflict / none> | <impact / N/A> | <recommendation> | <owner / N/A> | <blocker / later / none> |
+| <affected clauses only> | <conflict / none> | <user, journey, dependency, acceptance impact> | <evidence-resolvable / reversible-assumption / material-owner-choice> | <coherent decision and why> | <updated or superseded sources> | <blocker / bounded / none> |
 
-Record only conflicts material to the selected tier. Do not turn an inference
-into an approved requirement.
+Record only conflicts material to the selected tier. Judge them from the whole
+product rather than document order or implementation convenience. Do not turn
+an inference into an approved requirement, but do not escalate an
+evidence-resolvable source defect into a needless owner checkpoint. With write
+authority, apply the affected long-lived source updates before issuing `ready`;
+in a read-only review, keep dependent work blocked and provide the smallest
+proposed source delta.
 
 ## 5. Affected product model
 
@@ -182,13 +187,15 @@ Verdict rules:
 - `ready_with_reversible_assumptions`: only explicit, owned, bounded, and
   reversible assumptions remain.
 - `blocked`: an unresolved material decision would make implementation unsafe
-  or commit an unapproved high-impact direction.
+  or commit an unapproved high-impact direction. An unresolved core-source
+  conflict that controls dependent work is such a decision boundary.
 
 Missing `REQ-*`, `CAP-*`, `FLOW-*`, `SURFACE-*`, or `DEC-*` identifiers,
 optional sections, or a second IA option cannot alone produce `blocked`.
 
 ## 12. Long-lived source updates and N/A record
 
+- Core-source reconciliation: <resolved conflict, rationale, relations, and updated/superseded sources / N/A>
 - Requirements updates: <updates / N/A with reason>
 - Product/IA baseline updates: <updates / N/A with reason>
 - Design-system updates: <updates / N/A with reason>

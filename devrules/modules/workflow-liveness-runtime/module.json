@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "id": "workflow-liveness-runtime",
+  "revision": 11,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "hooks",
+  "summary": "Quiet workflow continuation through evidenced native host channels, with direct-user preemption, metadata-only private state and causal no-progress fusing.",
+  "provides": {
+    "capabilities": [
+      "workflow.continuation@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "routing-runtime"
+    ],
+    "capabilities": [
+      "routing.context-injection@1",
+      "receipt.verification@1"
+    ],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "file",
+      "source": "hooks/workflow-liveness-core.mjs"
+    },
+    {
+      "id": "contract",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "hooks/workflow-liveness-contract.mjs"
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "pi-workflow-liveness-extension.ts",
+        "device-maintenance-bootstrap-core.mjs"
+      ]
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-workflow-liveness-registration.ts"
+    },
+    {
+      "id": "wait-admission",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "hooks/workflow-wait-admission.mjs"
+    }
+  ],
+  "projections": {
+    "claude-code": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/workflow-liveness/claude-code",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "workflow.continuation@1"
+      ],
+      "requiredEvents": [
+        "onPrompt",
+        "onTurnEnd"
+      ],
+      "requiresModules": [
+        "routing-runtime"
+      ],
+      "requiresCapabilities": [
+        "routing.context-injection@1",
+        "receipt.verification@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "workflow-liveness-core.mjs"
+        },
+        {
+          "resource": "contract",
+          "target": "workflow-liveness-contract.mjs"
+        },
+        {
+          "resource": "wait-admission",
+          "target": "workflow-wait-admission.mjs"
+        }
+      ],
+      "limitations": [
+        "claude-code-native-eight-stop-continuation-cap-also-applies",
+        "no-background-runner",
+        "wait-evidence-is-structured-but-self-attested",
+        "completion-is-not-certified-by-tool-activity",
+        "ordinary-continuation-awaits-hidden-native-channel"
+      ]
+    },
+    "workbuddy": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/workflow-liveness/workbuddy",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "workflow.continuation@1"
+      ],
+      "requiredEvents": [
+        "onPrompt",
+        "onTurnEnd"
+      ],
+      "requiresModules": [
+        "routing-runtime"
+      ],
+      "requiresCapabilities": [
+        "routing.context-injection@1",
+        "receipt.verification@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "workflow-liveness-core.mjs"
+        },
+        {
+          "resource": "contract",
+          "target": "workflow-liveness-contract.mjs"
+        },
+        {
+          "resource": "wait-admission",
+          "target": "workflow-wait-admission.mjs"
+        }
+      ],
+      "limitations": [
+        "claude-code-native-eight-stop-continuation-cap-also-applies",
+        "no-background-runner",
+        "wait-evidence-is-structured-but-self-attested",
+        "interim-bridge-projects-the-claude-code-runtime-hook",
+        "completion-is-not-certified-by-tool-activity",
+        "ordinary-continuation-awaits-hidden-native-channel"
+      ]
+    },
+    "cursor": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/workflow-liveness/cursor",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "workflow.continuation@1"
+      ],
+      "requiredEvents": [
+        "onSessionStart",
+        "onPrompt",
+        "onTurnEnd"
+      ],
+      "requiresModules": [
+        "routing-runtime"
+      ],
+      "requiresCapabilities": [
+        "routing.context-injection@1",
+        "receipt.verification@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "workflow-liveness-core.mjs"
+        },
+        {
+          "resource": "contract",
+          "target": "workflow-liveness-contract.mjs"
+        },
+        {
+          "resource": "wait-admission",
+          "target": "workflow-wait-admission.mjs"
+        }
+      ],
+      "limitations": [
+        "cursor-native-loop-limit-also-applies",
+        "no-background-runner",
+        "wait-evidence-is-structured-but-self-attested",
+        "completion-is-not-certified-by-tool-activity",
+        "ordinary-continuation-awaits-hidden-native-channel"
+      ]
+    },
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/workflow-liveness/pi",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "workflow.continuation@1"
+      ],
+      "requiredEvents": [
+        "onSessionStart",
+        "onPrompt",
+        "onTurnEnd",
+        "onAgentSettled"
+      ],
+      "requiresModules": [
+        "routing-runtime",
+        "goal-kernel"
+      ],
+      "requiresCapabilities": [
+        "routing.context-injection@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "workflow-liveness-core.mjs"
+        },
+        {
+          "resource": "contract",
+          "target": "workflow-liveness-contract.mjs"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": ""
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-workflow-liveness-registration.ts"
+        },
+        {
+          "resource": "wait-admission",
+          "target": "workflow-wait-admission.mjs"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "workflow-liveness",
+        "after": [
+          "routing-runtime",
+          "goal-kernel"
+        ]
+      },
+      "limitations": [
+        "ordinary-workflow-only",
+        "durable-goal-retains-precedence",
+        "no-background-runner",
+        "wait-evidence-is-structured-but-self-attested",
+        "completion-is-not-certified-by-tool-activity",
+        "requires-native-agent-before-settle-pi-v1",
+        "windows-live-run-unverified"
+      ]
+    },
+    "codex": {
+      "strategy": "auto",
+      "channel": "global-hooks",
+      "adapterId": "devrules/workflow-liveness/codex",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": [
+        "workflow.continuation@1"
+      ],
+      "requiredEvents": [
+        "onPrompt",
+        "onTurnEnd",
+        "onBeforeTool"
+      ],
+      "requiresModules": [
+        "routing-runtime"
+      ],
+      "requiresCapabilities": [
+        "routing.context-injection@1",
+        "receipt.verification@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "workflow-liveness-core.mjs"
+        },
+        {
+          "resource": "contract",
+          "target": "workflow-liveness-contract.mjs"
+        },
+        {
+          "resource": "wait-admission",
+          "target": "workflow-wait-admission.mjs"
+        }
+      ],
+      "limitations": [
+        "native-goal-owns-scheduling-no-hook-wakeup",
+        "wait-evidence-is-structured-but-self-attested",
+        "native-goal-state-and-limits-remain-host-owned",
+        "completion-is-not-certified-by-tool-activity",
+        "ordinary-continuation-awaits-hidden-native-channel",
+        "stop-emits-no-visible-continuation",
+        "goal-fuse-cannot-call-host-goal-api"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "long-horizon-goal-continuity",
+      "product-development-lifecycle"
+    ],
+    "commands": [],
+    "capabilities": [
+      "workflow.continuation@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/workflow-liveness-selftest.mjs",
+      "test:scripts/workflow-liveness-module-selftest.mjs",
+      "test:scripts/claude-code-workflow-liveness-hook-selftest.mjs",
+      "test:scripts/cursor-workflow-liveness-hook-selftest.mjs",
+      "test:scripts/pi-workflow-liveness-selftest.mjs",
+      "test:scripts/workflow-wait-admission-selftest.mjs",
+      "test:scripts/codex-workflow-liveness-hook-selftest.mjs",
+      "test:scripts/codex-continuity-upgrade-selftest.mjs",
+      "test:scripts/hook-recovery-continuation-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "host-runtime-v2"
+    ],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:workflow-liveness-runtime",
+    "sourceRevision": "revision:11",
+    "reviewedAt": "2026-10-08",
+    "evidenceRefs": [
+      "repo:docs/host-runtime-v2-cursor-pi-liveness.md"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "workflow-liveness-runtime"
+  }
+}

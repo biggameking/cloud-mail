@@ -22,17 +22,23 @@ outputs:
   - client subscription-service contract
   - identity and data-retention policy
 case_sources:
-  - devrules/workflows/revenuecat-integration.md
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/revenuecat-integration.md
   - devrules/workflows/apple-app-store-launch.md
-last_reviewed: 2026-07-17
+  - devrules/workflows/multi-platform-product-development.md
+last_reviewed: 2026-08-06
 ---
 
 # RevenueCat Topology And App Architecture
 
 Use this reference after the main workflow routes a topology or architecture
 decision. Examples must be adapted to approved project facts.
+
+First establish provider-neutral catalog, validation, entitlement projection,
+offline, restore, revocation, and server-enforcement ownership in
+`templates/commerce/cross-platform-entitlement-contract.md`. This reference owns
+the RevenueCat adapter/topology, not the product capability definition.
 
 ## Official References
 

@@ -33,8 +33,19 @@ For each missing reusable component, use `design-new-component.md`. A managed
 repository may update `DESIGN.md`; a project-native repository records durable
 decisions in its own source of truth.
 
+If the component inventory exposes a real compatible-stack gap, use the
+automatic project-first sourcing lane in `ui-execution-contract.md`. Inspect and
+adopt only the smallest bounded external item; the page still owns authentic
+content, state integration, responsive behavior, accessibility, motion, and
+fresh rendered acceptance.
+
 ## 3. Build around authentic content and states
 
+- If visual direction is open, choose the dominant structural family and record
+  a compact direction card before styling. For a high-impact brief with several
+  credible choices, compare a small set of structurally distinct candidates
+  with the same authentic content; routine pages inside a settled system skip
+  this exploration.
 - Keep one clear primary task; secondary actions should reflect real priority.
 - Use representative short, long, empty, restricted, loading, error, and recovery
   content as applicable rather than idealized placeholders.
@@ -49,9 +60,11 @@ Run repository-native focused tests, lint/typecheck/build, visual tests, or
 preview commands that actually exist. Managed design checks apply only when the
 repository has adopted and declared them.
 
-Inspect the primary path plus at least one relevant non-happy state on target
-devices/viewports. Check appearance modes and accessibility behavior affected by
-the change.
+Inspect fresh rendered pixels for the primary path plus at least one relevant
+non-happy state on target devices/viewports. Diagnose hierarchy, composition,
+rhythm, type, color, assets, overflow, and responsive transformation; repair the
+dominant visible residual and render again while material defects remain. Check
+appearance modes and accessibility behavior affected by the change.
 
 ## Completion
 

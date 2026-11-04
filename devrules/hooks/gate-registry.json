@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "description": "Generated gate-guard projection compiled from rule frontmatter compile blocks; edit the rules, not this file.",
+  "generatedFrom": [
+    "rules/hosted-automation-policy.md",
+    "rules/safeguard.md",
+    "rules/safety-bottom-line.md",
+    "rules/self-iteration-delivery.md",
+    "workflows/git-multi-device-sync.md",
+    "workflows/shared-source-safety.md"
+  ],
+  "rules": [
+    {
+      "ruleId": "hosted-automation-policy",
+      "rulePath": "devrules/rules/hosted-automation-policy.md",
+      "mode": "enforce",
+      "escape": "GitHub source history, backup, review metadata, issue templates, and other non-workflow repository metadata remain allowed; project verification must run locally or through another explicitly selected non-GitHub-Actions system.",
+      "protect": [
+        {
+          "tools": [
+            "edit",
+            "write",
+            "apply_patch"
+          ],
+          "path": "**/.github/workflows/**",
+          "remediation": "Do not create or modify GitHub Actions workflows. Replace the intended gate with repository-native local verification and record its command in the project-owned verification contract."
+        },
+        {
+          "tools": [
+            "bash",
+            "exec_command",
+            "shell"
+          ],
+          "command": "(?:^|[\\\\/\\s\\x27\\x22`])\\.github[\\\\/]+workflows(?:[\\\\/\\s\\x27\\x22`]|$)",
+          "remediation": "Do not create, generate, copy, or modify GitHub Actions under .github/workflows through shell commands. Implement the same verification as a repository-native local command instead."
+        }
+      ]
+    },
+    {
+      "ruleId": "safeguard",
+      "rulePath": "devrules/rules/safeguard.md",
+      "mode": "enforce",
+      "escape": "Use a content-free DevRules status/probe or a bounded credential workflow that returns only presence, identity, state, exit status, and cleanup evidence. Secret values and secret-tainted output are never an allowed escape.",
+      "protect": [
+        {
+          "tools": [
+            "read",
+            "read_file",
+            "view"
+          ],
+          "path": "**/.env.local",
+          "remediation": "Use a content-free presence probe; direct file reads are not permitted for secret-bearing compatibility files."
+        },
+        {
+          "tools": [
+            "read",
+            "read_file",
+            "view"
+          ],
+          "path": "**/.git-credentials",
+          "remediation": "Use the native credential authority's status interface; never open the credential file in an Agent-visible reader."
+        },
+        {
+          "tools": [
+            "read",
+            "read_file",
+            "view"
+          ],
+          "path": "**/.netrc",
+          "remediation": "Use the native credential authority's status interface; never open the credential file in an Agent-visible reader."
+        },
+        {
+          "tools": [
+            "read",
+            "read_file",
+            "view"
+          ],
+          "path": "**/id_rsa",
+          "remediation": "Inspect only key metadata or public-key identity through a secure adapter; never read the private key."
+        },
+        {
+          "tools": [
+            "read",
+            "read_file",
+            "view"
+          ],
+          "path": "**/id_ed25519",
+          "remediation": "Inspect only key metadata or public-key identity through a secure adapter; never read the private key."
+        }
+      ]
+    },
+    {
+      "ruleId": "safety-bottom-line",
+      "rulePath": "devrules/rules/safety-bottom-line.md",
+      "mode": "observe",
+      "escape": "Read-only diagnosis always passes; a verified disposable Development/test store that is isolated and reproducible is outside the gate.",
+      "protect": [
+        {
+          "tools": [
+            "bash",
+            "exec_command",
+            "shell"
+          ],
+          "mode": "enforce",
+          "command": "(?:^|[;&|]\\s*)\\s*(?:sudo\\s+)?rm\\s+(?:--?[^\\s]+\\s+)+(?:[^\\s;&|]+\\s+)*?[\\x27\\\"]?(?:/|~|\\$HOME|\\$\\{HOME\\}|/(?:Users|home)/[^/\\s\\x27\\\"]+)/?[\\x27\\\"]?(?=[\\s;&|]|$)",
+          "remediation": "Root/home erasure is blocked. Resolve a bounded recoverable descendant or use the exact-authority device workflow; these command-only adapters cannot verify a human approval packet."
+        },
+        {
+          "tools": [
+            "bash"
+          ],
+          "command": "\\brm\\s+(?:-{1,2}[a-zA-Z]+\\s+)+[\\x27\\\"]?(?:/(?=[\\s\\x27\\\"]|$)|/(?:Users|home)/|~|\\$HOME)",
+          "remediation": "Resolve the exact target and prove the bounded descendant; prefer platform Trash or a recoverable move over rm -rf on root/home/workspace targets (rules/safety-bottom-line.md Recoverable Deletion Default)."
+        },
+        {
+          "tools": [
+            "bash"
+          ],
+          "mode": "enforce",
+          "command": "\\b(?:diskutil\\s+erase(?:Disk|Volume|optical)|mkfs(?:\\.[a-z0-9]+)?\\b|dd\\s+[^|;&]*\\bof=/dev/(?:r?disk|sd[a-z]|nvme))",
+          "remediation": "Volume/device erasure is a hard gate. Present the approval packet (exact target, blast radius, recovery evidence) and obtain explicit human authority first (rules/safety-bottom-line.md gate 3)."
+        },
+        {
+          "tools": [
+            "bash"
+          ],
+          "mode": "enforce",
+          "command": "\\b(?:csrutil\\s+disable|fdesetup\\s+disable|spctl\\s+--master-disable)\\b",
+          "remediation": "Disabling a host security boundary is a hard gate; least-privilege project-level solutions do not weaken host security (rules/safety-bottom-line.md gate 3)."
+        },
+        {
+          "tools": [
+            "bash"
+          ],
+          "command": "\\b(?:DROP\\s+(?:DATABASE|SCHEMA|TABLE)\\b|TRUNCATE\\s+TABLE\\b)",
+          "remediation": "Authoritative/Production store destruction requires a fresh recoverable snapshot, restore evidence, and the applicable production change plan; prefer contract/roll-forward migration or reversible deprecation (rules/safety-bottom-line.md gate 1)."
+        }
+      ]
+    },
+    {
+      "ruleId": "self-iteration-delivery",
+      "rulePath": "devrules/rules/self-iteration-delivery.md",
+      "mode": "enforce",
+      "escape": "Direct, fully validated updates committed to the authoritative main branch remain governed by the normal finalization contract. A cloud direct-main write additionally requires the user's explicit bounded exception; normal cloud development is PR-first and requires a delivery packet.",
+      "protect": []
+    },
+    {
+      "ruleId": "git-multi-device-sync",
+      "rulePath": "devrules/workflows/git-multi-device-sync.md",
+      "mode": "observe",
+      "escape": "Read-only git inspection (status, log, diff, fetch, rev-parse) always passes; --force-with-lease after a fresh fetch is the narrower form.",
+      "protect": [
+        {
+          "tools": [
+            "bash"
+          ],
+          "command": "\\bgit\\s+push\\b[^|;&]*(?:\\s-f(?![\\w-])|\\s--force(?![\\w-]))",
+          "remediation": "Do not force shared history. Fetch, run `devrules repo preflight`, resolve divergence on the primary worktree/default branch, then republish through publish-readiness (workflows/git-multi-device-sync.md Hard gates)."
+        }
+      ]
+    },
+    {
+      "ruleId": "shared-source-safety",
+      "rulePath": "devrules/workflows/shared-source-safety.md",
+      "mode": "observe",
+      "scope": {
+        "sourceRootOnly": true
+      },
+      "escape": "hooks.local.json, memory/**, docs/** and ordinary project files stay routine; only the shared authority surfaces are checkpoint-protected.",
+      "protect": [
+        {
+          "tools": [
+            "edit",
+            "write"
+          ],
+          "path": "devrules/routing/**",
+          "remediation": "Author routing changes in the catalog manifests and compile; for direct source edits run `devrules source checkpoint` first and `devrules source reconcile` after (workflows/shared-source-safety.md)."
+        },
+        {
+          "tools": [
+            "edit",
+            "write"
+          ],
+          "path": "devrules/registry/**",
+          "remediation": "Registry state is checkpoint-protected on the mutable shared source; classify and checkpoint unique bytes, then reconcile (workflows/shared-source-safety.md)."
+        },
+        {
+          "tools": [
+            "edit",
+            "write"
+          ],
+          "path": "devrules/hooks/hooks.json",
+          "remediation": "hooks.json is generated; author in routing/root.json + routing/domains/*.json and run the catalog compile instead of editing the registry (hooks/README.md)."
+        }
+      ]
+    }
+  ]
+}

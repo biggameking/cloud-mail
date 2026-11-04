@@ -1,0 +1,9 @@
+{
+  "action": "navigation",
+  "lane": "in-app-browser",
+  "baselineState": "authenticated-target",
+  "currentState": "authenticated-target",
+  "signals": [],
+  "repeatCount": 0,
+  "stateChangedSinceLastRead": false
+}

@@ -23,12 +23,7 @@ outputs:
   - desktop release plan
   - secure local runtime notes
 case_sources:
-  - SetMail architecture and release runbook
-  - AutoMedia desktop completion audit
-  - DeGit Tauri services and CLI bridge
-  - planner-v0 desktop lane and native bridge SDK
-  - Mori and NovelX Tauri runtimes
-  - FrameCast browser extension/storage patterns
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
   - devrules/workflows/debug-root-cause.md

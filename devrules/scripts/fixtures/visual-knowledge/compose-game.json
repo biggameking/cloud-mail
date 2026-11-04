@@ -1,0 +1,11 @@
+{
+  "asset_role": "playable alchemist character",
+  "game_context": "an original isometric cooperative forest-crafting game",
+  "gameplay_function": "mid-range support who marks ingredients and deploys healing fields",
+  "camera": "isometric gameplay camera",
+  "view": "gameplay silhouette plus orthographic construction views",
+  "scale": "readable at 96 pixels character height",
+  "consistency_anchor": "round satchel, triangular hood, teal team cloth, amber reagent vials",
+  "deliverables": ["gameplay silhouette", "front/side/back", "three ability poses", "material callouts"],
+  "engine_constraints": "No polygon, texture, or rig budgets are assumed; return concept and production questions separately"
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "resident-operator",
+  "revision": 38,
+  "archetypes": ["capability"],
+  "owner": "scripts/devrules-lib/resident",
+  "summary": "Device-resident continuation of user-initiated durable goals: session discovery with goal replay, presence-gated adoption through the existing Goal runner, budget/cooldown policy, metadata-only audit and a device-local scheduler agent.",
+  "provides": { "capabilities": ["resident.supervision@1"] },
+  "requires": {
+    "modules": ["capability-runtime-foundation", "goal-kernel"],
+    "capabilities": ["goal.persistence@1"],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/resident",
+      "files": [
+        "agent.mjs",
+        "agents.mjs",
+        "audit.mjs",
+        "brief.mjs",
+        "check-runner.mjs",
+        "codex-host.mjs",
+        "command.mjs",
+        "contract.mjs",
+        "conversation.mjs",
+        "discovery.mjs",
+        "directive.mjs",
+        "escalations.mjs",
+        "executor.mjs",
+        "feedback.mjs",
+        "mission-runner.mjs",
+        "policy.mjs",
+        "reflect.mjs",
+        "portfolio.mjs",
+        "presence.mjs",
+        "store.mjs",
+        "supervisor.mjs",
+        "understanding.mjs"
+      ]
+    },
+    {
+      "id": "goal-runner",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "scripts/devrules-lib/pi-goal-runner.mjs"
+    },
+    {
+      "id": "goal-runner-lease",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "scripts/devrules-lib/goal-runner-lease.mjs"
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-resident-heartbeat-extension.ts"
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-resident-operator-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/resident-operator",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "default",
+      "capabilities": ["resident.supervision@1"],
+      "requiredEvents": ["onSessionStart"],
+      "requiresModules": ["capability-runtime-foundation", "goal-kernel"],
+      "requiresCapabilities": [],
+      "resources": [
+        { "resource": "pi-adapter", "target": "pi-resident-heartbeat-extension.ts" },
+        { "resource": "pi-registration", "target": "pi-module-resident-operator-registration.ts" }
+      ],
+      "registration": { "resource": "pi-registration", "service": "resident-operator", "after": ["goal-kernel"] },
+      "limitations": [
+        "pi-side-role-is-the-presence-heartbeat-only",
+        "adoption-executes-through-the-cli-goal-runner",
+        "goal-only-adoption",
+        "scheduler-installation-requires-explicit-ensure-agent"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": ["resident-operator-supervision"],
+    "commands": ["resident"],
+    "capabilities": ["resident.supervision@1"]
+  },
+  "policy": {
+    "effects": ["local-read", "local-write"],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "explicit-opt-in"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/resident-operator-selftest.mjs",
+      "test:scripts/resident-operator-agent-selftest.mjs",
+      "test:scripts/resident-operator-runtime-smoke.mjs",
+      "test:scripts/resident-operator-bridge-selftest.mjs",
+      "test:scripts/resident-operator-notify-selftest.mjs",
+      "test:scripts/resident-operator-escalations-selftest.mjs",
+      "test:scripts/resident-operator-audit-selftest.mjs",
+      "test:scripts/resident-operator-conversation-selftest.mjs",
+      "test:scripts/resident-operator-reflection-selftest.mjs",
+      "test:scripts/resident-operator-feedback-selftest.mjs",
+      "test:scripts/resident-operator-mission-selftest.mjs",
+      "test:scripts/resident-operator-check-runner-selftest.mjs",
+      "test:scripts/resident-operator-understanding-selftest.mjs",
+      "test:scripts/resident-operator-codex-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": { "aliases": ["resident"], "conflicts": [], "supersedes": [] },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:resident-operator",
+    "sourceRevision": "revision:38",
+    "reviewedAt": "2026-09-29",
+    "evidenceRefs": ["repo:docs/operator-residency/implementation-ledger.md"]
+  },
+  "lifecycle": { "implementationId": "resident-operator" }
+}

@@ -21,11 +21,7 @@ outputs:
   - bridge contract
   - security checklist
 case_sources:
-  - SetMail Tauri IPC architecture
-  - DeGit Tauri API modules
-  - planner-v0 native bridge SDK
-  - Mori channel and command modules
-  - RealEx command/service split
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

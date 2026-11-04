@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "integrate-game-production-tools",
+  "revision": 1,
+  "archetypes": [
+    "skill"
+  ],
+  "owner": "templates/global-skills/integrate-game-production-tools",
+  "summary": "Managed game-production source assessment, Capability Pack, adapter, lifecycle, and project-binding Skill.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "skill-assets",
+      "kind": "skill",
+      "mode": "set",
+      "source": "templates/global-skills/integrate-game-production-tools",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/assessments/alayaworld.json",
+        "assets/assessments/godogen.json",
+        "assets/assessments/infiplot.json",
+        "assets/assessments/opengame.json",
+        "assets/assessments/u3-sdk.json",
+        "assets/catalog/integration-catalog.json",
+        "assets/packs/godogen-asset-generate/1.0.0/lifecycle-ledger.json",
+        "assets/packs/godogen-asset-generate/1.0.0/method.md",
+        "assets/packs/godogen-asset-generate/1.0.0/pack.json",
+        "assets/packs/godogen-asset-generate/1.0.0/transformation-ledger.json",
+        "assets/packs/godogen-proof-loop/1.0.0/lifecycle-ledger.json",
+        "assets/packs/godogen-proof-loop/1.0.0/method.md",
+        "assets/packs/godogen-proof-loop/1.0.0/pack.json",
+        "assets/packs/godogen-proof-loop/1.0.0/transformation-ledger.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/lifecycle-ledger.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/method.md",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/pack.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/transformation-ledger.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/lifecycle-ledger.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/method.md",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/pack.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/transformation-ledger.json",
+        "assets/schemas/assessment.schema.json",
+        "assets/schemas/capability-feedback.schema.json",
+        "assets/schemas/capability-pack-lifecycle.schema.json",
+        "assets/schemas/capability-pack.schema.json",
+        "assets/schemas/catalog-entry.schema.json",
+        "assets/schemas/integration-catalog.schema.json",
+        "assets/schemas/integration.schema.json",
+        "assets/schemas/integrations-lock.schema.json",
+        "assets/schemas/project-binding.schema.json",
+        "assets/schemas/run-manifest.schema.json",
+        "assets/schemas/transformation-ledger.schema.json",
+        "references/adapter-contract.md",
+        "references/capability-pack-system.md",
+        "references/governance-policy.md",
+        "references/repository-assessment.md",
+        "route-hints.json",
+        "scripts/_common.py",
+        "scripts/adapters/__init__.py",
+        "scripts/adapters/base.py",
+        "scripts/adapters/godogen.py",
+        "scripts/adapters/opengame.py",
+        "scripts/bind_capability.py",
+        "scripts/evaluate_assessment.py",
+        "scripts/inspect_repository.py",
+        "scripts/promote_assessment.py",
+        "scripts/record_capability_feedback.py",
+        "scripts/run_adapter.py",
+        "scripts/select_capability.py",
+        "scripts/selftest.py",
+        "scripts/transition_capability_pack.py",
+        "scripts/validate_capability_packs.py",
+        "scripts/validate_lock.py",
+        "scripts/validate_registry.py"
+      ]
+    }
+  ],
+  "projections": {
+    "codex": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "integrate-game-production-tools"
+        }
+      ],
+      "limitations": []
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "integrate-game-production-tools"
+        }
+      ],
+      "limitations": []
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "integrate-game-production-tools"
+        }
+      ],
+      "limitations": [
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "integrate-game-production-tools"
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "game-development"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "public-network",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:templates/global-skills/integrate-game-production-tools/scripts/selftest.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "skill": {
+      "id": "integrate-game-production-tools",
+      "resource": "skill-assets",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/assessments/alayaworld.json",
+        "assets/assessments/godogen.json",
+        "assets/assessments/infiplot.json",
+        "assets/assessments/opengame.json",
+        "assets/assessments/u3-sdk.json",
+        "assets/catalog/integration-catalog.json",
+        "assets/packs/godogen-asset-generate/1.0.0/lifecycle-ledger.json",
+        "assets/packs/godogen-asset-generate/1.0.0/method.md",
+        "assets/packs/godogen-asset-generate/1.0.0/pack.json",
+        "assets/packs/godogen-asset-generate/1.0.0/transformation-ledger.json",
+        "assets/packs/godogen-proof-loop/1.0.0/lifecycle-ledger.json",
+        "assets/packs/godogen-proof-loop/1.0.0/method.md",
+        "assets/packs/godogen-proof-loop/1.0.0/pack.json",
+        "assets/packs/godogen-proof-loop/1.0.0/transformation-ledger.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/lifecycle-ledger.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/method.md",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/pack.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/transformation-ledger.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/lifecycle-ledger.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/method.md",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/pack.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/transformation-ledger.json",
+        "assets/schemas/assessment.schema.json",
+        "assets/schemas/capability-feedback.schema.json",
+        "assets/schemas/capability-pack-lifecycle.schema.json",
+        "assets/schemas/capability-pack.schema.json",
+        "assets/schemas/catalog-entry.schema.json",
+        "assets/schemas/integration-catalog.schema.json",
+        "assets/schemas/integration.schema.json",
+        "assets/schemas/integrations-lock.schema.json",
+        "assets/schemas/project-binding.schema.json",
+        "assets/schemas/run-manifest.schema.json",
+        "assets/schemas/transformation-ledger.schema.json",
+        "references/adapter-contract.md",
+        "references/capability-pack-system.md",
+        "references/governance-policy.md",
+        "references/repository-assessment.md",
+        "route-hints.json",
+        "scripts/_common.py",
+        "scripts/adapters/__init__.py",
+        "scripts/adapters/base.py",
+        "scripts/adapters/godogen.py",
+        "scripts/adapters/opengame.py",
+        "scripts/bind_capability.py",
+        "scripts/evaluate_assessment.py",
+        "scripts/inspect_repository.py",
+        "scripts/promote_assessment.py",
+        "scripts/record_capability_feedback.py",
+        "scripts/run_adapter.py",
+        "scripts/select_capability.py",
+        "scripts/selftest.py",
+        "scripts/transition_capability_pack.py",
+        "scripts/validate_capability_packs.py",
+        "scripts/validate_lock.py",
+        "scripts/validate_registry.py"
+      ],
+      "legacyFileDigests": {}
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:integrate-game-production-tools",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-21",
+    "evidenceRefs": [
+      "test:templates/global-skills/integrate-game-production-tools/scripts/selftest.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  }
+}

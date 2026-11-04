@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "recordType": "ios-physical-device-test-receipt",
+  "sessionId": "<candidate>-<lane>-<logical-device>-<timestamp>",
+  "candidate": {
+    "candidateId": "ios-<marketing-version>-<build-number>",
+    "platform": "ios",
+    "marketingVersion": "<marketing-version>",
+    "buildNumber": "<build-number>",
+    "sourceCommit": "<40-character-git-commit>",
+    "appleBuildId": "<app-store-connect-build-id>",
+    "ipaSha256": "<64-character-ipa-sha256>",
+    "distribution": "testflight-internal",
+    "bundleId": "<bundle-id>",
+    "teamId": "<team-id>"
+  },
+  "product": {
+    "deploymentTarget": "<ios-deployment-target>",
+    "requiredDeviceClasses": [
+      "iphone"
+    ]
+  },
+  "device": {
+    "logicalRef": "lab-iphone-primary",
+    "model": "<device-model>",
+    "deviceClass": "iphone",
+    "osVersion": "<installed-os-version>",
+    "connection": "usb",
+    "containsPersonalData": false
+  },
+  "support": {
+    "toolchain": {
+      "minimumDeviceOs": "15.0",
+      "checkedAt": "2026-07-30T00:00:00.000Z",
+      "source": "https://developer.apple.com/xcode/system-requirements"
+    },
+    "testFlight": {
+      "minimumDeviceOs": "16.0",
+      "checkedAt": "2026-07-30T00:00:00.000Z",
+      "source": "https://apps.apple.com/app/testflight/id899247664"
+    },
+    "mirroring": {
+      "minimumDeviceOs": "18.0",
+      "checkedAt": "2026-07-30T00:00:00.000Z",
+      "source": "https://support.apple.com/120421"
+    }
+  },
+  "session": {
+    "lane": "testflight-mirroring",
+    "unattendedRequested": true,
+    "macSleepPolicy": "bounded-caffeinate",
+    "phoneLockPolicy": "locked-for-mirroring",
+    "mirroringAuth": "authenticate-automatically",
+    "bootstrap": {
+      "testFlightInstalled": {
+        "status": "passed",
+        "evidence": "<reviewed-evidence-reference>"
+      },
+      "mirroringPaired": {
+        "status": "passed",
+        "evidence": "<reviewed-evidence-reference>"
+      }
+    },
+    "completedAt": "<iso-8601-timestamp>"
+  },
+  "tests": [
+    {
+      "id": "SMOKE-LAUNCH",
+      "status": "passed",
+      "evidence": "<xcresult-screenshot-log-or-review-reference>",
+      "notes": ""
+    }
+  ],
+  "defects": [],
+  "resolvedDefectIds": [],
+  "outcome": "passed"
+}

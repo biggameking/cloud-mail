@@ -23,10 +23,7 @@ outputs:
   - UI state checklist
   - verification checklist
 case_sources:
-  - planner-v0 offline oplog and sync runner
-  - NovelEditor offline queue probes
-  - DeGit runtime job runners
-  - SetMail SMTP queue
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

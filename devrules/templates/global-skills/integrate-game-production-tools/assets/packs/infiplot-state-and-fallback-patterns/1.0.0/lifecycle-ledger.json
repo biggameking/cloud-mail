@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "pack_id": "infiplot.state-and-fallback-patterns",
+  "pack_version": "1.0.0",
+  "transitions": [
+    {"transition_id": "LIFE-001", "from": null, "to": "draft", "reason": "Materialized only the code-independent state, parallel-candidate, and fallback method from the prior assessment.", "evidence": ["assets/assessments/infiplot.json", "transformation-ledger.json"], "changed_at": "2026-08-21T00:00:00Z"},
+    {"transition_id": "LIFE-002", "from": "draft", "to": "validated", "reason": "Pack structure, fixed AGPL source evidence, omissions, state authority, and digest passed deterministic validation.", "evidence": ["python scripts/validate_capability_packs.py"], "changed_at": "2026-08-21T00:00:01Z"},
+    {"transition_id": "LIFE-003", "from": "validated", "to": "pilot", "reason": "Retained prior method eligibility under AGPL, provider, and data-minimization review while excluding upstream code.", "evidence": ["assets/catalog/integration-catalog.json", "assets/assessments/infiplot.json"], "changed_at": "2026-08-21T00:00:02Z"},
+    {"transition_id": "LIFE-004", "from": "pilot", "to": "trusted", "reason": "Code-independent method boundaries, catalog selection, pack validation, and lock regression evidence passed without promoting an executable runtime.", "evidence": ["python scripts/selftest.py", "python scripts/validate_registry.py"], "changed_at": "2026-08-21T00:00:03Z"}
+  ]
+}

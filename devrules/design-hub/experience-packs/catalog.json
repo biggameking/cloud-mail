@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-catalog",
+  "experiences": [
+    {
+      "id": "agent-workspace",
+      "name": "Agent Workspace",
+      "version": "1.0.0",
+      "description": "An observable agent workspace that keeps plan, execution, approvals, tools, and deliverables in one controllable surface.",
+      "layout": "operator",
+      "tags": [
+        "agent",
+        "workspace",
+        "tools",
+        "artifacts"
+      ],
+      "suitableFor": [
+        "agent operators",
+        "long-running task execution",
+        "tool-rich assistants"
+      ],
+      "notFor": [
+        "single-turn marketing chat",
+        "purely decorative demos"
+      ],
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "rightsMode": "original",
+      "preview": "dist/scenarios/happy-path.html",
+      "scenarioCount": 6,
+      "digest": "186d4b1d4825cddb288af863fb6937fc414a1f2f6130674bb948f7b710e50644"
+    },
+    {
+      "id": "approval-operations",
+      "name": "Approval Operations",
+      "version": "1.0.0",
+      "description": "A human-in-the-loop operations queue for inspecting risk, approving, denying, requesting changes, and recovering work.",
+      "layout": "queue",
+      "tags": [
+        "hitl",
+        "approval",
+        "operations",
+        "risk"
+      ],
+      "suitableFor": [
+        "high-impact automation",
+        "compliance review",
+        "content or deployment approval"
+      ],
+      "notFor": [
+        "zero-risk read-only actions",
+        "decorative confirmation dialogs"
+      ],
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "rightsMode": "original",
+      "preview": "dist/scenarios/happy-path.html",
+      "scenarioCount": 6,
+      "digest": "eda768fe1f5f4e7cd1126f3bba12aa9607044cec06c7f888645c970c151aac4e"
+    },
+    {
+      "id": "artifact-studio",
+      "name": "Artifact Studio",
+      "version": "1.0.0",
+      "description": "A design and artifact workflow from brief through direction, system, production, critique, refinement, evidence, and handoff.",
+      "layout": "studio",
+      "tags": [
+        "artifact",
+        "design-workflow",
+        "critique",
+        "handoff"
+      ],
+      "suitableFor": [
+        "design systems",
+        "documents and decks",
+        "creative production"
+      ],
+      "notFor": [
+        "one-shot unreviewed generation",
+        "fabricated product evidence"
+      ],
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "rightsMode": "original",
+      "preview": "dist/scenarios/happy-path.html",
+      "scenarioCount": 6,
+      "digest": "20a37699fc28564dde1f948d0836b366b49aad4b23afc5c3557d8021e939b193"
+    },
+    {
+      "id": "copilot-canvas",
+      "name": "Copilot Canvas",
+      "version": "1.0.0",
+      "description": "A contextual copilot beside a shared product canvas, preserving the product as the primary surface.",
+      "layout": "canvas",
+      "tags": [
+        "copilot",
+        "canvas",
+        "shared-state",
+        "context"
+      ],
+      "suitableFor": [
+        "editors",
+        "creative tools",
+        "data workbenches"
+      ],
+      "notFor": [
+        "agent-only chat products",
+        "unbounded autonomous control"
+      ],
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "rightsMode": "original",
+      "preview": "dist/scenarios/happy-path.html",
+      "scenarioCount": 6,
+      "digest": "8cd98d762570b48166eca26953b3bc68c68419cf733738cafd854e889170d2ed"
+    },
+    {
+      "id": "generative-dashboard",
+      "name": "Guardrailed Generative Dashboard",
+      "version": "1.0.0",
+      "description": "A catalog-constrained dynamic dashboard whose components, data bindings, and actions remain host-controlled.",
+      "layout": "dashboard",
+      "tags": [
+        "generative-ui",
+        "dashboard",
+        "catalog",
+        "schema"
+      ],
+      "suitableFor": [
+        "adaptive analytics",
+        "operational summaries",
+        "structured agent output"
+      ],
+      "notFor": [
+        "untrusted arbitrary HTML",
+        "invented business metrics"
+      ],
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "rightsMode": "original",
+      "preview": "dist/scenarios/happy-path.html",
+      "scenarioCount": 6,
+      "digest": "0b076ee81621f5a8a769377c7af1eee187f15e3ef09ab9950845ae59b2cf2e4a"
+    },
+    {
+      "id": "narrative-scroll",
+      "name": "Narrative Scroll",
+      "version": "1.0.0",
+      "description": "A user-controlled narrative sequence with explicit checkpoints, interruption safety, approval branches, restoration, and motion-independent meaning.",
+      "layout": "narrative",
+      "tags": [
+        "narrative",
+        "scroll",
+        "checkpoints",
+        "reduced-motion"
+      ],
+      "suitableFor": [
+        "editorial features",
+        "guided product stories",
+        "cultural exhibits"
+      ],
+      "notFor": [
+        "essential tasks hidden by motion",
+        "dense repeated operations",
+        "forced autoplay"
+      ],
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "rightsMode": "original",
+      "preview": "dist/scenarios/happy-path.html",
+      "scenarioCount": 6,
+      "digest": "79cf933165e5728d60e4e191ea8d98cd21d06a916aba0a46fccb3a82df2bdce1"
+    },
+    {
+      "id": "research-trace",
+      "name": "Research Trace",
+      "version": "1.0.0",
+      "description": "An observable browser and research workspace with action history, source evidence, before-after state, replay, and deliverables.",
+      "layout": "trace",
+      "tags": [
+        "research",
+        "browser",
+        "trace",
+        "replay"
+      ],
+      "suitableFor": [
+        "deep research",
+        "browser agents",
+        "computer-use review"
+      ],
+      "notFor": [
+        "opaque autonomous browsing",
+        "uncited reports"
+      ],
+      "platforms": [
+        "web",
+        "native"
+      ],
+      "rightsMode": "original",
+      "preview": "dist/scenarios/happy-path.html",
+      "scenarioCount": 6,
+      "digest": "74b60468077d3e2c1cacb844a94508087d5df6db16e81c7126f1fe552a64a3b2"
+    }
+  ]
+}

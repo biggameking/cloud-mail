@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/finalization-manifest.v1.json",
+  "title": "devrules finalization manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "taskId", "objective", "features"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "devrules-finalization-manifest" },
+    "taskId": { "$ref": "#/$defs/id" },
+    "objective": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "atomicBatch": { "const": true },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedBranch": { "type": "string", "maxLength": 300 },
+        "expectedHead": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+        "expectedUpstream": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "excludedPaths": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/path" } },
+    "excludedHunks": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/hunk" } },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["none", "checkpoint", "auto"] },
+        "version": { "type": "string", "pattern": "^(?:|v?\\d+\\.\\d+\\.\\d+)$" },
+        "tagMessage": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/feature" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,99}$" },
+    "path": { "type": "string", "minLength": 1, "maxLength": 1000, "not": { "pattern": "(^/|(^|/)\\.\\.(/|$))" } },
+    "hunk": { "type": "string", "pattern": "^hunk-[a-f0-9]{16,64}$" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "status", "observedAt", "workspaceFingerprint"],
+      "properties": {
+        "command": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "status": { "enum": ["pass", "fail", "blocked", "not-run"] },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "observedAt": { "type": "string", "format": "date-time" },
+        "workspaceFingerprint": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "artifact": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "objective", "impact", "commitMessage", "acceptance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "impact": { "enum": ["breaking", "feature", "fix", "docs", "internal"] },
+        "commitMessage": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "dependencies": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "releaseTrain": { "$ref": "#/$defs/id" },
+        "paths": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/path" } },
+        "hunks": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/hunk" } },
+        "existingCommit": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+        "acceptance": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/criterion" } }
+      },
+      "oneOf": [
+        {
+          "required": ["existingCommit"],
+          "not": { "anyOf": [{ "required": ["paths"] }, { "required": ["hunks"] }] }
+        },
+        {
+          "not": { "required": ["existingCommit"] },
+          "anyOf": [
+            { "required": ["paths"], "properties": { "paths": { "minItems": 1 } } },
+            { "required": ["hunks"], "properties": { "hunks": { "minItems": 1 } } }
+          ]
+        }
+      ]
+    }
+  }
+}

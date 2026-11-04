@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "requestId": "project-compilation-template",
+  "capability": "design.project-compilation@1",
+  "projectRef": "project-1234567890abcdef",
+  "authority": {
+    "projectAuthorityDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "productAuthorityDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "designAuthorityDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "intentDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "candidateSetDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+  "decisionReceiptDigest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+  "selectedCandidateId": "focused-stage",
+  "targetSurfaceIds": ["surface-home"],
+  "requestedAdapterIds": ["project-native"],
+  "outputMode": "plan-only",
+  "projectStackPolicy": "preserve",
+  "permissions": {
+    "install": false,
+    "externalExecution": false,
+    "network": false,
+    "projectWrite": false,
+    "authorityPromotion": false
+  },
+  "policies": {
+    "structuredBeforePixels": true,
+    "externalAdoption": "explicit",
+    "healthyStackMigration": "forbidden",
+    "generatedFiles": "owner-and-regeneration-required",
+    "reducedMotion": "required-for-motion",
+    "performanceEvidence": "required-before-runtime-adoption"
+  }
+}

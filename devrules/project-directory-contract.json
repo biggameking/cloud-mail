@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.08.1",
+  "profile": "generic",
+  "profileLabel": "Generic repository",
+  "confidence": "fallback",
+  "runtimeRoot": "devrules/runtime",
+  "roots": {
+    "source": {
+      "canonical": [
+        "src"
+      ],
+      "active": [
+        "src"
+      ],
+      "existing": []
+    },
+    "tests": {
+      "canonical": [
+        "tests"
+      ],
+      "active": [
+        "tests"
+      ],
+      "existing": []
+    },
+    "docs": {
+      "canonical": [
+        "docs"
+      ],
+      "active": [
+        "docs"
+      ],
+      "existing": [
+        "docs"
+      ]
+    },
+    "assets": {
+      "canonical": [
+        "assets"
+      ],
+      "active": [
+        "assets"
+      ],
+      "existing": []
+    },
+    "tooling": {
+      "canonical": [
+        "scripts"
+      ],
+      "active": [
+        "scripts"
+      ],
+      "existing": []
+    },
+    "config": {
+      "canonical": [
+        "config"
+      ],
+      "active": [
+        "config"
+      ],
+      "existing": []
+    },
+    "generated": {
+      "canonical": [
+        "generated"
+      ],
+      "active": [
+        "generated"
+      ],
+      "existing": []
+    },
+    "build": {
+      "canonical": [
+        "devrules/runtime/build"
+      ],
+      "active": [
+        "devrules/runtime/build"
+      ],
+      "existing": []
+    },
+    "reports": {
+      "canonical": [
+        "devrules/runtime/reports"
+      ],
+      "active": [
+        "devrules/runtime/reports"
+      ],
+      "existing": []
+    },
+    "logs": {
+      "canonical": [
+        "devrules/runtime/logs"
+      ],
+      "active": [
+        "devrules/runtime/logs"
+      ],
+      "existing": []
+    },
+    "cache": {
+      "canonical": [
+        "devrules/runtime/cache"
+      ],
+      "active": [
+        "devrules/runtime/cache"
+      ],
+      "existing": []
+    },
+    "temp": {
+      "canonical": [
+        "devrules/runtime/temp"
+      ],
+      "active": [
+        "devrules/runtime/temp"
+      ],
+      "existing": []
+    }
+  },
+  "rootFiles": [
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    "Makefile",
+    "Dockerfile",
+    "compose.yaml",
+    "docker-compose.yml",
+    "package.json",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "bun.lockb",
+    "pyproject.toml",
+    "requirements.txt",
+    "uv.lock",
+    "poetry.lock",
+    "Pipfile",
+    "Pipfile.lock",
+    "Cargo.toml",
+    "Cargo.lock",
+    "go.mod",
+    "go.sum",
+    "Package.swift",
+    "pubspec.yaml",
+    "pubspec.lock",
+    "project.godot"
+  ],
+  "extensionPath": "devrules/project-directory-contract.extend.json",
+  "exceptions": []
+}

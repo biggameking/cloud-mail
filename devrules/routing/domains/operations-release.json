@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "id": "operations-release",
+  "description": "Narrow destructive, financial, and device safety gates plus Production mutation, release readiness, backups, and resource maintenance.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 1,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "idle-resource-maintenance",
+      "event": "idle_resource_or_session_hygiene",
+      "when": "Simulator boot, memory pressure, macOS process-slot exhaustion/EAGAIN, idle Simulator.app/processes, stale Xcode DerivedData, CoreSimulator caches, stale Rust target/ or SwiftPM .build directories, long-unused Apple/Rust/Swift/Gradle/Web/frontend build caches, registered task-owned orphan processes or filesystem artifacts, host companion/watchdog/keepalive process leakage from dead agent-host sessions, duplicate MCP/browser companion server families, temporary/isolated development workspaces that need storage preflight and lifecycle cleanup, an active toolchain/test lane that requires cleanup deferral, a resource-constrained pending local test/development-server/emulator/Simulator launch, or a missing, stale, unloaded, or unregistered device maintenance scheduler.",
+      "promptPatterns": [
+        "(?:清理|清掉|删除|释放|回收|clean|purge|free|reclaim).*(模拟器|Simulator|DerivedData|target\\s*(?:/|目录)|\\.build|dist|\\.next|coverage|孤儿进程|编译产物|构建缓存|build artifacts?)|((模拟器|Simulator|DerivedData|target\\s*(?:/|目录)|\\.build|dist|\\.next|coverage|进程|编译产物|构建缓存|build artifacts?).*(清理|清掉|删除|释放|闲置|回收|太多|clean|purge|free|reclaim|too many))",
+        "idle resource|free (disk|memory)|too many simulators|(?:模拟器|Simulator).{0,12}太多|占内存",
+        "EAGAIN|Resource temporarily unavailable|CreateProcess.*temporarily unavailable|进程槽位|进程上限|无法创建(子进程|新终端)",
+        "(临时|隔离|temporary|isolated).*(构建|测试|验证|副本|工作区|build|test|verification|workspace).*(清理|回收|生命周期|磁盘|cleanup|reclaim|lifecycle|disk)",
+        "(反复|重复|多次|repeated|repeatedly).*(构建|测试|验证|build|test|verification).*(临时|隔离|temporary|isolated|产物|artifact)",
+        "(?=[\\s\\S]*(?:DerivedData|构建产物|测试沙箱|源码副本|临时目录|临时工作区|CI ?重试|重复构建|反复测试))(?=[\\s\\S]*(?:堆积|占满|磁盘|空间|清理|回收|取消|中断|残留|孤儿|生命周期))",
+        "(?=[\\s\\S]*(?:DerivedData|build artifacts?|test sandboxes?|source copies|temporary (?:directories|workspaces)|CI retries|repeated builds?|%TEMP%))(?=[\\s\\S]*(?:pile up|accumulat|abnormal growth|fill(?:ing)? (?:the )?disk|disk (?:space|pressure)|cleanup|reclaim|cancel|interrupt|orphan|lifecycle))",
+        "(?=[\\s\\S]*(?:迁移备份|迁移快照|migration (?:backup|snapshot)))(?=[\\s\\S]*(?:node_modules|venv|target|DerivedData|构建产物|依赖|build artifacts?|dependencies|retention|保留))",
+        "(?=[\\s\\S]*(?:node_modules|\\.venv|venv|依赖目录|dependency tree))(?=[\\s\\S]*(?:锁文件|lockfile|requirements|pyproject|可恢复|rehydrat|清理|cleanup))",
+        "(?=[\\s\\S]*(?:ExFAT|NTFS|APFS|文件系统|allocation unit|allocated size|物理占用))(?=[\\s\\S]*(?:小文件|small files|放大|amplif|磁盘|disk))",
+        "(?=[\\s\\S]*(?:local test|dev server|emulator|simulator))(?=[\\s\\S]*(?:device performance|resource|memory|pressure|freeze|crash|lag))",
+        "(?=[\\s\\S]*(?:本地测试|开发服务器|模拟器|仿真器))(?=[\\s\\S]*(?:设备性能|性能受限|资源不足|内存压力|卡死|崩溃|卡顿|无法启动))",
+        "(?=[\\s\\S]*(?:watchdog|看门狗|keep-?alive|保活|伴生进程|残留进程|companion process|后台进程堆积))(?=[\\s\\S]*(?:卡顿?|负载|load|swap|内存|memory|堆积|accumulat|泄漏|leak|孤儿|orphan|回收|审计|清理|开端口|端口))",
+        "(?=[\\s\\S]*(?:卡顿|很卡|变卡|卡死|laggy|unusable))(?=[\\s\\S]*(?:端口|port|进程|process))(?=[\\s\\S]*(?:清理|残留|泄漏|占用|cleanup|leak|leftover))"
+      ],
+      "pathPatterns": [
+        "**/DerivedData/**",
+        "**/CoreSimulator/Caches/**",
+        "**/target/**",
+        "**/.build/**",
+        "**/.next/**",
+        "**/dist/**",
+        "**/out/**",
+        "**/.turbo/**",
+        "**/coverage/**",
+        "**/Cargo.toml",
+        "**/Package.swift"
+      ],
+      "commandPatterns": [
+        "simctl",
+        "idle-resource-maintenance",
+        "managed-processes.json",
+        "task-artifacts\\.json|artifact-(preflight|claim|heartbeat|release|plan|cleanup|audit|coverage|run)",
+        "mktemp|New-Item.*(?:TEMP|TMP)|-derivedDataPath"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/idle-resource-maintenance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/decision-threshold-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/device-resource-safety.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/ios-simulator-ownership.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.idle-resource-maintenance.ios-simulator-ownership",
+            "equals": true
+          },
+          "note": "devrules/rules/ios-simulator-ownership.md when Simulator devices are in scope"
+        },
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules idle agent-status",
+        "devrules idle process-capacity before each new heavy child on macOS; exit 75 or unavailable inventory starts nothing and grants no termination authority",
+        "devrules idle pressure",
+        "devrules idle status",
+        "devrules idle plan",
+        "defer the matching artifact lane while Cargo/Rust, Xcode/Swift, Gradle, Web, or test activity is present; never terminate the build from the global age heuristic; retry after it finishes",
+        "devrules idle process-status",
+        "devrules idle process-plan",
+        "devrules idle artifact-preflight before creating a material isolated source/build/test/staging tree",
+        "prefer devrules idle artifact-run for a command that creates material custom output; use separate artifact-claim, artifact-heartbeat, and artifact-release only when the caller already owns an equivalent finalizer",
+        "devrules idle artifact-plan and artifact-cleanup; never discover or delete arbitrary temp roots",
+        "devrules idle artifact-audit only after a named explicit, pressure, failed-preflight, growth, or accumulation trigger; it remains read-only",
+        "devrules idle artifact-coverage --root <project> to report bounded Git-tracked custom artifact path signals that lack lifecycle integration; coverage never grants deletion authority",
+        "register only exact task-owned processes; stale heartbeat alone is UNKNOWN and never authorizes termination",
+        "before a resource-constrained local test, development-server, emulator, or Simulator launch: hold the pending start; inspect status, managed-process orphan classifications, applicable Simulator leases and project profile; reuse an existing task-owned lane; apply only safe authorized pressure actions; recheck; and pause the current task's testing phase instead of forcing another launch when pressure or ownership/profile gates remain unresolved",
+        "devrules idle install-agent --apply only as a separate explicit maintenance command outside SessionStart",
+        "devrules idle apply --apply when the plan is non-empty and safe"
+      ],
+      "workflows": [
+        {
+          "target": "idle-resource-maintenance.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "ios-simulator-handoff.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.idle-resource-maintenance.ios-simulator-handoff",
+            "equals": true
+          },
+          "note": "ios-simulator-handoff.md when a needed Simulator must remain owned and visible"
+        }
+      ],
+      "ownership": "seed",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 90,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "device-maintenance-window",
+      "invocation_policy": "explicit_protected",
+      "event": "explicit_device_maintenance_window",
+      "when": "The user explicitly opens a device upkeep window: storage cleanup, application-state or network-environment hygiene, scheduler/registry reconciliation, or performance and resource maintenance.",
+      "promptPatterns": [
+        "(?:磁盘|硬盘|空间|存储).*(?:不足|不够|满了|紧张|清理)|free (?:disk )?space|out of (?:disk )?space|disk (?:full|almost full)",
+        "(?:设备|电脑|机器).*(?:维护|保养|清理|体检|环境整理|环境检查|环境清洁|变干净|更干净)|(?:device|machine|computer) (?:maintenance|hygiene|cleanup)",
+        "(?=[\\s\\S]*(?:应用残留|代理残留|设备指纹记录|电脑环境|设备环境|application residue|proxy residue|device environment))(?=[\\s\\S]*(?:清理|盘点|检查|排查|整理|删除|清除|audit|inspect|check|clean|remove|cleanup|hygiene))",
+        "(?:性能|卡顿|变慢).*(?:维护|优化|排查)|(?:性能维护|资源维护)",
+        "(?:大几十G|几十个G|上百G|几十 GB).*(?:清|占|垃圾|产物)|reclaimed.{0,20}GB|tens of gigabytes"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/device-maintenance-window.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/device-resource-safety.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/idle-resource-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.device-maintenance-window.scheduler-lane",
+            "equals": true
+          },
+          "note": "idle-resource-maintenance.md when scheduler health, leases, or registered artifacts are in scope"
+        }
+      ],
+      "run": [
+        "classify every deletion candidate into the workflow's Tier A/B/C before acting",
+        "df before/after per volume and per-category reclaimed bytes in the final report",
+        "re-check the matching build/test lane immediately before each deletion batch",
+        "devrules idle agent-status --json first; report unhealthy scheduler and ask before ensure-agent --apply",
+        "xcrun simctl list devices -j (JSON, never text+sed) and delete by exact UDID only after user names the identities",
+        "devrules idle artifact-cleanup (dry-run then --apply) after externally deleting registered artifact paths"
+      ],
+      "workflows": [
+        {
+          "target": "device-maintenance-window.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 71,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Protects only irreversible authoritative-data, real-value, device-root, and irreplaceable-byte actions while leaving ordinary development work unblocked.",
+      "requires": [],
+      "id": "safety-bottom-line",
+      "invocation_policy": "explicit_protected",
+      "routingPriority": 900,
+      "event": "irreversible_data_financial_or_device_action",
+      "when": "A proposed action may irreversibly destroy authoritative data or recovery authority, move real value, weaken a device security boundary, erase a device/root, or permanently delete important bytes whose recovery is uncertain.",
+      "promptPatterns": [
+        "\\b(?:drop\\s+(?:database|schema|table)|truncate\\s+table|database\\s+(?:reset|destroy)|destroy\\s+(?:database|backup))\\b|删除(?:生产|线上)?数据库|清空(?:生产|线上)?(?:数据库|数据)|销毁(?:数据库|唯一备份)",
+        "\\brm\\s+-[A-Za-z]*r[A-Za-z]*f\\b|(?:delete|remove|删除|移除).{0,32}(?:important|irreplaceable|only copy|sole backup|recovery key|重要|不可恢复|唯一副本|唯一备份|恢复密钥)",
+        "(?=[\\s\\S]*(?:transfer|withdraw|trade|swap|purchase|paid plan|billing price|转账|提现|交易|兑换|购买|付费计划|计费价格))(?=[\\s\\S]*(?:money|funds|cash|crypto|token|asset|real value|资金|现金|加密资产|代币|资产|真实价值))",
+        "(?=[\\s\\S]*(?:erase|format|repartition|factory reset|disable|destroy|revoke|格式化|重新分区|恢复出厂|关闭|销毁|吊销))(?=[\\s\\S]*(?:disk|volume|device|home directory|workspace root|FileVault|SIP|Gatekeeper|firewall|sole credential|recovery key|磁盘|硬盘|设备|主目录|工作区根目录|文件保险箱|系统完整性保护|防火墙|唯一凭证|恢复密钥))"
+      ],
+      "commandPatterns": [
+        "\\bDROP\\s+(?:DATABASE|SCHEMA|TABLE)\\b|\\bTRUNCATE\\s+TABLE\\b",
+        "\\brm\\s+-[A-Za-z]*r[A-Za-z]*f\\b",
+        "\\bdiskutil\\s+(?:erase|partition|apfs\\s+delete)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/safety-bottom-line.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/rules/production-change-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.safety-bottom-line.production-change-governance",
+            "equals": true
+          },
+          "note": "devrules/rules/production-change-governance.md for released or authoritative persistent state"
+        },
+        {
+          "target": "devrules/rules/device-resource-safety.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.safety-bottom-line.device-resource-safety",
+            "equals": true
+          },
+          "note": "devrules/rules/device-resource-safety.md for device cleanup, processes, artifacts, or Simulator ownership"
+        },
+        {
+          "target": "devrules/workflows/macos-credential-prompts.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.safety-bottom-line.macos-credential-prompts",
+            "equals": true
+          },
+          "note": "devrules/workflows/macos-credential-prompts.md for sudo, Keychain, signing, or host security prompts"
+        }
+      ],
+      "run": [
+        "finish safe read-only preflight and present one exact approval packet before the protected mutation",
+        "prefer native snapshot/export, platform Trash, or bounded quarantine over permanent deletion",
+        "execute zero protected mutations while target, environment/account, recovery, destination, or amount remains ambiguous"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "hard",
+      "decision_owner": "user",
+      "side_effects": "external",
+      "outputs": [
+        "exact protected-action classification and recovery position",
+        "human authority packet or a reversible alternative"
+      ],
+      "verification": [
+        "scripts/safety-bottom-line-selftest.mjs",
+        "scripts/routing-architecture-selftest.mjs"
+      ]
+    },
+    {
+      "order": 33,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Protects Production mutation regardless of the originating product or service domain.",
+      "requires": [],
+      "id": "production-change-governance",
+      "invocation_policy": "explicit_protected",
+      "event": "released_state_or_contract_change",
+      "when": "A released product change affects persistent data, schema/file format, API/event/import-export contracts, deployed client compatibility, permissions, billing, migration, rollout, rollback, or recovery.",
+      "promptPatterns": [
+        "(?:database|schema|data|storage|production|deploy|release|数据库|数据|存储|生产|部署|发布).{0,32}(?:migration|迁移)|(?:migration|迁移).{0,32}(?:database|schema|data|storage|production|deploy|release|数据库|数据|存储|生产|部署|发布)",
+        "schema (change|变更)",
+        "(production|线上|生产环境).*(change|变更|发布)",
+        "roll(out|back)|回滚"
+      ],
+      "pathPatterns": [
+        "**/migrations/**",
+        "**/prisma/schema.prisma"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/production-change-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/production-change.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ops/production-change-plan.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ops/backup-export-restore.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.production-change-governance.backup-export-restore",
+            "equals": true
+          },
+          "note": "devrules/templates/ops/backup-export-restore.md when persistent state changes"
+        },
+        {
+          "target": "devrules/templates/ops/observability-diagnostics.md",
+          "activation": "always"
+        },
+        {
+          "target": "nearest project data, contract, release, and platform README anchors",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.production-change-governance.nearest-project-data-contract-release-and-platform-readme-anchors",
+            "equals": true
+          }
+        }
+      ],
+      "run": [
+        "node devrules/scripts/production-readiness.mjs --plan <plan.json> --stage design before implementation",
+        "node devrules/scripts/production-readiness.mjs --plan <plan.json> --stage preflight before production exposure",
+        "node devrules/scripts/production-readiness.mjs --plan <plan.json> --stage post-release after monitoring and reconciliation"
+      ],
+      "workflows": [
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.production-change-governance.architecture-change-review",
+            "equals": true
+          },
+          "note": "architecture-change-review.md when system boundaries change"
+        },
+        {
+          "target": "production-change.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "backup-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.production-change-governance.backup-maintenance",
+            "equals": true
+          },
+          "note": "backup-maintenance.md when persistent state or restore behavior changes"
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.production-change-governance.release",
+            "equals": true
+          },
+          "note": "release.md for packaging or deployment"
+        },
+        {
+          "target": "prisma-database.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.production-change-governance.prisma-database",
+            "equals": true
+          },
+          "note": "prisma-database.md when the change touches a Prisma schema or migration"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "production-design-readiness",
+            "description": "Validate compatibility, migration, rollback, recovery, observability, and authority at design stage.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "production-preflight",
+            "description": "Run the current production readiness preflight before exposure.",
+            "requiredAt": "pre_release"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "production-readiness-receipt",
+            "description": "Fresh stage-appropriate production readiness receipt bound to the candidate.",
+            "requiredAt": "pre_release"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "release",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "external"
+    },
+    {
+      "order": 34,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates the final release boundary across all releasable domains.",
+      "requires": [],
+      "id": "release-readiness",
+      "invocation_policy": "explicit_protected",
+      "event": "release_request",
+      "when": "The user asks for release, packaging, publishing, deployment, or changelog work.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:不要|禁止|不得|暂不|先不|本轮不|本次不|这次不|不用|不)\\s*(?:发版|发(?:布)?(?:新)?版本))(?![\\s\\S]*(?:再|稍后)(?:去|来)?(?:考虑|讨论|决定|评估)[\\s\\S]{0,32}(?:发版|发布|新版本))(?![\\s\\S]*(?:(?:do not|don't)\\s+(?:execute\\s+|perform\\s+|trigger\\s+)?(?:release|publish|deploy)|without\\s+(?:releas(?:e|ing)|publish(?:ing)?|deploy(?:ing)?)|without[^.;]{0,80}(?:public\\s+release|review submission)|(?:(?:不要|禁止|不得)\\s*(?:执行|进行|触发)?|不做|不用|不(?:执行|进行|触发)?)\\s*(?:发布|上线|部署)|(?:不要做|不做|禁止|不得)[^。；;]{0,48}(?:公开发布|提交审核|部署|上线)))[\\s\\S]*(?:release|发布|发版|打包|publish|deploy|部署)",
+        "changelog"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/release.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ops/release-readiness.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/production-change-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.release-readiness.production-change-governance",
+            "equals": true
+          },
+          "note": "devrules/rules/production-change-governance.md when released state, contracts, clients, migration, or recovery are affected"
+        },
+        {
+          "target": "devrules/workflows/production-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.release-readiness.production-change",
+            "equals": true
+          },
+          "note": "devrules/workflows/production-change.md when released state, contracts, clients, migration, or recovery are affected"
+        },
+        {
+          "target": "devrules/templates/ops/production-change-plan.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.release-readiness.production-change-plan",
+            "equals": true
+          },
+          "note": "devrules/templates/ops/production-change-plan.md when the production change workflow is triggered"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/production-readiness.mjs --plan <plan.json> --stage preflight when the production change workflow is triggered"
+      ],
+      "workflows": [
+        {
+          "target": "release.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "production-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.release-readiness.production-change",
+            "equals": true
+          },
+          "note": "production-change.md when released state, contracts, clients, migration, or recovery are affected"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "release-boundary-selection",
+            "description": "Resolve the exact candidate, destination, authority, rollback, compatibility, and publication scope.",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "release-candidate-verification",
+            "description": "Fresh build, test, audit, changelog, and candidate identity evidence.",
+            "requiredAt": "pre_release"
+          },
+          {
+            "id": "release-publication-readback",
+            "description": "Fresh destination readback proving the exact published version and immutable identity.",
+            "requiredAt": "pre_release"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "release",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "external"
+    }
+  ]
+}

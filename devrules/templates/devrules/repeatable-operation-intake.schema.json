@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/repeatable-operation-intake.schema.json",
+  "title": "devrules repeatable operation approved-analysis intake",
+  "type": "object",
+  "required": ["schemaVersion", "sourceKind", "approved", "intent", "steps", "parameters", "captureSummary"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sourceKind": { "const": "skill-recorder-approved-analysis" },
+    "approved": { "const": true },
+    "operationId": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$", "maxLength": 80 },
+    "intent": { "type": "string", "minLength": 8, "maxLength": 500 },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["kind", "text", "evidenceRefs"],
+        "properties": {
+          "kind": { "enum": ["calculation", "action"] },
+          "text": { "type": "string", "minLength": 3, "maxLength": 500 },
+          "evidenceRefs": {
+            "type": "array",
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$", "maxLength": 128 }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "required"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$", "maxLength": 80 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+          "required": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "captureSummary": {
+      "type": "object",
+      "required": ["containsRawFrames", "containsClipboardContent", "containsSecrets", "containsNarration", "containsWindowTitles", "containsFullUrls", "containsSessionIdentifiers"],
+      "properties": {
+        "containsRawFrames": { "const": false },
+        "containsClipboardContent": { "const": false },
+        "containsSecrets": { "const": false },
+        "containsNarration": { "const": false },
+        "containsWindowTitles": { "const": false },
+        "containsFullUrls": { "const": false },
+        "containsSessionIdentifiers": { "const": false }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

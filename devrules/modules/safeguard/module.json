@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "id": "safeguard",
+  "revision": 11,
+  "archetypes": [
+    "foundation"
+  ],
+  "owner": "hooks",
+  "summary": "Unified deterministic security policy, lifecycle and adapter planning, host enforcement, safe I/O, developer-service output quarantine, content-free findings, exact-scope suppression governance, and stage gates.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "runtime",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "safeguard-policy.mjs",
+        "safeguard-core.mjs",
+        "safeguard-python-file-edit.mjs",
+        "safeguard-stage.mjs",
+        "safeguard-adapters.mjs",
+        "safeguard-host-capabilities.mjs",
+        "safeguard-safe-io.mjs",
+        "safeguard-sensitive-paths.mjs",
+        "safeguard-shell-segments.mjs",
+        "safeguard-javascript-literals.mjs",
+        "safeguard-findings.mjs",
+        "claude-code-safeguard-adapter.mjs",
+        "cursor-safeguard-adapter.mjs"
+      ]
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "resource",
+      "channel": "pi-extension",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "pretool-enforcement-via-routing-guard",
+        "output-rewrite-requires-host-proof"
+      ]
+    },
+    "codex": {
+      "strategy": "resource",
+      "channel": "global-hooks",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "pretool-enforcement-via-global-hook",
+        "output-rewrite-requires-host-proof"
+      ]
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "global-hooks",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "official-pretool-contract-integrated",
+        "model-context-rewrite-integrated",
+        "telemetry-records-original-output-before-posttool-rewrite"
+      ]
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "global-hooks",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "official-pretool-contract-integrated",
+        "model-context-rewrite-integrated",
+        "telemetry-records-original-output-before-posttool-rewrite",
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "global-hooks",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "runtime",
+          "target": ""
+        }
+      ],
+      "limitations": [
+        "official-failclosed-pretool-contract-integrated",
+        "posttool-hooks-are-audit-only",
+        "cloud-early-readonly-turns-do-not-run-hooks"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "always",
+    "routes": [],
+    "commands": [
+      "safeguard"
+    ],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/safeguard-selftest.mjs",
+      "test:scripts/safeguard-p1-selftest.mjs",
+      "test:scripts/safeguard-cli-p1-selftest.mjs",
+      "test:scripts/safeguarded-services-command-selftest.mjs",
+      "test:scripts/claude-code-safeguard-adapter-selftest.mjs",
+      "test:scripts/claude-code-safeguard-hook-selftest.mjs",
+      "test:scripts/global-claude-code-safeguard-config-selftest.mjs",
+      "test:scripts/cursor-safeguard-adapter-selftest.mjs",
+      "test:scripts/cursor-safeguard-integration-selftest.mjs",
+      "test:scripts/safeguard-findings-selftest.mjs",
+      "test:scripts/safeguard-sensitive-paths-selftest.mjs",
+      "test:scripts/safeguard-command-segments-selftest.mjs",
+      "test:scripts/safeguard-plan-text-selftest.mjs",
+      "test:scripts/hook-recovery-continuation-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "security-control-plane"
+    ],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:safeguard",
+    "sourceRevision": "revision:10",
+    "reviewedAt": "2026-08-27",
+    "evidenceRefs": [
+      "repo:references/safeguard-control-plane.md",
+      "repo:references/safeguard-open-source-notes.md",
+      "test:scripts/safeguard-selftest.mjs",
+      "test:scripts/safeguard-p1-selftest.mjs",
+      "test:scripts/safeguard-cli-p1-selftest.mjs",
+      "test:scripts/safeguarded-services-command-selftest.mjs",
+      "test:scripts/claude-code-safeguard-adapter-selftest.mjs",
+      "test:scripts/claude-code-safeguard-hook-selftest.mjs",
+      "test:scripts/global-claude-code-safeguard-config-selftest.mjs",
+      "test:scripts/cursor-safeguard-adapter-selftest.mjs",
+      "test:scripts/cursor-safeguard-integration-selftest.mjs",
+      "test:scripts/safeguard-findings-selftest.mjs"
+    ]
+  }
+}

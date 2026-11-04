@@ -1,0 +1,11 @@
+{
+  "rationale": "Group a source module under the project's selected source root.",
+  "invariants": ["Public behavior remains unchanged", "Preserve human Agent instructions"],
+  "moves": [{ "from": "legacy/math.mjs", "to": "src/math.mjs", "reason": "Source responsibility", "intent": "source" }],
+  "edits": [{
+    "path": "main.mjs",
+    "reason": "Mechanical module reference update",
+    "replacements": [{ "before": "./legacy/math.mjs", "after": "./src/math.mjs", "count": 1 }]
+  }],
+  "checks": [{ "argv": ["node", "main.mjs"], "purpose": "Project-owned public behavior check" }]
+}

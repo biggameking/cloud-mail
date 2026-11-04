@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-visual-semantic-profile",
+  "profile": "devrules-visual-semantic-profile@1",
+  "status": "draft",
+  "style": {
+    "id": "style-id",
+    "name": "Named visual style",
+    "description": "A portable visual-language description, separate from the source subject."
+  },
+  "sourceManifestDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "analysisDigest": "",
+  "artifactClass": {
+    "id": "",
+    "confidence": 0,
+    "rationale": "",
+    "evidence": []
+  },
+  "classifications": {
+    "outputCategories": [],
+    "visualStyles": [],
+    "techniques": [],
+    "sceneContexts": [],
+    "moodIntents": [],
+    "artifactClasses": [],
+    "gameAssetTypes": [],
+    "keywordFamilies": []
+  },
+  "wholeImage": {
+    "sourceReading": "",
+    "focalHierarchy": "",
+    "compositionLogic": "",
+    "narrativeIntent": "",
+    "styleExpression": ""
+  },
+  "portableStyle": {
+    "name": "Named visual style",
+    "summary": "",
+    "signatureMechanisms": [],
+    "exclusions": []
+  },
+  "targetFit": {
+    "image": {
+      "status": "pending",
+      "rationale": "",
+      "portableMechanisms": [],
+      "constraints": []
+    },
+    "ui": {
+      "status": "pending",
+      "rationale": "",
+      "portableMechanisms": [],
+      "constraints": []
+    },
+    "game-art": {
+      "status": "pending",
+      "rationale": "",
+      "portableMechanisms": [],
+      "constraints": []
+    }
+  },
+  "recipes": {
+    "image": [],
+    "ui": [],
+    "game-art": []
+  },
+  "ambiguities": [],
+  "counterEvidence": [],
+  "rightsReview": {
+    "contentIdentitySeparated": false,
+    "artistBrandRemoved": false,
+    "trademarkProductCopyRemoved": false,
+    "privacyReviewed": false,
+    "reviewer": "",
+    "notes": ""
+  }
+}

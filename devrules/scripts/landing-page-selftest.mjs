@@ -16,6 +16,7 @@ const requiredPaths = [
   'workflows/devrules-initialize.md',
   'workflows/devrules-audit.md',
   'always-readme.md',
+  'routing/domains/product-design.json',
   'rules/workflow-management.md',
   'templates/README.md',
   'templates/ui/README.md',
@@ -309,8 +310,21 @@ for (const downstreamPath of [
   );
 }
 
-assert.match(documents['always-readme.md'], /Landing page creation.*workflows\/landing-page\.md/i);
-assert.match(documents['rules/workflow-management.md'], /`landing-page\.md`/);
+assert.doesNotMatch(
+  documents['always-readme.md'],
+  /Landing page creation.*workflows\/landing-page\.md/i,
+  'a domain-local landing-page leaf must stay out of L0',
+);
+assert(
+  JSON.parse(documents['routing/domains/product-design.json']).nodes
+    .some((node) => node.id === 'landing-page'),
+  'the product-design domain must own the landing-page route',
+);
+assert.doesNotMatch(
+  documents['rules/workflow-management.md'],
+  /`landing-page\.md`/,
+  'domain-local leaf names must not be duplicated in the governance document',
+);
 assert.match(documents['templates/README.md'], /`landing-page\/`/);
 assert.match(documents['templates/ui/README.md'], /\.\.\/landing-page\//);
 assert.match(documents['design-readme.md'], /workflows\/landing-page\.md/);

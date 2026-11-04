@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "task": { "kind": "component", "useCase": "ui.base-control" },
+  "project": {
+    "id": "replace-with-project-id",
+    "host": "generic",
+    "platform": "browser",
+    "framework": "react",
+    "designAuthorityRef": null,
+    "inventoryRef": null,
+    "reuse": { "decision": "unknown", "reason": "Recover actual project authority and existing component owners before selecting an external source." },
+    "constraints": []
+  }
+}

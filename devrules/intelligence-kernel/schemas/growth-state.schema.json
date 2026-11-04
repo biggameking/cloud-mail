@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/intelligence-kernel/growth-state.schema.json",
+  "title": "Intelligence Kernel Growth State v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "revision", "updatedAt", "signals", "cycles", "migrationReceipts", "observations", "episodes", "learningCandidates"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "revision": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "signals": { "type": "array", "items": { "$ref": "growth-signal.schema.json" } },
+    "cycles": { "type": "array", "items": { "$ref": "growth-cycle.schema.json" } },
+    "migrationReceipts": { "type": "array", "items": { "$ref": "growth-migration-receipt.schema.json" } },
+    "observations": { "type": "array", "items": { "$ref": "outcome-observation.schema.json" } },
+    "episodes": { "type": "array", "items": { "type": "object" } },
+    "learningCandidates": { "type": "array", "items": { "$ref": "learning-candidate.schema.json" } }
+  }
+}

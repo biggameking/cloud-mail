@@ -24,27 +24,35 @@ outputs:
   - platform capability policy
   - verification checklist
 case_sources:
-  - planner-v0 platform sync boundary checklist
-  - planner-v0 lane route contracts
-  - OpsHub apps/packages split
-  - AutoMedia desktop-only trunk audit
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
-last_reviewed: 2026-06-11
+  - devrules/workflows/multi-platform-product-development.md
+last_reviewed: 2026-08-06
 ---
 
 # Monorepo And Platform Lanes
 
 When a product spans platforms, classify every feature before implementation.
 
-## Lane Types
+## Lane Types And Dependency Direction
 
-- web
-- desktop
-- iOS/mobile
-- native shell
-- backend/API
-- shared packages
+- shared domain and application core
+- shared versioned contracts and fixtures
+- optional shared presentation state
+- adaptive UI composition
+- web host and adapters
+- desktop host and adapters
+- Android host and adapters
+- Apple host and adapters
+- backend/API authority
+- generated bridges and build outputs
+
+Dependencies point inward: hosts and adapters may consume contracts/domain;
+domain code never imports a UI toolkit, native host, provider SDK, device global,
+or generated application shell. Platform-to-platform calls cross a versioned
+server/peer contract or an explicit bridge; one client must not import another
+client's implementation as its authority.
 
 ## Lane Anchor Map
 
@@ -74,19 +82,18 @@ Common shared layers:
 
 ## Feature Classification
 
-Core shared feature:
+Classify product behavior separately from code placement. Use
+`templates/architecture/multi-platform-product-contract.md` to record:
 
-- business rules are shared
-- API contracts are shared
-- permissions and entitlements are shared
-- each lane ships compatible behavior
+- product relationship: equivalent, adapted, complementary, remote-proxy,
+  platform-native, or unavailable;
+- implementation owner: shared-domain, shared-contract, shared-presentation,
+  adaptive-ui, platform-adapter, native-host, or server-authority;
+- execution, data, surface, and entitlement authorities.
 
-Platform capability feature:
-
-- OS/runtime capability differs
-- implementation can diverge
-- shared business rules must not fork
-- capability detection is explicit
+“Shared feature” is not a valid lane by itself. State whether rules, contracts,
+presentation, assets, or tests are shared and which target implementations must
+move together when that owner changes.
 
 ## Governance Artifacts
 
@@ -103,6 +110,8 @@ Useful artifacts:
 - Feature is classified before work starts.
 - Shared contracts do not fork silently.
 - Platform-specific code is isolated.
+- Dependency direction points from hosts/adapters toward stable contracts/domain.
+- Generated source authority and regeneration commands are explicit.
 - Deferred lane work is documented.
 - Verification covers affected lanes.
 - README anchors identify the right lane before implementation files are opened.

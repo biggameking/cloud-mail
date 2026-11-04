@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "replace-with-experiment-id",
+  "catalogId": "replace-with-catalog-id",
+  "hypothesis": "Showing the truthful three-month lifetime offer beside genuine monthly and yearly options increases activated lifetime buyers without harming retained use or refunds.",
+  "singleChangedVariable": "replace-with-price-or-presentation-variable",
+  "assignment": {
+    "method": "offer-code-holdout-or-staggered-matched-territory",
+    "unit": "qualified-user-or-territory",
+    "startsAt": "replace-with-iso-timestamp",
+    "endsAt": "replace-with-iso-timestamp"
+  },
+  "segments": ["storefront", "acquisition-source", "offer", "plan", "app-version"],
+  "primaryMetric": "activated_lifetime_buyers_per_1000_qualified_paywall_views",
+  "companionMetrics": ["d90_core_value_retention_lifetime", "d90_net_proceeds_per_activated_user"],
+  "drivers": ["paywall_to_purchase_conversion", "lifetime_share_of_purchases", "time_to_first_core_action", "d30_repeat_use"],
+  "guardrails": ["refund_rate", "chargeback_rate", "negative_review_themes", "support_contacts_per_buyer", "crash_free_sessions", "recurring_cost_per_active_buyer"],
+  "decisionRule": "Keep the variant only when activated lifetime buyers improve and D90 use, refunds, reviews, support, crashes, and recurring-cost guardrails do not materially worsen.",
+  "samplePlan": {
+    "baselineSource": "replace-with-observed-baseline",
+    "minimumDetectableEffect": "calculate-before-start",
+    "requiredSampleSize": "calculate-before-start"
+  }
+}

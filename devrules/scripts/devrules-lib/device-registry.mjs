@@ -14,20 +14,14 @@ import {
   createWorkspaceRegistryInfo,
   legacyWorkspaceFromRoot,
 } from './workspace-runtime.mjs';
+import { currentDeviceId } from './device-identity.mjs';
+import { assertProjectPortfolio, loadProjectPortfolioSync } from '../../hooks/project-portfolio-core.mjs';
 
 function uniqueSorted(values) {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b));
 }
 
-export function currentDeviceId() {
-  const raw = process.env.DEVRULES_DEVICE_ID || process.env.COMPUTERNAME || os.hostname() || 'unknown-device';
-  const normalized = String(raw)
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return normalized || 'unknown-device';
-}
+export { currentDeviceId } from './device-identity.mjs';
 
 function workspaceRegistryInfo(root, context) {
   return createWorkspaceRegistryInfo(root, {
@@ -67,7 +61,7 @@ function normalizeDeviceRegistryItem(device) {
   };
 }
 
-function buildDeviceRegistry(root, context) {
+async function buildDeviceRegistry(root, context) {
   const user = (() => {
     try {
       return os.userInfo().username;
@@ -77,6 +71,7 @@ function buildDeviceRegistry(root, context) {
   })();
   const deviceId = currentDeviceId();
   const workspace = workspaceRegistryInfo(root, context);
+  const deviceBaseline = context.deviceBaselineSummary ? await context.deviceBaselineSummary() : null;
   return {
     schemaVersion: 1,
     lastUpdated: nowIso(),
@@ -99,6 +94,7 @@ function buildDeviceRegistry(root, context) {
           path: normalizeRel(item.root),
           exists: existsSync(item.root),
         })),
+        ...(deviceBaseline ? { baseline: deviceBaseline } : {}),
       },
     ],
   };
@@ -159,7 +155,7 @@ async function buildProjectsRegistry(root, context) {
 
 export async function buildRegistry(root, context) {
   const resolvedRoot = path.resolve(root);
-  const devices = buildDeviceRegistry(resolvedRoot, context);
+  const devices = await buildDeviceRegistry(resolvedRoot, context);
   const projects = await buildProjectsRegistry(resolvedRoot, context);
   const skills = await context.buildSkillsRegistry();
   return {
@@ -414,6 +410,7 @@ export async function validateRegistryAuthorityRecords(registryDir) {
     readRegistryRecordPayloads(path.join(registryDir, 'device-records'), 'device'),
     readRegistryRecordPayloads(path.join(registryDir, 'workspace-records'), 'workspace'),
   ]);
+  assertProjectPortfolio(loadProjectPortfolioSync(registryDir));
 }
 
 function registryRecordIdentifier(record, type) {
@@ -522,6 +519,7 @@ export async function writeRegistryAuthorityRecords(registryDir, registry, apply
 }
 
 export async function mergeRegistryAuthorityRecords(registryDir, currentRegistry, options = {}) {
+  const portfolio = assertProjectPortfolio(loadProjectPortfolioSync(registryDir));
   const deviceRecords = await readRegistryRecordPayloads(path.join(registryDir, 'device-records'), 'device');
   const workspaceRecords = await readRegistryRecordPayloads(path.join(registryDir, 'workspace-records'), 'workspace');
   const retiredDeviceIds = registryRetirementIds(deviceRecords, 'device');
@@ -557,5 +555,5 @@ export async function mergeRegistryAuthorityRecords(registryDir, currentRegistry
     if (record.projects) projects = mergeProjectRegistry(projects, record.projects);
   }
   if (currentRegistry?.projects) projects = mergeProjectRegistry(projects, currentRegistry.projects);
-  return filterRetiredRegistryView(devices, projects, retiredDeviceIds, retiredWorkspaceIds);
+  return { ...filterRetiredRegistryView(devices, projects, retiredDeviceIds, retiredWorkspaceIds), portfolio };
 }

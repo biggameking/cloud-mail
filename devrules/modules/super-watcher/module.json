@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "super-watcher",
+  "revision": 6,
+  "archetypes": ["capability"],
+  "owner": "scripts/devrules-lib/watcher-store.mjs",
+  "summary": "Device-private mission supervision with independent acceptance, uncertain-effect recovery, explicit v1 migration and an injected-adapter foreground loop.",
+  "provides": { "capabilities": ["watcher.mission-supervision@1"] },
+  "requires": {
+    "modules": ["goal-kernel", "governed-orchestration"],
+    "capabilities": ["goal.persistence@1", "orchestration.journal@1"],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel", "kind": "kernel", "mode": "set", "source": "scripts/devrules-lib",
+      "files": ["watcher-store.mjs", "watcher-contract.mjs", "watcher-journal.mjs", "watcher-private-storage.mjs", "watcher-migration.mjs", "watcher-supervisor.mjs", "watcher-command.mjs", "watcher-arguments.mjs", "watcher-pi-goal-adapter.mjs", "watcher-run-control.mjs", "watcher-storage.mjs", "watcher-recovery.mjs"]
+    },
+    {
+      "id": "pi-adapter", "kind": "host-adapter", "mode": "set", "source": "hooks",
+      "files": ["pi-super-watcher-extension.ts"]
+    },
+    {
+      "id": "pi-registration", "kind": "host-entry", "mode": "file",
+      "source": "hooks/pi-module-super-watcher-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto", "channel": "pi-extension", "adapterId": "devrules/super-watcher",
+      "minimumEvidenceLevel": "E3", "distribution": "default",
+      "capabilities": ["watcher.mission-supervision@1"], "requiredEvents": [],
+      "requiresModules": ["capability-runtime-foundation", "goal-kernel", "governed-orchestration"],
+      "requiresCapabilities": ["goal.persistence@1", "orchestration.journal@1"],
+      "resources": [
+        { "resource": "kernel", "target": "" },
+        { "resource": "pi-adapter", "target": "" },
+        { "resource": "pi-registration", "target": "pi-module-super-watcher-registration.ts" }
+      ],
+      "registration": { "resource": "pi-registration", "service": "super-watcher", "after": ["goal-kernel", "governed-orchestration"] },
+      "limitations": ["execution-remains-adapter-owned", "explicit-mission-mutations-only", "device-private-state", "trusted-host-verifier-required", "legacy-state-migration-required", "pi-goal-strict-static-analysis-only", "explicit-linked-goal-and-path-scope-required", "foreground-runner-not-os-service"]
+    },
+    "codex": {
+      "strategy": "auto", "channel": "module-bundle", "adapterId": "devrules/super-watcher",
+      "minimumEvidenceLevel": "E2", "distribution": "on-demand",
+      "capabilities": ["watcher.mission-supervision@1"], "requiredEvents": [],
+      "requiresModules": [], "requiresCapabilities": [], "resources": [],
+      "limitations": ["native-goal-retains-authority", "cli-surface-only", "trusted-host-verifier-required", "default-execution-adapter-not-registered"]
+    }
+  },
+  "activation": { "mode": "on-demand", "routes": ["super-watcher"], "commands": ["watcher"], "capabilities": ["watcher.mission-supervision@1"] },
+  "policy": {
+    "effects": ["local-read", "local-write"], "credentials": "none", "credentialRefs": [],
+    "dataEgress": "none", "globalMutation": "installer-only", "background": "explicit-opt-in"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": ["test:scripts/super-watcher-selftest.mjs", "test:scripts/pi-super-watcher-selftest.mjs", "test:scripts/watcher-supervisor-selftest.mjs", "test:scripts/watcher-surface-selftest.mjs", "test:scripts/watcher-pi-goal-adapter-selftest.mjs", "test:scripts/watcher-pi-registration-selftest.mjs", "test:scripts/watcher-liveness-selftest.mjs", "test:scripts/watcher-liveness-surface-selftest.mjs", "test:scripts/watcher-snapshot-race-selftest.mjs", "test:scripts/watcher-storage-selftest.mjs", "test:scripts/watcher-storage-limit-selftest.mjs", "test:scripts/watcher-recovery-selftest.mjs"]
+  },
+  "interfaces": {},
+  "compatibility": { "aliases": ["mission-supervisor"], "conflicts": [], "supersedes": [] },
+  "origin": {
+    "kind": "devrules-native", "source": "devrules:super-watcher", "sourceRevision": "revision:6",
+    "reviewedAt": "2026-09-23",
+    "evidenceRefs": ["repo:registry/change-effectiveness-ledger.json#chatgpt-super-watcher", "repo:delivery/changes/2026-09-22-super-watcher-recovery/report.md"]
+  },
+  "lifecycle": { "implementationId": "super-watcher" }
+}

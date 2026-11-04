@@ -24,11 +24,7 @@ outputs:
   - scheduled report workflow
   - insight review checklist
 case_sources:
-  - HumanSphere reporting modules
-  - auto-threads daily reports
-  - AutoMarketing report generator
-  - planner-v0 idea analytics reports
-  - NovelWiki book analytics
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
   - devrules/workflows/documentation-update.md

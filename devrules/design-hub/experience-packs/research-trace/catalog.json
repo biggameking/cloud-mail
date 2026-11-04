@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-component-catalog",
+  "components": [
+    {
+      "id": "browser-frame",
+      "role": "current browser evidence"
+    },
+    {
+      "id": "trace-timeline",
+      "role": "ordered observable events"
+    },
+    {
+      "id": "source-list",
+      "role": "citation inventory"
+    },
+    {
+      "id": "approval-card",
+      "role": "navigation or external action decision"
+    },
+    {
+      "id": "report-outline",
+      "role": "deliverable structure"
+    }
+  ],
+  "actions": [
+    {
+      "id": "start-research",
+      "risk": "low",
+      "confirmation": "never"
+    },
+    {
+      "id": "open-source",
+      "risk": "low",
+      "confirmation": "never"
+    },
+    {
+      "id": "approve-navigation",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "deny-navigation",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "retry",
+      "risk": "medium",
+      "confirmation": "conditional"
+    },
+    {
+      "id": "inspect-report",
+      "risk": "low",
+      "confirmation": "never"
+    }
+  ],
+  "renderers": [
+    {
+      "id": "browser-comparison",
+      "accepts": [
+        "before-screenshot",
+        "after-screenshot"
+      ]
+    },
+    {
+      "id": "research-report",
+      "accepts": [
+        "report",
+        "citation"
+      ]
+    },
+    {
+      "id": "command-result",
+      "accepts": [
+        "command",
+        "log"
+      ]
+    }
+  ]
+}

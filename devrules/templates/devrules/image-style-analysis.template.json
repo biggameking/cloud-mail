@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "format": "devrules-image-style-observation",
+  "profile": "devrules-image-style-observation@2",
+  "status": "reviewed",
+  "style": {
+    "id": "named-style",
+    "name": "Named Style / 风格名称",
+    "description": "Identity-free description of the portable visual language."
+  },
+  "sourceManifestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "consensusPolicy": {
+    "minimumSupportRatio": 0.6,
+    "minimumSupportCount": 1,
+    "minimumMeanConfidence": 0.65
+  },
+  "boundaryTerms": {
+    "content": ["source-specific subject"],
+    "identity": ["artist, brand, person, or product identity"]
+  },
+  "negativeConstraints": [
+    {
+      "key": "avoid-identity-copy",
+      "description": "Do not reproduce source logos, characters, people, product copy, or creator identity.",
+      "targets": ["image", "ui", "game-art"]
+    }
+  ],
+  "images": [
+    {
+      "id": "image-001",
+      "evidenceFamily": "independent-reference-001",
+      "claims": [
+        {
+          "axis": "composition",
+          "key": "asymmetric-anchor",
+          "description": "The dominant mass is offset from center and balanced by open negative space.",
+          "mechanism": "Use one off-center visual anchor and reserve a broad quiet field around it.",
+          "confidence": 0.85,
+          "portability": "core",
+          "targets": ["image", "ui", "game-art"],
+          "evidence": [
+            {
+              "region": { "x": 0, "y": 0, "width": 1, "height": 1 },
+              "detail": "The main mass occupies the left third while the right half stays visually quiet."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "architecture": {
+    "principle": "control-plane-defines-architecture",
+    "moduleAuthority": "",
+    "resourceAuthority": "",
+    "accessAuthority": ""
+  },
+  "coreCapabilities": [
+    {
+      "id": "control-plane-scope",
+      "decision": "self-built",
+      "owner": "",
+      "evidence": ""
+    },
+    {
+      "id": "identity-access-entitlement",
+      "decision": "self-built",
+      "owner": "",
+      "evidence": ""
+    },
+    {
+      "id": "resource-operations-workbench",
+      "decision": "self-built",
+      "owner": "",
+      "evidence": ""
+    },
+    {
+      "id": "service-queue-operations",
+      "decision": "integrated",
+      "owner": "",
+      "evidence": ""
+    },
+    {
+      "id": "analytics-observability",
+      "decision": "self-built",
+      "owner": "",
+      "evidence": ""
+    },
+    {
+      "id": "risk-safety-compliance",
+      "decision": "self-built",
+      "owner": "",
+      "evidence": ""
+    },
+    {
+      "id": "configuration-change-release",
+      "decision": "self-built",
+      "owner": "",
+      "evidence": ""
+    },
+    {
+      "id": "data-lifecycle-resilience",
+      "decision": "self-built",
+      "owner": "",
+      "evidence": ""
+    }
+  ],
+  "optionalCapabilityPacks": [
+    {
+      "id": "ai-model-prompt",
+      "decision": "N/A",
+      "owner": ""
+    },
+    {
+      "id": "content-community",
+      "decision": "N/A",
+      "owner": ""
+    },
+    {
+      "id": "commerce-revenue",
+      "decision": "N/A",
+      "owner": ""
+    },
+    {
+      "id": "workflow-integrations",
+      "decision": "N/A",
+      "owner": ""
+    },
+    {
+      "id": "growth-marketing",
+      "decision": "N/A",
+      "owner": ""
+    },
+    {
+      "id": "marketplace-supply",
+      "decision": "N/A",
+      "owner": ""
+    }
+  ],
+  "modules": [],
+  "resources": [],
+  "acceptance": {
+    "focusedContracts": "pending",
+    "fullPreflight": "pending",
+    "denialPaths": "pending",
+    "recoveryEvidence": "pending"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "boardId": "board-template",
+  "requestDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "candidateSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "critiqueBundleDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "contextDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "presentationOrder": [
+    {
+      "label": "A",
+      "candidateId": "candidate-a"
+    },
+    {
+      "label": "B",
+      "candidateId": "candidate-b"
+    }
+  ],
+  "orderDigest": "sha256:7cd8b9c51c1572f4ac7934d0f898cec7ad66fe8ddd0cd0159444dc40a92b2aa0",
+  "eligibility": [
+    {
+      "candidateId": "candidate-a",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidateId": "candidate-b",
+      "eligible": true,
+      "reasons": []
+    }
+  ],
+  "policies": {
+    "blind": true,
+    "randomized": true,
+    "allowTie": true,
+    "allowRejectBoth": true,
+    "criticalVeto": "non-overridable",
+    "preferencePersistence": "forbidden-phase-4"
+  },
+  "status": "ready"
+}

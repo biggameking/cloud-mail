@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "evidenceBundleId": "evidence-template",
+  "candidateSetId": "candidate-set-template",
+  "candidateSetDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "contextLock": {
+    "contentLockDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "surfaceIds": ["surface-home"],
+    "fixtureIds": ["fixture-default"],
+    "states": ["default"],
+    "viewports": ["390x844"],
+    "locale": "en",
+    "appearance": "light"
+  },
+  "capturedAt": "2026-08-28T12:00:00Z",
+  "asOf": "2026-08-28T12:00:00Z",
+  "maxAgeHours": 24,
+  "records": [
+    {
+      "id": "candidate-a-default-390",
+      "candidateId": "candidate-a",
+      "kind": "screenshot",
+      "state": "default",
+      "viewport": "390x844",
+      "locale": "en",
+      "appearance": "light",
+      "path": "captures/candidate-a/default-390.png",
+      "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "observedAt": "2026-08-28T12:00:00Z",
+      "freshness": "current",
+      "limitations": []
+    }
+  ],
+  "status": "complete"
+}

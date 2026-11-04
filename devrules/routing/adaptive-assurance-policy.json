@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "outcome-driven-adaptive-assurance",
+  "revision": 2,
+  "defaultProfile": "evaluate",
+  "profiles": {
+    "guide": {
+      "intent": "Provide the smallest relevant goal, context, and reusable guidance without process gating.",
+      "dependencyReads": "recommended",
+      "supplementalSkills": "recommended",
+      "completion": "closest-sufficient-outcome-proof"
+    },
+    "evaluate": {
+      "intent": "Keep the execution path open and evaluate the declared outcome with the closest capable oracle.",
+      "dependencyReads": "recommended",
+      "supplementalSkills": "recommended",
+      "completion": "outcome-claim-closure"
+    },
+    "guarded": {
+      "intent": "Add bounded deterministic checks around an evidenced consequential boundary while leaving unrelated work open.",
+      "dependencyReads": "required",
+      "supplementalSkills": "required",
+      "completion": "boundary-specific-proof"
+    },
+    "protected": {
+      "intent": "Fail closed for the exact irreversible, external, security, authority, or production action.",
+      "dependencyReads": "required",
+      "supplementalSkills": "required-when-owned",
+      "completion": "protected-action-readback"
+    }
+  },
+  "nonDowngradableSources": [
+    "explicit-current-user-requirement",
+    "applicable-repository-authority",
+    "applicable-platform-contract",
+    "safety-bottom-line",
+    "core-invariant",
+    "gate-enforcement",
+    "hard-enforcement"
+  ],
+  "protectedFacts": [
+    "production",
+    "destructive",
+    "financial",
+    "credential",
+    "privacy",
+    "legal",
+    "externalWrite",
+    "publicRelease",
+    "irreversible",
+    "protectedAction",
+    "ambiguousTarget",
+    "materialProductDecision"
+  ],
+  "guardedFacts": [
+    "dataMigration",
+    "securityBoundary",
+    "concurrencyBoundary",
+    "persistentState",
+    "sharedContract",
+    "observedFailure",
+    "unresolvedCounterevidence",
+    "weakObservability",
+    "materialConsequence",
+    "repeatedUserCorrection",
+    "unresolvedOwnership"
+  ],
+  "factAliases": {
+    "assurance.reproduced-failure": "observedFailure",
+    "assurance.counterevidence": "unresolvedCounterevidence",
+    "assurance.shared-contract": "sharedContract",
+    "assurance.state-boundary": "persistentState",
+    "assurance.persistence-boundary": "persistentState",
+    "assurance.trust-boundary": "securityBoundary",
+    "assurance.concurrency-boundary": "concurrencyBoundary",
+    "assurance.release-boundary": "publicRelease",
+    "assurance.external-effect": "externalWrite",
+    "assurance.destructive": "destructive",
+    "assurance.irreversible": "irreversible",
+    "assurance.production": "production",
+    "assurance.financial": "financial",
+    "assurance.credential": "credential",
+    "assurance.privacy": "privacy",
+    "assurance.legal": "legal"
+  },
+  "downgradeEligibility": {
+    "allowedTypes": [
+      "dependency-read",
+      "supplemental-skill"
+    ],
+    "requiredConditions": [
+      "route-is-positively-identified-as-supplemental-or-dependency",
+      "route-is-not-hard-gate-core-or-protected",
+      "no-explicit-current-requirement-needs-the-obligation",
+      "no-protected-outcome-depends-on-the-obligation"
+    ],
+    "unknownClassification": "retain-required"
+  },
+  "escalation": {
+    "triggers": [
+      "capable-outcome-oracle-failed",
+      "current-counterevidence",
+      "repeated-same-class-user-correction",
+      "newly-observed-consequential-boundary",
+      "protected-action-entry"
+    ],
+    "scope": "smallest-owning-boundary",
+    "unchangedAttempt": "no-retry",
+    "unrelatedWork": "continue"
+  },
+  "deescalation": {
+    "requires": [
+      "outcome-observed-across-independent-contexts",
+      "no-increased-regression-or-user-correction",
+      "measured-governance-cost-exceeds-protected-value",
+      "existing-owner-review"
+    ],
+    "allowedTransitions": [
+      "protected-to-guarded",
+      "guarded-to-evaluate",
+      "evaluate-to-guide",
+      "guide-to-reference-or-retired"
+    ],
+    "automaticNormativeMutation": false
+  },
+  "observation": {
+    "reuseOwners": [
+      "intelligence-kernel-outcome-learning",
+      "retrospective-evidence-governance",
+      "outcome-evidence-governance"
+    ],
+    "minimumSignals": [
+      "first-pass-outcome",
+      "user-correction",
+      "rework",
+      "escaped-regression",
+      "blocked-time",
+      "tool-and-context-cost"
+    ],
+    "newPersistentStore": false
+  },
+  "rollout": {
+    "mode": "active-with-safe-fallback",
+    "routeIdentity": "preserved",
+    "failureBehavior": "preserve-original-obligations",
+    "fallbackProfile": "protected",
+    "recommendedItemsBlockCompletion": false,
+    "hardRiskDowngrade": false,
+    "rawPromptPersistence": false
+  }
+}

@@ -21,17 +21,14 @@ outputs:
   - memory contract
   - adoption profile and observed-level checklist
 case_sources:
-  - devrules/scripts/devrules.mjs
-  - devrules/rules/context-fractal.md
-  - devrules/rules/workflow-management.md
-  - devrules/rules/memory-governance.md
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/devrules-initialize.md
   - devrules/workflows/devrules-audit.md
   - devrules/workflows/devrules-memory-maintenance.md
   - devrules/workflows/devrules-feedback-update.md
   - devrules/workflows/devrules-evolution-review.md
-last_reviewed: 2026-07-17
+last_reviewed: 2026-08-23
 ---
 
 # devrules Project Instance
@@ -70,6 +67,7 @@ devrules/
 ├── scripts/
 └── memory/
     ├── project-profile.md
+    ├── project-truth.md
     ├── decisions.md
     ├── interaction-log.md
     ├── lessons.md
@@ -126,6 +124,12 @@ unsolicited memory writes.
 Project memory files:
 
 - `project-profile.md`: stable project shape, stack, important directories, commands.
+- `project-truth.md`: the single current authority for durable requirements,
+  preferences, owner-declared external facts, observed project reality, causal
+  constraints, decisions, non-goals, inferences, conflicts, freshness,
+  consequences, and current gaps; concise and never a raw transcript. Every
+  initialization or synchronization apply checks it, and first bootstrap may
+  add only a bounded redacted historical candidate inbox.
 - `decisions.md`: durable decisions and rationale.
 - `interaction-log.md`: recent interaction trail for compaction and review.
 - `lessons.md`: project-specific practices learned through work.
@@ -133,7 +137,21 @@ Project memory files:
 
 Memory should be concise, dated, and reviewed. Do not store secrets.
 
-After normal tasks, update memory only when the interaction produced durable context: a preference, decision, command, source-root fact, repeated failure, reusable lesson, or cross-project improvement idea.
+When a host projection enables `memory.project@1`, sanitized conversation
+checkpoints may also be stored outside the repository under the device-private
+DevRules data root. That runtime state is project-hash scoped, bounded,
+candidate-only, and never synchronized through Git. It may accelerate the next
+turn's loadout and bounded retrieval, but it does not change the authority or
+write policy of any file listed above.
+
+After normal tasks, update memory only when the interaction produced durable
+context: product intent or correction, a meaningful goal revision, preference,
+external fact, causal constraint, decision, command, source-root fact, repeated
+failure, reusable lesson, or cross-project improvement idea.
+The managed Historical Candidate Inbox is a bootstrap/reconciliation surface,
+not an automatic runtime sink. Conversation-derived automation writes only the
+device-private candidate layer; an Agent explicitly reconciles a still-current
+consequential claim before the Truth Ledger or inbox changes.
 
 ## Local Evolution Contract
 

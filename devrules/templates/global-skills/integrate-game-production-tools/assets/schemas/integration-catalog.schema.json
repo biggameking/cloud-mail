@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/integrate-game-production-tools/integration-catalog.schema.json",
+  "title": "Curated integration catalog",
+  "type": "object",
+  "required": ["catalog_version", "policy", "policy_hash", "schema_hash", "entries"],
+  "properties": {"catalog_version": {"type": "string"}, "policy": {"const": "curated-capabilities-only"}, "policy_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "schema_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "entries": {"type": "array", "items": {"$ref": "catalog-entry.schema.json"}}}
+}

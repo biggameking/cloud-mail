@@ -1,0 +1,1 @@
+schema_version,entry_id,project_id,milestone_id,task_id,asset_id,category,description,quantity,unit,unit_cost,currency,total_cost,recorded_at,source,notes,expected_bytes,observed_bytes,duration_seconds,attempts,retention_class,dedup_key,raw_evidence_policy,reproduction_recipe,product_delta_id,outcome_class,risk_reduction,artifact_maturity_observation

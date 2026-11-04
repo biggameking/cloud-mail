@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "pack_id": "opengame.dual-knowledge-gdd",
+  "pack_version": "1.0.0",
+  "transitions": [
+    {"transition_id": "LIFE-001", "from": null, "to": "draft", "reason": "Materialized the previously curated dual-knowledge design method without copying project IP or tool prompts.", "evidence": ["assets/assessments/opengame.json", "transformation-ledger.json"], "changed_at": "2026-08-21T00:00:00Z"},
+    {"transition_id": "LIFE-002", "from": "draft", "to": "validated", "reason": "Pack structure, source identity, semantic-to-consumer boundary, transformations, and digest passed deterministic validation.", "evidence": ["python scripts/validate_capability_packs.py"], "changed_at": "2026-08-21T00:00:01Z"},
+    {"transition_id": "LIFE-003", "from": "validated", "to": "pilot", "reason": "Retained prior curated eligibility under explicit IP and stage-owner review.", "evidence": ["assets/catalog/integration-catalog.json", "assets/assessments/opengame.json"], "changed_at": "2026-08-21T00:00:02Z"},
+    {"transition_id": "LIFE-004", "from": "pilot", "to": "trusted", "reason": "Method-only boundaries, catalog selection, immutable binding, and cross-Skill regression evidence passed independently of the executable OpenGame pilot adapter.", "evidence": ["python scripts/selftest.py", "python scripts/validate_registry.py"], "changed_at": "2026-08-21T00:00:03Z"}
+  ]
+}

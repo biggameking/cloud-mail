@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/external-acquisition-receipt.schema.json",
+  "title": "devrules external acquisition receipt",
+  "type": "object",
+  "required": ["schemaVersion", "recordType", "receiptId", "fingerprint", "channel", "provider", "candidateBackends", "activeBackend", "probeStatus", "authBoundary", "readOnly", "fallbackUsed", "limitations", "retrievedAt", "canonicalUrl", "contentHash", "probe"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "external-acquisition-receipt" },
+    "receiptId": { "type": "string", "pattern": "^acquisition-[a-f0-9]{20}$" },
+    "fingerprint": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "channel": { "enum": ["github", "twitter", "reddit", "v2ex", "web", "other"] },
+    "provider": { "enum": ["agent-reach", "connector", "platform-cli", "browser", "other"] },
+    "candidateBackends": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._:+-]*$", "maxLength": 100 }
+    },
+    "activeBackend": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._:+-]*$", "maxLength": 100 },
+    "probeStatus": { "enum": ["available", "partial", "auth-required", "rate-limited", "unavailable", "error"] },
+    "authBoundary": { "enum": ["public", "existing-session", "explicit-user-auth", "none"] },
+    "readOnly": { "const": true },
+    "fallbackUsed": { "type": "boolean" },
+    "limitations": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 3, "maxLength": 300 }
+    },
+    "retrievedAt": { "type": "string", "format": "date-time" },
+    "canonicalUrl": { "type": ["string", "null"], "format": "uri", "maxLength": 500 },
+    "contentHash": { "type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$" },
+    "probe": {
+      "type": "object",
+      "required": ["executed", "method", "checkedAt", "evidenceRef"],
+      "properties": {
+        "executed": { "type": "boolean" },
+        "method": { "enum": ["doctor", "api", "connector", "browser", "command"] },
+        "checkedAt": { "type": "string", "format": "date-time" },
+        "evidenceRef": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$", "maxLength": 128 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

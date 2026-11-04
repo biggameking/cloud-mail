@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/design-evidence-bundle.schema.json",
+  "title": "devrules design evidence bundle",
+  "type": "object",
+  "required": ["schemaVersion", "recordType", "source", "receiptRef", "observations", "fit", "privacy"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "design-evidence-bundle" },
+    "source": {
+      "type": "object",
+      "required": ["label", "canonicalUrl", "revision", "rightsMode"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "canonicalUrl": { "type": "string", "format": "uri", "maxLength": 500 },
+        "revision": { "type": ["string", "null"], "maxLength": 160 },
+        "rightsMode": { "enum": ["reference-only", "licensed-reuse", "original"] }
+      },
+      "additionalProperties": false
+    },
+    "receiptRef": { "type": "string", "pattern": "^acquisition-[a-f0-9]{20}$" },
+    "observations": {
+      "type": "array", "minItems": 1, "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["id", "sourceRole", "designLayers", "surface", "viewport", "trigger", "sequence", "fallback"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "sourceRole": { "enum": ["tutorial", "demo", "case-study", "production-example", "reference", "roundup", "spotlight"] },
+          "designLayers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["visual-language", "typography", "layout", "motion-language", "interaction-pattern", "rendering-technique", "accessibility", "production-constraint"] } },
+          "surface": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "viewport": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "integer", "minimum": 240, "maximum": 10000 }, "height": { "type": "integer", "minimum": 240, "maximum": 10000 } }, "additionalProperties": false },
+          "trigger": { "enum": ["load", "scroll", "pointer", "focus", "drag", "navigation", "media", "time", "system-state"] },
+          "sequence": {
+            "type": "array", "minItems": 2, "maxItems": 20,
+            "items": {
+              "type": "object", "required": ["state", "visualChange", "motion"],
+              "properties": {
+                "state": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+                "visualChange": { "type": "string", "minLength": 3, "maxLength": 300 },
+                "motion": { "type": "object", "required": ["properties", "durationMs", "easing", "spatialPath", "interruptible"], "properties": { "properties": { "type": "array", "uniqueItems": true, "maxItems": 12, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" } }, "durationMs": { "type": ["integer", "null"], "minimum": 0, "maximum": 60000 }, "easing": { "type": ["string", "null"], "maxLength": 80 }, "spatialPath": { "enum": ["none", "linear", "arc", "depth", "scroll-linked", "pointer-linked", "custom"] }, "interruptible": { "type": "boolean" } }, "additionalProperties": false }
+              },
+              "additionalProperties": false
+            }
+          },
+          "fallback": { "type": "object", "required": ["reducedMotion", "narrowViewport"], "properties": { "reducedMotion": { "type": "string", "minLength": 3, "maxLength": 300 }, "narrowViewport": { "type": "string", "minLength": 3, "maxLength": 300 } }, "additionalProperties": false }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fit": { "type": "object", "required": ["retain", "reject"], "properties": { "retain": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 3, "maxLength": 240 } }, "reject": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 3, "maxLength": 240 } } }, "additionalProperties": false },
+    "privacy": { "type": "object", "required": ["containsPersonalData", "containsSecrets"], "properties": { "containsPersonalData": { "const": false }, "containsSecrets": { "const": false } }, "additionalProperties": false }
+  },
+  "additionalProperties": false
+}

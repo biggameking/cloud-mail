@@ -124,9 +124,12 @@ ceremonial document is not the risk; an unsafe or unverified migration is.
 
 If mainland China is an intended release region, or the chosen resources make
 its policy boundary applicable, review APP filing, ICP/licensing, resource, and
-category-specific obligations separately using current official evidence and
-`workflows/apple-app-store-launch.md`. Do not infer exemption from local-only,
-iCloud, CloudKit, third-party hosting, or the absence of a custom backend.
+category-specific obligations separately using current official evidence.
+Record the result as an input or blocker for `apple-app-store-launch.md`; do not
+start that coordinator from inside this data-architecture workflow. If this
+workflow was loaded by the Apple launch coordinator, return the regional
+decision to that caller. Do not infer exemption from local-only, iCloud,
+CloudKit, third-party hosting, or the absence of a custom backend.
 
 Otherwise mark the mainland-China section `N/A` with the project reason. It is
 then resolved and does not block implementation.

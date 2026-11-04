@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:yikangy873-gif/jev-desktop",
+  "repository": "https://github.com/yikangy873-gif/jev-desktop",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/yikangy873-gif/jev-desktop"
+  ],
+  "disposition": "candidate",
+  "reason": "Fixed current upstream is the already-registered 9b02783 revision. Native runner completion/cancellation/scope defects reproduced; optional local verification adapter tested on exact full runner dependency files with synthetic UI/client. Unguarded use, real desktop readiness and adoption are not approved by this record.",
+  "reviews": [
+    {
+      "commit": "9b02783ed96a81f2529827492de708ca1956c265",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/README.md",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/README.md",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/transport.mjs",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "automation.native-action-choice",
+          "domains": [
+            "autogrowth",
+            "devrules"
+          ],
+          "platforms": [
+            "macos"
+          ],
+          "useCases": [
+            "desktop.native-action-choice"
+          ],
+          "triggers": [
+            "Computer Use 薄桥",
+            "native desktop intent",
+            "原生桌面操作候选"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [
+            "native-computer-use-available"
+          ],
+          "excludedProjectConstraints": [],
+          "input": "宿主已授权目标、可达的原生操作候选、受限 AX 描述及本地准备值引用。",
+          "output": "宿主可校验的候选，不直接拥有键盘鼠标或不可逆外部动作权限。",
+          "entrypoint": "plugins/jev-desktop/scripts/codex-adapter.mjs、runner.mjs；传输检查见 transport.mjs。",
+          "mode": "bounded-adapter",
+          "steps": [
+            "确认宿主已有原生 Computer Use，不改默认浏览器 lane。",
+            "固定版本并审查最小适配路径和数据发送。",
+            "在隔离测试应用验证观察、动作、读回及取消。"
+          ],
+          "verification": "原生任务成功率、敏感值不出端、错目标拒绝、整次取消/响应大小及真实设备耗时。",
+          "fallback": "回到宿主既有原生执行能力；桥不可用不尝试绕过为坐标盲点。",
+          "evidenceRefs": [
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/README.md",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/README.md",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/transport.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "9b02783ed96a81f2529827492de708ca1956c265",
+      "license": "MIT",
+      "evidenceRefs": [
+        "delivery/changes/2026-09-22-agent-thread-advice/followup-verification.json",
+        "docs/jev-desktop-verification.md",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/README.md",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/README.md",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/bridge-client.mjs",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/bridge-server.mjs",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/client.mjs",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/codex-adapter.mjs",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/policy.mjs",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/runner.mjs",
+        "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/transport.mjs",
+        "https://x.com/goan999999/status/2101284406359179732"
+      ],
+      "capabilities": [
+        {
+          "capability": "automation.native-action-choice",
+          "domains": [
+            "autogrowth",
+            "devrules"
+          ],
+          "platforms": [
+            "macos"
+          ],
+          "useCases": [
+            "desktop.native-action-choice"
+          ],
+          "triggers": [
+            "Computer Use 薄桥",
+            "native desktop intent",
+            "原生桌面操作候选"
+          ],
+          "excludedUseCases": [
+            "audit.completeness-proof",
+            "financial.live-execution",
+            "publication.approval"
+          ],
+          "requiredProjectConstraints": [
+            "adopted-decision-service",
+            "local-independent-verifier",
+            "local-scope-check",
+            "native-computer-use-available"
+          ],
+          "excludedProjectConstraints": [],
+          "input": "Existing approved CUA target and adopted bridge client, exact reviewed createSession factory, synchronous scoped or strict local scope predicate, boolean independent verifier and caller-prepared values. No new target, credentials or transport.",
+          "output": "Native bounded session result plus local completion guard state; cancelled, stale, out-of-scope and uncertain actions cannot be treated as verified completion.",
+          "entrypoint": "integrations/external-capability-sidecars/jev-desktop/verified-session.mjs:createVerifiedDesktopSession(reviewedCreateSession, approvedOptions); see docs/jev-desktop-verification.md. Use upstream runner.mjs, not the unadapted codex-adapter facade; no automatic installation.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Prefer existing deterministic APIs; use only a target and bridge already authorized through existing owners.",
+            "Verify the exact upstream runner/client/policy/transport revision; no version bump is implied by this review.",
+            "Wrap the reviewed createSession with the optional verified-session adapter; require boolean local scope and result predicates.",
+            "Before accepting completion, re-read unchanged local evidence; cancellation or predicate failure blocks any later client forwarding.",
+            "Preserve needs_inspection across cancellation and repeated runs; never replay an unresolved mutation.",
+            "Run the pinned-source synthetic checks, then a disposable real-host task and paired performance/quality trial before adoption; the adapter does not implement provider cancellation or full bridge hardening."
+          ],
+          "verification": "JEV_DESKTOP_SOURCE_ROOT=<reviewed-plugin> node --test integrations/external-capability-sidecars/jev-desktop/verification-selftest.mjs. Cloud: 36/36 focused synthetic tests; raw upstream fails 28/36 of the same requirements. Full upstream suite, real CUA and live service remain untested.",
+          "fallback": "回到宿主既有原生执行能力；桥不可用不尝试绕过为坐标盲点。",
+          "evidenceRefs": [
+            "delivery/changes/2026-09-22-agent-thread-advice/followup-verification.json",
+            "docs/jev-desktop-verification.md",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/README.md",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/README.md",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/bridge-client.mjs",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/bridge-server.mjs",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/client.mjs",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/codex-adapter.mjs",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/policy.mjs",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/runner.mjs",
+            "https://github.com/yikangy873-gif/jev-desktop/blob/9b02783ed96a81f2529827492de708ca1956c265/plugins/jev-desktop/scripts/transport.mjs"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-20T05:16:49.973Z",
+  "updatedAt": "2026-09-22T04:10:20.341Z",
+  "digest": "sha256:0bc1d6679216b9673219191c57ab1b379f1274d1782c4668cd69963eee0875e8"
+}

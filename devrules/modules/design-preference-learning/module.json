@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "design-preference-learning",
+  "revision": 1,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/design-hub",
+  "summary": "Explicit, scoped Design Hub preference observations, promotion plans and conflict-preserving resolution. Device-private event writes require reviewed plans and user authority; project, shared Git, network, automatic global application and training effects remain forbidden.",
+  "provides": {
+    "capabilities": [
+      "design.preference-learning@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "design-intelligence-hub",
+      "design-intent-compiler",
+      "design-knowledge-retrieval",
+      "design-direction-synthesis",
+      "design-critique-pairwise",
+      "design-project-compilation"
+    ],
+    "capabilities": [
+      "design.hub-contract@1",
+      "design.intent@1",
+      "design.knowledge-retrieval@1",
+      "design.direction-synthesis@1",
+      "design.critique@1",
+      "design.pairwise-preference@1",
+      "design.project-compilation@1"
+    ],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "preference-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/design-hub",
+      "files": [
+        "preference-contract.mjs",
+        "preference-policy.mjs",
+        "preference-observation.mjs",
+        "preference-resolution.mjs",
+        "preference-promotion.mjs",
+        "preference-evidence.mjs",
+        "preference-store.mjs",
+        "preference-store-state.mjs",
+        "preference-store-files.mjs"
+      ]
+    },
+    {
+      "id": "preference-data",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "design-hub",
+      "files": [
+        "preference-policy.json",
+        "preference-schema-registry.json"
+      ]
+    },
+    {
+      "id": "preference-command",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "scripts/design-hub-preference.mjs"
+    },
+    {
+      "id": "preference-routes",
+      "kind": "route",
+      "mode": "file",
+      "source": "hooks/hooks.preference.module.json"
+    },
+    {
+      "id": "preference-status",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "docs/design-hub/preference-learning-status.md"
+    },
+    {
+      "id": "preference-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/design-preference-learning.md"
+    },
+    {
+      "id": "preference-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/design-preference-learning.md"
+    },
+    {
+      "id": "preference-templates",
+      "kind": "template",
+      "mode": "set",
+      "source": "templates/design-hub",
+      "files": [
+        "preference-attribution.template.json",
+        "preference-observation.template.json",
+        "preference-promotion-request.template.json",
+        "preference-record.template.json",
+        "preference-resolution-request.template.json",
+        "preference-resolution-receipt.template.json",
+        "preference-store-event.template.json",
+        "preference-store-receipt.template.json"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "design-preference-learning"
+    ],
+    "commands": [
+      "design-hub-preference"
+    ],
+    "capabilities": [
+      "design.preference-learning@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/design-hub-preference-contract-selftest.mjs",
+      "test:scripts/design-hub-preference-synthesis-selftest.mjs",
+      "test:scripts/design-hub-preference-resolution-selftest.mjs",
+      "test:scripts/design-hub-preference-promotion-selftest.mjs",
+      "test:scripts/design-hub-preference-cli-selftest.mjs",
+      "test:scripts/design-hub-preference-routing-selftest.mjs",
+      "test:scripts/design-hub-preference-module-selftest.mjs",
+      "test:scripts/design-hub-preference-selftest.mjs",
+      "test:scripts/design-hub-preference-store-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:design-intelligence-hub-phase-6",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-30",
+    "evidenceRefs": [
+      "test:scripts/design-hub-preference-contract-selftest.mjs",
+      "test:scripts/design-hub-preference-synthesis-selftest.mjs",
+      "test:scripts/design-hub-preference-resolution-selftest.mjs",
+      "test:scripts/design-hub-preference-promotion-selftest.mjs",
+      "test:scripts/design-hub-preference-cli-selftest.mjs",
+      "test:scripts/design-hub-preference-routing-selftest.mjs",
+      "test:scripts/design-hub-preference-module-selftest.mjs",
+      "test:scripts/design-hub-preference-selftest.mjs",
+      "test:scripts/design-hub-preference-store-selftest.mjs"
+    ]
+  }
+}

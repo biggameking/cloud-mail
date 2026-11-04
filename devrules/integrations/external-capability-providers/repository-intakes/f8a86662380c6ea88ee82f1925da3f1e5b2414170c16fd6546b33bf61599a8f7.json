@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:microsoft/markitdown",
+  "repository": "https://github.com/microsoft/markitdown",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/microsoft/markitdown"
+  ],
+  "disposition": "pending",
+  "reason": "文件转换候选；不当作网页访问权限工具。继承上一轮有日期的研究；本轮未取得该来源精确提交，故不附虚构 review/许可/能力卡。",
+  "reviews": [],
+  "providerRefs": [],
+  "createdAt": "2026-09-17T01:14:20.754Z",
+  "updatedAt": "2026-09-17T01:14:20.754Z",
+  "digest": "sha256:504ffb95a3a29e49cd640f01e043e8eb8c9c838cb1974e32bb1a90341b149062"
+}

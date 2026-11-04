@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "network-operations",
+  "description": "Proxy, VPN, DNS, TUN, Mihomo/Clash, mobile tunnel, egress, AI provider eligibility, and network-performance troubleshooting.",
+  "primaryTarget": "workflows/network-troubleshooting.md",
+  "signals": {
+    "promptPatterns": [
+      "\\b(network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket|WireGuard|QUIC|egress|出口 IP)\\b",
+      "网络|代理|VPN|DNS|虚拟网卡|TUN|Clash|Mihomo|FlClash|小火箭|链式代理|机场|住宅 IP|出口 IP|分流|规则模式|上不了网|连不上|卡顿|超时|掉线|DNS 污染|网络问题",
+      "(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket))(?=[\\s\\S]*(?:fail|error|slow|timeout|connect|route|configure|repair|problem|失败|报错|慢|超时|连接|路由|配置|修复|问题))",
+      "(?=[\\s\\S]*(?:Antigravity|antigravity|Gemini|OpenAI|ChatGPT|Claude|OAuth|模型|创作|CLI))(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|location|eligibility|timeout|error|EOF|地区|位置|资格|超时|失败|报错|节点|出口|不可用))",
+      "(?=[\\s\\S]*(?:ChatGPT Desktop|Codex Desktop|com\\.openai\\.codex|Browser Use|Computer Use|Statsig bootstrap))(?=[\\s\\S]*(?:Clash|Mihomo|住宅|机场|超时|disabled by your organization|statsig-disabled))",
+      "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*\\b(?:Olares|LarePass|olares\\.local|olares\\.com)\\b)(?=[\\s\\S]*\\b(?:deploy|expose|access|reach|route|package|install|entrance|subdomain|service|port|URL)\\b)",
+      "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*(?:Olares|olares|拉雷斯|LarePass))(?=[\\s\\S]*(?:访问|部署|暴露|打包|安装|子域名|入口|端口|服务|URL))"
+    ],
+    "pathPatterns": [
+      "**/*{clash,mihomo,proxy,vpn,dns}*.{js,json,yaml,yml,conf,ini}",
+      "**/{clash,mihomo,flclash,shadowrocket,wireguard}/**",
+      "**/OlaresManifest.yaml",
+      "**/OlaresManifest.yml",
+      "**/workflows/olares-service-access.md"
+    ],
+    "commandPatterns": [
+      "\\b(curl|curl\\.exe|scutil|ifconfig|ipconfig|Get-NetAdapter|adb|dumpsys|wg|nmcli)\\b",
+      "\\b(mihomo|clash|flclash|shadowrocket|sing-box|wireguard)\\b",
+      "\\bolares-cli\\b",
+      "\\bkubectl\\s+get\\s+applications\\.app\\.bytetrade\\.io\\b"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "network-troubleshooting",
+      "kind": "workflow",
+      "order": 91,
+      "impactScope": "cross-domain",
+      "impactRationale": "Network changes can affect multiple applications and devices and can cross credential/privacy boundaries.",
+      "invocation_policy": "default_standard",
+      "routingPriority": 680,
+      "event": "network_troubleshooting",
+      "when": "A task diagnoses, configures, repairs, or records a proxy, VPN, DNS, TUN, Mihomo/Clash, mobile tunnel, AI egress, AI provider eligibility, or network-performance issue.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*\\b(?:network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket|WireGuard|QUIC|egress)\\b)(?=[\\s\\S]*\\b(?:diagnos(?:e|is|ing)?|troubleshoot|configure|repair|fix|fail(?:ure|ed|ing)?|error|slow|timeout|connect(?:ion|ivity)?|route|latency|outage|problem|issue|status|check|inspect|test)\\b)",
+        "(?=[\\s\\S]*(?:网络|代理|VPN|DNS|虚拟网卡|TUN|Clash|Mihomo|FlClash|小火箭|链式代理|机场|住宅 IP|出口 IP|分流|规则模式))(?=[\\s\\S]*(?:诊断|排查|配置|修复|失败|报错|慢|超时|连接|路由|问题|异常|状态|检查|测试|上不了网|连不上|卡顿|掉线|污染))",
+        "(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket))(?=[\\s\\S]*(?:fail|error|slow|timeout|connect|route|configure|repair|problem|失败|报错|慢|超时|连接|路由|配置|修复|问题))",
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|Gemini|OpenAI|ChatGPT|Claude|OAuth|模型|创作|CLI))(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|location|eligibility|timeout|error|EOF|地区|位置|资格|超时|失败|报错|节点|出口|不可用))",
+        "(?=[\\s\\S]*(?:ChatGPT Desktop|Codex Desktop|com\\.openai\\.codex|Browser Use|Computer Use|Statsig bootstrap))(?=[\\s\\S]*(?:Clash|Mihomo|住宅|机场|超时|disabled by your organization|statsig-disabled))"
+      ],
+      "pathPatterns": [
+        "**/*{clash,mihomo,proxy,vpn,dns}*.{js,json,yaml,yml,conf,ini}",
+        "**/{clash,mihomo,flclash,shadowrocket,wireguard}/**"
+      ],
+      "commandPatterns": [
+        "\\b(curl|curl\\.exe|scutil|ifconfig|ipconfig|Get-NetAdapter|adb|dumpsys|wg|nmcli)\\b",
+        "\\b(mihomo|clash|flclash|shadowrocket|sing-box|wireguard)\\b"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/network-operations.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/network-troubleshooting.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/network/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/network/mobile-vpn-verification.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "Android|安卓|iOS|iPhone|手机|FlClash|Shadowrocket|小火箭|VpnService|tun0|ADB|adb"
+          },
+          "note": "Load mobile evidence only when the task involves a phone or mobile VPN."
+        },
+        {
+          "target": "devrules/templates/network/tun-runtime-verification.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "TUN|utun|虚拟网卡|auto-route|自动路由|系统代理|capture|捕获|隧道|上不了网"
+          },
+          "note": "Load the desktop capture-path checklist when a tunnel device, automatic routing, or a configured-but-not-captured symptom is involved."
+        },
+        {
+          "target": "devrules/templates/network/provider-eligibility-case.example.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "Antigravity|antigravity|Gemini|OpenAI|ChatGPT|Claude|OAuth|模型|创作|location|eligibility|资格|地区|位置"
+          },
+          "note": "Load the sanitized provider-eligibility comparison when an AI service, model, OAuth, or location/eligibility signal is present."
+        },
+        {
+          "target": "devrules/workflows/codex-desktop-openai-egress.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "Statsig bootstrap|statsig-disabled|Browser Use|Computer Use|com.openai.codex|ChatGPT Desktop"
+          },
+          "note": "Load the ChatGPT Desktop 5s Statsig egress repair when Browser Use or Computer Use fails on a Clash residential chain."
+        }
+      ],
+      "workflows": [
+        {
+          "target": "network-troubleshooting.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "codex-desktop-openai-egress.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "Statsig bootstrap|statsig-disabled|Browser Use|Computer Use|com.openai.codex|ChatGPT Desktop"
+          }
+        }
+      ],
+      "outputs": [
+        "layered network evidence with credential-safe redaction",
+        "smallest reversible configuration change with final runtime readback",
+        "route-specific egress and bounded performance verification",
+        "provider-specific eligibility classification separated from transport and authentication",
+        "capture-path runtime readback that distinguishes an installed path from an addressless shell",
+        "fault-budget accounting for the client's own logging, fallback-resolver and concurrency load",
+        "network-last-resort and conversation-survival decision evidence",
+        "task continuity and control-plane preservation evidence",
+        "sanitized network incident record or an explicit keep-local decision"
+      ],
+      "verification": [
+        "system VPN/TUN or system-proxy state is proven for the current device",
+        "the capture path is proven by the runtime object, the interface and the route table together, never by the configured switch alone",
+        "final merged configuration and live rule/connection evidence are re-read",
+        "AI, domestic, ordinary-overseas, and large-asset routes match their intended classes",
+        "provider-level eligibility is tested separately from transport/auth and is not generalized by country label",
+        "a bot-management challenge and an authorization requirement are classified as reachability, not as routing faults",
+        "a single transient failure is not treated as network root cause",
+        "the active conversation remains usable throughout; otherwise the probe is stopped as network-unverified",
+        "incidental global network mutation is absent; any authorized change has exact restoration and control-plane readback",
+        "scripts/network-troubleshooting-selftest.mjs"
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "id": "olares-service-access",
+      "kind": "workflow",
+      "order": 107,
+      "impactScope": "local",
+      "impactRationale": "Decides how services on the Olares host are packaged and exposed; wrong exposure can leak an unauthenticated service to the LAN or break the managed gateway.",
+      "invocation_policy": "default_standard",
+      "routingPriority": 640,
+      "event": "olares_service_access",
+      "when": "A task explicitly targets Olares service access, app entrances, host-service bridging or protocol exposure; generic subdomain/ingress/service wording does not select this provider.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*\\b(?:Olares|LarePass|olares\\.local|olares\\.com)\\b)(?=[\\s\\S]*\\b(?:deploy|expose|access|reach|route|package|install|entrance|subdomain|service|port|URL)\\b)",
+        "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*(?:Olares|olares|拉雷斯|LarePass))(?=[\\s\\S]*(?:访问|部署|暴露|打包|安装|子域名|入口|端口|服务|URL))"
+      ],
+      "pathPatterns": [
+        "**/OlaresManifest.yaml",
+        "**/OlaresManifest.yml",
+        "**/workflows/olares-service-access.md"
+      ],
+      "commandPatterns": [
+        "\\bolares-cli\\b",
+        "\\bkubectl\\s+get\\s+applications\\.app\\.bytetrade\\.io\\b"
+      ],
+      "target": "workflows/olares-service-access.md",
+      "outputs": [
+        "chosen placement path (in-cluster Olares app, host service with in-cluster bridge, L4 port exposure, or dev-only LAN) with rationale",
+        "actual current application entrance URL or protocol endpoint, with identity and policy readback",
+        "per-path verification readback (Application entrance state, auth redirect probe, protocol handshake)"
+      ],
+      "verification": [
+        "Current app identity and supported package format match the exact selected Olares host",
+        "Protected content and raw backend access are denied to unauthorized clients; intended operation succeeds for an authorized client",
+        "No managed gateway edits or privileged host-control shortcut; only the reviewed exposure delta is applied",
+        "Selected L4 protocol and assigned endpoint are read back with explicit client and authentication boundaries"
+      ],
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "ownership": "shared",
+      "decision_owner": "project",
+      "side_effects": "external",
+      "workflows": [
+        {
+          "target": "olares-service-access.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/olares-service-access.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/network-troubleshooting.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "TUN|mihomo|代理|VPN|DNS|路由"
+          }
+        }
+      ]
+    }
+  ]
+}

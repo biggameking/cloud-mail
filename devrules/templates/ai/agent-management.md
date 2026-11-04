@@ -25,15 +25,7 @@ outputs:
   - workflow step plan
   - governance checklist
 case_sources:
-  - magic-novel-forge/docs/templates early AI service experience
-  - NovelEditor/src/services/agentService.ts
-  - NovelEditor/src/types/agent.ts
-  - NovelEditor/src/components/agents/AgentSelector.tsx
-  - NovelEditor/src/modules/agent-learning
-  - auto-threads/src/types/agent.ts
-  - auto-threads/src/components/agent
-  - DeGit/src/pages/FlowMode
-  - DeGit/src/types/agentRuntime.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

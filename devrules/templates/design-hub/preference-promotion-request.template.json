@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "requestId": "preference-promotion-example",
+  "userRef": "user-1111111111111111",
+  "mechanismKey": "axis-macrostructure-example",
+  "polarity": "prefer",
+  "targetScope": "project",
+  "scopeRef": "project-1111111111111111",
+  "observationDigests": [
+    "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  ],
+  "existingRecordDigests": [],
+  "explicitConfirmationDigests": [
+    "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+  ],
+  "conflictObservationDigests": [],
+  "explicitInstructionDigest": "",
+  "requestedBy": "user",
+  "asOf": "2026-08-30",
+  "status": "requested"
+}

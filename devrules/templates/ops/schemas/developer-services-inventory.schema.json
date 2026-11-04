@@ -35,6 +35,47 @@
         "status": { "enum": ["draft", "active", "blocked", "retired"] }
       }
     },
+    "bootstrap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "discoveryOrder",
+        "pendingProviders",
+        "lastAttempt",
+        "nextAction"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-started",
+            "discovering",
+            "awaiting-user-presence",
+            "blocked",
+            "complete"
+          ]
+        },
+        "discoveryOrder": {
+          "const": [
+            "project-local-evidence",
+            "recorded-api-or-cli",
+            "in-app-browser",
+            "exact-chrome-profile",
+            "manual-account-holder"
+          ]
+        },
+        "pendingProviders": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "lastAttempt": { "type": ["string", "null"] },
+        "nextAction": { "type": ["string", "null"] }
+      }
+    },
     "serviceBindings": {
       "type": "array",
       "items": {
@@ -174,7 +215,18 @@
               "required": ["profileRef", "scope", "defaultMode", "expectedIdentity", "status"],
               "properties": {
                 "profileRef": { "type": "string", "minLength": 1 },
+                "priority": { "type": "integer", "minimum": 1 },
                 "scope": { "type": "string", "minLength": 1 },
+                "capabilities": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 },
+                  "uniqueItems": true
+                },
+                "fallbackFor": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 },
+                  "uniqueItems": true
+                },
                 "defaultMode": { "enum": ["read-only", "read-write"] },
                 "expectedIdentity": {
                   "type": "array",

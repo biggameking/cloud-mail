@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-direction-contract-registry",
+  "capability": "design.direction-synthesis@1",
+  "contracts": [
+    {
+      "kind": "direction-synthesis-request",
+      "template": "templates/design-hub/direction-synthesis-request.template.json"
+    },
+    {
+      "kind": "direction-candidate-set",
+      "template": "templates/design-hub/direction-candidate-set.template.json"
+    },
+    {
+      "kind": "candidate-workspace-receipt",
+      "template": "templates/design-hub/candidate-workspace-receipt.template.json"
+    },
+    {
+      "kind": "direction-retry-plan",
+      "template": "templates/design-hub/direction-retry-plan.template.json"
+    }
+  ],
+  "strictness": {
+    "unknownFields": "reject",
+    "unsafePaths": "reject",
+    "sensitiveValues": "reject",
+    "sameContent": "required",
+    "candidateCount": [2, 3],
+    "minimumPairwiseDifferentAxes": 3,
+    "requiredDifferentAxis": "macrostructure",
+    "genericCopy": "reject",
+    "unapprovedMetrics": "reject",
+    "unjustifiedBluePurpleGradient": "reject",
+    "maximumContainmentDepth": 2,
+    "projectAuthorityAnchor": "required-when-available",
+    "selection": "forbidden",
+    "projectWrites": "forbidden",
+    "authorityPromotion": "forbidden",
+    "workspace": "device-private-create-only"
+  }
+}

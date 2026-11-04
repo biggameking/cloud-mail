@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "authorship": "Original devrules synthesis with no copied source bytes or external assets.",
+  "method": "Task-first archetype synthesis from common productivity needs: prioritization, capture, review, and completion.",
+  "sources": [{ "name": "devrules design principles", "revision": "quiet-productivity-v1", "relationship": "internal-authority" }],
+  "portableDecisions": [
+    { "decision": "Use one blue action path and cool neutral work surfaces.", "reason": "Keeps routine tools legible without manufacturing urgency." },
+    { "decision": "Use borders and spacing before elevation.", "reason": "Preserves hierarchy while reducing card-grid noise." },
+    { "decision": "Keep motion short and interruptible.", "reason": "Supports repeated work without delaying task completion." }
+  ],
+  "excluded": ["brand identity", "remote fonts", "illustration assets", "product-specific copy"]
+}

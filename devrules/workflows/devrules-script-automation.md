@@ -54,7 +54,11 @@ Keep devrules automation useful, explicit, idempotent, and safe in repositories 
 
 - Do not run destructive Git commands.
 - Do not delete human-authored content.
-- Do not mutate secrets, environment files, or credential stores.
+- Do not mutate secrets, environment files, or credential stores through
+  generic maintenance automation. The dedicated
+  `devrules services credential` commands may do so only under
+  `script-governance.md`'s structured-reference, dry-run, `--apply`,
+  no-secret-output, and bounded-write contract.
 - Do not hide migrations, deploys, package installs, or formatters inside devrules automation unless the user explicitly requested that behavior and the relevant workflow documents it.
 - Do not rely on shell-specific syntax in shared scripts.
 - Do not use project-local private data in the shared template.

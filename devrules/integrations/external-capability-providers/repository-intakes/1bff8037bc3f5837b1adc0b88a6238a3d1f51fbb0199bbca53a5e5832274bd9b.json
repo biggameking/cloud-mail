@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:img2threejs/img2threejs",
+  "repository": "https://github.com/img2threejs/img2threejs",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/img2threejs/img2threejs"
+  ],
+  "disposition": "candidate",
+  "reason": "Bounded historical backfill from the existing pinned Provider catalog, not a new upstream review or runtime admission. Direct/adapter value remains a task candidate subject to the current Provider owner.",
+  "reviews": [
+    {
+      "commit": "9fbd0ca5bbcc3b13bebe712745d6784d33db0b85",
+      "license": "Apache-2.0",
+      "evidenceRefs": [
+        "repo:integrations/external-capability-providers/catalog.json#ba647e2136d10ba95a7b6b6bb0d4b83ef56f1519"
+      ],
+      "capabilities": [
+        {
+          "capability": "frontend.visual.procedural-asset",
+          "domains": [
+            "autogrowth",
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "browser",
+            "node-build-tool",
+            "webgl"
+          ],
+          "useCases": [
+            "game.web-procedural-prop",
+            "visual.interactive-web-3d-object",
+            "visual.reference-image-to-procedural-threejs"
+          ],
+          "triggers": [
+            "procedural web prop",
+            "reference image three.js",
+            "参考图 三维",
+            "图片 3D"
+          ],
+          "excludedUseCases": [
+            "asset.engineering-dimension-authority",
+            "asset.photogrammetry-exact-reconstruction",
+            "runtime.native-only",
+            "ui.general-design",
+            "ui.information-architecture",
+            "ui.navigation-design"
+          ],
+          "requiredProjectConstraints": [
+            "approved-reference-image",
+            "asset-rights-cleared",
+            "interaction-contract",
+            "multi-angle-review",
+            "performance-budget",
+            "threejs-compatible-target",
+            "workspace-write-boundary"
+          ],
+          "excludedProjectConstraints": [
+            "requires-certified-dimensional-accuracy",
+            "requires-direct-native-renderer-asset",
+            "requires-direct-unity-asset",
+            "requires-direct-unreal-asset"
+          ],
+          "input": "Approved project-scoped visual brief and source-bound constraints.",
+          "output": "Editable procedural Three.js or TypeScript object; other-engine export remains unverified.",
+          "entrypoint": "integrations/external-capability-providers/catalog.json",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Read the exact referenced Provider offer and its source evidence; confirm current project fit.",
+            "Prefer an already adopted interface. Otherwise prepare only the smallest adapter needed by this task; do not execute until its existing owner permits it.",
+            "Produce the scoped artifact through the existing execution owner and check the stated output contract."
+          ],
+          "verification": "Compile and render in the target project; inspect multiple angles, uncertain hidden geometry, interaction, resource cleanup and performance. Do not claim exact dimensions.",
+          "fallback": "Use the current project-native solution; do not change approved visual direction or add a dependency without demonstrated need.",
+          "evidenceRefs": [
+            "repo:integrations/external-capability-providers/catalog.json#ba647e2136d10ba95a7b6b6bb0d4b83ef56f1519"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [
+    "provider:img2threejs.img2threejs"
+  ],
+  "createdAt": "2026-09-05T12:00:00.000Z",
+  "updatedAt": "2026-09-05T12:00:00.000Z",
+  "digest": "sha256:eccadbc8281d3f05da3559e1ed40588bbbb8559eb8964db20c18d3bdd7f6e672"
+}

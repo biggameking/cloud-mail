@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 3,
+  "description": "Template-owned Phase 4 Design Hub route fragment with separate cloud-development and deferred-local-validation lanes. Project hooks.local.json may override the same route id.",
+  "hooks": [
+    {
+      "id": "design-candidate-evaluation",
+      "domain": "product-design",
+      "order": 810002,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "ui-design-standards"
+      ],
+      "outputs": [
+        "byte-verified evidence-bound critique, preserved contradictions, finding-derived critical vetoes, blind pairwise decision, one-residual repair plan, cloud-development continuation record, deferred local-validation handoff, or exact local acceptance receipt"
+      ],
+      "verification": [
+        "scripts/design-hub-critique-contract-selftest.mjs",
+        "scripts/design-hub-review-evidence-selftest.mjs",
+        "scripts/design-hub-critique-selftest.mjs",
+        "scripts/design-hub-pairwise-selftest.mjs",
+        "scripts/design-hub-review-workspace-selftest.mjs",
+        "scripts/design-hub-review-cli-selftest.mjs",
+        "scripts/design-hub-critique-module-selftest.mjs",
+        "scripts/design-hub-critique-routing-selftest.mjs",
+        "scripts/design-hub-critique-pilot-selftest.mjs",
+        "scripts/design-hub-critique-private-pilot-selftest.mjs",
+        "scripts/design-hub-phase4-acceptance-selftest.mjs",
+        "scripts/ui-visual-quality-selftest.mjs"
+      ],
+      "invocation_policy": "default_standard",
+      "routingPriority": 720,
+      "event": "existing_direction_candidate_evidence_critique_pairwise_cloud_continuation_or_local_acceptance_work",
+      "when": "An existing Phase 3 direction candidate set must be evaluated, compared, repaired, continued through cloud development, handed off for later local-only validation, or taken through exact local acceptance. Candidate generation, ordinary established UI maintenance and exact reference reproduction are excluded.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:\\b(?:Design Intelligence Hub|Design Hub|design-hub|Design Intent|UI|UX|visual|design (?:directions?|candidates?|critique)|direction candidates)\\b|设计智能中枢|设计中枢|美学中枢|审美中枢|设计意图|设计知识|设计方向|方向候选|设计稿|视觉|界面候选|页面候选|净室设计))(?![\\s\\S]*(?:generate|create|author|produce)[\\s\\S]*(?:new|three|3)[\\s\\S]*(?:direction candidates|design directions))(?=[\\s\\S]*(?:candidate set|direction candidates|candidate A|candidate B|A/B|pairwise|critic ensemble|critical veto|reject-both|Phase 4 acceptance|cloud development|local validation|validation handoff))(?=[\\s\\S]*(?:evidence|runtime|critique|evaluate|compare|blind|decision|repair|validation|acceptance|continue|defer))",
+        "(?=[\\s\\S]*(?:\\b(?:Design Intelligence Hub|Design Hub|design-hub|Design Intent|UI|UX|visual|design (?:directions?|candidates?|critique)|direction candidates)\\b|设计智能中枢|设计中枢|美学中枢|审美中枢|设计意图|设计知识|设计方向|方向候选|设计稿|视觉|界面候选|页面候选|净室设计))(?![\\s\\S]*(?:生成|创建|产出)[\\s\\S]*(?:新|三|3)[\\s\\S]*(?:方向候选|设计方向))(?=[\\s\\S]*(?:候选集|方向候选|候选A|候选B|A/B|成对比较|评审角色|关键否决|全部拒绝|第四阶段验收|云开发|本地验证|验收交接))(?=[\\s\\S]*(?:证据|运行时|评审|评价|比较|盲测|决策|修复|验证|验收|继续|延期))"
+      ],
+      "pathPatterns": [
+        "design-hub/critic-registry.json",
+        "design-hub/critique-schema-registry.json",
+        "docs/design-hub/critic-pairwise-status.md",
+        "delivery/changes/2026-08-28-design-intelligence-hub-critic-pairwise/**",
+        "modules/design-critique-pairwise/**",
+        "rules/design-critique-pairwise.md",
+        "workflows/design-critique-pairwise.md",
+        "scripts/design-hub-review.mjs",
+        "scripts/design-hub-review-*.mjs",
+        "scripts/design-hub-critique-*.mjs",
+        "scripts/design-hub-pairwise-*.mjs",
+        "scripts/design-hub-phase4-acceptance*.mjs",
+        "scripts/devrules-lib/design-hub/critique-contract.mjs",
+        "scripts/devrules-lib/design-hub/review-evidence.mjs",
+        "scripts/devrules-lib/design-hub/critique.mjs",
+        "scripts/devrules-lib/design-hub/pairwise.mjs",
+        "scripts/devrules-lib/design-hub/blind-review-board.mjs",
+        "scripts/devrules-lib/design-hub/review-workspace.mjs",
+        "templates/design-hub/*evidence*",
+        "templates/design-hub/*critique*",
+        "templates/design-hub/*pairwise*",
+        "templates/design-hub/*review-workspace*",
+        "hooks/hooks.review.module.json"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)design-hub-review(?:\\s|$)",
+        "(?:^|[\\s/\\\\])design-hub-phase4-acceptance(?:\\.mjs)?(?:\\s|$)"
+      ],
+      "read": [
+        {
+          "target": "rules/design-intelligence-hub.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-direction-synthesis.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-critique-pairwise.md",
+          "activation": "always"
+        },
+        {
+          "target": "workflows/design-critique-pairwise.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/evaluation-and-preference-learning.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/critic-pairwise-status.md",
+          "activation": "always"
+        },
+        {
+          "target": "design-hub/critic-registry.json",
+          "activation": "always"
+        },
+        {
+          "target": "the current candidate set, content lock, evidence scope, exact critique/request, cloud host capabilities, deferred local-validation items, Delivery Packet, exact feature Head and current origin/main",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "classify every requested validation as cloud-verifiable, cloud-executable or local-only before treating it as a blocker",
+        "verify the current candidate set and comparison context",
+        "collect or verify evidence when the current environment supports it; otherwise mark visual observations not-observed",
+        "compile bounded critique without averaging contradictions or overriding a veto",
+        "create and decide a blind pairwise board bound to the exact critique, request and selection owner",
+        "repair one dominant residual family with fresh evidence",
+        "for local-only checks, record reason, required environment, exact procedure, success criterion, gated claim and follow-up owner",
+        "do not convert an unavailable local checkout, device, credential or runtime into a cloud-development failure",
+        "allow subsequent cloud implementation and stacked Draft PR work while predecessor local validation is deferred",
+        "reserve locally-accepted, real-runtime, pixel-perfect, production-ready, release-ready and policy-required final merge claims for the matching local evidence",
+        "run exact Phase 4 local acceptance later through the plan-first acceptance orchestrator"
+      ],
+      "workflows": [
+        {
+          "target": "design-critique-pairwise.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "ui-visual-quality",
+            "alternatives": [
+              "frontend-design",
+              "design-taste-frontend"
+            ],
+            "requiredAt": "activation",
+            "reason": "Fresh visual review uses the managed UI-quality method when available. Missing local visual execution must degrade to not-observed and a deferred local handoff, not block unrelated cloud development."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "bind-current-candidate-set-and-comparison-context",
+            "description": "Verify one current unselected candidate set and immutable comparison context before critique.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "classify-cloud-versus-local-validation",
+            "description": "Classify each check as cloud-verifiable, cloud-executable or local-only before assigning blocker scope.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "verify-evidence-or-degrade-not-observed",
+            "description": "Verify supported evidence; when visual execution is unavailable return not-observed instead of inferring quality.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "enforce-critic-and-pairwise-integrity",
+            "description": "Preserve contradictions, derive non-overridable vetoes, keep A/B order caller-independent and bind decision owner to the original request.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "record-non-blocking-local-handoff",
+            "description": "For every local-only item record the environment, command, success criterion, gated claim and later owner; do not block source implementation, cloud checks, Draft PR updates or stacked next-phase cloud work.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "preserve-claim-specific-local-gates",
+            "description": "Local evidence may gate only locally-accepted, real-runtime, pixel-perfect, production-ready, release-ready or an explicitly policy-required final merge claim.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "phase-4-cloud-continuation-and-local-handoff",
+            "description": "Current cloud-verifiable results, available cloud-executable results, and a complete deferred-local-validation list that does not block continued cloud development.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "phase-4-local-acceptance-receipt",
+            "description": "Required only before a locally-accepted, real-runtime or policy-required final merge claim: exact Head/Main, full executable matrix, two private zero-write Pilots and unchanged repositories.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "experimental",
+      "decision_owner": "user",
+      "side_effects": "local"
+    }
+  ]
+}

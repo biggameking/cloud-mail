@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.invalid/run-game-production/snapshot.schema.json",
+  "type": "object",
+  "required": ["schema_version", "snapshot_id", "project_id", "created_at", "created_by", "reason", "run_state", "build", "files", "audit_seq", "restorable", "restore_instructions", "archive_path", "archive_sha256"],
+  "properties": {
+    "schema_version": {"const": "2.0.0"},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string"},
+    "created_by": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1},
+    "run_state": {"enum": ["WAITING_FOR_PLAN", "READY", "DISPATCHING", "RECONCILING", "PAUSED", "BLOCKED", "INCIDENT", "CHANGE_REQUESTED", "ABORTED"]},
+    "build": {"type": "object"},
+    "files": {"type": "array", "items": {"type": "object", "required": ["path", "sha256", "bytes"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "bytes": {"type": "integer", "minimum": 0}}}},
+    "audit_seq": {"type": "integer", "minimum": 0},
+    "restorable": {"type": "boolean"},
+    "restore_instructions": {"type": "array", "items": {"type": "string"}},
+    "archive_path": {"type": "string"},
+    "archive_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

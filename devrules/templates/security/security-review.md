@@ -22,10 +22,7 @@ outputs:
   - required verification
   - residual risk notes
 case_sources:
-  - planner-v0 governance gates
-  - SetMail release and security docs
-  - DeGit diagnostics and backup tests
-  - magic-novel-forge RLS/callback contract tests
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
 last_reviewed: 2026-06-11

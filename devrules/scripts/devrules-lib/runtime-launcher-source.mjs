@@ -4,6 +4,35 @@ import path from 'node:path';
 async function standaloneRuntimeLauncher() {
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
   const env = process.env;
+  const scopedSystemProxyEnvironment = () => {
+    if (process.platform !== 'darwin') return {};
+    try {
+      const raw = execFileSync('/usr/sbin/scutil', ['--proxy'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+        timeout: 5000,
+      });
+      const valueFor = (key) => raw.match(new RegExp('^\\s*' + key + '\\s*:\\s*(.+?)\\s*$', 'm'))?.[1] || '';
+      const isLoopback = (host) => host === 'localhost' || host === '::1' || /^127(?:\.\d{1,3}){3}$/.test(host);
+      const endpoint = (enabledKey, hostKey, portKey) => {
+        const host = valueFor(hostKey).trim();
+        const port = Number(valueFor(portKey).trim());
+        if (valueFor(enabledKey) !== '1' || !isLoopback(host) || !Number.isInteger(port) || port < 1 || port > 65535) return '';
+        const urlHost = host.includes(':') ? '[' + host + ']' : host;
+        return 'http://' + urlHost + ':' + port;
+      };
+      const http = endpoint('HTTPEnable', 'HTTPProxy', 'HTTPPort');
+      const https = endpoint('HTTPSEnable', 'HTTPSProxy', 'HTTPSPort');
+      if (!http && !https) return {};
+      return {
+        HTTP_PROXY: http || https,
+        HTTPS_PROXY: https || http,
+        NO_PROXY: 'localhost,127.0.0.1,::1',
+      };
+    } catch {
+      return {};
+    }
+  };
   const pathApi = process.platform === 'win32' ? path.win32 : path.posix;
   const home = os.homedir();
   const argv = process.argv.slice(2);
@@ -22,6 +51,8 @@ async function standaloneRuntimeLauncher() {
     if (!pathApi.isAbsolute(expanded)) throw new Error(label + ' must be an absolute path: ' + value);
     return pathApi.normalize(expanded);
   };
+  const immutableReleasePath = (value) => pathApi.basename(pathApi.dirname(value)).toLowerCase() === 'releases'
+    && /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(pathApi.basename(value));
   const parseArguments = (values) => {
     const positionals = [];
     const options = {};
@@ -84,6 +115,7 @@ async function standaloneRuntimeLauncher() {
     if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('Runtime config must contain a JSON object: ' + configPath);
     if (config.schemaVersion !== 1) throw new Error('Runtime config schemaVersion must be 1: ' + configPath);
     nonEmpty(config.templateRoot, 'runtime config templateRoot');
+    if (config.sourceRoot !== undefined) nonEmpty(config.sourceRoot, 'runtime config sourceRoot');
     if (config.workspaceRoots !== undefined && !Array.isArray(config.workspaceRoots)) throw new Error('Runtime config workspaceRoots must be an array: ' + configPath);
     return config;
   };
@@ -159,11 +191,26 @@ async function standaloneRuntimeLauncher() {
       'templateRoot',
     );
     await validateTemplate(templateRoot);
+    const rawSourceRoot = parsed.options['source-root']
+      ?? currentConfig?.sourceRoot
+      ?? (!immutableReleasePath(templateRoot) ? templateRoot : undefined);
+    const sourceRoot = rawSourceRoot === undefined ? null : normalizeAbsolute(rawSourceRoot, 'sourceRoot');
+    if (sourceRoot) {
+      if (immutableReleasePath(sourceRoot)) throw new Error('Template source root cannot be an immutable releases/v<version> runtime: ' + sourceRoot);
+      await validateTemplate(sourceRoot);
+      const sourceRealpath = await fs.realpath(sourceRoot);
+      if (immutableReleasePath(sourceRealpath)) throw new Error('Template source root cannot resolve to an immutable releases/v<version> runtime: ' + sourceRoot);
+    }
     const workspaceInput = parsed.options['workspace-root']
       ?? parsed.options['workspace-roots']
       ?? currentConfig?.workspaceRoots
       ?? [];
-    const configuration = { schemaVersion: 1, templateRoot, workspaceRoots: normalizeWorkspaces(workspaceInput) };
+    const configuration = {
+      schemaVersion: 1,
+      ...(sourceRoot ? { sourceRoot } : {}),
+      templateRoot,
+      workspaceRoots: normalizeWorkspaces(workspaceInput),
+    };
     const content = JSON.stringify(configuration, null, 2) + '\n';
     const changed = currentContent !== content;
     const apply = parsed.options.apply === true && parsed.options['dry-run'] !== true;
@@ -181,6 +228,7 @@ async function standaloneRuntimeLauncher() {
     else {
       process.stdout.write('Runtime location configure: ' + result.status + '\n');
       process.stdout.write('Config: ' + configPath + '\n');
+      if (sourceRoot) process.stdout.write('Source: ' + sourceRoot + '\n');
       process.stdout.write('Template: ' + templateRoot + '\n');
     }
     return;
@@ -195,6 +243,9 @@ async function standaloneRuntimeLauncher() {
   const templateRoot = normalizeAbsolute(rawTemplateRoot, 'templateRoot');
   const cli = await validateTemplate(templateRoot);
   const childEnv = { ...env };
+  for (const [key, value] of Object.entries(scopedSystemProxyEnvironment())) {
+    if (!Object.keys(childEnv).some((name) => name.toLowerCase() === key.toLowerCase())) childEnv[key] = value;
+  }
   if (configContent !== null || explicitConfig) childEnv.DEVRULES_RUNTIME_CONFIG = configPath;
   if (own(env, 'DEVRULES_TEMPLATE_ROOT') || configContent === null) childEnv.DEVRULES_TEMPLATE_ROOT = templateRoot;
   else delete childEnv.DEVRULES_TEMPLATE_ROOT;
@@ -217,7 +268,7 @@ async function standaloneRuntimeLauncher() {
 
 export function createRuntimeLauncherSource() {
   return `#!/usr/bin/env node
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Production Runner"
+  short_description: "Drive durable player-visible game production convergence"
+  default_prompt: "Use $run-game-production to operate an accepted game milestone toward its player-visible outcome and plan-owned artifact maturity, with bounded dispatch, recovery, and evidence reconciliation."

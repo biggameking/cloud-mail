@@ -8,6 +8,12 @@ import {
   validateDeveloperServiceAccount,
   validateDeveloperServicesProject,
 } from './developer-services-validation.mjs';
+import {
+  DEVELOPER_SERVICES_DISCOVERY_ORDER,
+} from './developer-services-contracts.mjs';
+import { renderDeveloperServicesCatalogMarkdown } from './developer-services-catalog-markdown.mjs';
+
+export { renderDeveloperServicesCatalogMarkdown } from './developer-services-catalog-markdown.mjs';
 
 export const PROJECT_INVENTORY_RELATIVE_PATH = path.join(
   'devrules',
@@ -113,7 +119,27 @@ export async function loadDeveloperServiceAccounts(accountsDir) {
     accounts.push({ filePath, record, validation });
   }
 
-  return { directory, accounts, accountsByRef, errors, warnings };
+  const defaultAccountByProvider = new Map();
+  for (const { filePath, record } of accounts) {
+    if (record?.assignment?.defaultForProvider !== true) continue;
+    const provider = typeof record.provider === 'string' && record.provider.trim()
+      ? record.provider
+      : String(record.accountRef || '').split(':')[0];
+    const previous = defaultAccountByProvider.get(provider);
+    if (previous) {
+      errors.push({
+        severity: 'error',
+        code: 'DUPLICATE_PROVIDER_DEFAULT_ACCOUNT',
+        file: filePath,
+        field: 'assignment.defaultForProvider',
+        message: `provider ${provider} already declares ${previous.accountRef} as the default account (${previous.filePath}); at most one default account per provider is allowed`,
+      });
+    } else {
+      defaultAccountByProvider.set(provider, { accountRef: record.accountRef, filePath });
+    }
+  }
+
+  return { directory, accounts, accountsByRef, defaultAccountByProvider, errors, warnings };
 }
 
 function buildAccountRelationships(accounts, projects) {
@@ -300,6 +326,13 @@ export async function loadDeveloperServicesCatalog(options) {
       errors: errors.length,
       warnings: warnings.length,
     },
+    defaults: {
+      accountsByProvider: Object.fromEntries(
+        [...accountState.defaultAccountByProvider.entries()]
+          .map(([provider, entry]) => [provider, entry.accountRef])
+          .sort(([left], [right]) => left.localeCompare(right)),
+      ),
+    },
     accounts: normalizedAccounts,
     projects: normalizedProjects,
     relationships: {
@@ -359,79 +392,6 @@ export function filterDeveloperServicesCatalog(catalog, filters = {}) {
   };
 }
 
-function markdownCell(value) {
-  return String(value ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
-}
-
-export function renderDeveloperServicesCatalogMarkdown(catalog) {
-  const lines = [
-    '# Developer Services Catalog',
-    '',
-    '> Generated from project-local inventories and global non-secret account records. Do not edit this report manually.',
-    '',
-    `Generated: ${catalog.generatedAt}`,
-    '',
-    `Accounts: ${catalog.summary.accounts}; projects: ${catalog.summary.projects}; bindings: ${catalog.summary.bindings}; selectable groups: ${catalog.summary.selectionGroups}; errors: ${catalog.summary.errors}; warnings: ${catalog.summary.warnings}.`,
-    '',
-    '## Project bindings',
-    '',
-    '| Project | Binding | Provider | Account | Environment | Role | Target | Selection | Status |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
-  ];
-  for (const project of catalog.projects) {
-    for (const binding of project.serviceBindings || []) {
-      const target = [binding.target?.kind, binding.target?.name].filter(Boolean).join(': ');
-      const selection = binding.selection
-        ? `${binding.selection.group} (${binding.selection.selector?.name}=${binding.selection.selector?.value})`
-        : 'fixed';
-      lines.push(`| ${[
-        project.project?.id,
-        binding.bindingId,
-        binding.provider,
-        binding.accountRef,
-        binding.environment,
-        binding.role,
-        target,
-        selection,
-        binding.status,
-      ].map(markdownCell).join(' | ')} |`);
-    }
-  }
-  if (catalog.projects.every((project) => (project.serviceBindings || []).length === 0)) {
-    lines.push('| — | — | — | — | — | — | — | — | — |');
-  }
-
-  lines.push('', '## Selectable service groups', '');
-  for (const group of catalog.relationships.selectionGroups) {
-    lines.push(`### ${group.projectId} / ${group.group}`, '');
-    lines.push('| Binding | Provider | Account | Environment | Selector | Data relationship | Authority | Default |');
-    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
-    for (const binding of group.bindings) {
-      const selector = `${binding.selector?.name || ''}=${binding.selector?.value || ''}`;
-      lines.push(`| ${[
-        binding.bindingId,
-        binding.provider,
-        binding.accountRef,
-        binding.environment,
-        selector,
-        binding.dataRelationship,
-        binding.dataAuthority,
-        binding.default ? 'yes' : 'no',
-      ].map(markdownCell).join(' | ')} |`);
-    }
-    lines.push('');
-  }
-  if (catalog.relationships.selectionGroups.length === 0) lines.push('None.', '');
-
-  lines.push('## Validation', '');
-  for (const entry of [...catalog.validation.errors, ...catalog.validation.warnings]) {
-    lines.push(`- **${entry.severity.toUpperCase()} ${entry.code}** — ${entry.file}${entry.field ? `:${entry.field}` : ''}: ${entry.message}`);
-  }
-  if (catalog.validation.errors.length + catalog.validation.warnings.length === 0) lines.push('- Valid; no issues found.');
-  lines.push('');
-  return `${lines.join('\n')}\n`;
-}
-
 export async function writeDeveloperServicesCatalog(catalog, outDir) {
   if (!catalog.validation.valid) {
     throw new Error(`catalog has ${catalog.validation.errors.length} validation error(s); refusing to write`);
@@ -458,6 +418,13 @@ export function createDeveloperServicesInventory(projectRoot) {
       repository,
       displayName: repository,
       status: 'draft',
+    },
+    bootstrap: {
+      status: 'not-started',
+      discoveryOrder: [...DEVELOPER_SERVICES_DISCOVERY_ORDER],
+      pendingProviders: [],
+      lastAttempt: null,
+      nextAction: 'Detect provider usage and resolve one verified binding before remote automation.',
     },
     serviceBindings: [],
     lastReviewed: null,

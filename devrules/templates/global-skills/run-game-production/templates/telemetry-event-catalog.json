@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "events": [
+    {
+      "event_name": "game.session.started",
+      "version": 1,
+      "purpose": "Measure representative session starts and correlate build context.",
+      "trigger": "A playable session begins.",
+      "properties": {
+        "game.build.sha": {
+          "type": "string",
+          "required": true,
+          "description": "Build commit.",
+          "privacy_class": "INTERNAL"
+        },
+        "game.seed": {
+          "type": "integer",
+          "required": false,
+          "description": "Deterministic seed.",
+          "privacy_class": "INTERNAL"
+        },
+        "platform": {
+          "type": "string",
+          "required": true,
+          "description": "Target platform.",
+          "privacy_class": "INTERNAL"
+        }
+      },
+      "privacy_class": "INTERNAL",
+      "retention_days": 30,
+      "owner": "analytics",
+      "status": "draft"
+    }
+  ],
+  "updated_at": "2026-08-21T07:46:58Z"
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "authorBriefId": "author-observation-template",
+  "observationDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "portableMechanisms": [
+    {
+      "id": "mechanism-template",
+      "axis": "structure",
+      "description": "Describe one portable mechanism without source identity, copy, assets, or distinctive composition.",
+      "fit": [
+        "A bounded product problem with current project authority."
+      ],
+      "notFor": [
+        "Source reconstruction or brand imitation."
+      ]
+    }
+  ],
+  "prohibitedReconstruction": [
+    "do-not-reconstruct-source-layout-or-composition",
+    "do-not-copy-source-brand-identity-or-trade-dress",
+    "do-not-use-source-names-urls-assets-copy-or-distinctive-subject-matter"
+  ],
+  "authorInstructions": [
+    "Combine portable mechanisms with current project authority and authentic content.",
+    "Produce an independently authored product-specific proposal."
+  ],
+  "status": "author-ready"
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-component-catalog",
+  "components": [
+    { "id": "chapter-index", "role": "ordered and keyboard-reachable chapter navigation" },
+    { "id": "checkpoint-panel", "role": "stable current narrative state" },
+    { "id": "approval-card", "role": "explicit final consent" },
+    { "id": "recovery-notice", "role": "restored progress and fallback state" }
+  ],
+  "actions": [
+    { "id": "advance", "risk": "low", "confirmation": "never" },
+    { "id": "pause", "risk": "low", "confirmation": "never" },
+    { "id": "approve", "risk": "high", "confirmation": "required" },
+    { "id": "deny", "risk": "high", "confirmation": "required" },
+    { "id": "retry", "risk": "medium", "confirmation": "conditional" }
+  ],
+  "renderers": [{ "id": "story-artifact", "accepts": ["document", "image", "link"] }]
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.example/schemas/apple-app-store-product-page-creative-plan.schema.json",
+  "title": "Apple App Store Product Page Creative Plan",
+  "type": "object",
+  "required": [
+    "schemaVersion", "recordType", "project", "campaign", "boundaries",
+    "policySnapshot", "productTruth", "assets", "storyboard",
+    "visualSystem", "appPreview", "review", "outputs", "freeze"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordType": { "const": "apple-app-store-product-page-creative" },
+    "project": {
+      "type": "object",
+      "required": ["id", "displayName", "repository"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "displayName": { "$ref": "#/$defs/nonEmptyString" },
+        "repository": { "const": "." }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "required": ["id", "locale", "deviceClass", "intent", "baseline"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "locale": { "$ref": "#/$defs/nonEmptyString" },
+        "deviceClass": { "$ref": "#/$defs/nonEmptyString" },
+        "intent": { "enum": ["default-product-page", "custom-product-page", "product-page-test"] },
+        "baseline": { "type": "object" }
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "required": ["localOnly", "providerMutation", "generatedProductUIAllowed"],
+      "properties": {
+        "localOnly": { "const": true },
+        "providerMutation": { "const": false },
+        "generatedProductUIAllowed": { "const": false }
+      }
+    },
+    "policySnapshot": { "type": "object" },
+    "productTruth": {
+      "type": "object",
+      "required": ["sources", "claims"],
+      "properties": {
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/truthSource" } },
+        "claims": { "type": "array", "items": { "$ref": "#/$defs/claim" } }
+      }
+    },
+    "copy": { "$ref": "#/$defs/copyContract" },
+    "references": { "type": "array", "items": { "type": "object" } },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+    "storyboard": {
+      "type": "object",
+      "required": ["recommendedPageRange", "firstThreeContract", "pages"],
+      "properties": {
+        "recommendedPageRange": {
+          "type": "array",
+          "prefixItems": [{ "type": "integer", "minimum": 1 }, { "type": "integer", "maximum": 10 }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "firstThreeContract": { "type": "object" },
+        "pages": { "type": "array", "items": { "$ref": "#/$defs/page" } }
+      }
+    },
+    "visualSystem": {
+      "type": "object",
+      "properties": {
+        "screenshotTreatment": { "$ref": "#/$defs/screenshotTreatment" }
+      }
+    },
+    "appPreview": {
+      "type": "object",
+      "required": ["status", "footagePolicy", "shots"],
+      "properties": {
+        "status": { "enum": ["not-planned", "planned", "draft", "reviewed", "final"] },
+        "footagePolicy": { "const": "real-app-capture-only" },
+        "shots": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "review": { "type": "object" },
+    "outputs": { "type": "object" },
+    "freeze": { "type": "object" }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "idArray": { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" }, "uniqueItems": true },
+    "truthSource": {
+      "type": "object",
+      "required": ["id", "kind", "ref"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "kind": { "enum": ["code", "test", "documentation", "runtime"] },
+        "ref": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["id", "text", "userOutcome", "shippedMechanism", "status", "availability", "evidenceRefs", "visualProof"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "text": { "$ref": "#/$defs/nonEmptyString" },
+        "userOutcome": { "$ref": "#/$defs/nonEmptyString" },
+        "shippedMechanism": { "$ref": "#/$defs/nonEmptyString" },
+        "status": { "const": "shipped" },
+        "availability": { "enum": ["free", "paid", "conditional"] },
+        "evidenceRefs": { "$ref": "#/$defs/idArray" },
+        "visualProof": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "copyStatus": { "enum": ["draft", "in-review", "approved"] },
+    "evidenceStatus": { "enum": ["planned", "capture-needed", "ready", "candidate-bound"] },
+    "captureEvidence": {
+      "type": "object",
+      "required": ["ref", "locale", "appUiLocale", "systemUiLocale", "buildRef", "deviceRef", "screenCoverage", "proofSurface", "featureState"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/nonEmptyString" },
+        "locale": { "$ref": "#/$defs/nonEmptyString" },
+        "appUiLocale": { "$ref": "#/$defs/nonEmptyString" },
+        "systemUiLocale": { "$ref": "#/$defs/nonEmptyString" },
+        "buildRef": { "$ref": "#/$defs/nonEmptyString" },
+        "deviceRef": { "$ref": "#/$defs/nonEmptyString" },
+        "screenCoverage": { "const": "complete-screen" },
+        "proofSurface": { "$ref": "#/$defs/nonEmptyString" },
+        "featureState": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "copyContract": {
+      "type": "object",
+      "required": ["sourceLocale", "status", "confirmedStoryIds", "alignmentModel", "approval", "localization"],
+      "properties": {
+        "sourceLocale": { "$ref": "#/$defs/nonEmptyString" },
+        "status": { "$ref": "#/$defs/copyStatus" },
+        "confirmedStoryIds": { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" }, "uniqueItems": true },
+        "alignmentModel": {
+          "const": ["painPoint", "scenario", "userNeed", "shippedFeature", "proofSurface", "headline", "subhead"]
+        },
+        "approval": {
+          "type": "object",
+          "required": ["copy", "sourceLocaleCreative", "localizedCreative"],
+          "properties": {
+            "copy": { "enum": ["pending", "approved"] },
+            "sourceLocaleCreative": { "enum": ["blocked", "pending", "approved"] },
+            "localizedCreative": { "enum": ["blocked", "pending", "approved"] }
+          }
+        },
+        "localization": {
+          "type": "object",
+          "required": ["mode", "sourceLocale", "targetLocales", "rawUiPolicy"],
+          "properties": {
+            "mode": { "const": "source-locale-first" },
+            "sourceLocale": { "$ref": "#/$defs/nonEmptyString" },
+            "targetLocales": { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" }, "uniqueItems": true },
+            "rawUiPolicy": { "const": "strict-locale-match" }
+          }
+        }
+      }
+    },
+    "screenshotTreatment": {
+      "type": "object",
+      "required": ["mode", "outerCanvas", "rawUiCoverageRange", "screenTreatment", "localeGate", "forbiddenDecorations"],
+      "properties": {
+        "mode": { "const": "screenshot-led" },
+        "outerCanvas": { "const": "square" },
+        "rawUiCoverageRange": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number", "minimum": 0, "maximum": 1 }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "screenTreatment": { "enum": ["rounded-screen", "complete-device-shell", "rounded-screen-or-complete-device-shell", "intentional-full-bleed"] },
+        "localeGate": { "const": "strict-locale-match" },
+        "forbiddenDecorations": {
+          "type": "array",
+          "items": { "enum": ["black-frame", "left-accent-bar", "redundant-page-number"] },
+          "uniqueItems": true,
+          "minItems": 3
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["id", "sourceType", "role", "sourceRef", "rightsStatus", "generatedProductUI", "fitness"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "sourceType": { "enum": ["app-capture", "user-provided", "generated-input", "generated-decoration", "public-domain", "licensed"] },
+        "role": { "enum": ["hero", "ui-proof", "support", "decoration"] },
+        "sourceRef": { "$ref": "#/$defs/nonEmptyString" },
+        "rightsStatus": { "enum": ["owned", "licensed", "public-domain", "generated", "app-output"] },
+        "generatedProductUI": { "const": false },
+        "claimIds": { "$ref": "#/$defs/idArray" },
+        "fitness": { "type": "object" }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["id", "order", "conversionJob", "headline", "claimIds", "heroAssetIds", "visualInference", "composition", "heroFitness"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "order": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "conversionJob": { "$ref": "#/$defs/nonEmptyString" },
+        "headline": { "$ref": "#/$defs/nonEmptyString" },
+        "subhead": { "$ref": "#/$defs/nonEmptyString" },
+        "painPoint": { "$ref": "#/$defs/nonEmptyString" },
+        "scenario": { "$ref": "#/$defs/nonEmptyString" },
+        "userNeed": { "$ref": "#/$defs/nonEmptyString" },
+        "shippedFeature": { "$ref": "#/$defs/nonEmptyString" },
+        "proofSurface": { "$ref": "#/$defs/nonEmptyString" },
+        "copyStatus": { "$ref": "#/$defs/copyStatus" },
+        "evidenceStatus": { "$ref": "#/$defs/evidenceStatus" },
+        "captureEvidence": { "type": "array", "items": { "$ref": "#/$defs/captureEvidence" } },
+        "claimIds": { "$ref": "#/$defs/idArray" },
+        "heroAssetIds": { "$ref": "#/$defs/idArray" },
+        "visualInference": { "$ref": "#/$defs/nonEmptyString" },
+        "composition": { "$ref": "#/$defs/nonEmptyString" },
+        "heroFitness": { "type": "object" }
+      }
+    }
+  }
+}

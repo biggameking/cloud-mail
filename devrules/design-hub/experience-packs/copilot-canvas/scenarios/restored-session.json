@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "restored-session",
+  "kind": "restored-session",
+  "title": "Copilot Canvas: Restored Session",
+  "surface": "product-canvas",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": true,
+  "steps": [
+    {
+      "state": "reconnecting",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Reconnecting",
+      "component": "shared-canvas"
+    },
+    {
+      "state": "restored",
+      "actor": "agent",
+      "statusText": "Copilot Canvas — Restored",
+      "component": "shared-canvas"
+    }
+  ]
+}

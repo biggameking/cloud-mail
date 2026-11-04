@@ -23,12 +23,7 @@ outputs:
   - admin/product layout checklist
   - verification plan
 case_sources:
-  - NovelWiki/src/components/admin
-  - DeGit/src/pages/Prompts
-  - DeGit/src/pages/FlowMode
-  - NovelEditor/src/modules/template-factory/components
-  - structureUI/apps/web/components
-  - FrameCast/src/dashboard
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/browser-automation-fix.md
 last_reviewed: 2026-06-11
@@ -67,6 +62,22 @@ Good admin consoles usually include:
 - diagnostics link or trace ID
 
 Avoid hiding operationally important state in hover-only UI.
+
+## Operations Workbench Pattern
+
+Repeated high-volume work should share:
+
+- a canonical server-side query/filter/sort/pagination model;
+- URL-addressable state and permissioned saved views;
+- stable list, detail, history, and related-resource panels;
+- selection across pages only when the server can snapshot the exact scope;
+- bulk preview plus success/skipped/denied/failed/retryable result groups;
+- import/export schemas, limits, progress, and result manifests;
+- queue assignment, SLA, escalation, internal notes, user notification, and closure;
+- explicit empty, loading, denied, stale, degraded, partial, and N/A states.
+
+The workbench is reusable UI infrastructure. Domain state transitions and
+privileged policy stay in the module-owned domain kernel.
 
 ## AI Configuration UI
 
@@ -115,4 +126,5 @@ Forms should include:
 - Long-running operations expose progress and recovery.
 - Destructive actions require explicit confirmation and reason when needed.
 - Admin actions are auditable.
+- Query, URL, export, and bulk-operation semantics agree with the server.
 - UI is verified across desktop and mobile/compact widths when supported.

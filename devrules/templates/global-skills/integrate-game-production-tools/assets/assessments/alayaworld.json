@@ -1,0 +1,32 @@
+{
+  "assessment_id": "assessment.alayaworld.1abbe2e1",
+  "assessment_status": "reviewed-reference-only",
+  "integration_id": "github:alayalab/alayaworld",
+  "repository_url": "https://github.com/AlayaLab/AlayaWorld",
+  "reviewed_commit": "1abbe2e196603ef9f8eeedfddd427b4d37d57bc1",
+  "tree_hash": "adf63f95808b0dbcaa57deef49e06b561bd9cddd",
+  "license_evidence_hash": "2af9500f8f2d5d713f94748b11f2c6967af3034dd02368f66b7f8a1fe10c8458",
+  "reviewed_at": "2026-08-10",
+  "repository_roles": ["world-model-research", "image-to-video"],
+  "license": {"spdx": "LTX-2-Community-plus-third-party", "status": "reviewed", "evidence": "LICENSE/NOTICE/README", "commercial": "review-required"},
+  "evidence": ["inference/run.py", "spatial/history memory", "camera trajectory", "TTC/error-bank concept"],
+  "hard_gates": {
+    "license_clear": true,
+    "commercial_terms_compatible": false,
+    "platform_terms_compatible": true,
+    "redistribution_terms_compatible": false,
+    "notices_attribution_pass_through_trademark": false,
+    "safe_code_loading": false,
+    "safe_paths": true,
+    "no_credential_or_data_exfiltration": true,
+    "paid_calls_approved": false,
+    "trusted_serialization": false,
+    "implementation_evidence": true,
+    "no_upstream_drift": true
+  },
+  "scores": {"relevance": 2, "maturity": 2, "automation": 3, "integration_cost": 5, "governance_risk": 5},
+  "capabilities": [
+    {"capability_id": "alayaworld.memory-consistency", "decision": "absorb_method", "status": "reference_only", "reasons": ["research method only; no editable game-world output"], "promotion_prerequisites": ["license/model terms review and safe weight loading"]},
+    {"capability_id": "alayaworld.visual-rollout", "decision": "conditional_target", "status": "rejected", "reasons": ["22B model/dependencies, commercial license uncertainty, and untrusted torch serialization"], "promotion_prerequisites": ["non-commercial research project, trusted weights, isolated GPU environment, explicit model terms"]}
+  ]
+}

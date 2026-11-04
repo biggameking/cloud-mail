@@ -1,0 +1,61 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+*.swp
+*.swo
+*~
+
+# Tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+bin/
+obj/
+
+# Root-level local build and export output
+/build/
+/builds/
+/dist/
+/export/
+/exports/
+/out/
+/artifacts/
+/coverage/
+/logs/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+
+# Local environment and signing material
+.env
+.env.*
+!.env.example
+.secrets/
+local.properties
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+
+# Add engine-specific generated directories only after confirming they are not source.

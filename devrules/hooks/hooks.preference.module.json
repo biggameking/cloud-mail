@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "description": "Template-owned Phase 6 Design Hub preference-learning route fragment. Project hooks.local.json may override the same route id.",
+  "hooks": [
+    {
+      "id": "design-preference-learning",
+      "domain": "product-design",
+      "order": 810004,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "outputs": [
+        "Scoped decision-bound observations, explicit promotion plans, conflict-preserving resolution and separately user-authorized device-private store receipts. No project, shared Git, network or implicit persistence authority."
+      ],
+      "verification": [
+        "scripts/design-hub-preference-contract-selftest.mjs",
+        "scripts/design-hub-preference-synthesis-selftest.mjs",
+        "scripts/design-hub-preference-resolution-selftest.mjs",
+        "scripts/design-hub-preference-promotion-selftest.mjs",
+        "scripts/design-hub-preference-cli-selftest.mjs",
+        "scripts/design-hub-preference-routing-selftest.mjs",
+        "scripts/design-hub-preference-module-selftest.mjs",
+        "scripts/design-hub-preference-selftest.mjs",
+        "scripts/design-hub-preference-store-selftest.mjs"
+      ],
+      "invocation_policy": "default_standard",
+      "routingPriority": 700,
+      "event": "explicit_design_preference_observation_synthesis_conflict_or_promotion_work",
+      "when": "The user or project explicitly asks to record why a design direction was selected or rejected, synthesize repeated design preferences, inspect preference conflicts, resolve current design guidance against confirmed authority, or plan an explicitly confirmed scoped preference. Ordinary UI changes, exact reproduction, one-time instructions, candidate generation, candidate comparison, production implementation, and implicit preference capture are excluded.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:design preference|aesthetic preference|preference hypothesis|preference conflict|remember why|learn what I like|record why I selected|record why I rejected|cross-project preference))(?=[\\s\\S]*(?:design|ui|visual|interaction|candidate|direction|style))",
+        "(?=[\\s\\S]*(?:\u8bbe\u8ba1\u504f\u597d|\u5ba1\u7f8e\u504f\u597d|\u504f\u597d\u5047\u8bbe|\u504f\u597d\u51b2\u7a81|\u8bb0\u4f4f\u6211\u4e3a\u4ec0\u4e48|\u5b66\u4e60\u6211\u559c\u6b22\u4ec0\u4e48|\u8bb0\u5f55\u9009\u62e9\u539f\u56e0|\u8bb0\u5f55\u62d2\u7edd\u539f\u56e0|\u8de8\u9879\u76ee\u504f\u597d))(?=[\\s\\S]*(?:\u8bbe\u8ba1|\u754c\u9762|\u89c6\u89c9|\u4ea4\u4e92|\u5019\u9009|\u65b9\u5411|\u98ce\u683c))"
+      ],
+      "pathPatterns": [
+        "design-hub/preference-policy.json",
+        "design-hub/preference-schema-registry.json",
+        "docs/design-hub/preference-learning-status.md",
+        "delivery/changes/2026-08-30-design-intelligence-hub-preference-learning/**",
+        "modules/design-preference-learning/**",
+        "rules/design-preference-learning.md",
+        "workflows/design-preference-learning.md",
+        "scripts/design-hub-preference*.mjs",
+        "scripts/devrules-lib/design-hub/preference-contract.mjs",
+        "scripts/devrules-lib/design-hub/preference-*.mjs",
+        "templates/design-hub/preference-*",
+        "hooks/hooks.preference.module.json"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)devrules(?:\\s+)design-hub-preference(?:\\s|$)",
+        "(?:^|\\s)design-hub-preference(?:\\s|$)"
+      ],
+      "read": [
+        {
+          "target": "rules/design-intelligence-hub.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-preference-learning.md",
+          "activation": "always"
+        },
+        {
+          "target": "workflows/design-preference-learning.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/evaluation-and-preference-learning.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/preference-learning-status.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/cloud-development-continuation.md",
+          "activation": "always"
+        },
+        {
+          "target": "design-hub/preference-policy.json",
+          "activation": "always"
+        },
+        {
+          "target": "the exact current user instruction, approved project design authority, content-safe Phase 4 decision evidence, project and product-domain context, existing scoped preference records if explicitly supplied, and current parent Phase 5 head",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "classify current instruction, project authority, observation, conflict, resolution and promotion before learning; implicit capture is excluded",
+        "exclude raw private product content, screenshots, secrets and paths from shared outputs; keep real semantic privacy review pending until the owner checks actual input",
+        "devrules design-hub-preference policy status --json",
+        "use catalog and observe with the complete exact candidate-set, critique, pairwise-request, board, decision, attribution and context inputs; replay proves structural bindings, not actor identity",
+        "preserve opposing observations as explicit unresolved conflicts; the confidence number is an uncalibrated policy heuristic and never decides a winner",
+        "devrules design-hub-preference resolve --input <request.json> --records <records.json> --json",
+        "apply current explicit user instruction before project authority, then exact scoped confirmed records; global/shared/model/contested records never auto-apply",
+        "devrules design-hub-preference promote plan --input <request.json> --observations <observations.json> --confirmations <confirmations.json> --records <records.json> --json",
+        "planning has zero persistent writes; run store plan then store apply with the exact reviewed plan digest only after explicit user authorization for the stated private root, user and action",
+        "physical purge additionally requires the explicit user-requested-physical-purge event; never clear a stale lock or replace unknown files automatically",
+        "project writes, authority promotions, shared-rule promotions, network, embeddings, model training and background work remain forbidden",
+        "record real private-project observations, conflict review, correction/deletion and parent acceptance as required local gates; fixtures do not satisfy them"
+      ],
+      "workflows": [
+        {
+          "target": "design-preference-learning.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [],
+        "requiredActions": [
+          {
+            "id": "classify-preference-scope-and-authority",
+            "description": "Separate current explicit instruction, approved project authority, task observation, surface/project/domain hypothesis, user-global hypothesis, and shared-mechanism candidate before applying any learned signal.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "bind-content-safe-evidence-and-privacy-boundary",
+            "description": "Bind content-safe evidence digests while excluding raw private content, screenshots, paths, credentials, embeddings, training data and external data egress.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "preserve-conflict-and-precedence",
+            "description": "Preserve opposing evidence and current user then project authority precedence. Policy confidence is uncalibrated, not a probability or conflict winner.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "forbid-one-shot-global-or-shared-promotion",
+            "description": "Require cross-context and cross-project evidence plus explicit user or independent devrules review before global or shared-mechanism promotion.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "preserve-explicit-private-write-boundary",
+            "description": "Keep planning read-only. Establish actual user authority before exact-plan device-private store apply. No project/shared/network/implicit write; receipts do not authenticate actors.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "phase-6-preference-source-proof",
+            "description": "Current policy digest, observation and evidence digests, hypothesis scope and evidence summary, preserved conflicts, precedence decision, promotion threshold and confirmation state, zero-effect counters, stacked PR identity, and content-safe receipt.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "phase-6-local-validation-backlog",
+            "description": "Exact deferred repository-native tests, private profile storage, real project observations, conflict review, module/routing/strict/delivery checks, and any runtime or product evidence required before a persistent preference or shared rule can be accepted.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "experimental",
+      "decision_owner": "user",
+      "side_effects": "local"
+    }
+  ]
+}

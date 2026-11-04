@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "retryable-error",
+  "kind": "retryable-error",
+  "title": "Copilot Canvas: Retryable Error",
+  "surface": "product-canvas",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Executing",
+      "component": "shared-canvas"
+    },
+    {
+      "state": "failed",
+      "actor": "agent",
+      "statusText": "Copilot Canvas — Failed",
+      "component": "shared-canvas",
+      "action": "retry"
+    },
+    {
+      "state": "queued",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Queued",
+      "component": "shared-canvas"
+    }
+  ]
+}

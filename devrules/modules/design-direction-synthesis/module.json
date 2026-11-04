@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "design-direction-synthesis",
+  "revision": 2,
+  "archetypes": ["capability"],
+  "owner": "scripts/devrules-lib/design-hub",
+  "summary": "Compile two or three same-content, structurally distinct, unselected design directions with deterministic diversity, anti-template, owner, risk, and device-private workspace controls.",
+  "provides": {
+    "capabilities": ["design.direction-synthesis@1"]
+  },
+  "requires": {
+    "modules": [
+      "design-intelligence-hub",
+      "design-intent-compiler",
+      "design-knowledge-retrieval"
+    ],
+    "capabilities": [
+      "design.hub-contract@1",
+      "design.intent@1",
+      "design.knowledge-retrieval@1"
+    ],
+    "optionalCapabilities": ["skills.dispatch@1"]
+  },
+  "resources": [
+    {
+      "id": "direction-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/design-hub",
+      "files": [
+      "direction-contract.mjs",
+      "direction-semantics.mjs",
+      "directions.mjs",
+        "candidate-workspace.mjs",
+        "review-board.mjs"
+      ]
+    },
+    {
+      "id": "direction-contract-data",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "design-hub/direction-schema-registry.json"
+    },
+    {
+      "id": "direction-status",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "docs/design-hub/direction-candidates-status.md"
+    },
+    {
+      "id": "direction-command",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "scripts/design-hub-direction.mjs"
+    },
+    {
+      "id": "direction-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/design-direction-synthesis.md"
+    },
+    {
+      "id": "direction-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/design-direction-synthesis.md"
+    },
+    {
+      "id": "direction-templates",
+      "kind": "template",
+      "mode": "set",
+      "source": "templates/design-hub",
+      "files": [
+        "direction-synthesis-request.template.json",
+        "direction-candidate-set.template.json",
+        "candidate-workspace-receipt.template.json",
+        "direction-retry-plan.template.json"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": ["design-direction-exploration"],
+    "commands": ["design-hub-direction"],
+    "capabilities": ["design.direction-synthesis@1"]
+  },
+  "policy": {
+    "effects": ["local-read", "local-write"],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/design-hub-direction-contract-selftest.mjs",
+      "test:scripts/design-hub-direction-synthesis-selftest.mjs",
+      "test:scripts/design-hub-direction-workspace-selftest.mjs",
+      "test:scripts/design-hub-direction-cli-selftest.mjs",
+      "test:scripts/design-hub-direction-routing-selftest.mjs",
+      "test:scripts/design-hub-direction-module-selftest.mjs",
+      "test:scripts/design-hub-direction-pilot-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:design-intelligence-hub-phase-3",
+    "sourceRevision": "revision:2",
+    "reviewedAt": "2026-08-28",
+    "evidenceRefs": [
+      "test:scripts/design-hub-direction-contract-selftest.mjs",
+      "test:scripts/design-hub-direction-synthesis-selftest.mjs",
+      "test:scripts/design-hub-direction-workspace-selftest.mjs",
+      "test:scripts/design-hub-direction-cli-selftest.mjs",
+      "test:scripts/design-hub-direction-routing-selftest.mjs",
+      "test:scripts/design-hub-direction-module-selftest.mjs",
+      "test:scripts/design-hub-direction-pilot-selftest.mjs"
+    ]
+  }
+}

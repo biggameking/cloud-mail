@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1, "id": "happy-path", "kind": "happy-path", "title": "Complete narrative", "surface": "story", "synthetic": true,
+  "viewport": { "width": 1440, "height": 960 }, "reducedMotion": false,
+  "steps": [
+    { "state": "idle", "actor": "user", "statusText": "Story ready in stable document order", "component": "chapter-index" },
+    { "state": "queued", "actor": "system", "statusText": "First checkpoint selected", "component": "checkpoint-panel" },
+    { "state": "streaming", "actor": "user", "statusText": "Progress follows the user-controlled trigger", "component": "checkpoint-panel", "action": "advance" },
+    { "state": "executing", "actor": "system", "statusText": "Current chapter settles without hiding content", "component": "checkpoint-panel" },
+    { "state": "succeeded", "actor": "system", "statusText": "Final story artifact is available", "component": "checkpoint-panel", "renderer": "story-artifact" }
+  ]
+}

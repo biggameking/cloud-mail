@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "taskId": "replace-with-stable-task-id",
+  "status": "active",
+  "objective": "replace-with-user-visible-outcome",
+  "userRole": "replace-with-target-user-or-operator",
+  "primaryTask": "replace-with-primary-user-task",
+  "workProduct": {
+    "kind": "product_increment",
+    "prototypeFocus": [],
+    "maturity": "evaluable",
+    "exposure": "internal",
+    "dataMode": "fixture",
+    "classificationBasis": "inferred",
+    "revisionReason": ""
+  },
+  "scope": {
+    "surfaceIds": [
+      "replace-with-discovered-surface-id"
+    ],
+    "sourcePaths": []
+  },
+  "surfacePolicies": [
+    {
+      "surfaceId": "replace-with-discovered-surface-id",
+      "lane": "product",
+      "audiences": [
+        "business_user"
+      ],
+      "technicalDetailPolicy": "hidden",
+      "exposure": "internal",
+      "dataMode": "fixture",
+      "visibleProductObjects": [
+        "replace-with-user-recognizable-product-object"
+      ],
+      "hiddenImplementationConcepts": [
+        "api-route",
+        "database-identifier",
+        "deployment-environment",
+        "internal-error",
+        "internal-model-or-provider",
+        "job-or-queue-name",
+        "raw-log-or-stack-trace",
+        "secret-or-credential"
+      ],
+      "classificationBasis": "inferred",
+      "revisionReason": ""
+    }
+  ],
+  "completionClaim": {
+    "requested": "affected_surface_runtime_verified",
+    "rationale": "replace-with-current-acceptance-and-evidence-rationale"
+  },
+  "constraints": {
+    "mustPreserve": [],
+    "mustRemove": [],
+    "mustAdd": [],
+    "mustNot": [],
+    "mustChange": [],
+    "locked": [],
+    "terminology": [],
+    "productFacts": []
+  },
+  "informationArchitecture": {
+    "purpose": "replace-with-surface-purpose-for-target-user",
+    "hierarchy": [
+      "replace-with-user-visible-priority-order"
+    ],
+    "primaryActions": [
+      "replace-with-primary-user-action"
+    ],
+    "secondaryActions": []
+  },
+  "visualProduction": {
+    "schemaVersion": 1,
+    "stage": "sample",
+    "intent": "delivery",
+    "brief": "replace-with-active-reference-and-identity-defining-visual-behavior-requirements; static/generated-image below are illustrative defaults, not inferred decisions; recover accepted source/route and rejected substitutes from existing constraints and feedback",
+    "regions": [
+      {
+        "id": "primary-visual",
+        "surfaceId": "replace-with-surface-id",
+        "role": "core-asset",
+        "visualDemand": "complex",
+        "appearance": "replace-with-observable-subject-silhouette-material-lighting-depth-and-composition-needs; separate ordinary controls from the scene",
+        "behavior": "static",
+        "route": "generated-image",
+        "reason": "replace-with-required-capability-selected-production/runtime-owner-and-why-cheaper-alternatives-do-or-do-not-suffice; preserve an accepted route or explain a justified change; HTML is a container, not a CSS-only decision",
+        "tool": "replace-with-observed-production-tool-and-recoverable-source-not-a-renderer-name-only",
+        "capability": "unverified",
+        "provenance": "replace-with-asset-source-and-rights-or-generation-provenance",
+        "placeholder": false,
+        "acceptance": [
+          "replace-with-observable-subject-material-and-composition-requirements-at-the-target-size",
+          "replace-with-behavior-proof-or-explicit-static-rationale-and-reference/current-render-differences; a working renderer alone is not fidelity"
+        ]
+      }
+    ]
+  },
+  "visualDirection": "Bind project direction without inventing a universal style.",
+  "motion": {
+    "material": false,
+    "requirements": [],
+    "reducedMotion": "Record the non-motion carrier for any motion-dependent meaning."
+  },
+  "interactionContracts": [
+    {
+      "id": "replace-with-interaction-model-id",
+      "kind": "anchored-overlay",
+      "surfaceIds": [
+        "replace-with-surface-id"
+      ],
+      "owner": "replace-with-reusable-interaction-owner",
+      "anchorSource": "trigger-view",
+      "coordinateSpace": "presentation-host-local",
+      "coordinateConversion": "source-view-to-presentation-host",
+      "invalidAnchorBehavior": "suppress",
+      "motionOrigin": "trigger-frame",
+      "placement": "clamp-near-trigger",
+      "widthPolicy": "content-fit-with-trigger-floor",
+      "maxContentWidth": 280,
+      "attachmentPolicy": "connector-or-flush-edge",
+      "motionModel": "final-rect-edge-reveal",
+      "reducedMotionBehavior": "no-spatial-transform",
+      "noReflow": true,
+      "spatialTolerance": 12,
+      "maxAttachmentGap": 12,
+      "maxReflow": 1,
+      "requiredPositions": [
+        "top",
+        "middle",
+        "bottom"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "platform": "replace-with-target-platform",
+      "viewportOrDevice": "replace-with-target-device-or-viewport",
+      "states": [
+        "default"
+      ],
+      "fullContentRangeRequired": true,
+      "runtimeIdentityRequired": true
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "current-render-observed",
+      "statement": "The current target artifact is rendered and reviewed on the declared target.",
+      "evidenceDimensions": [
+        "visual",
+        "interaction",
+        "semantic"
+      ],
+      "constraintRefs": []
+    }
+  ],
+  "regressionRisks": [
+    {
+      "id": "active-hard-constraints-remain-satisfied",
+      "statement": "Every active preserve, remove, add, prohibit, locked, terminology, and product-fact constraint has a current regression check.",
+      "evidenceDimensions": [
+        "visual",
+        "interaction",
+        "semantic"
+      ],
+      "constraintRefs": []
+    }
+  ],
+  "feedbackLedger": [],
+  "variants": {
+    "required": false,
+    "minimumCount": 0,
+    "requiredDifferentiationAxes": [],
+    "normalSpeedRequired": false
+  },
+  "review": {
+    "independentReviewRequired": true
+  }
+}

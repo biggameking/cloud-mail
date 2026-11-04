@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "devrules-image-style-source-manifest",
+  "generatedBy": "devrules design-style-library image-publication@1",
+  "source": {
+    "label": "OpenAI-generated original references",
+    "canonicalUrl": "",
+    "revision": "sha256:fc910ab1a749a49ed89d7b9573360275d2fe79a1dd2c28210fa5c470c4431663",
+    "rightsMode": "original",
+    "fingerprint": "fc910ab1a749a49ed89d7b9573360275d2fe79a1dd2c28210fa5c470c4431663"
+  },
+  "summary": {
+    "imageCount": 3,
+    "formats": {
+      "png": 3
+    },
+    "embeddedMetadata": {
+      "none": 3
+    },
+    "generationTools": {}
+  },
+  "images": [
+    {
+      "id": "image-001",
+      "sha256": "2e26835ccabab8369716a3cead66da892f4642c8620d04a6f1d177767e6042ff",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "aspectRatio": "1:1",
+      "hasAlpha": false,
+      "generationEvidence": {
+        "status": "none",
+        "tool": "",
+        "positivePromptSha256": "",
+        "negativePromptSha256": "",
+        "rawMetadataSha256": "",
+        "parameterNames": []
+      }
+    },
+    {
+      "id": "image-002",
+      "sha256": "3e358dce901d9c609a81c33ef0e2a96bf60e73378fed849603cd2aec5869511e",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "aspectRatio": "1:1",
+      "hasAlpha": false,
+      "generationEvidence": {
+        "status": "none",
+        "tool": "",
+        "positivePromptSha256": "",
+        "negativePromptSha256": "",
+        "rawMetadataSha256": "",
+        "parameterNames": []
+      }
+    },
+    {
+      "id": "image-003",
+      "sha256": "d2d68137ceb26f82d980658f92b4ed7589a67fd555c1494392d683eff1973fc1",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "aspectRatio": "1:1",
+      "hasAlpha": false,
+      "generationEvidence": {
+        "status": "none",
+        "tool": "",
+        "positivePromptSha256": "",
+        "negativePromptSha256": "",
+        "rawMetadataSha256": "",
+        "parameterNames": []
+      }
+    }
+  ],
+  "publication": {
+    "rawImagesIncluded": false,
+    "exactEmbeddedPromptsIncluded": false,
+    "generatorParameterValuesIncluded": false,
+    "absolutePathsIncluded": false,
+    "reviewRequired": true
+  }
+}

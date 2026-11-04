@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "projectRef": "project-0000000000000000",
+  "authority": {
+    "projectAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "fixtures": [
+    {
+      "id": "fixture-default",
+      "state": "default",
+      "kind": "default",
+      "surfaceIds": [
+        "surface-home"
+      ],
+      "description": "Replace with authentic content.",
+      "provenanceBindings": [
+        "reviewed-design-brief"
+      ]
+    }
+  ]
+}

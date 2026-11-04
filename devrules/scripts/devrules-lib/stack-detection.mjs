@@ -12,6 +12,7 @@ import {
   README_ANCHOR_SKIP_DIRS as SKIP_ANCHOR_DIRS,
   README_ANCHOR_SOURCE_EXTENSIONS as SOURCE_EXTENSIONS,
 } from './readme-anchors.mjs';
+import { normalizeProjectRelativePath } from './project-instance-manifest.mjs';
 import { normalizeConfig } from './repo-config.mjs';
 
 export const ANCHOR_RELEVANT_EXTENSIONS = new Set([
@@ -71,9 +72,14 @@ export async function isGodotProject(repoPath) {
 export async function detectSourceRoots(repoPath, config) {
   const roots = new Set();
   const addIfExists = async (candidate, requireSource = true) => {
-    const rel = normalizeRel(candidate);
-    if (config.detection.sourceRoots.exclude.includes(rel)) return;
-    const fullPath = path.join(repoPath, candidate);
+    const rel = normalizeProjectRelativePath(candidate);
+    if (!rel) return;
+    const excluded = new Set((config.detection.sourceRoots.exclude || [])
+      .map(normalizeProjectRelativePath).filter(Boolean));
+    if (excluded.has(rel)) return;
+    const fullPath = path.join(repoPath, rel);
+    const stat = await fs.lstat(fullPath).catch((error) => error?.code === 'ENOENT' ? null : Promise.reject(error));
+    if (!stat || stat.isSymbolicLink() || !stat.isDirectory()) return;
     if (!(await pathExists(fullPath))) return;
     if (await isNestedGitRepoDir(fullPath)) return;
     if (requireSource && !(await containsSourceFiles(fullPath, 3, config))) return;
@@ -141,7 +147,8 @@ export async function detectSourceRoots(repoPath, config) {
   }
 
   for (const exclude of config.detection.sourceRoots.exclude) {
-    roots.delete(exclude);
+    const normalized = normalizeProjectRelativePath(exclude);
+    if (normalized) roots.delete(normalized);
   }
 
   return [...roots].sort((a, b) => a.localeCompare(b));
@@ -215,13 +222,17 @@ async function countImmediateSourceChildren(dirPath, config) {
 }
 
 export async function classifySemanticModuleRoots(repoPath, sourceRoots, config) {
-  const sourceSet = new Set(sourceRoots.map(normalizeRel));
+  const sourceSet = new Set(sourceRoots.map(normalizeProjectRelativePath).filter(Boolean));
   const modules = [];
   const candidates = [];
-  const includeSet = new Set(config.detection.semanticModules.include);
-  const excludeSet = new Set(config.detection.semanticModules.exclude);
-  const promoteSet = new Set(config.detection.semanticModules.promoteCandidates);
-  const ignoreSet = new Set(config.detection.semanticModules.ignoreCandidates);
+  const includeSet = new Set((config.detection.semanticModules.include || [])
+    .map(normalizeProjectRelativePath).filter(Boolean));
+  const excludeSet = new Set((config.detection.semanticModules.exclude || [])
+    .map(normalizeProjectRelativePath).filter(Boolean));
+  const promoteSet = new Set((config.detection.semanticModules.promoteCandidates || [])
+    .map(normalizeProjectRelativePath).filter(Boolean));
+  const ignoreSet = new Set((config.detection.semanticModules.ignoreCandidates || [])
+    .map(normalizeProjectRelativePath).filter(Boolean));
 
   for (const sourceRoot of sourceRoots) {
     const fullSourceRoot = path.join(repoPath, sourceRoot);

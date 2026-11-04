@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "attributionId": "preference-attribution-example",
+  "userRef": "user-1111111111111111",
+  "projectRef": "project-1111111111111111",
+  "projectAuthorityDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "decisionReceiptDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "actorType": "user",
+  "explicitness": "explicit",
+  "likedMechanismKeys": ["axis-macrostructure-example"],
+  "rejectedMechanismKeys": [],
+  "equivalentMechanismKeys": [],
+  "reasons": ["The focused primary stage improves this project's current workflow without changing product truth."],
+  "scopeSuggestion": "project",
+  "status": "submitted"
+}

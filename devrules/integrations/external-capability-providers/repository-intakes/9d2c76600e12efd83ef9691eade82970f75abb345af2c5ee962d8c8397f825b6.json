@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:tauricresearch/tradingagents",
+  "repository": "https://github.com/tauricresearch/tradingagents",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/TauricResearch/TradingAgents"
+  ],
+  "disposition": "candidate",
+  "reason": "User-supplied source at the exact reviewed commit. traderules admission review.tauricresearch-tradingagents: assurance depth vendored from executed checks; requested deployed-device, granted vendored, ADMITTED_RESEARCH_ONLY. The reviewed bytes were re-verified, the closure was pinned and installed in a sandbox outside the repo with --require-hashes --only-binary=:all: so no install-time script could run, and the local envelope and containment guards were measured offline with every proxy closed. The deployment rung is held by one check, fit.provider-envelope, which needs a provider credential the agent must not handle. 852-permille single-author concentration and an absent disclosure channel are recorded advisories that reduce no depth. No order, signing, transfer, withdrawal, private-account or key-custody capability is reachable. No service was installed, nothing was scheduled, no credential was requested or stored.",
+  "reviews": [
+    {
+      "commit": "90be56b9b2ff2431853b81bfaec9497c65646b1f",
+      "license": "Apache-2.0",
+      "evidenceRefs": [
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.env.example",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.github/workflows/ci.yml",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/LICENSE",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/pyproject.toml",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/agents/post_screen.py",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/dataflows/symbols.py",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/reporting.py"
+      ],
+      "capabilities": [
+        {
+          "capability": "research.llm-multi-agent-analysis",
+          "domains": [
+            "traderules"
+          ],
+          "platforms": [
+            "linux"
+          ],
+          "useCases": [
+            "research.decision-log-replay",
+            "research.multi-agent-debate",
+            "research.sentiment-and-news-synthesis"
+          ],
+          "triggers": [
+            "LLM investment committee",
+            "multi-agent trading analysis",
+            "多智能体交易分析"
+          ],
+          "excludedUseCases": [
+            "credential.custody",
+            "financial.live-execution",
+            "financial.order-submission",
+            "risk.approval",
+            "signal.promotion"
+          ],
+          "requiredProjectConstraints": [
+            "compiled-egress-destination",
+            "no-credential-reachability",
+            "out-of-process-binding"
+          ],
+          "excludedProjectConstraints": [
+            "deployed-dependency"
+          ],
+          "input": "Ticker, analysis date and provider credentials supplied by the caller's environment.",
+          "output": "A deterministic markdown report tree plus a decision log and a backtest summary written under a run directory; no order, signal or approval authority.",
+          "entrypoint": "cli.main:app (package script `tradingagents`) and tradingagents.reporting.write_report_tree.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Pin the recorded dependency closure into an isolated environment; do not re-resolve it.",
+            "Compile the adapter's egress destination and deny the tool's own base-URL overrides.",
+            "Run it as an unprivileged identity with no access to the credential store, /olares, ~/.ssh or ~/.pi.",
+            "Read the report tree as files; never import or execute upstream code in a traderules process.",
+            "Measure one bounded run's peak CPU, memory, disk and network before any standing schedule."
+          ],
+          "verification": "Not yet performed. Adapter depth is admitted by evidence, not by execution: the closure was resolved and hash-recorded, not pinned into a runtime, and no measurement run exists. Deployment depth is refused independently by maintainer concentration and the absent disclosure channel.",
+          "fallback": "Treat the repository as a logic reference and reimplement the debate and decision-log structure inside traderules, as the method-absorption mode requires.",
+          "evidenceRefs": [
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.github/workflows/ci.yml",
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/pyproject.toml",
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/reporting.py"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "90be56b9b2ff2431853b81bfaec9497c65646b1f",
+      "license": "Apache-2.0",
+      "evidenceRefs": [
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.env.example",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.github/workflows/ci.yml",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/LICENSE",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/pyproject.toml",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/agents/post_screen.py",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/dataflows/symbols.py",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/reporting.py"
+      ],
+      "capabilities": [
+        {
+          "capability": "research.llm-multi-agent-analysis",
+          "domains": [
+            "traderules"
+          ],
+          "platforms": [
+            "linux"
+          ],
+          "useCases": [
+            "research.decision-log-replay",
+            "research.multi-agent-debate",
+            "research.sentiment-and-news-synthesis"
+          ],
+          "triggers": [
+            "LLM investment committee",
+            "multi-agent trading analysis",
+            "多智能体交易分析"
+          ],
+          "excludedUseCases": [
+            "credential.custody",
+            "financial.live-execution",
+            "financial.order-submission",
+            "risk.approval",
+            "signal.promotion"
+          ],
+          "requiredProjectConstraints": [
+            "compiled-egress-destination",
+            "no-credential-reachability",
+            "out-of-process-binding"
+          ],
+          "excludedProjectConstraints": [
+            "deployed-dependency-without-resource-profile"
+          ],
+          "input": "Ticker, analysis date and provider credentials supplied by the caller's environment.",
+          "output": "A deterministic markdown report tree plus a decision log and a backtest summary written under a run directory; no order, signal or approval authority.",
+          "entrypoint": "cli.main:app (package script `tradingagents`) and tradingagents.reporting.write_report_tree.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Pin the recorded dependency closure into an isolated environment; do not re-resolve it.",
+            "Compile the adapter's egress destination and deny the tool's own base-URL overrides.",
+            "Run it as an unprivileged identity with no access to the credential store, /olares, ~/.ssh or ~/.pi.",
+            "Read the report tree as files; never import or execute upstream code in a traderules process.",
+            "Measure one bounded run's peak CPU, memory, disk and network before any standing schedule."
+          ],
+          "verification": "Not yet performed. Assurance depth reaches vendored by evidence, not by execution: the dependency closure was resolved and hash-recorded but not pinned into a runtime, and no resource measurement run exists. Deployment depth is held by that single unmeasured check; concentration and the absent disclosure channel are advisories, not blockers.",
+          "fallback": "Treat the repository as a logic reference and reimplement the debate and decision-log structure inside traderules, as the method-absorption mode requires.",
+          "evidenceRefs": [
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.github/workflows/ci.yml",
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/pyproject.toml",
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/reporting.py"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "90be56b9b2ff2431853b81bfaec9497c65646b1f",
+      "license": "Apache-2.0",
+      "evidenceRefs": [
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.env.example",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.github/workflows/ci.yml",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/LICENSE",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/pyproject.toml",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/agents/post_screen.py",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/dataflows/symbols.py",
+        "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/reporting.py"
+      ],
+      "capabilities": [
+        {
+          "capability": "research.llm-multi-agent-analysis",
+          "domains": [
+            "traderules"
+          ],
+          "platforms": [
+            "linux"
+          ],
+          "useCases": [
+            "research.decision-log-replay",
+            "research.multi-agent-debate",
+            "research.sentiment-and-news-synthesis"
+          ],
+          "triggers": [
+            "LLM investment committee",
+            "multi-agent trading analysis",
+            "多智能体交易分析"
+          ],
+          "excludedUseCases": [
+            "credential.custody",
+            "financial.live-execution",
+            "financial.order-submission",
+            "risk.approval",
+            "signal.promotion"
+          ],
+          "requiredProjectConstraints": [
+            "compiled-egress-destination",
+            "no-credential-reachability",
+            "out-of-process-binding"
+          ],
+          "excludedProjectConstraints": [
+            "deployed-dependency-without-resource-profile"
+          ],
+          "input": "Ticker, analysis date and provider credentials supplied by the caller's environment.",
+          "output": "A deterministic markdown report tree plus a decision log and a backtest summary written under a run directory; no order, signal or approval authority.",
+          "entrypoint": "cli.main:app (package script `tradingagents`) and tradingagents.reporting.write_report_tree.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Pin the recorded dependency closure into an isolated environment; do not re-resolve it.",
+            "Compile the adapter's egress destination and deny the tool's own base-URL overrides.",
+            "Run it as an unprivileged identity with no access to the credential store, /olares, ~/.ssh or ~/.pi.",
+            "Read the report tree as files; never import or execute upstream code in a traderules process.",
+            "Measure one bounded run's peak CPU, memory, disk and network before any standing schedule."
+          ],
+          "verification": "Measured offline in a credential-free sandbox: import and guards at 132,644 kB peak RSS, 11 of 16 hostile guard inputs rejected with none escaping the checkpoint directory, an 8-file 155 kB report tree in 1 ms, and the local scoring path returning a BacktestSummary. Not measured and not performed: the credentialed analysis leg, which refuses to build without a provider key, and any adapter reading the report tree. Concentration and the absent disclosure channel are advisories, not blockers.",
+          "fallback": "Treat the repository as a logic reference and reimplement the debate and decision-log structure inside traderules, as the method-absorption mode requires.",
+          "evidenceRefs": [
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/.github/workflows/ci.yml",
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/pyproject.toml",
+            "https://github.com/TauricResearch/TradingAgents/blob/90be56b9b2ff2431853b81bfaec9497c65646b1f/tradingagents/reporting.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-29T06:19:09.642Z",
+  "updatedAt": "2026-09-29T07:35:53.459Z",
+  "digest": "sha256:05b0a2fcd4d9a6dc58be69926a9a1fd5e949ca8040fa6fb8774f75382a629784"
+}

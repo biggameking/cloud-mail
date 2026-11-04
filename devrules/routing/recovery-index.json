@@ -1,0 +1,2770 @@
+{
+  "schemaVersion": 1,
+  "eventIndexVersion": 1,
+  "description": "Generated recovery and exact-event ownership metadata compiled from the authored routing catalog; edit domain manifests, not this file.",
+  "generatedFrom": "routing/root.json",
+  "catalogSchemaVersion": 1,
+  "nodes": [
+    {
+      "id": "session-start",
+      "domain": "core-engineering",
+      "event": "session_start",
+      "kind": "policy",
+      "impactScope": "global",
+      "order": 0,
+      "routingPriority": 0,
+      "target": "devrules/always-readme.md",
+      "when": "A new Agent session starts in this repository.",
+      "promptPatterns": [],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "idle-resource-maintenance",
+      "domain": "operations-release",
+      "event": "idle_resource_or_session_hygiene",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 1,
+      "routingPriority": 0,
+      "target": "workflows/idle-resource-maintenance.md",
+      "when": "Simulator boot, memory pressure, macOS process-slot exhaustion/EAGAIN, idle Simulator.app/processes, stale Xcode DerivedData, CoreSimulator caches, stale Rust target/ or SwiftPM .build directories, long-unused Apple/Rust/Swift/Gradle/Web/frontend build caches, registered task-owned orphan processes or filesystem artifacts, host companion/watchdog/keepalive process leakage from dead agent-host sessions, duplicate MCP/browser companion server families, temporary/isolated development workspaces that need storage preflight and lifecycle cleanup, an active toolchain/test lane that requires cleanup deferral, a resource-constrained pending local test/development-server/emulator/Simulator launch, or a missing, stale, unloaded, or unregistered device maintenance scheduler.",
+      "promptPatterns": [
+        "(?:清理|清掉|删除|释放|回收|clean|purge|free|reclaim).*(模拟器|Simulator|DerivedData|target\\s*(?:/|目录)|\\.build|dist|\\.next|coverage|孤儿进程|编译产物|构建缓存|build artifacts?)|((模拟器|Simulator|DerivedData|target\\s*(?:/|目录)|\\.build|dist|\\.next|coverage|进程|编译产物|构建缓存|build artifacts?).*(清理|清掉|删除|释放|闲置|回收|太多|clean|purge|free|reclaim|too many))",
+        "idle resource|free (disk|memory)|too many simulators|(?:模拟器|Simulator).{0,12}太多|占内存",
+        "EAGAIN|Resource temporarily unavailable|CreateProcess.*temporarily unavailable|进程槽位|进程上限|无法创建(子进程|新终端)",
+        "(临时|隔离|temporary|isolated).*(构建|测试|验证|副本|工作区|build|test|verification|workspace).*(清理|回收|生命周期|磁盘|cleanup|reclaim|lifecycle|disk)",
+        "(反复|重复|多次|repeated|repeatedly).*(构建|测试|验证|build|test|verification).*(临时|隔离|temporary|isolated|产物|artifact)",
+        "(?=[\\s\\S]*(?:DerivedData|构建产物|测试沙箱|源码副本|临时目录|临时工作区|CI ?重试|重复构建|反复测试))(?=[\\s\\S]*(?:堆积|占满|磁盘|空间|清理|回收|取消|中断|残留|孤儿|生命周期))",
+        "(?=[\\s\\S]*(?:DerivedData|build artifacts?|test sandboxes?|source copies|temporary (?:directories|workspaces)|CI retries|repeated builds?|%TEMP%))(?=[\\s\\S]*(?:pile up|accumulat|abnormal growth|fill(?:ing)? (?:the )?disk|disk (?:space|pressure)|cleanup|reclaim|cancel|interrupt|orphan|lifecycle))",
+        "(?=[\\s\\S]*(?:迁移备份|迁移快照|migration (?:backup|snapshot)))(?=[\\s\\S]*(?:node_modules|venv|target|DerivedData|构建产物|依赖|build artifacts?|dependencies|retention|保留))",
+        "(?=[\\s\\S]*(?:node_modules|\\.venv|venv|依赖目录|dependency tree))(?=[\\s\\S]*(?:锁文件|lockfile|requirements|pyproject|可恢复|rehydrat|清理|cleanup))",
+        "(?=[\\s\\S]*(?:ExFAT|NTFS|APFS|文件系统|allocation unit|allocated size|物理占用))(?=[\\s\\S]*(?:小文件|small files|放大|amplif|磁盘|disk))",
+        "(?=[\\s\\S]*(?:local test|dev server|emulator|simulator))(?=[\\s\\S]*(?:device performance|resource|memory|pressure|freeze|crash|lag))",
+        "(?=[\\s\\S]*(?:本地测试|开发服务器|模拟器|仿真器))(?=[\\s\\S]*(?:设备性能|性能受限|资源不足|内存压力|卡死|崩溃|卡顿|无法启动))",
+        "(?=[\\s\\S]*(?:watchdog|看门狗|keep-?alive|保活|伴生进程|残留进程|companion process|后台进程堆积))(?=[\\s\\S]*(?:卡顿?|负载|load|swap|内存|memory|堆积|accumulat|泄漏|leak|孤儿|orphan|回收|审计|清理|开端口|端口))",
+        "(?=[\\s\\S]*(?:卡顿|很卡|变卡|卡死|laggy|unusable))(?=[\\s\\S]*(?:端口|port|进程|process))(?=[\\s\\S]*(?:清理|残留|泄漏|占用|cleanup|leak|leftover))"
+      ],
+      "pathPatterns": [
+        "**/DerivedData/**",
+        "**/CoreSimulator/Caches/**",
+        "**/target/**",
+        "**/.build/**",
+        "**/.next/**",
+        "**/dist/**",
+        "**/out/**",
+        "**/.turbo/**",
+        "**/coverage/**",
+        "**/Cargo.toml",
+        "**/Package.swift"
+      ],
+      "commandPatterns": [
+        "simctl",
+        "idle-resource-maintenance",
+        "managed-processes.json",
+        "task-artifacts\\.json|artifact-(preflight|claim|heartbeat|release|plan|cleanup|audit|coverage|run)",
+        "mktemp|New-Item.*(?:TEMP|TMP)|-derivedDataPath"
+      ]
+    },
+    {
+      "id": "multi-device-registry-handoff",
+      "domain": "devrules-system",
+      "event": "synced_template_on_device",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 2,
+      "routingPriority": 0,
+      "target": "workflows/multi-device-registry-handoff.md",
+      "when": "The shared devrules template is opened on a different device after a Git fetch/clone handoff.",
+      "promptPatterns": [
+        "multi-?device",
+        "(?=[\\s\\S]*hand ?off)(?=[\\s\\S]*(?:device|machine|computer|registry|workspace|template))",
+        "换设备|换机|多设备",
+        "another (device|machine)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "template-auto-update",
+      "domain": "devrules-system",
+      "event": "template_release_update_or_device_scheduler",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 3,
+      "routingPriority": 0,
+      "target": "workflows/template-auto-update.md",
+      "when": "A user enables, runs, audits, or repairs autonomous devrules release updates, requests version rollback of device and registered local project runtimes with diagnostic reporting, or asks whether projects converge to the latest shared template without manual propagation.",
+      "promptPatterns": [
+        "devrules.*(auto.?update|autonomous|scheduler|自动更新|自主更新|调度器)",
+        "(template|模板).*(latest|converge|update|最新|收敛|同步).*(project|项目)",
+        "(project|项目).*(template|模板).*(latest|update|最新|更新)",
+        "(devrules|共享模板|shared template).*(rollback|roll.?back|回退|回滚|降级)",
+        "(rollback|roll.?back|回退|回滚|降级).*(devrules|共享模板|shared template)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "devrules template auto-update"
+      ]
+    },
+    {
+      "id": "git-multi-device-sync",
+      "domain": "core-engineering",
+      "event": "git_pre_edit_publish_or_device_handoff",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 4,
+      "routingPriority": 0,
+      "target": "workflows/git-multi-device-sync.md",
+      "when": "Before the first local write in a GitHub-backed repository; before creating/switching branches or linked worktrees; before final Git commit/push publication; when a repository is opened on another device, handed off, or found ahead, behind, dirty, detached, or diverged; or when the exact current project location is a registered replica.",
+      "promptPatterns": [
+        "\\b(ahead|behind|diverged|detached)\\b",
+        "git.*(sync|handoff|另一台|多设备)",
+        "多设备.*(git|同步)",
+        "(创建|新建|新增|create|add|new).*(分支|工作树|branch|worktree)",
+        "(分支|工作树|branch|worktree).*(创建|新建|新增|create|add|new|切换|switch)",
+        "(commit|push|提交|推送).*(github|git|仓库|主干|分支)",
+        "(github|git|仓库|主干|分支).*(commit|push|提交|推送)",
+        "(?=[\\s\\S]*(?:换|切换|迁移|搬|交接|move|moved|switch|transfer|handoff).*(?:设备|电脑|机器|Mac|device|machine|computer))(?=[\\s\\S]*(?:git|github|仓库|repo|开发|写代码|同步|sync|continue development|worktree|branch))",
+        "(另一台|新设备|多设备|别的电脑|another|other|new).*(开发|继续|接着|写代码|同步|sync|工作|continue|develop|repo)",
+        "(?:仓库|repo).{0,28}(?:落后|领先|不同步|交接|handoff|behind|ahead|diverged)",
+        "(?:replica|副本项目|副本|非主设备|活跃开发设备|主要开发设备).{0,40}(?:开发|编辑|修改|同步|提交|推送|项目|仓库)",
+        "(?:开发|编辑|修改|同步|提交|推送).{0,40}(?:replica|副本项目|副本|非主设备|活跃开发设备|主要开发设备)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "git (commit|pull|push|fetch|rebase|merge|branch|switch|checkout|worktree)",
+        "gh repo (create|edit)",
+        "devrules projects (inspect|move|claim)"
+      ]
+    },
+    {
+      "id": "before-edit-route",
+      "domain": "core-engineering",
+      "event": "before_edit",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 5,
+      "routingPriority": 0,
+      "target": "workflows/code-change.md",
+      "when": "Before non-trivial code or documentation edits.",
+      "promptPatterns": [
+        "^(?!(?=[\\s\\S]*(?:写|撰写|起草|编写|整理|拟|\\bdraft|\\bwrite|\\bauthor|\\bprepare)[^，,。；;\\n]{0,24}(?:\\bPRD\\b|产品需求文档|需求文档|需求说明|报告|方案文档|设计文档|会议纪要|\\bspec(?:ification)?\\b|requirements? doc(?:ument)?|\\breport\\b|\\bproposal\\b|\\bmemo\\b|write-?up))(?![\\s\\S]*(?:实现|开发|编码|写代码|修复|修改代码|重构|接入|\\bimplement|\\bdevelop|\\bcode\\b|\\bfix\\b|\\brefactor|\\bbuild\\b)))(?!\\s*(?:please[,:]?\\s*)?(?:do not|don't|no need to|not yet).{0,20}(?:(?:edit|modify|change)(?: (?:the )?(?:code|files|repo(?:sitory)?))|write code|implement (?:the )?(?:change|code)|(?:edit|modify|change|implement)(?=\\s*(?:[.!?,;]|$))))(?![\\s\\S]*(?:analy[sz]e|diagnose|plan|design|review|discuss|explain|advise)[\\s\\S]{0,80}(?:do not|don't|not yet|without|no need to).{0,20}(?:(?:edit|modify|change)(?: (?:the )?(?:code|files|repo(?:sitory)?))|write code|implement (?:the )?(?:change|code)|(?:edit|modify|change|implement)(?=\\s*(?:[.!?,;]|$))))(?!(?=[\\s\\S]*(?:review|inspect|audit|check))(?=[\\s\\S]*(?:code changes?|diff|patch|pull request|\\bPR\\b|commit(?: range)?|staged|unstaged|working tree|uncommitted changes?|code review feedback)))(?!(?=[\\s\\S]*(?:full|complete|comprehensive|repository-wide|repo-wide|whole repository|entire repository))(?=[\\s\\S]*(?:code|repository|repo|architecture|technical))(?=[\\s\\S]*(?:audit|review|assessment)))[\\s\\S]*(?:\\b(?:add|change|create|debug|delete|develop|extend|fix|implement|migrate|modify|optimi[sz]e|refactor|remove|rename|repair|replace|update|upgrade)\\b|\\bbuild\\s+(?:a|an|the|this|that|new|my|our|web|app|application|feature|component|service|module|tool|system|site|page|api)\\b)",
+        "^(?!(?=[\\s\\S]*(?:写|撰写|起草|编写|整理|拟|\\bdraft|\\bwrite|\\bauthor|\\bprepare)[^，,。；;\\n]{0,24}(?:\\bPRD\\b|产品需求文档|需求文档|需求说明|报告|方案文档|设计文档|会议纪要|\\bspec(?:ification)?\\b|requirements? doc(?:ument)?|\\breport\\b|\\bproposal\\b|\\bmemo\\b|write-?up))(?![\\s\\S]*(?:实现|开发|编码|写代码|修复|修改代码|重构|接入|\\bimplement|\\bdevelop|\\bcode\\b|\\bfix\\b|\\brefactor|\\bbuild\\b)))(?!\\s*(?:请(?:先)?|麻烦)?(?:暂不|先不|无需|不需要|不必|不要).{0,4}(?:(?:修改|改动|编辑)(?:代码|文件|仓库)|写代码|编码|(?:实现|落地)(?:代码|改动|修改)|(?:修改|改动|编辑|实现|落地)(?=\\s*(?:[。.!！,，;；]|$))))(?![\\s\\S]*(?:分析|诊断|规划|设计|评审|审查|讨论|解释|建议)[\\s\\S]{0,48}(?:不|暂不|先不|不要|无需|不需要|不必).{0,8}(?:(?:修改|改动|编辑)(?:代码|文件|仓库)|写代码|编码|(?:实现|落地)(?:代码|改动|修改)|(?:修改|改动|编辑|实现|落地)(?=\\s*(?:[。.!！,，;；]|$))))(?!(?=[\\s\\S]*(?:审查|审计|审核|评审|检查|看看))(?=[\\s\\S]*(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交|审查反馈|评审反馈|审查意见|评审意见)))(?!(?=[\\s\\S]*(?:全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:审计|审核|评审|检查)))[\\s\\S]*(?:写.{0,8}代码|编写|编码|开发|实现|新增|增加|添加|加(?:一个|个)?|补(?:一个|个)?|调整|调到|调成|改动|修改|修正|修复|重构|搭建|接入|优化|迁移|删除|删掉|移除|更新.{0,6}(?:依赖|版本|包|库|SDK)|重命名|改名|替换|升级|降级)",
+        "(?:帮我|请|继续)?(?:把|将)?(?:这个|整个|当前)?(?:项目|工程)(?:做完|完成剩余开发|继续做完)"
+      ],
+      "outcomeSignals": {
+        "modes": [
+          "executable"
+        ],
+        "promptPatterns": [
+          "\\b(?:devrules|code|repository|repo|module|component|API|database|config(?:uration)?|script|function|feature|sync|login|build|test)\\b|代码|仓库|模块|组件|接口|数据库|配置|脚本|函数|功能|同步|登录|构建|测试|丢数据|按钮|控件|\\b(?:button|control)\\b"
+        ],
+        "excludePromptPatterns": [
+          "(?:review|inspect|audit|check).{0,50}(?:code|diff|patch|commit|repository|\\bPR\\b)|(?:审查|审计|审核|评审|检查|看看).{0,28}(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交)|代码审查反馈|代码评审反馈",
+          "(?=[\\s\\S]*(?:full|comprehensive|repository-wide|全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:code|repository|repo|architecture|代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:audit|review|assessment|审计|审核|评审|检查))",
+          "\\b(?:production|deploy|publish)\\b|生产环境|线上环境|发布到|部署到",
+          "(?=[\\s\\S]*(?:写|撰写|起草|编写|整理|拟|\\bdraft|\\bwrite|\\bauthor|\\bprepare)[^，,。；;\\n]{0,24}(?:\\bPRD\\b|产品需求文档|需求文档|需求说明|报告|方案文档|设计文档|会议纪要|\\bspec(?:ification)?\\b|requirements? doc(?:ument)?|\\breport\\b|\\bproposal\\b|\\bmemo\\b|write-?up))(?![\\s\\S]*(?:实现|开发|编码|写代码|修复|修改代码|重构|接入|\\bimplement|\\bdevelop|\\bcode\\b|\\bfix\\b|\\brefactor|\\bbuild\\b))"
+        ],
+        "phases": [
+          "diagnose"
+        ]
+      },
+      "excludedOutcomeModes": [
+        "read_only"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "code-health-change",
+      "domain": "core-engineering",
+      "event": "after_code_change",
+      "kind": "check",
+      "impactScope": "cross-domain",
+      "order": 6,
+      "routingPriority": 0,
+      "target": "workflows/code-change.md",
+      "when": "Production code, tests, scripts, build logic, or executable configuration changed; use the closest sufficient proof and only applicable repository gates.",
+      "promptPatterns": [],
+      "pathPatterns": [
+        "**/*.{ts,tsx,js,jsx,mjs,cjs,py,rs,go,swift,kt,java,c,cc,cpp,h,hpp,m,mm,rb,php,sh,gd,sql}"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "product-architecture-gate",
+      "domain": "product-design",
+      "event": "user_facing_product_input_or_core_source_conflict",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 7,
+      "routingPriority": 0,
+      "target": "workflows/product-architecture-review.md",
+      "when": "A PRD, product brief, requirements document, research package, or redesign defines or materially changes user-facing product behavior; or core product sources such as the PRD, execution plan, visual specification, architecture, acceptance source, and current behavior materially conflict or contain an unreasonable assumption.",
+      "promptPatterns": [
+        "product architecture|产品架构|产品定义",
+        "(?=[\\s\\S]*(?:\\bPRD\\b|product (?:brief|requirements?)))(?=[\\s\\S]*(?:new product|build.{0,20}(?:product|SaaS|platform)|capabilit|user journey|entry point|navigation|product domain|surface ownership|visible state|product data ownership|redesign))",
+        "(?=[\\s\\S]*(?:PRD|产品简报|需求文档|产品需求))(?=[\\s\\S]*(?:新产品|(?:搭建|新建|创建).{0,20}(?:产品|SaaS|平台)|核心能力|用户旅程|入口|导航|产品域|页面归属|可见状态|产品数据所有权|重新设计))",
+        "(?=[\\s\\S]*(?:\\bPRD\\b|product requirements?|execution plan|roadmap|design (?:specification|spec|system)|visual (?:specification|spec|style)|architecture document|acceptance source))(?=[\\s\\S]*(?:conflict|contradict|inconsisten|unreasonable|unsupported|outdated|stale|cannot both|dependency mismatch))",
+        "(?=[\\s\\S]*(?:PRD|产品需求|执行规划|执行计划|开发规划|路线图|视觉规范|视觉风格|设计规范|架构文档|验收文档))(?=[\\s\\S]*(?:冲突|矛盾|不一致|不合理|不现实|不可实现|过时|失配|依赖不同|相互打架))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "architecture-change-review",
+      "domain": "core-engineering",
+      "event": "feature_request_or_cross_boundary_change",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 8,
+      "routingPriority": 0,
+      "target": "workflows/architecture-change-review.md",
+      "when": "A user requests a medium+ feature, broad behavior change, shared capability, or implementation spanning multiple modules.",
+      "promptPatterns": [
+        "(?:(?:change|modify|refactor|redesign|restructure|migrate|replace|introduce|build).{0,24}(?:architecture|architectural boundary)|(?:architecture|architectural boundary).{0,24}(?:change|modify|refactor|redesign|restructure|migrate|replace|introduce|build))|decoupl",
+        "(?:(?:重构|调整|修改|改造|设计|搭建|迁移|拆分|替换|新增).{0,16}(?:架构|架构边界)|(?:架构|架构边界).{0,16}(?:重构|调整|修改|改造|设计|搭建|迁移|拆分|替换|新增))|解耦",
+        "cross[ -]?(module|boundary)|跨.{0,12}(?:模块|边界|层)|(?:模块|责任|依赖).{0,12}边界",
+        "(?:new|medium|large|major|broad)[ -]?(?:sized )?(?:feature|capability)|(?:feature|capability).{0,20}(?:multiple modules|shared infrastructure|core service)",
+        "中型功能|大型功能|大功能|共享能力|跨多个模块|跨模块修改|职责混杂|混合职责|核心模块.{0,20}(?:臃肿|过大|继续增加|继续扩大)|臃肿.{0,12}(?:核心|模块|服务)",
+        "(?=[\\s\\S]*(?:[5-9]\\d{2,}|\\d{4,})\\s*(?:lines?|行))(?=[\\s\\S]*(?:mixed responsibilit|coupl|split|refactor|decoupl|职责混杂|混合职责|耦合|拆分|重构|解耦))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "ios-account-data-model-gate",
+      "domain": "apple-platform",
+      "event": "ios_account_data_model_decision",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 9,
+      "routingPriority": 0,
+      "target": "workflows/ios-account-data-architecture.md",
+      "when": "An iOS/iPadOS task introduces or materially changes persistence, iCloud/CloudKit, Sign in with Apple/Google, email login, data ownership, primary keys, collaboration, account recovery, deletion, migration, or another persistent user-data boundary, and the affected decision is missing or stale. A new app without evidence of such a boundary does not preload this workflow; its lifecycle or Apple coordinator may route here after intake discovers one.",
+      "promptPatterns": [
+        "CloudKit|iCloud",
+        "Sign in with (Apple|Google)",
+        "SwiftData|Core ?Data",
+        "(account|login|登录|账号|账户).*(ios|iphone|ipad|app)|((ios|iphone|ipad|app).*(account|login|登录|账号|账户))",
+        "数据归属|data ownership",
+        "(?=[\\s\\S]*(?:Apple|苹果|iOS|iPadOS|iPhone|iPad|SwiftUI))(?=[\\s\\S]*(?:persistence|persistent data|local storage|sync|collaboration|account recovery|data migration|data deletion|持久化|本地存储|同步|协作|账号恢复|账户恢复|数据迁移|数据删除))"
+      ],
+      "pathPatterns": [
+        "**/*.xcdatamodeld/**",
+        "**/Persistence*.swift",
+        "**/*.entitlements"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "revenuecat-apple-suitability-decision",
+      "domain": "apple-platform",
+      "event": "apple_app_revenuecat_suitability_decision",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 10,
+      "routingPriority": 390,
+      "target": "workflows/revenuecat-integration.md",
+      "when": "An Apple app introduces, evaluates, or materially changes subscriptions, in-app purchases, paywalls, digital-goods monetization, cross-platform entitlements, or RevenueCat usage and lacks a current suitability decision. A generic new-app request does not preload this provider-specific workflow; its lifecycle or Apple coordinator routes here after product intake discovers a relevant commercial boundary.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Apple|苹果|iOS|iPadOS|macOS|watchOS|tvOS|visionOS|SwiftUI))(?=[\\s\\S]*(?:commercial model|monetization|subscription|IAP|in-app purchase|paywall|digital goods|cross-platform entitlement|商业化|变现|订阅|内购|付费墙|数字商品|跨平台权益))",
+        "(?:RevenueCat).*(?:suitability|decision|evaluate|adopt|remove|适用|决策|评估|接入|移除)|(?:suitability|decision|evaluate|适用|决策|评估).*(?:RevenueCat)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "game-development",
+      "domain": "game-development",
+      "event": "game_development_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 11,
+      "routingPriority": 0,
+      "target": "workflows/game-source-of-truth.md",
+      "when": "A task plans, operates, resumes, dispatches, implements, reviews, tests, tunes, profiles, recovers accepted work packages, packages, or releases a game; assesses a reusable game-production repository or 3D pipeline; or the repository contains a recognized Godot, Unity, or Unreal project marker.",
+      "promptPatterns": [
+        "\\bgame\\b|游戏|Godot|Unity|Unreal|gameplay|playtest|游戏制作|游戏生产|制作里程碑|执行队列|工作包|3D资产|三维资产|Blender.*游戏|游戏.*Blender"
+      ],
+      "pathPatterns": [
+        "**/project.godot",
+        "**/*.gd",
+        "**/*.tscn",
+        "**/*.tres",
+        "**/ProjectSettings/ProjectVersion.txt",
+        "**/*.uproject"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "ios-build-error-triage",
+      "domain": "apple-platform",
+      "event": "ios_build_or_canvas_build_failure",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 12,
+      "routingPriority": 500,
+      "target": "workflows/ios-build-error-triage.md",
+      "when": "An iOS, iPadOS, Catalyst, simulator, Xcode Canvas, package resolution, dependency scanning, module resolution, SDK, or signing build failure appears.",
+      "promptPatterns": [
+        "(build|编译|构建).*(fail|error|失败|报错)",
+        "xcodebuild.*(fail|error)",
+        "(?:Xcode|xcodebuild|build|构建|编译).*(?:stuck|hang|hung|freeze|卡住|卡死|挂起|无响应)",
+        "SwiftPM|package resolution|dependency scanning",
+        "(?:codesign|CodeSign|provisioning|signing).*(?:fail|error|失败|报错)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "xcodebuild"
+      ]
+    },
+    {
+      "id": "ios-xcode-verification",
+      "domain": "apple-platform",
+      "event": "ios_xcode_local_verification",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 13,
+      "routingPriority": 360,
+      "target": "workflows/ios-xcode-verification.md",
+      "when": "An iOS/Xcode task needs local build or test evidence on a Simulator.",
+      "promptPatterns": [
+        "xcodebuild|XCTest|UI ?test",
+        "(ios|iphone|ipad|swift).*(test|build|测试|构建|编译)",
+        "(?=[\\s\\S]*(?:\\biOS\\b|\\biPhone\\b|\\biPad\\b|SwiftUI|苹果应用))(?=[\\s\\S]*(?:开发|新增|添加|实现|加.{0,12}功能|implement|add.{0,30}feature))"
+      ],
+      "pathPatterns": [
+        "**/*.xcodeproj/**",
+        "**/*.xcworkspace/**",
+        "**/*.{swift,m,mm,metal}"
+      ],
+      "commandPatterns": [
+        "xcodebuild (test|build-for-testing|test-without-building)"
+      ]
+    },
+    {
+      "id": "failure-root-cause",
+      "domain": "core-engineering",
+      "event": "on_failure",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 14,
+      "routingPriority": 0,
+      "target": "workflows/debug-root-cause.md",
+      "when": "A test, build, lint, browser check, runtime path, reported product behavior, or repeated repair attempt fails or remains wrong.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:maintain|update|revise|design|plan|review).{0,24}(?:rules?|polic(?:y|ies)|workflows?|guidance|documentation|templates?).{0,80}(?:fallback|guard|retry|crash protection|error handling|failure behavior))[\\s\\S]*(?:\\b(?:fail(?:s|ed|ing)?|errors?|bugs?|crash(?:es|ed|ing)?|exceptions?|broken|unresponsive|freez(?:e|es|ed|ing)|hang(?:s|ing)?|hung|glitches|glitch|incorrect)\\b|not responding|does not work|does nothing|internal server error|timed?\\s?out|(?:returns?|returned|returning|got|getting|responds? with)\\s+(?:an?\\s+|a\\s+status\\s+(?:of\\s+)?)?(?:HTTP\\s*)?[45]\\d{2}\\b|\\b(?:HTTP\\s*)?[45]\\d{2}\\s+(?:error|status|response)\\b)",
+        "^(?![\\s\\S]*(?:maintain|update|revise|design|plan|review|improve).{0,24}(?:rules?|polic(?:y|ies)|workflows?|guidance|documentation|templates?|devrules).{0,80}(?:debug|fix|issue|problem|failure))[\\s\\S]*(?:(?:previous|earlier|last).{0,16}fix.{0,24}(?:did not|didn't|does not|doesn't).{0,12}(?:fix|solve|work)|(?:issue|problem|bug|wrong behavior).{0,20}(?:remain|persist|recur|still)|(?:behavior|result|output|screen|feature).{0,16}(?:is|looks|remains).{0,8}(?:wrong|unexpected|incorrect|misaligned)|reproduc(?:e|ible)|regression)",
+        "^(?![\\s\\S]*(?:维护|调整|更新|修订|设计|规划|评审|审查).{0,16}(?:规则|工作流|规范|策略|原则|文档|模板).{0,48}(?:兜底|防护|重试|崩溃|异常|错误|失败))[\\s\\S]*(?:报错|出错|失败|崩溃|闪退|异常|坏了|不工作|无法|无响应|卡死|不生效|没反应|错位|显示异常|白屏|黑屏|卡顿|点不动|点不了|不显示|超时|挂了|(?:返回|报|出现|响应|状态码)\\s*(?:了\\s*)?[45]\\d{2}|[45]\\d{2}\\s*(?:错误|报错|了))",
+        "^(?![\\s\\S]*(?:维护|调整|更新|修订|设计|规划|评审|审查|优化|改进).{0,20}(?:规则|工作流|规范|策略|原则|文档|模板|devrules).{0,64}(?:调试|排障|修复|问题|故障|bug))[\\s\\S]*(?:(?:修了|修过|修复后|改了|调整后).{0,20}(?:还是|仍然|依旧|没有|没能|未能).{0,12}(?:解决|修好|生效|正确|恢复|存在)|(?:问题|故障|bug).{0,16}(?:还在|还是|仍然|依旧|未解决|没解决|反复|复发|重现|复现)|(?:行为|结果|表现|输出|页面|功能|样式|位置).{0,12}(?:不对|错误|异常|偏了|偏移|不一致|与预期不符)|(?:定位|查明|找到|分析).{0,12}(?:问题|故障|bug).{0,12}(?:根因|原因))"
+      ],
+      "outcomeSignals": {
+        "modes": [
+          "executable"
+        ],
+        "phases": [
+          "diagnose"
+        ],
+        "excludePromptPatterns": [
+          "^(?![\\s\\S]*(?:报错|出错|失败|崩溃|闪退|异常|白屏|黑屏|卡死|卡顿|没反应|无响应|打不开|加载不了|\\b(?:bugs?|errors?|crash(?:es)?|fail(?:s|ed|ing)?|broken)\\b))[\\s\\S]*(?:拥挤|太空|布局|样式|视觉|配色|颜色|字体|间距|对齐|不好看|难看|丑|设计感|美观|\\b(?:layout|spacing|styling|visual|cluttered|crowded|ugly)\\b)",
+          "(?:维护|调整|更新|修订|设计|规划|评审|审查|优化|改进).{0,20}(?:规则|工作流|规范|策略|原则|文档|模板|devrules)",
+          "(?:maintain|update|revise|design|plan|review|improve).{0,24}(?:rules?|polic(?:y|ies)|workflows?|guidance|documentation|templates?|devrules)"
+        ]
+      },
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "terminal-popup-diagnostics",
+      "domain": "core-engineering",
+      "event": "terminal_popup_or_visible_console",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 15,
+      "routingPriority": 0,
+      "target": "workflows/terminal-popup-diagnostics.md",
+      "when": "The user reports flashing terminal windows, visible cmd.exe/PowerShell windows, or dev-server console popup flicker.",
+      "promptPatterns": [
+        "(terminal|console|窗口).*(flash|popup|弹|闪)",
+        "cmd\\.exe|PowerShell window",
+        "弹窗.*(终端|命令行)|终端.*弹窗"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "macos-credential-prompts",
+      "domain": "apple-platform",
+      "event": "macos_credential_or_security_prompt",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 16,
+      "routingPriority": 450,
+      "target": "workflows/macos-credential-prompts.md",
+      "when": "A task may trigger, or the user reports, macOS Keychain, signing private-key, password, Allow/Deny, Always Allow, sudo, or privacy/security dialogs.",
+      "promptPatterns": [
+        "Keychain|钥匙串",
+        "^(?![\\s\\S]*(?:Windows|Android|安卓))(?=[\\s\\S]*(?:macOS|Mac|苹果系统|codesign|notari[sz](?:e|ation)|公证|打包|packag(?:e|ing)))(?=[\\s\\S]*(?:codesign|code sign|notari[sz](?:e|ation)|公证|签名|signing|签署))(?=[\\s\\S]*(?:Keychain|password|prompt|dialog|hang|stuck|钥匙串|密码|授权请求|凭证请求|Allow|弹窗|弹出|对话框|提示框|框|卡住))",
+        "(?=[\\s\\S]*(?:macOS|Mac|苹果系统|Keychain|钥匙串))(?=[\\s\\S]*(?:codesign|code sign|notari[sz](?:e|ation)|公证|签名|signing|签署))(?=[\\s\\S]*(?:Keychain|password|prompt|dialog|hang|stuck|钥匙串|密码|授权请求|凭证请求|弹窗|弹出|提示框|框|卡住))",
+        "User interaction is not allowed|errSecInternalComponent|CSSMERR",
+        "(?=[\\s\\S]*(?:macOS|Mac|苹果系统))(?=[\\s\\S]*(?:password|密码|授权|Allow))(?=[\\s\\S]*(?:prompt|dialog|弹窗|弹出|提示框|框))",
+        "\\bsudo\\b"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "\\bsecurity \\b",
+        "codesign",
+        "\\bsudo\\b",
+        "xcodebuild.*(archive|export)",
+        "notarytool"
+      ]
+    },
+    {
+      "id": "ios-simulator-authentication-state",
+      "domain": "apple-platform",
+      "event": "ios_simulator_authentication_state",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 17,
+      "routingPriority": 0,
+      "target": "workflows/ios-simulator-authentication-state.md",
+      "when": "An iOS Simulator task signs in, preserves, refreshes, restores, migrates, clones, or diagnoses an app session, Apple Account, iCloud/CloudKit identity, Sign in with Apple identity, Keychain-backed session, or StoreKit Sandbox Apple Account.",
+      "promptPatterns": [
+        "([Ss]imulator|模拟器).*(Apple Account|Apple ID|iCloud|CloudKit|Sign in with Apple|登录|账号|账户|会话|认证|Keychain|钥匙串)",
+        "(Apple Account|Apple ID|iCloud|CloudKit|Sign in with Apple|登录|账号|账户|会话|认证|Keychain|钥匙串).*([Ss]imulator|模拟器)",
+        "(StoreKit|内购|订阅).*(Sandbox Apple Account|sandbox account|沙盒账号|沙盒账户)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "simctl\\s+(clone|keychain|install_app_data)"
+      ]
+    },
+    {
+      "id": "ios-live-preview-ui-iteration",
+      "domain": "apple-platform",
+      "event": "ios_ui_or_live_preview_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 18,
+      "routingPriority": 0,
+      "target": "workflows/ios-live-preview-ui-iteration.md",
+      "when": "An iOS app task involves UI changes, frontend interactions, live preview, hot reload, Xcode Canvas, Storybook/Widgetbook/catalog previews, simulator-preview mismatch, or iPhone/iPad visual verification.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览|HTML Canvas|Canvas API|游戏画布))[\\s\\S]*(?:Xcode Canvas|live preview|hot reload|热重载|Canvas|画布)",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:ios|iphone|ipad|swiftui|uikit|xcode|interface builder|苹果应用))(?=[\\s\\S]*(?:preview|预览|Canvas|画布))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*(?:iterate|adjust|tweak|change|update|add|fix))(?=[\\s\\S]*(?:layout|spacing|padding|margin|button|color|font|text|interaction|screen|component|UI|view))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*\\b(?:layout|spacing|padding|margin|button|color|font|text|interaction|screen|component|UI|view)\\b)(?=[\\s\\S]*\\b(?:iterate|adjust|tweak|change|update|add|fix|confirm|preview)\\b)",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*(?:迭代|调整|修改|改|新增|添加|修复))(?=[\\s\\S]*(?:界面|页面|样式|视觉|布局|间距|边距|按钮|颜色|字体|字号|文案|交互|点击|视图|组件|屏幕))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*(?:设置页|界面|页面|样式|视觉|布局|间距|边距|按钮|颜色|字体|字号|文案|交互|点击|视图|组件|屏幕))(?=[\\s\\S]*(?:迭代|调整|调到|调成|修改|改|新增|添加|修复|确认|预览|看到效果))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))[\\s\\S]*(?:SwiftUI|UIKit|iPhone|iPad).*(?:layout|spacing|button|interaction|screen|component|UI|view|布局|间距|按钮|交互|页面|组件|界面)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "i18n-multilingual-adaptation",
+      "domain": "content-localization",
+      "event": "i18n_or_user_facing_content_change",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 19,
+      "routingPriority": 0,
+      "target": "workflows/i18n-multilingual-adaptation.md",
+      "when": "A project adds multilingual support, changes supported locales, localization resources, app language settings, user-facing source copy, bundled content templates, or asks to automate localization/content update detection.",
+      "promptPatterns": [
+        "\\bi18n\\b|\\bl10n\\b|localiz|多语言|国际化|本地化|翻译|locale|产品界面树"
+      ],
+      "pathPatterns": [
+        "**/locales/**",
+        "**/locale/**",
+        "**/i18n/**",
+        "**/l10n/**",
+        "**/translations/**",
+        "**/*.lproj/**",
+        "**/*.xcstrings",
+        "**/*.strings",
+        "**/*.stringsdict",
+        "**/values*/strings.xml"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "memory-distill",
+      "domain": "core-engineering",
+      "event": "after_decision_or_repeated_lesson",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 20,
+      "routingPriority": 0,
+      "target": "workflows/devrules-feedback-update.md",
+      "when": "A durable decision, repeated user preference, repeated failure, or reusable lesson appears.",
+      "promptPatterns": [
+        "记住|以后都|每次都|remember (this|that)|from now on",
+        "(durable|repeated) (decision|preference|lesson)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "post-task-feedback",
+      "domain": "core-engineering",
+      "event": "after_task_feedback",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 21,
+      "routingPriority": 0,
+      "target": "workflows/devrules-feedback-update.md",
+      "when": "A completed task reveals a durable project convention, command, source-root fact, reusable lesson, or template improvement idea.",
+      "promptPatterns": [],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "template-sync-propagation",
+      "domain": "devrules-system",
+      "event": "shared_template_changed",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 22,
+      "routingPriority": 0,
+      "target": "workflows/devrules-template-promotion.md",
+      "when": "A shared devrules template changes or is applied locally to Git-backed application repositories; repository publication may converge later through its own workflow.",
+      "promptPatterns": [
+        "(?:devrules|template|模板).*(?:apply|应用|同步).*(?:GitHub|remote|cloud|云端|远端|仓库干净|clean)",
+        "(?:应用|项目|repository|repo).*(?:模板|devrules).*(?:本地|云端|远端|local|remote).*(?:同步|最新|干净|sync|current|clean)"
+      ],
+      "pathPatterns": [
+        "workflows/**",
+        "rules/**",
+        "templates/**",
+        "scripts/**",
+        "hooks/**",
+        "routing/**",
+        "profiles/**",
+        "always-readme.md",
+        "design-readme.md"
+      ],
+      "commandPatterns": [
+        "devrules (?:repo|batch|workspace) sync-template.*--apply",
+        "devrules init.*--sync-template.*--apply"
+      ]
+    },
+    {
+      "id": "workspace-initialization",
+      "domain": "devrules-system",
+      "event": "devrules_workspace_initialization",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 23,
+      "routingPriority": 0,
+      "target": "workflows/devrules-initialize.md",
+      "when": "The user asks to initialize or upgrade sibling Git repositories from a shared devrules template directory.",
+      "promptPatterns": [
+        "devrules (init|initiali[sz]e)",
+        "初始化.*devrules|devrules.*初始化",
+        "adopt (this|the) (system|template)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "devrules-script-automation",
+      "domain": "devrules-system",
+      "event": "script_automation",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 24,
+      "routingPriority": 0,
+      "target": "workflows/devrules-script-automation.md",
+      "when": "An Agent adds, changes, or runs scripts under devrules/scripts.",
+      "promptPatterns": [
+        "devrules.*(script|脚本|自动化)"
+      ],
+      "pathPatterns": [
+        "devrules/scripts/**"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "devrules-system-change",
+      "domain": "devrules-system",
+      "event": "devrules_system_change",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 25,
+      "routingPriority": 0,
+      "target": "workflows/devrules-intelligence-kernel.md",
+      "when": "A task adds, changes, reclassifies, or reviews devrules rules, workflows, hooks, templates, routing architecture, route correction, lateral exploration, backtracking, or evolution suggestions collected across projects; this includes 分形路由架构、路由纠错、横向探索或回退重选。 Includes explicit devrules directory/architecture organization and layered activation audits; general product architecture does not select this owner.",
+      "promptPatterns": [
+        "devrules.*(rule|workflow|hook|template|evolution|规则|工作流|模板)",
+        "(rule|workflow|hook|template|规则|工作流|模板).*devrules",
+        "devrules.*(?:UI\\s*execution|UI\\s*standard|interface contract|product surface graph|UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树)",
+        "(?:UI\\s*execution|UI\\s*standard|interface contract|product surface graph|UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树).*devrules",
+        "evolution suggestion|模板演进|演进建议",
+        "(?:整体|全面|系统性)(?:审计|审查|审核)(?:一下|下)?(?:这个|这套|当前的?|现有的?)(?:Agent\\s*)?(?:产品)?开发(?:工作)?系统|(?:这个|这套|当前的?|现有的?)(?:Agent\\s*)?(?:产品)?开发(?:工作)?系统[^\\n，。；;.!?]{0,20}(?:整体|全面|系统性)(?:审计|审查|审核)",
+        "(改|更新|新增|调整).*(工作流|规则|模板)系统",
+        "(?=[\\s\\S]*\\bdevrules\\b)(?=[\\s\\S]*(?:audit|review|审计|审查|整体审核|审核整个|系统审核|效率|冗余|功能协作|流程冲突))",
+        "(?=[\\s\\S]*(?:智能中枢|intelligence kernel))(?=[\\s\\S]*(?:devrules|反思|复盘|工作流|规则系统))",
+        "\\bdevrules\\b[^\\n，。；:：;.!?]{0,48}(?:系统架构|目录结构|目录职责|工作区目录|分层按需|系统性梳理|结构整理|architecture|directory (?:structure|layout)|repository (?:structure|layout)|structural (?:audit|review))"
+      ],
+      "pathPatterns": [
+        "devrules/rules/**",
+        "devrules/workflows/**",
+        "devrules/hooks/**",
+        "devrules/templates/**",
+        "devrules/memory/evolution-suggestions.md",
+        "devrules/always-readme.md",
+        "scripts/devrules-lib/intelligence-kernel/**",
+        "modules/devrules-intelligence-kernel/**"
+      ],
+      "commandPatterns": [
+        "\\bdevrules intelligence\\b",
+        "\\bnode\\s+(?:\\S*/)?scripts/intelligence-kernel\\.mjs\\b"
+      ]
+    },
+    {
+      "id": "codex-browser-automation-health",
+      "domain": "browser-automation",
+      "event": "codex_browser_automation_request_or_failure",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 26,
+      "routingPriority": 0,
+      "target": "workflows/codex-browser-execution.md",
+      "when": "A Codex or ChatGPT Desktop task needs browser-backed navigation, login, testing, interaction, page allocation, or cleanup; external Chrome may be considered; multiple workers may contend for one page; or an in-app/browser helper route fails.",
+      "promptPatterns": [
+        "(Chrome|浏览器).*(automation|control|自动化|控制|操作|重试|失败|挂起|卡死|超时)",
+        "(automation|control|自动化|控制|操作|重试).*(Chrome|浏览器)",
+        "(open|navigate|visit|log ?in|sign ?in|打开|访问|登录|进入|操作).*(website|web ?page|site|URL|网页|网站|控制台)",
+        "(website|web ?page|site|URL|网页|网站|控制台).*(open|navigate|visit|log ?in|sign ?in|打开|访问|登录|进入|操作)",
+        "No (Codex|ChatGPT) browser route|tabID=undefined",
+        "(DOM|evaluate|screenshot|截图|页面读取).*(hang|timeout|SIGKILL|卡死|超时|系统终止)",
+        "(Chrome|浏览器|node_repl).*(proxy|network|Statsig|代理|外网|联网)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "agent\\.browsers|chrome\\.tabs|browser\\.tabs|codex-browser-network|devrules browser observation"
+      ]
+    },
+    {
+      "id": "developer-service-configuration-governance",
+      "domain": "developer-services",
+      "event": "external_developer_service_configuration",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 27,
+      "routingPriority": 200,
+      "target": "workflows/developer-service-configuration-governance.md",
+      "when": "A task creates, reuses, rotates, audits, connects, or removes developer-account apps, identifiers, credentials, products, integrations, or cross-project service configuration.",
+      "promptPatterns": [
+        "api ?(key|token)|access token|credential|token (bootstrap|creation|rotation)|密钥|凭证|令牌",
+        "开发者账号|developer account",
+        "bundle ?id|app ?identifier",
+        "service (account|binding)",
+        "(?=[\\s\\S]*(?:Google Cloud|GCP|Vertex AI|Agent Platform API|google-vertex))(?=[\\s\\S]*(?:ADC|Application Default Credentials|project|项目|credential|凭证|密钥|服务账号|service account|API|启用|enable|配置|configure|Pi|Gemini))",
+        "(?=[\\s\\S]*(?:Gemini|gemini))(?=[\\s\\S]*(?:Vertex(?: AI)?|google-vertex))(?=[\\s\\S]*(?:配置|配好|接入|开通|启用|设置|认证|调用|使用|服务|模型|API|configure|config|connect|integrat|enable|setup|provision|auth|service|model))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "supabase-project-operations",
+      "domain": "developer-services",
+      "event": "supabase_project_or_database_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 28,
+      "routingPriority": 0,
+      "target": "workflows/supabase-project-operations.md",
+      "when": "Supabase account/project selection, keys, database migrations, RLS, Auth, Storage, Edge Functions, cron, webhooks, backup, or environment deployment is in scope.",
+      "promptPatterns": [
+        "[Ss]upabase|\\bRLS\\b|edge function"
+      ],
+      "pathPatterns": [
+        "**/supabase/**"
+      ],
+      "commandPatterns": [
+        "\\bsupabase\\b"
+      ]
+    },
+    {
+      "id": "cloudflare-project-operations",
+      "domain": "developer-services",
+      "event": "cloudflare_account_resource_or_deployment_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 29,
+      "routingPriority": 0,
+      "target": "workflows/cloudflare-project-operations.md",
+      "when": "Cloudflare account/token selection, Workers, Pages, domains, routes, Wrangler configuration, variables/secrets, D1, R2, KV, Queues, Durable Objects, Vectorize, cron, bindings, migration, deployment, or rollback is in scope.",
+      "promptPatterns": [
+        "[Cc]loudflare|[Ww]rangler",
+        "\\b(Workers|Pages|D1|R2|KV|Durable Objects?|Vectorize|Queues)\\b"
+      ],
+      "pathPatterns": [
+        "**/wrangler.toml",
+        "**/wrangler.json",
+        "**/wrangler.jsonc"
+      ],
+      "commandPatterns": [
+        "\\bwrangler\\b"
+      ]
+    },
+    {
+      "id": "apple-developer-api-automation",
+      "domain": "developer-services",
+      "event": "apple_developer_api_operation",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 30,
+      "routingPriority": 350,
+      "target": "workflows/apple-developer-api-automation.md",
+      "when": "A task reads or changes Apple Developer or App Store Connect account state, API keys, .p8 credentials, provisioning, metadata, TestFlight, upload, notarization, review, or reports.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:(?:不要|禁止|不得|无需|do not|don['’]?t|without|never)[\\s\\S]{0,160}(?:App Store Connect|Apple Developer)|(?:App Store Connect|Apple Developer)[\\s\\S]{0,160}(?:不(?:在(?:本次|本任务)?范围|要|得|可)?(?:写入|修改|上传|提交|同步)|禁止|无需|no (?:write|modify|upload|submit|sync)|not in scope)))[\\s\\S]*(?:Apple Developer|App Store Connect)",
+        "\\bBundle ?ID\\b|应用标识符",
+        "Certificates,? Identifiers (?:&|and) Profiles|APNs|Sign in with Apple|Merchant ?ID|Pass Type ?ID|App Group|iCloud container",
+        "\\.p8|Issuer ?ID|Key ?ID|Team ?ID",
+        "Transporter|iTMSTransporter|notarytool|notari[sz](?:e|ation)|公证",
+        "(?=[\\s\\S]*(?:TestFlight|测试飞行))(?=[\\s\\S]*(?:upload|processing|distribution|provider read|provider write|App Store Connect|上传|处理|分发|远端读取|远端写入))",
+        "provisioning profile|distribution certificate|开发证书|分发证书|描述文件|设备注册",
+        "^(?![\\s\\S]*(?:暂不|不进入|不要|不做|无需)[\\s\\S]{0,32}(?:候选版本|提交审核|进入审核|App Store Connect|Apple Developer))(?![\\s\\S]*(?:without|do not|don't|不要|不做|不涉及|不进入)[\\s\\S]{0,120}(?:App Store|商店)[\\s\\S]{0,120}(?:material|metadata|review|submission|release|launch|素材|元数据|审核|提交|发布|上线))(?![\\s\\S]*(?:(?:不要|禁止|不得|无需|do not|don['’]?t|without|never)[\\s\\S]{0,160}(?:App Store Connect|Apple Developer)|(?:App Store Connect|Apple Developer)[\\s\\S]{0,160}(?:不(?:在(?:本次|本任务)?范围|要|得|可)?(?:写入|修改|上传|提交|同步)|禁止|无需|no (?:write|modify|upload|submit|sync)|not in scope)))[\\s\\S]*(Apple|iOS|iPadOS|macOS|App Store).*(provisioning|certificate|profile|capabilit|metadata|TestFlight|upload|\\breview\\b|rejected|rejection|Resolution Center|Information Needed|审核|拒审|拒绝意见|review ?意见|解决中心|信息补充|自动(?:上传|提交|同步|写入)|密钥|凭证)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "xcrun\\s+(?:iTMSTransporter|notarytool)",
+        "\\biTMSTransporter\\b"
+      ]
+    },
+    {
+      "id": "apple-app-store-launch",
+      "domain": "developer-services",
+      "event": "apple_app_store_launch_request",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 31,
+      "routingPriority": 375,
+      "target": "workflows/apple-app-store-launch.md",
+      "when": "The user asks for an Apple App Store formal-candidate launch, Bundle ID or Apple Developer identifiers for launch, App Store Connect assembly, capabilities, ASO/search discovery, localized listing fields, screenshots, review notes, IAP/subscriptions, submission, public release, or mainland China APP-filing/network-resource compliance concerns. Ordinary TestFlight Build iteration is owned by apple-testflight-release-control.",
+      "promptPatterns": [
+        "(?:App Store|Apple|苹果).*(?:提交前总检查|提交前总复核|submission preflight|launch readiness)",
+        "(?=[\\s\\S]*(?:App Store|苹果商店|苹果应用商店|iOS|Apple))(?=[\\s\\S]*(?:审核拒绝|审核被拒|被拒审|拒绝意见|审核意见|review ?意见|rejected|rejection|Resolution Center|Information Needed|解决中心|信息补充))",
+        "^(?![\\s\\S]*(?:without|do not|don't|不要|不做|不涉及|不进入)[\\s\\S]{0,120}(?:App Store|商店)[\\s\\S]{0,120}(?:material|metadata|review|submission|release|launch|素材|元数据|审核|提交|发布|上线))(?![\\s\\S]*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk))[\\s\\S]*App Store(?! Connect)[\\s\\S]*(?:launch|release|submit|submission|review|listing|metadata|screenshots?|preparation|上架|发布|提交|审核|商店素材|元数据|截图|准备)",
+        "App Store Connect.*(metadata|version|review|screenshot|pricing|availability|IAP|subscription|TestFlight|元数据|版本|审核|截图|定价|上架)",
+        "^(?!.*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk)).*(?:Apple|iOS|iPadOS|macOS|App Store|苹果).*(?:上架|审核|应用商店)",
+        "^(?!.*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk)).*(?:上架|提交审核|App 审核|应用审核).*(?:Apple|iOS|iPadOS|macOS|App Store|苹果)",
+        "(?:Apple|App Store|iOS|苹果).*(?:\\bASO\\b|\\bAEO\\b)|(?:\\bASO\\b|\\bAEO\\b).*(?:Apple|App Store|iOS|苹果)",
+        "(?=[\\s\\S]*(?:Apple|iOS|iPadOS|macOS|App Store|苹果商店|苹果应用商店))(?=[\\s\\S]*(?:search optimization|organic search|keyword|subtitle|product page optimization|搜索优化|自然搜索|自然流量|关键词|副标题|产品页优化|商店素材))",
+        "IAP|内购|in-app purchase"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "revenuecat-integration",
+      "domain": "developer-services",
+      "event": "payment_or_subscription_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 32,
+      "routingPriority": 400,
+      "target": "workflows/revenuecat-integration.md",
+      "when": "RevenueCat, subscriptions, premium gates, paywalls, in-app purchases, monetization, RevenueCat MCP, store credentials, or purchase QA are in scope.",
+      "promptPatterns": [
+        "(?:integrate|implement|configure|migrate|debug|remove|接入|实现|配置|迁移|调试|移除).{0,32}RevenueCat|RevenueCat.{0,32}(?:integrat|implement|configur|migrat|debug|remov|接入|实现|配置|迁移|调试|移除)",
+        "^(?![\\s\\S]*(?:Stripe|PayPal|Paddle|Lemon Squeezy|Creem|merchant of record|payment gateway|SaaS|website|网站|网页))(?=[\\s\\S]*(?:implement|integrate|configure|add|build|实现|接入|配置|新增|添加|开发))[\\s\\S]*(?:iOS|iPadOS|Android|mobile app|移动应用|手机应用|客户端).*(?:subscription|订阅|paywall|付费墙)",
+        "^(?![\\s\\S]*(?:Stripe|PayPal|Paddle|Lemon Squeezy|Creem|merchant of record|payment gateway|SaaS|website|网站|网页))(?=[\\s\\S]*(?:implement|integrate|configure|add|build|实现|接入|配置|新增|添加|开发))[\\s\\S]*(?:iOS|iPadOS|Android|mobile app|移动应用|手机应用|客户端).*(?:premium (?:gate|feature)|monetiz|付费功能)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "production-change-governance",
+      "domain": "operations-release",
+      "event": "released_state_or_contract_change",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 33,
+      "routingPriority": 0,
+      "target": "workflows/production-change.md",
+      "when": "A released product change affects persistent data, schema/file format, API/event/import-export contracts, deployed client compatibility, permissions, billing, migration, rollout, rollback, or recovery.",
+      "promptPatterns": [
+        "(?:database|schema|data|storage|production|deploy|release|数据库|数据|存储|生产|部署|发布).{0,32}(?:migration|迁移)|(?:migration|迁移).{0,32}(?:database|schema|data|storage|production|deploy|release|数据库|数据|存储|生产|部署|发布)",
+        "schema (change|变更)",
+        "(production|线上|生产环境).*(change|变更|发布)",
+        "roll(out|back)|回滚"
+      ],
+      "pathPatterns": [
+        "**/migrations/**",
+        "**/prisma/schema.prisma"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "release-readiness",
+      "domain": "operations-release",
+      "event": "release_request",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 34,
+      "routingPriority": 0,
+      "target": "workflows/release.md",
+      "when": "The user asks for release, packaging, publishing, deployment, or changelog work.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:不要|禁止|不得|暂不|先不|本轮不|本次不|这次不|不用|不)\\s*(?:发版|发(?:布)?(?:新)?版本))(?![\\s\\S]*(?:再|稍后)(?:去|来)?(?:考虑|讨论|决定|评估)[\\s\\S]{0,32}(?:发版|发布|新版本))(?![\\s\\S]*(?:(?:do not|don't)\\s+(?:execute\\s+|perform\\s+|trigger\\s+)?(?:release|publish|deploy)|without\\s+(?:releas(?:e|ing)|publish(?:ing)?|deploy(?:ing)?)|without[^.;]{0,80}(?:public\\s+release|review submission)|(?:(?:不要|禁止|不得)\\s*(?:执行|进行|触发)?|不做|不用|不(?:执行|进行|触发)?)\\s*(?:发布|上线|部署)|(?:不要做|不做|禁止|不得)[^。；;]{0,48}(?:公开发布|提交审核|部署|上线)))[\\s\\S]*(?:release|发布|发版|打包|publish|deploy|部署)",
+        "changelog"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "landing-page",
+      "domain": "product-design",
+      "event": "landing_page_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 35,
+      "routingPriority": 0,
+      "target": "workflows/landing-page.md",
+      "when": "A landing page, marketing page, conversion page, launch page, campaign page, or product-site homepage needs copy, creation, conversion optimization, or structural refactor.",
+      "promptPatterns": [
+        "landing[ -]?page|marketing page|conversion page|launch page|campaign page|product (site|website) homepage",
+        "落地页|营销页|转化页|发布页|活动页|产品官网首页|官网首页"
+      ],
+      "pathPatterns": [
+        "**/landing-page.*",
+        "**/landing-page/**",
+        "**/landing/**",
+        "**/marketing-site/**"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "short-story-docx-output",
+      "domain": "content-localization",
+      "event": "short_story_docx_output",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 36,
+      "routingPriority": 360,
+      "target": "devrules/templates/content/short-story-docx.md",
+      "when": "A Chinese short story, short web novel, or fiction manuscript is requested as DOCX/Word without another explicit reference document or visual system.",
+      "promptPatterns": [
+        "(短篇小说|短篇网文|小说|故事).*(DOCX|docx|Word|word|文档|排版|精排)",
+        "(DOCX|docx|Word|word).*(短篇小说|短篇网文|小说|故事)",
+        "(short story|short web novel|fiction manuscript).*(DOCX|Word(?: document)?)",
+        "(DOCX|Word(?: document)?).*(short story|short web novel|fiction manuscript)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "ui-design-standards",
+      "domain": "product-design",
+      "event": "ui_design_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 37,
+      "routingPriority": 365,
+      "target": "workflows/ui-execution-contract.md",
+      "when": "Any task or edited path changes a user-facing component, page, styling, theming, interaction surface, website conversion design, 网站转化设计, or 视觉设计; or the user asks to establish, introduce, consolidate, audit, optimize, refactor, extract, save, apply, or replicate a unified design system, UI execution standard, product-surface graph, or named style.",
+      "promptPatterns": [
+        "(?:design|style|restyle|redesign|theme|layout|visual|polish).{0,24}\\b(?:UI|UX|component|page|screen|interface)\\b|\\b(?:UI|UX|component|page|screen|interface)\\b.{0,24}(?:design|style|theme|layout|visual|polish)",
+        "design (?:system|token)|设计(?:系统|规范|风格)|样式|视觉设计",
+        "(?:设计|改版|美化|统一|调整|修改|新建|新增|重构|建立|引入).{0,16}(?:界面|页面|样式|主题|布局|UI组件|UI规范|UI标准)|(?:界面|页面|UI组件|UI规范|UI标准).{0,12}(?:样式|视觉|布局|美化|改版|统一|执行|标准)",
+        "(?:SwiftUI|iOS|iPhone|iPad).{0,32}(?:design|\\bUI\\b|screen|interface)|(?:design|\\bUI\\b|screen|interface).{0,32}(?:SwiftUI|iOS|iPhone|iPad)",
+        "(?:SwiftUI|iOS|iPhone|iPad|苹果应用).{0,24}(?:设计|界面|页面|\\bUI\\b)|(?:设计|界面|页面|\\bUI\\b).{0,24}(?:SwiftUI|iOS|iPhone|iPad|苹果应用)",
+        "(?:devrules|project|product).{0,48}(?:UI execution|UI standard|interface contract|product surface graph)|(?:UI execution|UI standard|interface contract|product surface graph).{0,48}(?:devrules|project|product)",
+        "(?:devrules|项目|产品).{0,20}(?:UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树)|(?:UI\\s*执行|UI\\s*标准|界面契约|产品界面图谱|产品界面树).{0,20}(?:devrules|项目|产品)",
+        "(?:设置页|页面|界面|视图|\\b(?:screen|page|view)\\b).{0,32}(?:开关|按钮|表单|空状态|引导文案|交互|层级|专业|清晰|易用|\\b(?:toggle|button|form|empty state|interaction|hierarchy|professional|clear|usable)\\b)",
+        "(?:空状态|引导文案|empty state).{0,32}(?:新增|增加|添加|实现|显示|设计|add|implement|show|design)",
+        "(?:新增|增加|添加|加(?:一个|个)?|实现|显示|add|implement|show).{0,16}(?:空状态|引导文案|empty state)",
+        "(?:优化|改进|美化|调整|polish|improve|refine).{0,20}(?:这个|该|现有|the|this|current)?.{0,8}(?:页面|界面|视图|screen|page|view)",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:build|create|develop|start)\\b[\\s\\S]{0,80}\\b(?:frontend|web page|website|SaaS (?:site|app)|product page|React (?:page|app))\\b",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?implement\\b[\\s\\S]{0,60}\\b(?:frontend|web page|product page|React page)\\b",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:开发|创建|新建|搭建|制作|启动)[\\s\\S]{0,80}(?:前端|网页|网站|SaaS(?:网站|应用)|产品页面|Web页面)",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?实现[\\s\\S]{0,60}(?:前端|网页|产品页面|Web页面)",
+        "(?![\\s\\S]*\\b(?:does(?:n't| not) (?:work|respond|do anything)|does nothing|not (?:working|responding)|unresponsive|crash(?:es|ed|ing)?|throws?|exceptions?)\\b)(?=[\\s\\S]*\\b(?:add|create|implement|change|update|fix|refactor|replace|remove)\\b)(?=[\\s\\S]*\\b(?:modal|dialog|sheet|popover|drawer|sidebar|navbar|tabs?|toast|banner|toolbar|dropdown|empty state|confirmation|settings panel|data table|form|button|toggle)\\b)",
+        "(?![\\s\\S]*\\b(?:credit|debit|payment|business|playing)\\s+cards?\\b)(?=[\\s\\S]*\\b(?:add|create|implement|change|update|fix|refactor|replace|remove)\\b)(?=[\\s\\S]*\\bcards?\\b)",
+        "(?![\\s\\S]*(?:没反应|没有反应|无响应|点不动|点不了|不生效|不工作|报错|崩溃|闪退|卡死))(?=[\\s\\S]*(?:新增|添加|实现|修改|调整|修复|重构|替换|删除|统一))(?=[\\s\\S]*(?:弹窗|对话框|确认框|抽屉|浮层|卡片|表格|侧栏|导航栏|标签页|表单|提示条|通知条|菜单|工具栏|按钮|开关|下拉|空状态))",
+        "(?=[\\s\\S]*(?:导航|底部导航|标签栏|导航栏|nav(?:igation)?|tab ?bar))(?=[\\s\\S]*(?:动效|动画|视觉方案|皮肤|主题|motion|animation|visual variant|skin|theme))",
+        "(?=[\\s\\S]*(?:动效|动画|视觉方案|皮肤|主题|motion|animation|visual variant|skin|theme))(?=[\\s\\S]*(?:明显不同|一眼区分|可感知差异|distinct|distinguishable|perceptual difference))",
+        "(?:为|给)[^。；\\n]{0,10}(?:页面|界面|屏幕)[^。；\\n]{0,8}(?:设计|改版)",
+        "(?:UI|界面|页面|视觉|设计语言).{0,32}(?:不满意|不好看|难看|丑|不统一|不一致|没设计感|没有设计感|缺乏设计感|没有效果|反复调整|总在调|不符合.*标准)",
+        "(?:不满意|不好看|难看|不统一|不一致).{0,24}(?:UI|界面|页面|视觉|设计语言)",
+        "\\b(?:UI|interface|screens?|pages?|visual design)\\b.{0,48}\\b(?:ugly|generic|inconsistent|unpolished|disappointing|unsatisfactory)\\b",
+        "\\b(?:unhappy|dissatisfied)\\b.{0,40}\\b(?:UI|interface|screens?|visual design)\\b"
+      ],
+      "pathPatterns": [
+        "**/docs/design-materials/**",
+        "**/DESIGN.md",
+        "**/design.config.json",
+        "**/tailwind.config.*",
+        "**/*{View,Screen,Page,Component,Dialog,Modal,Sheet,Card,Form,Menu,Sidebar,Navigation,Toolbar}.{swift,tsx,jsx,vue,svelte,kt,dart}",
+        "**/{app,src,components,views,screens,pages}/**/*.{tsx,jsx,vue,svelte,swift,kt,dart,html,astro}",
+        "**/{index,app,page,layout}.{html,astro}",
+        "**/*{page,Page,screen,Screen,view,View,layout,Layout,component,Component}.{html,astro}",
+        "**/*.css",
+        "**/*.scss"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "repeatable-task-automation",
+      "domain": "repeatable-automation",
+      "event": "repeatable_task_or_workflow_capture",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 38,
+      "routingPriority": 0,
+      "target": "workflows/repeatable-task-automation.md",
+      "when": "Two or more items or runs share one stable action and success predicate; the user asks to capture or solidify a repeated human or Agent-operated procedure, changing invocation inputs, coherent click, pointer, typing, pause, correction, or interruption behavior; or an approved repeatable-task manifest should resume.",
+      "promptPatterns": [
+        "(重复|反复|多次|经常|每次|批量|循环|逐个|逐一).*(操作|动作|流程|任务|功能|作业).*(固化|录制|记录|自动化|复用|批量|循环|执行)",
+        "(固化|录制|记录|自动化|复用).*(重复|反复|多次|经常|每次|批量|循环|逐个|逐一).*(操作|动作|流程|任务|功能|作业)",
+        "(前\\s*\\d+|top\\s*\\d+|每个|全部|批量|逐个|逐一).*(项目|条目|文件|记录|页面).*(获取|下载|上传|导出|截图|抓取|录入|处理|执行)",
+        "(repeat(?:ed|able|ing)?|recurring|batch|loop).*(task|operation|action|workflow|job).*(record|capture|automate|reuse|replay|solidif|run)",
+        "(record|capture|automate|reuse|solidif).*(repeat(?:ed|able|ing)?|recurring|batch).*(task|operation|action|workflow|job)",
+        "(top\\s*\\d+|each|every|all).*(item|project|file|record|page).*(download|upload|export|capture|process|run)",
+        "(继续|续跑|恢复|断点).*(批量|重复|循环|逐个|清单|manifest|任务)",
+        "(resume|continue|recover).*(batch|repeatable|manifest|checkpoint|unfinished)",
+        "(?=[\\s\\S]*(?:点击速度|鼠标轨迹|输入间隔|输入停顿|错字修正|连续点击|操作习惯|交互风格))(?=[\\s\\S]*(?:模拟|固化|记录|规则|工作流|模板|Agent))",
+        "(?=[\\s\\S]*(?:动态|不同|每次变化).*(?:内容|文案|文本|图片|素材|文件))(?=[\\s\\S]*(?:同一|重复|复用|固化|自动化|模板).*(?:流程|操作|发布|发帖|录入|提交))",
+        "(?=[\\s\\S]*(?:内容|文案|文本|图片|素材|文件).*(?:不同|变化|动态))(?=[\\s\\S]*(?:同一|重复|复用|固化|自动化|模板).*(?:流程|操作|发布|发帖|录入|提交))",
+        "(?=[\\s\\S]*(?:人工|人类|真人).*(?:操作|点击|输入|交互))(?=[\\s\\S]*(?:中断|停顿|过一会).*(?:继续|恢复|接着))",
+        "(?=[\\s\\S]*(?:human(?:-like)? interaction|mouse (?:paths?|trajector(?:y|ies))|typing cadence|input pause|typo correction|click burst))(?=[\\s\\S]*(?:simulate|capture|solidif|recipe|workflow|agent))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "devrules-retrospective",
+      "domain": "devrules-system",
+      "event": "local_agent_conversation_retrospective",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 39,
+      "routingPriority": 0,
+      "target": "workflows/devrules-retrospective.md",
+      "when": "The user asks devrules to analyze local Coding Agent conversations, run the daily metadata or weekly retrospective cadence, discover improvement candidates from transcript evidence, maintain the change timeline, or measure whether prior workflow and rule changes helped. A direct current/named-conversation shortcut (➡️ devrules), or a request to fold conversation lessons into devrules, selects the same targeted review and authorized cloud delivery procedure; DevOps means devrules only when current context establishes that intent.",
+      "promptPatterns": [
+        "devrules.*(retrospective|复盘|周报|对话分析|持续迭代)",
+        "devrules.*(?:从|在).{0,12}(?:对话|任务|会话).{0,20}(?:汲取|提炼|吸取|总结).{0,8}(?:经验|教训|改进)",
+        "(Agent|Codex|Claude|Cursor|OpenCode).*(conversation|transcript|对话|记录).*(analy|review|分析|复盘)",
+        "(weekly|每周|周度).*(development|coding|Agent|开发).*(report|review|报告|复盘)",
+        "(project context|product intent history|conversation requirements|项目真实需求|核心需求).*(history|conversation|retrieve|历史|对话|回顾|检索)",
+        "(?=[\\s\\S]*(?:devrules|DevOps|开发工作流|自动化工作流))(?=[\\s\\S]*(?:long[- ](?:running|horizon)|week[- ]scale|cross[- ]phase|超长|长对话|长期目标|跨阶段|持续.{0,8}(?:一周|多天)))(?=[\\s\\S]*(?:retrospective|review|analy|improv|复盘|梳理|分析|优化|问题))",
+        "^\\s*(?:(?:请|麻烦)(?:帮我|看下|处理)?[，,：:\\s]*|Could you help:\\s*)?(?:(?:这段|这个|当前|本次|[\\w\\u3400-\\u9fff「」“” -]+)\\s*(?:对话|会话|任务)\\s*)?(?:➡\\ufe0f?|→|->)\\s*devrules\\s*(?:[。.!！]|[，,；;][\\s\\S]*)?\\s*$",
+        "(?=[\\s\\S]*(?:对话|会话|这次|本次|刚才|conversation|session))(?=[\\s\\S]*(?:沉淀|吸收|迭代|改进|完善|提炼|融入|incorporat|fold|feed))(?=[\\s\\S]*(?:devrules|DevOps))"
+      ],
+      "pathPatterns": [
+        "devrules/rules/retrospective-evidence-governance.md",
+        "devrules/workflows/devrules-retrospective.md",
+        "devrules/scripts/**/retrospective*.mjs",
+        "devrules/scripts/**/change-effectiveness*.mjs",
+        "devrules/registry/change-effectiveness-ledger.json",
+        "devrules/docs/change-effectiveness-timeline.md",
+        "devrules/templates/devrules/retrospective-report.template.md"
+      ],
+      "commandPatterns": [
+        "devrules retrospective",
+        "devrules change-timeline"
+      ]
+    },
+    {
+      "id": "web-product-readiness",
+      "domain": "product-design",
+      "event": "web_product_lifecycle_candidate_or_launch_readiness",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 40,
+      "routingPriority": 500,
+      "target": "workflows/web-product-readiness.md",
+      "when": "A Web app, SaaS, website, admin platform, or Web-backed product needs whole-lifecycle planning, release-candidate coordination, or a launch-readiness verdict across only its applicable product, engineering, security, data, discoverability, commerce, operations, and deployment boundaries.",
+      "promptPatterns": [
+        "(?:overseas|global|international|出海|海外).*(?:web app|website|SaaS|AI tool|网站|网页应用|应用)",
+        "(?:web app|website|web product|SaaS|AI tool|网站|网页应用).*(?:overseas|global|international|出海|海外)",
+        "(?:构建|开发|规划|上线|发布|build|plan|launch).*(?:网站|Web|SaaS).*(?:SEO|AEO|GEO|多语言|支付|payment|海外|出海)",
+        "(?=[\\s\\S]*(?:web app|website|web product|SaaS|admin platform|Web-backed product))(?=[\\s\\S]*(?:whole lifecycle|complete development flow|end-to-end development|release candidate|pre[- ]launch|launch readiness|full launch check|candidate readiness))",
+        "(?=[\\s\\S]*(?:Web|网站|网页应用|SaaS|管理后台))(?=[\\s\\S]*(?:完整开发流程|全生命周期|全流程开发|端到端开发|候选版本|上线前检查|发布前检查|上线验收|发布验收|上线准备|发布准备))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "web-search-discoverability",
+      "domain": "product-design",
+      "event": "web_seo_aeo_geo_or_search_discoverability_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 41,
+      "routingPriority": 450,
+      "target": "workflows/seo-optimization.md",
+      "when": "A public Web product or content surface needs SEO, AEO, GEO, organic search, crawling, indexing, structured data, Core Web Vitals, Bing/IndexNow, or AI citation optimization.",
+      "promptPatterns": [
+        "(?![\\s\\S]*(?:App Store|app store|苹果商店|苹果应用商店))\\b(?:SEO|AEO|GEO|organic search|search discoverability|Core Web Vitals|IndexNow|site audit|crawl audit|AI visibility|citation monitoring)\\b",
+        "(?![\\s\\S]*(?:App Store|app store|苹果商店|苹果应用商店))(?:搜索引擎优化|自然搜索|自然流量|搜索收录|搜索排名|站点审计|爬取审计|必应收录|谷歌收录|AI 可见性|AI可见性|AI 引用|AI引用|引用监测)",
+        "(?=[\\s\\S]*(?:Search Console|\\bGSC\\b|Bing Webmaster))(?=[\\s\\S]*(?:GA4|Google Analytics|analytics|conversion|opportunity))",
+        "(?=[\\s\\S]*(?:Search Console|搜索控制台|必应站长工具))(?=[\\s\\S]*(?:GA4|Google Analytics|分析|转化|机会))",
+        "(?:网站|网页|Web|SaaS).*(?:SEO|AEO|GEO|搜索优化|自然流量|收录)",
+        "(?![\\s\\S]*(?:internal|admin|back[ -]?office|private portal))(?=[\\s\\S]*(?:build|create|develop|implement|launch|new))(?=[\\s\\S]*(?:public website|product website|marketing site|landing page|SaaS website))",
+        "(?![\\s\\S]*(?:内部|管理后台|运营后台|私有门户))(?=[\\s\\S]*(?:开发|创建|新建|搭建|实现|上线))(?=[\\s\\S]*(?:公开网站|产品官网|官网|营销网站|落地页|SaaS\\s*网站))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "web-payment-integration",
+      "domain": "developer-services",
+      "event": "web_payment_billing_subscription_or_checkout_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 42,
+      "routingPriority": 450,
+      "target": "workflows/web-payment-integration.md",
+      "when": "A Web app, SaaS, website, or API product needs a direct payment processor or merchant of record, checkout, billing, subscriptions, credits, refunds, taxes, currencies, fraud/dispute handling, payment webhooks, entitlements, or provider continuity.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*RevenueCat)[\\s\\S]*(?:Stripe|PayPal|Paddle|Lemon Squeezy|Creem|merchant of record|payment gateway|payment webhook)",
+        "^(?![\\s\\S]*(?:RevenueCat|StoreKit|\\bIAP\\b|in-app purchase|内购|应用商店))[\\s\\S]*(?:SaaS|\\bWeb(?:\\s*app|site|\\s*product)?\\b|Web\\s*应用|网站|网页应用)[\\s\\S]*(?:payment|billing|checkout|subscription|credits?|支付|付款|结算|计费|收款|订阅|退款|拒付|税务|多币种)",
+        "^(?![\\s\\S]*(?:RevenueCat|StoreKit|\\bIAP\\b|in-app purchase|内购|应用商店))(?=[\\s\\S]*(?:SaaS|\\bWeb(?:\\s*app|site|\\s*product)?\\b|Web\\s*应用|网站|网页应用))(?=[\\s\\S]*(?:payment|billing|checkout|subscription|credits?|refund|支付|付款|结算|计费|收款|订阅|退款|拒付|税务|多币种))",
+        "^(?![\\s\\S]*(?:RevenueCat|StoreKit|\\bIAP\\b|in-app purchase|内购|应用商店))[\\s\\S]*(?:支付|付款|结算|计费|收款|退款|拒付|多币种|支付回调|付款回调)[\\s\\S]*(?:网站|Web|SaaS|Stripe|PayPal)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "devrules-experience-intake",
+      "domain": "devrules-system",
+      "event": "external_source_experience_review_or_devrules_integration",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 43,
+      "routingPriority": 500,
+      "target": "workflows/devrules-experience-intake.md",
+      "when": "The user provides or refers to an external URL, article, paper, repository, report, or talk and asks devrules to summarize useful experience, inspect gaps, produce an integration plan, or implement approved improvements.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:article|URL|link|external source|文章|链接|外部经验))(?=[\\s\\S]*(?:devrules|工作系统|规则系统|工作流))(?=[\\s\\S]*(?:summari|review|analy|compar|learn|inspir|integrat|absorb|总结|梳理|分析|比较|对比|启发|借鉴|规划|整合|吸收|优化))",
+        "(?:devrules).*(?:article|URL|link|external source|文章|链接|外部经验).*(?:summari|review|integrat|absorb|总结|梳理|规划|整合|吸收)",
+        "(?:article|URL|link|external source|文章|链接|外部经验).*(?:summari|review|integrat|absorb|总结|梳理|规划|整合|吸收).*(?:devrules)",
+        "(?:外部文章|文章链接|外部链接|网页经验|微信文章|公众号文章).*(?:工作系统|规则系统|工作流|devrules).*(?:优化|规划|整合|吸收)",
+        "(?=[\\s\\S]*(?:https?://[^\\s]+|外部仓库|开源项目|external repository|open.source project|provided repository|这个.{0,8}(?:GitHub|仓库)|(?:GitHub|仓库).{0,8}(?:吸收|借鉴)))(?=[\\s\\S]*(?:devrules|工作系统|规则系统|工作流))(?=[\\s\\S]*(?:review|analy|compar|learn|inspir|integrat|absorb|总结|梳理|分析|比较|对比|启发|借鉴|整合|吸收|优化))",
+        "(?=[\\s\\S]*(?:github\\.com|GitHub|repository|repo|仓库|开源项目))(?=[\\s\\S]*(?:继续下一个|下一个|next one|another one|放库里|候选库|吸收引擎))(?=[\\s\\S]*(?:review|analy|learn|absorb|梳理|分析|吸收|借鉴|沉淀|优化))",
+        "(?=[\\s\\S]*(?:https?://github\\.com/[^\\s/]+/[^\\s/]+|(?:吸收|absorb)\\s*(?:这个|该|this|the)?\\s*GitHub\\s*(?:仓库|repo(?:sitory)?)))(?=[\\s\\S]*(?:吸收|absorb))"
+      ],
+      "pathPatterns": [
+        "devrules/rules/external-evidence-governance.md",
+        "devrules/workflows/devrules-experience-intake.md",
+        "devrules/templates/devrules/experience-intake-report.md"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "web-application-development",
+      "domain": "core-engineering",
+      "event": "web_application_build_standardization_or_reference_extraction",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 44,
+      "routingPriority": 475,
+      "target": "workflows/web-application-development.md",
+      "when": "A Web application, SaaS, admin platform, or AI/data Web system needs coordinated delivery guidance, or the user explicitly asks to standardize, modularize, template, scaffold, or extract a reusable reference implementation.",
+      "promptPatterns": [
+        "(?:start|bootstrap|build|create|standardize|standardise|template|reference implementation|starter|scaffold|modulari[sz]e).*(?:web app|web application|SaaS|admin (?:app|platform|console)|AI (?:app|gateway|system))",
+        "(?:web app|web application|SaaS|admin (?:app|platform|console)|AI (?:app|gateway|system)).*(?:start|bootstrap|build|create|standardize|standardise|template|reference implementation|starter|scaffold|modulari[sz]e)",
+        "(?:网站|网页应用|Web应用|SaaS|管理后台|运营后台|AI系统|AI网关).*(?:搭建|启动|新建|创建|标准化|模板化|母版|参考实现|脚手架|快速开发|模块化)",
+        "(?:搭建|启动|新建|创建|标准化|模板化|母版|参考实现|脚手架|快速开发|模块化).*(?:网站|网页应用|Web应用|SaaS|管理后台|运营后台|AI系统|AI网关)",
+        "(?:operations|administration|moderation|support|back[ -]?office).*(?:control plane|admin console|operations console).*(?:standardize|standardise|template|modular|scalable|extensible)",
+        "(?:standardize|standardise|template|modular|scalable|extensible).*(?:operations|administration|moderation|support|back[ -]?office).*(?:control plane|admin console|operations console)",
+        "(?:运营后台|管理控制面|客服后台|审核后台|平台控制面).*(?:标准化|模板化|母版|模块化|可扩展|技术架构)",
+        "(?:标准化|模板化|母版|模块化|可扩展|技术架构).*(?:运营后台|管理控制面|客服后台|审核后台|平台控制面)",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:build|create|develop|start)\\b[\\s\\S]{0,80}\\b(?:website|frontend(?:\\s+(?:page|application))?s?)\\b",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:开发|创建|新建|搭建|制作|启动)[\\s\\S]{0,80}(?:网站|网页应用|Web应用|SaaS|管理后台|前端)"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/web-application-development.md",
+        "devrules/templates/web/web-application-reference-brief.md",
+        "devrules/templates/web/operations-control-plane-brief.md",
+        "devrules/templates/web/operations-control-plane.schema.json",
+        "devrules/templates/web/operations-control-plane.template.json"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "reference-ui-reproduction",
+      "domain": "product-design",
+      "event": "reference_ui_reproduction",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 45,
+      "routingPriority": 700,
+      "target": "workflows/reference-ui-reproduction.md",
+      "when": "The user provides or identifies a live URL, screenshot, mockup, Figma/design file, or other explicit visual reference and asks to reproduce, restore, clone, or implement the UI with high visual fidelity.",
+      "promptPatterns": [
+        "(?:复刻|还原|照着|按照|参考).*(?:截图|图片|界面|UI|页面|设计稿|Figma|figma).*(?:实现|开发|制作|复刻|还原|高保真|像素级|做出来|做成)",
+        "(?:截图|图片|参考图|设计稿|Figma|figma).*(?:复刻|还原|高保真|像素级|实现成|实现为)",
+        "(?=[\\s\\S]*(?:示例图|参考图|UI图|界面图|视觉稿))(?=[\\s\\S]*(?:复刻|还原|高保真|像素级))(?=[\\s\\S]*(?:UI|界面|页面|产品))",
+        "(?:reproduce|replicate|clone|restore|implement).*(?:screenshot|reference image|mockup|Figma|design file).*(?:UI|screen|page|interface)?",
+        "(?:implement|build|code).*(?:Figma|design file|mockup|reference).*(?:pixel[ -]?perfect|high[ -]?fidelity|faithful|match)",
+        "(?:Figma|design file|mockup|reference (?:image|screen)).*(?:implement|build|code|reproduce|replicate|match)",
+        "(?:pixel[ -]?perfect|high[ -]?fidelity).*(?:screenshot|reference|mockup|Figma|UI|screen|page)",
+        "(?=[\\s\\S]*(?:https?://|live (?:site|website|page)|existing website|URL))(?=[\\s\\S]*(?:clone|reproduce|replicate|restore|match|pixel[ -]?perfect|high[ -]?fidelity))(?=[\\s\\S]*(?:website|web page|frontend|UI|page|visual|desktop|mobile|viewport|responsive|exact(?:ly)?))",
+        "(?=[\\s\\S]*(?:线上网址|网页地址|现有网站|参考网站|URL|url))(?=[\\s\\S]*(?:复刻|还原|照着|高保真|像素级))(?=[\\s\\S]*(?:网页|网站|前端|界面|页面))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "security-privacy-review",
+      "domain": "core-engineering",
+      "event": "security_privacy_or_trust_boundary_review",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 46,
+      "routingPriority": 460,
+      "target": "workflows/security-privacy-review.md",
+      "when": "A task audits or reviews security, privacy, secrets, credentials, sensitive data, permissions, entitlements, privacy manifests, signing authority, or trust boundaries.",
+      "promptPatterns": [
+        "(?:security|privacy|secret|credential|permission|entitlement|privacy manifest|signing authority|trust boundar).*(?:audit|review|scan|inspect|threat)|(?:audit|review|scan|inspect|threat).*(?:security|privacy|secret|credential|permission|entitlement|privacy manifest|signing authority|trust boundar)",
+        "(?:安全|隐私|密钥|凭证|凭据|敏感数据|权限|隐私清单|签名权限|信任边界).*(?:审计|审查|审核|检查|评审|扫描|威胁)|(?:审计|审查|审核|检查|评审|扫描|威胁).*(?:安全|隐私|密钥|凭证|凭据|敏感数据|权限|隐私清单|签名权限|信任边界)",
+        "(?:add|implement|store|configure|handle|change|rotate|remove).{0,32}(?:secret|credential|private key|permission|entitlement|privacy|sensitive data)|(?:secret|credential|private key|permission|entitlement|privacy|sensitive data).{0,32}(?:add|implement|store|configure|handle|change|rotate|remove)",
+        "(?:新增|实现|存储|保存|配置|处理|修改|轮换|删除).{0,24}(?:密钥|凭证|凭据|私钥|权限|隐私|敏感数据)|(?:密钥|凭证|凭据|私钥|权限|隐私|敏感数据).{0,24}(?:新增|实现|存储|保存|配置|处理|修改|轮换|删除)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "apple-app-review-risk-audit",
+      "domain": "developer-services",
+      "event": "apple_app_review_risk_audit_request",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 47,
+      "routingPriority": 390,
+      "target": "workflows/apple-app-review-risk-audit.md",
+      "when": "The user asks for an independent App Store rejection-risk audit, pre-submission risk gate, review-risk checklist, or a repeatable Apple review audit after another full audit.",
+      "promptPatterns": [
+        "(?:App Store|Apple|苹果).*(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk)",
+        "(?:拒审风险|审核风险|风险门禁|risk audit|rejection risk).*(?:App Store|Apple|苹果)",
+        "(?:独立|单独|重新|repeat).*(?:App Store|Apple|苹果).*(?:审核|审计|风险)",
+        "(?=[\\s\\S]*(?:App Store|Apple|iOS|苹果))(?=[\\s\\S]*(?:审核拒绝|审核被拒|被拒审|rejected|rejection|拒绝意见|review ?意见))(?=[\\s\\S]*(?:避免|防止|不再|再次发生|prevent|avoid|never again|同类问题))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "software-copyright-registration",
+      "domain": "developer-services",
+      "event": "china_software_copyright_registration_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 48,
+      "routingPriority": 380,
+      "target": "workflows/software-copyright-registration.md",
+      "when": "A real software project needs China computer-software copyright registration intake, source/document identification materials, application-field drafting, ownership evidence, corrections, or pre-submission audit.",
+      "promptPatterns": [
+        "软件著作权|软著",
+        "software copyright registration"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "product-development-lifecycle",
+      "domain": "product-design",
+      "event": "product_development_goal_calibration_or_cross_phase_continuation",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 49,
+      "routingPriority": 600,
+      "target": "workflows/product-development-lifecycle.md",
+      "when": "A product goal is broad enough to span multiple context windows or sessions, or to cover a complete product lifecycle through launch, and needs initiative continuity, phase acceptance, or goal recalibration. A single bounded feature, module, or phase remains in the current task even when its documents use PRD, roadmap, milestone, or phase vocabulary.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:product|software|website|web app|SaaS|application|game|platform|service|developer tool))(?=[\\s\\S]*(?:full product|complete development lifecycle|all the way to launch|develop(?:ment)? and (?:release|launch)|build and (?:ship|launch)|continu(?:e|ously).{0,160}(?:launch[- ]ready|production[- ]ready|commercial[- ]grade|ready (?:to|for) (?:ship|launch))|whole product|entire product|zero[- ]to[- ]one|from scratch))(?=[\\s\\S]*(?:full product|complete development lifecycle|all the way to launch|whole product|entire product|launch[- ]ready|production[- ]ready|commercial[- ]grade|multi[- ]session|multi[- ]day|multi[- ]week|context (?:compaction|pressure|window|loss)|phase handoff|fresh task))",
+        "(?=[\\s\\S]*(?:product|software|website|web app|SaaS|application|game|platform|service|developer tool))(?=[\\s\\S]*(?:multi[- ]session|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)|long[- ]running))(?=[\\s\\S]*(?:phase|milestone|handoff|continue|iterate|develop|deliver|launch))",
+        "(?=[\\s\\S]*(?:产品|软件|网站|网页|Web|SaaS|应用|游戏|后台|平台|服务|工具))(?=[\\s\\S]*(?:全流程|完整开发|持续开发到上线|开发到上线|开发并(?:发布|上线)|持续(?:开发|迭代|推进).{0,32}(?:可上线|商用|商业发布|生产可用)|直至.{0,24}(?:可上线|商用|商业发布|生产可用)|整个产品|完整产品|全生命周期|从零到一|从零(?:开始|开发|搭建)))(?=[\\s\\S]*(?:整个产品|完整产品|全生命周期|可上线|商用|商业发布|生产可用|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长|阶段交接|大阶段))",
+        "(?=[\\s\\S]*(?:产品|软件|网站|网页|Web|SaaS|应用|游戏|后台|平台|服务|工具))(?=[\\s\\S]*(?:多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长))(?=[\\s\\S]*(?:阶段|里程碑|交接|持续|推进|开发|交付|上线))",
+        "(?=[\\s\\S]*(?:product|app|application|software|产品|应用|软件|App|iOS|苹果应用))(?=[\\s\\S]*(?:zero[- ]to[- ]one|from scratch|从零(?:开始|开发|搭建)|从零到一))(?=[\\s\\S]*(?:autonomously|automatically|自主完成|自动完成|全流程|研发|测试|上架准备|store|launch|release))",
+        "(?=[\\s\\S]*(?:SwiftUI|iOS|iPhone|iPad|苹果应用|App Store|TestFlight))(?=[\\s\\S]*(?:设计|开发|构建|测试|发布|上架|design|develop|build|test|release|publish))(?=[\\s\\S]*(?:完整|全流程|上架准备|发布准备|App Store|TestFlight|complete|full lifecycle|launch readiness))",
+        "(?=[\\s\\S]*(?:product intent|product goal|phase goal|requirements?|roadmap))(?=[\\s\\S]*(?:recalibrat|refine|micro[- ]adjust|goal drift|lost direction|dead loop|stuck loop|continue across phases|same task|context compaction))",
+        "(?=[\\s\\S]*(?:产品意图|产品目标|阶段目标|真实需求|核心需求|规划))(?=[\\s\\S]*(?:微调|校准|偏差|偏离|失向|迷失|死循环|循环恢复|持续推进|跨阶段|同一任务|上下文压缩))",
+        "(?=[\\s\\S]*(?:development|delivery|product|开发|交付|产品))(?=[\\s\\S]*(?:current status|current phase|where.*(?:stuck|blocked)|overview|progress|当前状态|当前阶段|做到哪|卡在哪|为什么卡住|进度总览))",
+        "^(?![\\s\\S]*(?:只|仅|单个|这个|这一)(?:做|修复|完成|开发)?(?:功能|模块|阶段|页面))(?=[\\s\\S]*(?:产品|软件|网站|应用|游戏|平台|项目))(?=[\\s\\S]*(?:持续|继续|自主|迭代|跨多个阶段))(?=[\\s\\S]*(?:直到|直至|跨多个阶段)[\\s\\S]{0,40}(?:可以上线|可上线|上线可用|上线|商业化可用|商用|生产可用|发布|交付|验收通过))",
+        "(?=[\\s\\S]*(?:PRD|需求文档|产品需求文档|需求说明|产品需求))(?=[\\s\\S]*(?:产品|软件|网站|网页|应用|游戏|平台|项目|App))(?=[\\s\\S]*(?:持续|继续|自主|自行|迭代|推进|开发))(?=[\\s\\S]*(?:(?:直到|直至|到)[\\s\\S]{0,24}(?:上线|发布|交付|商用|商业化|验收)|不要停|不用等我|无需(?:人工)?干预|无人值守|我不在))",
+        "^(?![\\s\\S]*(?:只|仅|单个|这个|这一)(?:做|修复|完成|开发)?(?:功能|模块|阶段|页面))(?=[\\s\\S]*(?:产品|项目|App|应用|软件|网站|游戏|平台|PRD|功能))(?=[\\s\\S]*(?:做完|全部完成|做到|做成)[\\s\\S]{0,16}(?:上线|可以上线|能上线|可上线|发布|上架))",
+        "(?=[\\s\\S]*(?:产品|项目|App|应用|软件|网站|游戏))(?=[\\s\\S]*(?:接着|继续)[\\s\\S]{0,12}(?:做|干|开发|推进))(?=[\\s\\S]*(?:上次|之前|昨天|进度|剩下|剩余|没做完))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "ios-simulator-ownership-handoff",
+      "domain": "apple-platform",
+      "event": "ios_simulator_foreground_or_handoff",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 50,
+      "routingPriority": 0,
+      "target": "workflows/ios-simulator-handoff.md",
+      "when": "An Agent opens, switches, launches, visually verifies, or hands off an iOS Simulator; an External Display window appears; or multiple projects, UI tests, or workers may contend for the Simulator foreground.",
+      "promptPatterns": [
+        "[Ss]imulator|模拟器",
+        "External Display"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "simctl"
+      ]
+    },
+    {
+      "id": "product-direction-recovery",
+      "domain": "product-design",
+      "event": "product_development_direction_recovery",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 51,
+      "routingPriority": 650,
+      "target": "workflows/product-direction-recovery.md",
+      "when": "Product development has lost traceability, is oscillating or repeating an unchanged attempt, conflicts with a direct requirement, or passes technical checks while an observable product gap remains.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:product|initiative|requirements?|phase goal|roadmap|product plan))(?=[\\s\\S]*(?:lost direction|goal drift|dead loop|stuck loop|oscillat|repeat(?:ing|ed)?.{0,20}(?:unchanged|same attempt)|plan.{0,20}conflict|tests? pass.{0,30}(?:gap|requirement).{0,12}(?:remain|unmet)))",
+        "(?=[\\s\\S]*(?:产品|产品目标|产品意图|真实需求|核心需求|阶段目标|规划))(?=[\\s\\S]*(?:失向|迷失|偏离|死循环|原地循环|来回摇摆|反复.{0,12}(?:相同|不变)|规划.{0,16}冲突|测试通过.{0,24}(?:缺口|需求).{0,12}(?:仍|未满足)))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/product-direction-recovery.md"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "project-truth-continuity",
+      "domain": "product-design",
+      "event": "project_truth_read_reconcile_or_recover",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 52,
+      "routingPriority": 700,
+      "target": "devrules/rules/project-truth-continuity.md",
+      "when": "A task asks to establish, inspect, reconcile, migrate, compact, or recover a project's source of truth, durable requirements or preferences, external facts, causal constraints, or conversation-derived project context.",
+      "promptPatterns": [
+        "(?:project|product).{0,20}(?:source of truth|truth source|truth ledger|durable context)|(?:source of truth|truth ledger).{0,24}(?:requirements?|preferences?|external facts?|project reality|conversation history)",
+        "(?:requirements?|preferences?|external facts?|causal constraints?|project reality).{0,30}(?:across|from).{0,20}(?:conversations?|tasks?|chats?)",
+        "(?:项目|产品).{0,16}(?:真理源|事实源|真相源|真实上下文)|(?:真理源|事实源).{0,24}(?:需求|偏好|外部事实|实际情况|因果|对话)",
+        "(?:需求|偏好|外部事实|项目实际情况|因果约束).{0,24}(?:跨对话|从对话|历史对话|提炼|归并)"
+      ],
+      "pathPatterns": [
+        "devrules/memory/project-truth.md",
+        "devrules/rules/project-truth-continuity.md",
+        "devrules/templates/devrules/project-truth.md"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "automation-opportunity-audit",
+      "domain": "repeatable-automation",
+      "event": "automation_or_devops_audit",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 53,
+      "routingPriority": 0,
+      "target": "workflows/automation-opportunity-audit.md",
+      "when": "The user requests a comprehensive automation or DevOps review, wants recurring manual work identified, or asks what should be standardized into scripts, workflows, templates, verification, recovery, or receipts.",
+      "promptPatterns": [
+        "(全面|系统|全局).*(自动化|DevOps|研发效能|人工压力).*(检查|审计|梳理|优化|改进)",
+        "(自动化|DevOps|研发效能).*(全面|系统|全局).*(检查|审计|梳理|优化|改进)",
+        "(能够自动化|能自动化|重复工作|人工流程).*(尽量自动化|脚本|工作流|模板|标准化|降低人工)",
+        "(comprehensive|system-wide|full).*(automation|devops|developer productivity).*(audit|review|improve|optimi)",
+        "(automation|devops|developer productivity).*(coverage|opportunit|manual work|standardiz|audit|review)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "ios-physical-device-testing",
+      "domain": "apple-platform",
+      "event": "ios_physical_device_testing",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 54,
+      "routingPriority": 520,
+      "target": "workflows/ios-physical-device-testing.md",
+      "when": "An iOS or iPadOS task requires real-device compatibility, one-time device bootstrap, unattended XCTest or TestFlight mirroring, exact-candidate device evidence, or a physical-device receipt.",
+      "promptPatterns": [
+        "真机|实体设备|physical device|real device",
+        "iPhone Mirroring|iPhone 镜像|Authenticate Automatically",
+        "(TestFlight|XCTest|xcodebuild).*(iPhone|iPad|device|设备|无人值守)",
+        "(?:iPhone|iPad).*(?:physical|real device|on-device|真机|实体设备).*(?:test|测试|自动化|unattended)|(?:Developer Mode|开发者模式).*(?:test|测试|自动化|unattended)"
+      ],
+      "pathPatterns": [
+        "**/docs/testflight/device-sessions/**",
+        "**/ios-physical-device-test*.json"
+      ],
+      "commandPatterns": [
+        "xcodebuild.*platform=iOS,id=",
+        "devicectl device info details",
+        "apple physical-device audit",
+        "apple testflight record-qa.*--receipt"
+      ]
+    },
+    {
+      "id": "full-repository-audit",
+      "domain": "core-engineering",
+      "event": "full_repository_code_or_architecture_audit",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 55,
+      "routingPriority": 570,
+      "target": "workflows/full-repository-audit.md",
+      "when": "The user explicitly requests a full, comprehensive, or repository-wide code, architecture, or technical audit.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:full|complete|comprehensive|repository-wide|repo-wide|whole repository|entire repository))(?=[\\s\\S]*(?:code|repository|repo|architecture|technical))(?=[\\s\\S]*(?:audit|review|assessment))",
+        "(?=[\\s\\S]*(?:全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:审计|审核|评审|检查))",
+        "(?:审计|审核|评审|检查).{0,32}(?:全量|全仓库|全部|所有|完整|全面).{0,24}(?:代码|架构|技术|模块|仓库)",
+        "(?=[\\s\\S]*(?:审视|审查|审计|审核|检查))(?=[\\s\\S]*(?:整个|整套).{0,20}(?:DRO|devrules|系统|仓库))(?=[\\s\\S]*(?:逐个|各个|所有|全部).{0,20}(?:模块|工作流|流程|系统))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "product-acceptance",
+      "domain": "core-engineering",
+      "event": "release_candidate_product_acceptance",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 56,
+      "routingPriority": 560,
+      "target": "workflows/product-acceptance.md",
+      "when": "A release candidate needs PRD conformance, product acceptance, critical-journey acceptance, or a final product-versus-scope verdict.",
+      "promptPatterns": [
+        "(?:PRD|product|release candidate|critical journey).*(?:acceptance|conformance|scope reconciliation|final verification)",
+        "(?:acceptance|conformance|scope reconciliation|final verification).*(?:PRD|product|release candidate|critical journey)",
+        "(?:产品需求|产品范围|候选版本|关键旅程|核心流程|PRD).*(?:验收|符合性|对照|上线前检查)",
+        "(?:验收|符合性|对照|上线前检查).*(?:产品需求|产品范围|候选版本|关键旅程|核心流程|PRD)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "shared-source-safety",
+      "domain": "devrules-system",
+      "event": "file_synchronized_mutable_source",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 57,
+      "routingPriority": 0,
+      "target": "workflows/shared-source-safety.md",
+      "when": "The locator-selected mutable devrules source is shared by Nutstore or another file-sync service, or a source pull/release could replace unpublished work from any device.",
+      "promptPatterns": [
+        "(?:坚果云|Nutstore|file.?sync|文件同步).*(?:devrules|源码|source)",
+        "(?:devrules|源码|source).*(?:覆盖|丢失|领先|落后|分叉|ahead|behind|diverg)",
+        "(?:多设备|multi.?device).*(?:devrules|源码|source).*(?:同步|更新|release|发布)"
+      ],
+      "pathPatterns": [
+        "workflows/shared-source-safety.md",
+        "scripts/devrules-lib/source-safety-*.mjs",
+        "scripts/devrules-lib/source-release-plan.mjs",
+        "scripts/source-safety-selftest.mjs",
+        "scripts/source-release-plan-selftest.mjs"
+      ],
+      "commandPatterns": [
+        "devrules source (?:status|checkpoint|reconcile|publish-readiness)"
+      ]
+    },
+    {
+      "id": "chatgpt-web-pro-delegation",
+      "domain": "browser-automation",
+      "event": "explicit_chatgpt_web_pro_delegation",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 58,
+      "routingPriority": 120,
+      "target": "workflows/chatgpt-web-pro-delegation.md",
+      "when": "The user explicitly asks the Agent to send, delegate, hand off, submit, ask, or use a task through ChatGPT web Pro or the ChatGPT web Deep Research mode; or to inspect, reconcile, inventory, accept, or continue existing ChatGPT Web cloud-development conversations for a repository; or explicitly invokes $delegate-to-chatgpt-web-pro.",
+      "promptPatterns": [
+        "\\$delegate-to-chatgpt-web-pro\\b",
+        "(?=[\\s\\S]*\\b(?:ChatGPT|GPT)\\b)(?=[\\s\\S]*\\b(?:web|browser|online)\\b)(?=[\\s\\S]*\\bPro\\b)(?:^\\s*(?:send|delegate|hand off|submit|forward|ask|open|use)\\b|\\b(?:please|kindly|can you|could you|would you|I want(?: you)? to|I need(?: you)? to|let(?: us|'s))\\s+(?:send|delegate|hand off|submit|forward|ask|open|use)\\b|\\b(?:send|delegate|hand off|submit|forward)\\s+(?:this|it|the task|the prompt|the question|these files?)\\b)",
+        "(?=[\\s\\S]*(?:网页(?:版|端)?|网页|浏览器))(?=[\\s\\S]*Pro)(?:^\\s*(?:请|帮我|麻烦)?\\s*(?:把|将)?[^。！？\\n]{0,32}(?:发到|发给|发送到|交给|委派给|提交给|转交给|用|使用|调用|打开)|(?:请|帮我|希望你|我要你|我需要你|麻烦你)[^。！？\\n]{0,32}(?:发到|发给|发送到|交给|委派给|提交给|转交给|用|使用|调用|打开))",
+        "(?=[\\s\\S]*(?:ChatGPT|GPT))(?=[\\s\\S]*(?:Web|web|网页(?:版|端)?))(?=[\\s\\S]*(?:conversation|history|对话|历史|需求))(?=[\\s\\S]*(?:repository|repo|PR|cloud development|云开发|devrules|AutoGrowth|jax-skills))(?=[\\s\\S]*(?:inspect|review|reconcile|accept|inventory|continue|检查|梳理|验收|清点|继续))",
+        "(?=[\\s\\S]*(?:ChatGPT|GPT))(?=[\\s\\S]*(?:Web|web|网页(?:版|端)?|浏览器))(?=[\\s\\S]*(?:Deep Research|deep research|深度研究|研究插件|研究模式))(?=[\\s\\S]*(?:send|delegate|hand off|submit|ask|use|return|read back|local|发送|发到|发给|提交|交给|回读|回本地|继续))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "open-source-implementation-reference",
+      "domain": "core-engineering",
+      "event": "implementation_reference_research",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 59,
+      "routingPriority": 0,
+      "target": "devrules/rules/open-source-implementation-reference.md",
+      "when": "A common non-core capability has substantial unfamiliar end-to-end logic, mature public implementations are likely to improve the design decision, or direct attempts keep missing an explicit acceptance target without yielding a productive local hypothesis.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:开源|GitHub|公开仓库).{0,32}(?:搜索|查找|调研|研究|参考|借鉴).{0,64}(?:实现|逻辑|机制|方案|代码|仓库)",
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:搜索|查找|调研|研究|参考|借鉴).{0,32}(?:开源|GitHub|公开仓库).{0,64}(?:实现|逻辑|机制|方案|代码|仓库)",
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:非核心|通用|常见).{0,48}(?:复杂|整套|多阶段|端到端).{0,48}(?:实现|逻辑|功能|方案)",
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:反复|多次|一直).{0,32}(?:效果|验收|实现).{0,32}(?:不满意|未达到|达不到|偏离|失败).{0,80}(?:开源|GitHub|别人的实现|参考方案)",
+        "(?:从|把).{0,16}(?:GitHub|开源仓库|公开仓库).{0,32}(?:复制|照搬|套用|移植|抄|改名).{0,64}(?:代码|实现|逻辑)",
+        "(?:open[ -]source|GitHub|public repositor(?:y|ies)).{0,48}(?:search|research|study|inspect|reference|learn from).{0,80}(?:implementation|logic|mechanism|pattern|approach|code)",
+        "(?:search|research|study|inspect|reference|learn from).{0,48}(?:open[ -]source|GitHub|public repositor(?:y|ies)).{0,80}(?:implementation|logic|mechanism|pattern|approach|code)",
+        "(?:non[ -]core|commodity|common).{0,48}(?:complex|multi[ -]stage|end[ -]to[ -]end).{0,48}(?:implementation|logic|capability|pipeline)",
+        "(?:copy|port|transplant|rename).{0,48}(?:code|implementation|logic).{0,48}(?:from|out of).{0,24}(?:GitHub|open[ -]source|public repositor(?:y|ies))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "managed-agent-thread-orchestration",
+      "domain": "devrules-system",
+      "event": "managed_main_and_executor_tasks_requested",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 60,
+      "routingPriority": 0,
+      "target": "workflows/managed-agent-thread-orchestration.md",
+      "when": "The user explicitly asks a main Agent task to preserve direction and core implementation while one to three persistent executor tasks consume themed non-interrupting work queues.",
+      "promptPatterns": [
+        "(?:主线程|main (?:thread|task)).*(?:执行线程|executor (?:thread|task)|子线程).*(?:队列|queue|不打断|non.?interrupt)",
+        "(?:执行线程|executor (?:thread|task)).*(?:1.?3|one to three|驻留|resident|主题|themed).*(?:队列|queue)",
+        "(?:managed|persistent|resident).*(?:agent|task|thread).*(?:queue|FIFO|non.?interrupt)",
+        "(?:Codex|Cursor|Claude Code).*(?:本地|local).*(?:通信|communicat|总控|orchestrat|MCP|bridge)",
+        "(?:agent bridge|本地 Agent 桥接).*(?:队列|queue|MCP|ack|report)"
+      ],
+      "pathPatterns": [
+        "workflows/managed-agent-thread-orchestration.md",
+        "scripts/devrules-lib/agent-thread-*.mjs",
+        "scripts/devrules-lib/agent-bridge-*.mjs",
+        "scripts/agent-thread-orchestration-selftest.mjs",
+        "scripts/agent-bridge-*-selftest.mjs"
+      ],
+      "commandPatterns": [
+        "devrules agent thread (?:init|register|enqueue|dispatch|report|decide|accept|reject|status)",
+        "devrules agent bridge (?:register|heartbeat|claim|ack|report|unregister|recover|status|adapters|sync-dispatch|sync-report|sync-decision|sync-review)"
+      ]
+    },
+    {
+      "id": "apple-app-store-product-page-creative",
+      "domain": "product-design",
+      "event": "apple_app_store_product_page_creative",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 61,
+      "routingPriority": 690,
+      "target": "workflows/apple-app-store-product-page-creative.md",
+      "when": "The user asks to create, redesign, automate, or audit Apple App Store screenshot posters, a multi-page product-page visual campaign, custom product-page creative, or an App Preview video.",
+      "promptPatterns": [
+        "(?:App Store|苹果商店|苹果应用商店).*(?:截图海报|营销海报|商品页(?:截图|素材|视觉)|产品页(?:截图|素材|视觉)|创意图|宣传图|App Preview|预览视频)",
+        "(?:截图海报|营销海报|商品页创意|产品页创意|App Preview|预览视频).*(?:App Store|苹果商店|苹果应用商店|iPhone|iOS)",
+        "(?:App Store|iOS).*(?:screenshot campaign|screenshot poster|product page creative|custom product page creative|App Preview)",
+        "(?:screenshot campaign|screenshot poster|product page creative|App Preview).*(?:App Store|iOS|iPhone)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "apple-testflight-release-control",
+      "domain": "apple-platform",
+      "event": "apple_testflight_build_iteration_or_candidate_control",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 62,
+      "routingPriority": 625,
+      "target": "workflows/apple-testflight-release-control.md",
+      "when": "An Apple application has passed or is evaluating Beta Entry, is preparing or iterating Internal or External TestFlight Builds, is recording exact-Build distribution/device QA, or is selecting one tested Build as the formal release candidate. Pure product development before Beta Entry and App Store materials/submission/public release remain outside this coordinator.",
+      "promptPatterns": [
+        "(?:upload|distribute|assign|invite|iterate|promote|including|create|上传|分发|指派|邀请|迭代|验收|选择|准备|完成|开展|进行|启动|交付|创建|发送)[^。！？；;\\n]{0,60}(?:TestFlight|Internal Beta|External Beta|内测|公测)",
+        "(?:TestFlight|Internal Beta|External Beta|内测|公测)[^。！？；;\\n]{0,36}(?:Build\\s*[0-9]+|上传|分发|邀请|版本迭代|缺陷回归|真机验收|候选选择|candidate selection|device QA)",
+        "(?:Beta Entry|测试准入|内测准入).*(?:Apple|iOS|iPadOS|macOS|TestFlight)|(?:Apple|iOS|iPadOS|macOS|TestFlight).*(?:Beta Entry|测试准入|内测准入)",
+        "(?:TestFlight|内测).*(?:Build [0-9]+|版本迭代|缺陷回归|device QA|真机验收|候选选择)"
+      ],
+      "excludedOutcomeModes": [
+        "read_only"
+      ],
+      "pathPatterns": [
+        "**/docs/testflight/state.json",
+        "**/docs/testflight/builds/**",
+        "**/docs/testflight/device-sessions/**"
+      ],
+      "commandPatterns": [
+        "devrules apple testflight",
+        "apple testflight (?:init-current|prepare-build|record-distribution|record-qa|promote|approve|audit|status)"
+      ]
+    },
+    {
+      "id": "device-baseline-and-speech-preferences",
+      "domain": "devrules-system",
+      "event": "device_diagnostic_baseline_or_speech_correction",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 63,
+      "routingPriority": 0,
+      "target": "workflows/device-baseline-and-speech-preferences.md",
+      "when": "A device needs an OS, terminal, devrules, proxy/VPN baseline, or the user wants a confirmed device-local correction for recurring speech-recognition errors before requirement routing.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:device|machine|设备|电脑))(?=[\\s\\S]*(?:baseline|system info|terminal|shell|proxy|VPN|Clash|Shadowrocket|基线|系统信息|终端|代理|网络环境))",
+        "(?=[\\s\\S]*(?:speech|voice|dictation|语音|听写|识别))(?=[\\s\\S]*(?:correction|mapping|preference|误识别|纠错|对照|偏好))",
+        "devrules (?:device baseline|preferences speech)"
+      ],
+      "pathPatterns": [
+        "workflows/device-baseline-and-speech-preferences.md",
+        "hooks/device-maintenance-bootstrap-core.mjs",
+        "scripts/devrules-lib/device-baseline*.mjs",
+        "scripts/devrules-lib/device-identity.mjs",
+        "scripts/devrules-lib/speech-preferences*.mjs",
+        "scripts/device-baseline-selftest.mjs",
+        "scripts/speech-preferences-selftest.mjs",
+        "scripts/device-local-context-selftest.mjs"
+      ],
+      "commandPatterns": [
+        "devrules device baseline",
+        "devrules preferences speech"
+      ]
+    },
+    {
+      "id": "design-experience-system",
+      "domain": "product-design",
+      "event": "design_experience_absorption_or_template_work",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 64,
+      "routingPriority": 720,
+      "target": "workflows/design-experience-system.md",
+      "when": "The user provides an external repository, URL, design system, Agent UI, dynamic UI framework, workflow, or template collection and asks to absorb, learn from, standardize, compose, or add it to the devrules design and template engine; or explicitly requests an Experience Pack or UI Blueprint.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:吸收|学习|借鉴|导入|沉淀|扩充|完善))(?=[\\s\\S]*(?:GitHub|github|开源|仓库|repo|repository))(?=[\\s\\S]*(?:设计|UI|界面|体验|模板|design|interface|experience|template))",
+        "(?=[\\s\\S]*(?:GitHub|github|开源|仓库|repo|repository))(?=[\\s\\S]*(?:吸收|学习|借鉴|导入|沉淀))(?=[\\s\\S]*(?:设计|UI|界面|体验|模板|design|interface|experience|template))",
+        "(?=[\\s\\S]*(?:absorb|learn from|import|standardize|turn into))(?=[\\s\\S]*(?:repository|repo))(?=[\\s\\S]*(?:design|UI|interface|experience|template))",
+        "(?:Experience Pack|UI Blueprint|体验模板|体验包).{0,32}(?:创建|新增|扩充|组合|应用|验证|create|add|compose|apply|validate)",
+        "(?=[\\s\\S]*(?:Codrops|tympanus|设计网站|设计案例|设计教程))(?=[\\s\\S]*(?:吸收|学习|借鉴|沉淀|扩充|模板|pattern|template))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "file-content-inspection",
+      "domain": "content-localization",
+      "event": "file_content_inspection",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 65,
+      "routingPriority": 420,
+      "target": "workflows/file-content-inspection.md",
+      "when": "A task asks to read, inspect, summarize, search, compare, or extract semantic content from a local document or file, especially DOCX, PPTX, XLSX, PDF, EPUB, HTML, Markdown, or text.",
+      "promptPatterns": [
+        "(?:读取|阅读|查看|检查|审阅|分析|总结|提取|搜索|对比).*(?:DOCX|docx|Word|word|PPTX|pptx|PowerPoint|XLSX|xlsx|Excel|PDF|pdf|EPUB|epub|文档|文件)",
+        "(?:DOCX|docx|Word|word|PPTX|pptx|PowerPoint|XLSX|xlsx|Excel|PDF|pdf|EPUB|epub|文档|文件).*(?:读取|阅读|查看|检查|审阅|分析|总结|提取|搜索|对比)",
+        "(?:read|inspect|review|summarize|extract|search|compare).*(?:DOCX|Word|PPTX|PowerPoint|XLSX|Excel|PDF|EPUB|document|file)",
+        "(?:DOCX|Word|PPTX|PowerPoint|XLSX|Excel|PDF|EPUB|document|file).*(?:read|inspect|review|summarize|extract|search|compare)"
+      ],
+      "pathPatterns": [
+        "**/*.docx",
+        "**/*.pptx",
+        "**/*.xlsx",
+        "**/*.pdf",
+        "**/*.epub"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "devrules-finalization",
+      "domain": "devrules-system",
+      "event": "task_finalization_requested",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 66,
+      "routingPriority": 0,
+      "target": "workflows/devrules-finalization.md",
+      "when": "The user asks to 收尾, finalize, or wrap up implemented features with per-feature commits and push; parallel devrules tasks checkpoint independently, and only the final converging task publishes the accumulated release.",
+      "promptPatterns": [
+        "收尾(?:工作)?|[Ff]inalize|[Ww]rap up",
+        "(?=[\\s\\S]*(?:项目|功能|需求|devrules|DevOps|Dell Ross|共享模板|规则|工作流|模板))(?=[\\s\\S]*(?:收尾|finalize|wrap up|完成发布))",
+        "(?=[\\s\\S]*(?:收尾|finalize|wrap up))(?=[\\s\\S]*(?:提交|推送|版本|发布|tag|收敛|应用到项目))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "android-emulator-ownership-handoff",
+      "domain": "core-engineering",
+      "event": "android_emulator_ensure_target_verify_or_handoff",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 67,
+      "routingPriority": 700,
+      "target": "workflows/android-emulator-handoff.md",
+      "when": "An Android app task ensures, starts, targets, mutates, tests, visually verifies, or hands off an Android Emulator/AVD; or several projects, adb devices, connected tests, or automation workers may contend for emulator state.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Android|安卓))(?=[\\s\\S]*(?:emulator|AVD|模拟器|adb|connectedAndroidTest|instrumentation))",
+        "(?=[\\s\\S]*(?:Android|安卓|AVD|adb|connectedAndroidTest|instrumentation))(?=[\\s\\S]*(?:emulator|AVD|模拟器|adb|connectedAndroidTest|instrumentation))(?=[\\s\\S]*(?:project|项目|应用|app|serial|设备|device))",
+        "(?:one|single|dedicated|project[- ]owned).{0,24}(?:Android (?:emulator|AVD)|AVD)|(?:一个项目一个|项目专用|专用安卓).{0,16}(?:安卓)?模拟器"
+      ],
+      "pathPatterns": [
+        "devrules/rules/android-emulator-ownership.md",
+        "devrules/workflows/android-emulator-handoff.md",
+        "devrules/templates/quality/android-emulator-device-profile.template.json",
+        "devrules/memory/android-emulator-device-profile.json"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)(?:adb|emulator|avdmanager)(?:\\s|$)",
+        "connected[A-Za-z]*AndroidTest|managedDevice"
+      ]
+    },
+    {
+      "id": "android-cross-platform-app-development",
+      "domain": "core-engineering",
+      "event": "android_or_cross_platform_app_development_or_feedback_standardization",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 68,
+      "routingPriority": 490,
+      "target": "workflows/android-cross-platform-app-development.md",
+      "when": "A native Android app or Android-and-Apple product needs creation, coordinated architecture, fast feedback, Kotlin Multiplatform, Compose Multiplatform, Flutter, React Native/Expo, platform parity, or reusable development workflow decisions.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Android (?:app|application)|Jetpack Compose|Kotlin Multiplatform|\\bKMP\\b|cross[- ]platform mobile (?:app|application)|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:Android|iOS|iPhone|mobile)|(?:Android|iOS|iPhone|mobile).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|architecture|fast feedback|hot reload|Live Edit|Fast Refresh|platform parity))",
+        "(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|architecture|fast feedback|hot reload|Live Edit|Fast Refresh|platform parity))(?=[\\s\\S]*(?:Android (?:app|application)|Jetpack Compose|Kotlin Multiplatform|\\bKMP\\b|cross[- ]platform mobile (?:app|application)|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:Android|iOS|iPhone|mobile)|(?:Android|iOS|iPhone|mobile).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))",
+        "(?=[\\s\\S]*(?:安卓应用|Android应用|Android App|安卓和苹果|苹果和安卓|跨平台App|全平台App|全平台应用|Kotlin Multiplatform|\\bKMP\\b|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台)|(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|架构|快速反馈|热更新|热重载|Live Edit|Fast Refresh|平台一致性|串联))",
+        "(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|架构|快速反馈|热更新|热重载|Live Edit|Fast Refresh|平台一致性|串联))(?=[\\s\\S]*(?:安卓应用|Android应用|Android App|安卓和苹果|苹果和安卓|跨平台App|全平台App|全平台应用|Kotlin Multiplatform|\\bKMP\\b|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台)|(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/android-cross-platform-app-development.md",
+        "devrules/templates/mobile/android-cross-platform-app-brief.md",
+        "**/AndroidManifest.xml",
+        "**/android/**",
+        "**/{commonMain,commonTest,androidMain,iosMain}/**",
+        "**/metro.config.*"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "wechat-mini-program-development",
+      "domain": "core-engineering",
+      "event": "wechat_mini_program_development_or_feedback_standardization",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 69,
+      "routingPriority": 492,
+      "target": "workflows/wechat-mini-program-development.md",
+      "when": "A native, Taro, uni-app, or compiler-driven WeChat Mini Program needs creation, coordinated development, DevTools hot reload/full compile, partial compile, simulator/device debugging, CI packaging, or a reusable workflow.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:WeChat|Weixin|微信)[ -]?(?:Mini Program|Mini App|小程序))(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|hot reload|compile|partial compile|DevTools|Taro|uni-app|preview|real device))",
+        "(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|hot reload|compile|partial compile|DevTools|Taro|uni-app|preview|real device))(?=[\\s\\S]*(?:WeChat|Weixin|微信)[ -]?(?:Mini Program|Mini App|小程序))",
+        "(?=[\\s\\S]*(?:微信小程序|微信 Mini Program|微信 Mini App))(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|热更新|热重载|编译|局部编译|开发者工具|Taro|uni-app|预览|真机))",
+        "(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|热更新|热重载|编译|局部编译|开发者工具|Taro|uni-app|预览|真机))(?=[\\s\\S]*(?:微信小程序|微信 Mini Program|微信 Mini App))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/wechat-mini-program-development.md",
+        "devrules/templates/wechat-mini-program/wechat-mini-program-brief.md",
+        "**/project.private.config.json",
+        "**/*.{wxml,wxss,wxs}",
+        "**/miniprogram/**"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "multi-platform-product-development",
+      "domain": "core-engineering",
+      "event": "multi_platform_product_development_or_adaptation_standardization",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 70,
+      "routingPriority": 495,
+      "target": "workflows/multi-platform-product-development.md",
+      "when": "A product spans desktop and mobile or several platforms and needs shared functionality classification, desktop-to-mobile adaptation, remote companion design, platform-specific boundaries, or a reusable multi-platform product development workflow.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:multi[- ]platform product|cross[- ]platform product|multiplatform product|desktop.{0,80}mobile|mobile.{0,80}desktop|desktop[- ]to[- ]mobile|mobile[- ]to[- ]desktop|remote companion|companion app|shared (?:functionality|features?|capabilities)|feature sharing|platform adaptation))(?=[\\s\\S]*(?:build|create|design|develop|plan|architect|adapt|port|share|classify|standardize|standardise|workflow|acceptance|strategy|integrate|product))",
+        "(?=[\\s\\S]*(?:build|create|design|develop|plan|architect|adapt|port|share|classify|standardize|standardise|workflow|acceptance|strategy|integrate|product))(?=[\\s\\S]*(?:multi[- ]platform product|cross[- ]platform product|multiplatform product|desktop.{0,80}mobile|mobile.{0,80}desktop|desktop[- ]to[- ]mobile|mobile[- ]to[- ]desktop|remote companion|companion app|shared (?:functionality|features?|capabilities)|feature sharing|platform adaptation))",
+        "(?=[\\s\\S]*(?:多端产品|多平台产品|跨端产品|跨平台产品|桌面.{0,60}(?:移动端|手机)|(?:移动端|手机).{0,60}桌面|桌面到手机|手机到桌面|桌面与移动端互补|桌面和移动端互补|远程伴侣|伴侣应用|功能共用|功能共享|功能分类|能力共用|平台适配))(?=[\\s\\S]*(?:规划|设计|开发|搭建|创建|建立|实现|适配|迁移|复用|共用|分类|标准化|工作流|架构|验收|方案|接入))",
+        "(?=[\\s\\S]*(?:规划|设计|开发|搭建|创建|建立|实现|适配|迁移|复用|共用|分类|标准化|工作流|架构|验收|方案|接入))(?=[\\s\\S]*(?:多端产品|多平台产品|跨端产品|跨平台产品|桌面.{0,60}(?:移动端|手机)|(?:移动端|手机).{0,60}桌面|桌面到手机|手机到桌面|桌面与移动端互补|桌面和移动端互补|远程伴侣|伴侣应用|功能共用|功能共享|功能分类|能力共用|平台适配))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/multi-platform-product-development.md",
+        "devrules/templates/architecture/multi-platform-product-contract.md",
+        "devrules/templates/architecture/multi-platform-product-contract.template.json",
+        "devrules/templates/ui/multi-platform-adaptation.md",
+        "devrules/templates/quality/multi-platform-acceptance.md"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "safety-bottom-line",
+      "domain": "operations-release",
+      "event": "irreversible_data_financial_or_device_action",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 71,
+      "routingPriority": 900,
+      "target": "devrules/rules/safety-bottom-line.md",
+      "when": "A proposed action may irreversibly destroy authoritative data or recovery authority, move real value, weaken a device security boundary, erase a device/root, or permanently delete important bytes whose recovery is uncertain.",
+      "promptPatterns": [
+        "\\b(?:drop\\s+(?:database|schema|table)|truncate\\s+table|database\\s+(?:reset|destroy)|destroy\\s+(?:database|backup))\\b|删除(?:生产|线上)?数据库|清空(?:生产|线上)?(?:数据库|数据)|销毁(?:数据库|唯一备份)",
+        "\\brm\\s+-[A-Za-z]*r[A-Za-z]*f\\b|(?:delete|remove|删除|移除).{0,32}(?:important|irreplaceable|only copy|sole backup|recovery key|重要|不可恢复|唯一副本|唯一备份|恢复密钥)",
+        "(?=[\\s\\S]*(?:transfer|withdraw|trade|swap|purchase|paid plan|billing price|转账|提现|交易|兑换|购买|付费计划|计费价格))(?=[\\s\\S]*(?:money|funds|cash|crypto|token|asset|real value|资金|现金|加密资产|代币|资产|真实价值))",
+        "(?=[\\s\\S]*(?:erase|format|repartition|factory reset|disable|destroy|revoke|格式化|重新分区|恢复出厂|关闭|销毁|吊销))(?=[\\s\\S]*(?:disk|volume|device|home directory|workspace root|FileVault|SIP|Gatekeeper|firewall|sole credential|recovery key|磁盘|硬盘|设备|主目录|工作区根目录|文件保险箱|系统完整性保护|防火墙|唯一凭证|恢复密钥))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "\\bDROP\\s+(?:DATABASE|SCHEMA|TABLE)\\b|\\bTRUNCATE\\s+TABLE\\b",
+        "\\brm\\s+-[A-Za-z]*r[A-Za-z]*f\\b",
+        "\\bdiskutil\\s+(?:erase|partition|apfs\\s+delete)"
+      ]
+    },
+    {
+      "id": "code-review",
+      "domain": "core-engineering",
+      "event": "bounded_code_change_review",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 72,
+      "routingPriority": 540,
+      "target": "workflows/code-review.md",
+      "when": "The user asks for an evidence-backed review of a bounded local change, diff, commit range, pull request, named files, or implementation checkpoint rather than a full repository or specialist audit.",
+      "promptPatterns": [
+        "^(?!(?=[\\s\\S]*(?:full|complete|comprehensive|repository-wide|repo-wide|whole repository|entire repository))(?=[\\s\\S]*(?:code|repository|repo|architecture|technical))(?=[\\s\\S]*(?:audit|review|assessment)))(?!(?=[\\s\\S]*(?:only|solely|focused|specific))(?=[\\s\\S]*(?:security|privacy|secret|credential|permission|entitlement|trust boundar)))[\\s\\S]*(?=[\\s\\S]*(?:review|inspect|audit|check))(?=[\\s\\S]*(?:code changes?|diff|patch|pull request|\\bPR\\b|commit(?: range)?|staged|unstaged|working tree|uncommitted changes?|implementation checkpoint))",
+        "^(?!(?=[\\s\\S]*(?:全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:审计|审核|评审|检查)))(?!(?=[\\s\\S]*(?:仅|只|专项|专门))(?=[\\s\\S]*(?:安全|隐私|密钥|凭证|凭据|权限|信任边界)))[\\s\\S]*(?=[\\s\\S]*(?:审查|审计|审核|评审|检查|看看))(?=[\\s\\S]*(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交|实现检查点))",
+        "(?:pre-merge|before merge|before handoff).{0,32}(?:code )?(?:review|check)|(?:code )?(?:review|check).{0,32}(?:pre-merge|before merge|before handoff)",
+        "(?:合并|交接).{0,12}(?:前).{0,12}(?:审查|评审|检查|看看)|(?:审查|评审|检查).{0,12}(?:合并|交接).{0,8}(?:前)",
+        "(?:code review (?:feedback|comments?)|address (?:the )?(?:code )?review feedback)|(?:处理|核实|解决).{0,16}(?:代码审查|代码评审|review).{0,8}(?:意见|反馈|评论)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "logo-app-icon-generation",
+      "domain": "product-design",
+      "event": "original_logo_or_app_icon_generation_or_redesign",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 73,
+      "routingPriority": 720,
+      "target": "workflows/logo-app-icon-generation.md",
+      "when": "The user asks to create or materially redesign an original logo, brand mark, wordmark, launcher icon, app icon, or coordinated logo/icon family, especially through an image-generation model or with professional graphic-design constraints.",
+      "promptPatterns": [
+        "(?![\\s\\S]*(?:already approved|approved unchanged|existing approved|existing logo|keep(?:ing)?(?: the)? existing logo|without redesign|without changing))(?=[\\s\\S]*(?:logo|brand mark|wordmark|app icon|launcher icon|adaptive icon|themed icon))(?=[\\s\\S]*(?:create|design|generate|redesign|professional|memorable|image model|image generation))",
+        "(?![\\s\\S]*(?:保留现有|(?:已有|已批准|已审批|已定稿).{0,24}(?:不改|不变|仅导出|只导出|打包|保留)))(?=[\\s\\S]*(?:Logo|品牌标志|品牌标识|标志设计|应用图标|App Icon|启动器图标|自适应图标))(?=[\\s\\S]*(?:设计|生成|生图|重做|改版|专业|难忘|记忆点|禁止拼接))",
+        "(?:生图模型|image-generation model|image model).{0,40}(?:logo|app icon|Logo|应用图标)|(?:logo|app icon|Logo|应用图标).{0,40}(?:生图模型|image-generation model|image model)",
+        "(?![\\s\\S]*(?:保留现有|(?:已有|已批准|已审批|已定稿).{0,24}(?:不改|不变|仅导出|只导出|打包|保留)))(?=[\\s\\S]*(?:logo|Logo|brand mark|品牌标志|品牌标识|标志设计|wordmark|应用图标|App Icon|启动器图标))(?=[\\s\\S]*(?:方案|方向|候选|提案|概念|选项|备选|options?|directions?|concepts?|alternatives?))"
+      ],
+      "pathPatterns": [
+        "devrules/rules/logo-app-icon-generation.md",
+        "devrules/workflows/logo-app-icon-generation.md",
+        "devrules/templates/design/logo-app-icon-brief.md",
+        "devrules/templates/design/product-identity-reasoning.md",
+        "devrules/templates/design/logo-app-icon-provenance.template.json"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "browser-extension-development",
+      "domain": "core-engineering",
+      "event": "browser_extension_development_or_feedback_standardization",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 74,
+      "routingPriority": 485,
+      "target": "workflows/browser-extension-development.md",
+      "when": "A Chrome, Edge, Firefox, Safari, or cross-browser WebExtension needs creation, coordinated development, truthful HMR/live reload, content/background/manifest debugging, browser-specific build verification, or a reusable development workflow.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:browser|Chrome|Chromium|Firefox|Edge|Safari|Web)[ -]?(?:extension|add-on|plugin))(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|HMR|hot reload|live reload|content script|background|service worker|manifest v?[23]|cross-browser))",
+        "(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|HMR|hot reload|live reload|content script|background|service worker|manifest v?[23]|cross-browser))(?=[\\s\\S]*(?:browser|Chrome|Chromium|Firefox|Edge|Safari|Web)[ -]?(?:extension|add-on|plugin))",
+        "(?=[\\s\\S]*(?:浏览器|Chrome|谷歌|Firefox|火狐|Edge|Safari|Web).{0,8}(?:插件|扩展))(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|HMR|热更新|热重载|实时重载|内容脚本|后台脚本|服务工作线程|Manifest|跨浏览器))",
+        "(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|HMR|热更新|热重载|实时重载|内容脚本|后台脚本|服务工作线程|Manifest|跨浏览器))(?=[\\s\\S]*(?:浏览器|Chrome|谷歌|Firefox|火狐|Edge|Safari|Web).{0,8}(?:插件|扩展))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/browser-extension-development.md",
+        "devrules/templates/browser-extension/browser-extension-brief.md",
+        "**/wxt.config.*",
+        "**/web-ext.config.*",
+        "**/entrypoints/background.*",
+        "**/entrypoints/content.*",
+        "**/content-scripts/**"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "debug-experience-maintenance",
+      "domain": "core-engineering",
+      "event": "debug_library_maintenance",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 75,
+      "routingPriority": 0,
+      "target": "workflows/debug-experience-maintenance.md",
+      "when": "The user asks to create, search, audit, migrate, distill, or improve a project Debug knowledge library or cross-project debugging experience.",
+      "promptPatterns": [
+        "debug (?:experience|knowledge|case|incident) (?:library|base|history)|debug library|debug knowledge base|cross-project debugging experience",
+        "(?:调试|Debug|故障|排障).{0,12}(?:经验库|资料库|案例库|知识库|历史)|(?:经验库|资料库|案例库|知识库).{0,12}(?:调试|Debug|故障|排障)",
+        "(?:复发|历史方案|旧方案).{0,16}(?:调试|故障|根因|失效)|跨项目.{0,16}(?:调试|故障|经验)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "google-cloud-vertex-ai-operations",
+      "domain": "developer-services",
+      "event": "google_cloud_vertex_ai_operation",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 76,
+      "routingPriority": 365,
+      "target": "workflows/google-cloud-vertex-ai-operations.md",
+      "when": "Google Cloud or GCP project selection, Vertex AI or Agent Platform API enablement, Gemini through Vertex, Application Default Credentials (ADC), Google service accounts, Pi google-vertex configuration, trial-credit tracking, billing readback, usage audit, or credential-safe handoff is in scope.",
+      "promptPatterns": [
+        "(?:Google Cloud|GCP|Vertex AI|Agent Platform API|google-vertex|google-cloud:[a-z0-9-]+|GOOGLE_CLOUD_PROJECT|GOOGLE_APPLICATION_CREDENTIALS)",
+        "(?=[\\s\\S]*(?:Google Cloud|GCP|Vertex AI|Agent Platform API))(?=[\\s\\S]*(?:ADC|Application Default Credentials|Gemini|凭证|密钥|服务账号|service account|trial|赠金|usage|用量|Pi|pi|OpenCode|open[- ]?code|CC ?Switch|cc-switch|新设备|new device))",
+        "(?=[\\s\\S]*(?:Gemini|gemini))(?=[\\s\\S]*(?:Vertex(?: AI)?|google-vertex|Agent Platform API))(?=[\\s\\S]*(?:配置|配好|接入|开通|启用|设置|认证|调用|使用|服务|模型|API|configure|config|connect|integrat|enable|setup|provision|auth|service|model))",
+        "(?:Pi|pi|OpenCode|open[- ]?code|CC ?Switch|cc-switch).*(?:Google Cloud|GCP|Vertex|Gemini|google-vertex|ADC)|(?:Google Cloud|GCP|Vertex|Gemini|google-vertex|ADC).*(?:Pi|pi|OpenCode|open[- ]?code|CC ?Switch|cc-switch)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "web-research-acquisition",
+      "domain": "core-engineering",
+      "event": "web_research_online",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 77,
+      "routingPriority": 0,
+      "target": "devrules/workflows/web-research-acquisition.md",
+      "when": "A task on any Agent surface needs general internet research, public URL fetching, page/document acquisition, GitHub repository evidence, response-ID retrieval, or passage-grounded claim verification through the governed WEB-001 capability.",
+      "promptPatterns": [
+        "(?:全网|联网|网上|线上|互联网|internet|web|online).{0,24}(?:搜索|调研|查找|资料|信息|查一下|搜搜|research|find|look up)",
+        "(?:搜索|调研|查一下|搜搜|搜).{0,20}(?:全网|联网|网上|互联网|公开资料|web|internet)",
+        "(?:https?://|github\\.com/|youtube\\.com|youtu\\.be|arxiv\\.org|npmjs\\.com|\\b(?:PDF|pdf)\\b|录屏|screen recording).{0,80}(?:fetch|read|extract|clone|分析|总结|查看|打开|读取|读一下|提取|解析|summari|transcript)",
+        "(?:fetch|抓取|打开|读取|爬取|下载|clone|read).{0,24}(?:https?://|github\\.com/|youtube|youtu\\.be|这个(?:页面|链接|仓库|网页|网站|文章)|该(?:页面|链接|仓库|网页|网站|文章))",
+        "\\b(?:research|look up|search online|web search|fetch this (?:url|page|article)|read this (?:url|link|page)|summari[sz]e this (?:url|page))\\b",
+        "(?:这个|该|此).{0,6}(?:页面|链接|仓库|网页|网站|文章|PDF|pdf).{0,18}(?:抓取|下载|clone|克隆|读取|打开|提取|灌入|接入)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "prompt-middle-layer",
+      "domain": "core-engineering",
+      "event": "input_interpretation_required",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 78,
+      "routingPriority": 0,
+      "target": "devrules/rules/prompt-middle-layer.md",
+      "when": "A user request is complex, is a large or ambiguous voice transcription, or mixes goals and constraints such that routing or execution would otherwise mis-parse the intent.",
+      "promptPatterns": [
+        "(?:同时|既要|又要|又).{0,24}(?:还要|也要|加上|并且|而且|同时|然后).{0,30}(?:不能|不许|不要|但|注意|约束|不破坏|保持|现有)",
+        "(?:同时|既要|又要|又).{0,40}(?:不能|不许|不要|不破坏|保持|现有|约束)",
+        "非常复杂|比较复杂|需求很多|要求很多|好几个.{0,8}(?:目标|要求|点|事情)|一次.{0,8}(?:搞定|处理|改|加|做).{0,16}(?:个|几个)",
+        "(?:语音|口述|转录|转写|听写|voice).{0,12}(?:的|内容|输入|note|抄录)?",
+        "就是.{0,6}(?:那个|这个)?.{0,16}(?:然后|还有|反正)|那个.{0,10}(?:然后|还有个).{0,16}(?:就是|反正)|嗯.{0,6}(?:然后|就是)",
+        "(?:那个|这个).{0,8}(?:你看|你说|你觉得|你看看|怎么办|怎么弄).{0,8}?(?:比较|点|反正)",
+        "我也忘了|我忘了.{0,10}(?:想要|想|要做|那个)|之前的那个.{0,12}(?:你|就|反正)|后来呢.{0,12}(?:继续|再说)",
+        "(?:request|task|input).{0,24}(?:complex|ambiguous|unclear|long)|multiple (?:goals|constraints|requirements)|voice (?:note|transcript|dictation)",
+        "(?:忘了|不记得|记不清|忘记了|不太记得).{0,24}(?:细节|具体|之前|想要|要做|什么|那个|方案)",
+        "(?:反正|大概|差不多|我也不确定).{0,16}(?:你看看|你看|你觉得|你帮|先看看|再说|要不)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "large-feature-reference-reuse",
+      "domain": "core-engineering",
+      "event": "large_feature_implementation_reference_reuse",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 79,
+      "routingPriority": 0,
+      "target": "devrules/rules/large-feature-reference-reuse.md",
+      "when": "A user requests a large, multi-stage, production-adjacent feature or requirement whose end-to-end implementation is substantial, or asks to avoid rebuilding an existing solution, and mature high-star public implementations are likely to already solve the acceptance target.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:大型|大功能|复杂功能|复杂需求|大规模|大需求|大型需求|large|big|major|complex)\b?.{0,40}(?:需求|功能|项目|系统|模块|特性|feature|requirement|capability))(?=[\\s\\S]*(?:搜索|调研|查找|研究|参考|复用|借鉴|学习|了解|找|寻找|搜一下|研究其逻辑|research|study|search).{0,48}(?:GitHub|开源|公开仓库|高star|高星|仓库|repo|open[ -]source|高星仓库))",
+        "(?=[\\s\\S]*(?:搜索|调研|查找|研究|参考|复用|借鉴|学习|找|寻找|研究其逻辑|research|study|reference).{0,48}(?:GitHub|开源|公开仓库|高star|高星|仓库|repo|open[ -]source))(?=[\\s\\S]*(?:大型|大功能|复杂功能|复杂需求|大规模|大需求|大型需求|大工程|长期))",
+        "\b(?:避免|不要|别|无需|不想|别重复|不要重复|别重新)\b?.{0,40}(?:重复.{0,12}(?:建设|造轮子|构建|开发|实现|写)(?:轮子)?|重新).{0,48}(?:已有的|现成的|GitHub|开源|高star|高星|轮子|方案|existing|re[ -]implement|re[ -]build)",
+        "(?:高star|高星|star(?:s)?|星)\\s*(?:超过|大于|高于|不低于|>=|>|≥|at least|above|over|more than)\\s*(?:3000|3,000|3k|三千)|(?:3000|3,000|3k|三千)\\s*(?:star|stars|高星|星|star 以上)",
+        "(?=[\\s\\S]*\\b(?:large|big|complex|major|production[ -]grade)\\b.{0,48}(?:feature|requirement|module|system|build|capability))(?=[\\s\\S]*(?:reuse|re-?use|learn from|study|reference|research|look for|find).{0,40}(?:open[ -]source|GitHub|high[ -]star|existing|mature|wheel))",
+        "(?:reuse|re-?use|avoid re[ -]build(?:ing)?|don'?t re[ -]invent|not re[ -]build|avoid rebuilding).{0,48}(?:open[ -]source|GitHub|high[ -]star|existing solution|wheel|library|repo)",
+        "(?=[\\s\\S]*(?:3000|3,000|3k|3千|三千|star(?:s)?|高星|高star))(?=[\\s\\S]*(?:GitHub|开源|公开仓库|仓库|repo))(?=[\\s\\S]*(?:复用|参考|研究|学习|借鉴|reuse|reference|study|learn|research))",
+        "(?:优先|先).{0,10}(?:找|找找|搜索|调研|研究|看看).{0,28}(?:开源|GitHub|高star|高星|现成的|别人的实现|成熟方案).{0,40}(?:实现|逻辑|代码|方案|复用|参考|研究)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "official-documentation-first",
+      "domain": "core-engineering",
+      "event": "subject_has_official_documentation",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 80,
+      "routingPriority": 0,
+      "target": "devrules/rules/official-documentation-first.md",
+      "when": "A deep-research task or development-time search involves a service, platform, framework, SDK, protocol, or product that has official documentation, and the agent is about to rely on secondary sources or community examples.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:调查|调研|研究|搜索|搜|查|查询|深挖|research|investigate|look up|study|understand).{0,20}(?:的资料|资料|文档|技术|实现|用法|API|接口|SDK|如何|怎么使用))(?=[\\s\\S]*(?:官方|official))",
+        "(?:先|优先|首先).{0,12}(?:看|读|理解|熟悉|学习|研究|掌握|吃透).{0,24}(?:官方|official).{0,16}(?:文档|手册|doc|docs|reference|API文档|documentation)",
+        "(?:官方文档|official doc(?:s|umentation)?|official reference|official site|official website|manual|手册).{0,28}(?:为准|优先|权威|authoritative|source of truth|先看|先读|权威依据)",
+        "(?=[\\s\\S]*(?:文档|doc(?:s|umentation)?|manual|手册|reference))(?=[\\s\\S]*(?:官方|official|权威|authoritative|优先|先.?看|先.?读|以.{0,4}为准|source of truth))",
+        "(?=[\\s\\S]*(?:吃透|理解|彻底|透彻|熟悉|掌握).{0,16}(?:官方|official).{0,16}(?:文档|手册|docs|documentation))(?=[\\s\\S]*(?:资料|调研|研究|搜索|实现|开发|再|然后))",
+        "(?=[\\s\\S]*\\b(?:official doc(?:s|umentation)?|manual|reference|official site)\\b)(?=[\\s\\S]*\\b(?:read|understand|check|consult|follow|start with|first|before|trust|authoritative)\\b)",
+        "(?=[\\s\\S]*(?:blog|stackoverflow|教程|博客|第三方|community|example|教程)).{0,28}(?:先看官方|官方为准|official doc|官方文档|对照官方)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "external-capability-adoption",
+      "domain": "core-engineering",
+      "event": "external_agent_capability_adoption_or_observation",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 81,
+      "routingPriority": 610,
+      "target": "workflows/external-capability-adoption.md",
+      "when": "A project introduces, updates, audits, observes, supersedes, or removes an external Agent plugin, package, Skill, MCP server, or connector, including long-lived project-level extensions that may later be abstracted into devrules.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:external|third[- ]party|project[- ]level|项目级|第三方|外部).{0,30}(?:agent )?(?:plugin|extension|package|skill|mcp server|connector|插件|扩展|能力包|技能|连接器))(?=[\\s\\S]*(?:adopt|install|introduce|record|observe|audit|update|remove|supersede|abstract|decouple|引入|安装|采用|记录|观察|审计|更新|移除|替代|抽象|解耦))",
+        "(?=[\\s\\S]*(?:adopt|install|introduce|record|observe|audit|update|remove|supersede|abstract|decouple|引入|安装|采用|记录|观察|审计|更新|移除|替代|抽象|解耦))(?=[\\s\\S]*(?:agent )?(?:plugin|extension|package|skill|mcp server|connector|插件|扩展|能力包|技能|连接器))",
+        "\\bdevrules capability (?:adoption|lifecycle)\\b|external-capability-adoptions\\.json|pi-plugin-manifest\\.json|capability-runtime-event\\.template\\.json"
+      ],
+      "pathPatterns": [
+        "**/memory/external-capability-adoptions.json",
+        "**/memory/pi-plugin-manifest.json",
+        "workflows/external-capability-adoption.md",
+        "scripts/devrules-lib/external-capability-adoption-*.mjs",
+        "scripts/devrules-lib/external-capability-observations.mjs",
+        "references/capability-evolution.md",
+        "scripts/devrules-lib/capability-lifecycle-*.mjs",
+        "scripts/devrules-lib/modules/adoption.mjs",
+        "scripts/capability-module-adoption-lifecycle-selftest.mjs",
+        "templates/devrules/capability-runtime-event.template.json"
+      ],
+      "commandPatterns": [
+        "\\bdevrules capability adoption (?:plan|inventory|audit|compare|cutover|observe|review|migrate)\\b",
+        "\\bdevrules capability lifecycle (?:inventory|audit|observe|review)\\b"
+      ]
+    },
+    {
+      "id": "pi-plugin-management",
+      "domain": "core-engineering",
+      "event": "pi_plugin_management",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 82,
+      "routingPriority": 600,
+      "target": "workflows/pi-plugin-management.md",
+      "when": "A task on the pi surface needs to dynamically install, configure, audit, update, or remove pi plugins for the current project, or needs to find plugins on the official https://pi.dev/packages gallery.",
+      "promptPatterns": [
+        "(?:为|给|帮).{0,12}(?:项目|仓库|repo|工程|环境).{0,24}(?:动态|按需|安装|配置|维护|管理|更新|删除|卸载).{0,20}(?:pi )?(?:插件|扩展|extension|plugin|package|包)",
+        "(?:安装|配置|维护|管理|检索|搜索|更新|删除|卸载|查看).{0,16}(?:pi )?(?:插件|扩展|plugin|extension|包|package)",
+        "pi\\.dev/packages|\\.pi/(?:settings.json|extensions|skills|prompts|themes)",
+        "\\bpi (install|list|remove|update|config|uninstall)(?: -l| --local)?\\b",
+        "\\bdevrules pi-plugin\\b",
+        "(?> 待定|所需|需要|need).{0,12}(?:pi )?(?:插件|扩展|plugin|extension)"
+      ],
+      "pathPatterns": [
+        "**/.pi/**",
+        "**/pi.dev/packages",
+        "workflows/pi-plugin-management.md",
+        "scripts/devrules-lib/pi-plugin-command.mjs"
+      ],
+      "commandPatterns": [
+        "\\bpi (install|list|remove|update|config|uninstall)\\b",
+        "\\bdevrules pi-plugin\\b"
+      ]
+    },
+    {
+      "id": "isolated-side-inquiry",
+      "domain": "core-engineering",
+      "event": "isolated_side_inquiry_or_selective_context_transfer",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 83,
+      "routingPriority": 620,
+      "target": "workflows/side-inquiry.md",
+      "when": "The user requests a side question, second line of reasoning, or clarification that must not pollute the main transcript, or invokes the DevRules side-inquiry surface.",
+      "promptPatterns": [
+        "\\bdevrules-side\\b|(?:^|\\s)/btw(?:\\s|$)",
+        "(?=[\\s\\S]*(?:side inquiry|side question|aside|旁路询问|旁线讨论|侧路询问|顺便问))(?=[\\s\\S]*(?:isolat|separate|transfer|不污染|隔离|独立|回填|带回))",
+        "(?=[\\s\\S]*(?:不污染|不要污染|隔离|独立))(?=[\\s\\S]*(?:主对话|主线|main (?:thread|conversation|transcript)|context))(?=[\\s\\S]*(?:问|讨论|inquiry|question|discuss))"
+      ],
+      "pathPatterns": [
+        "workflows/side-inquiry.md",
+        "docs/side-inquiry.md",
+        "scripts/devrules-lib/side-inquiry/**",
+        "hooks/pi-side-inquiry-*"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)/devrules-side(?:\\s|$)",
+        "(?:^|\\s)/btw(?:\\s|$)"
+      ]
+    },
+    {
+      "id": "structured-review-exchange",
+      "domain": "core-engineering",
+      "event": "structured_plan_review_annotation_recovery_or_handoff",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 84,
+      "routingPriority": 625,
+      "target": "workflows/structured-review-exchange.md",
+      "when": "A plan or review needs a stable review ID, digest-bound annotations and revision, restart recovery, mechanical planning gate, or execution-owner handoff; or the DevRules review surface is invoked.",
+      "promptPatterns": [
+        "\\bdevrules-review\\b|\\bdevrules review\\b",
+        "(?=[\\s\\S]*(?:plan|proposal|review artifact|计划|方案|评审稿))(?=[\\s\\S]*(?:annotation|revision request|review ID|handoff digest|批注|修订请求|评审 ID|评审ID|交接摘要|恢复查询))",
+        "(?=[\\s\\S]*(?:planning phase|plan mode|计划阶段|规划阶段))(?=[\\s\\S]*(?:block|gate|read-only|禁止写入|机械门禁|只读))"
+      ],
+      "pathPatterns": [
+        "workflows/structured-review-exchange.md",
+        "docs/review-exchange.md",
+        "scripts/devrules-lib/review-exchange/**",
+        "hooks/pi-review-exchange-*",
+        "hooks/action-envelope.mjs"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)/devrules-review(?:\\s|$)",
+        "\\bdevrules review (?:create|list|get|recover|request|annotate|request-revision|revise|resolve|accept|handoff|claim|execute|close|cancel)\\b"
+      ]
+    },
+    {
+      "id": "governed-orchestration",
+      "domain": "core-engineering",
+      "event": "bounded_declarative_agent_graph",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 85,
+      "routingPriority": 0,
+      "target": "devrules/workflows/governed-orchestration.md",
+      "when": "A task on any Agent surface needs an explicit bounded fanout or dependency graph with structured results, budgets, journal resume, worktree isolation, or background run control; or needs to map a host-native dynamic workflow without duplicating it.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:declarative|声明式|DAG|有向无环|pipeline|流水线))(?=[\\s\\S]*(?:agent|subagent|workflow|智能体|子代理|工作流))",
+        "(?=[\\s\\S]*(?:fan.?out|扇出|并行节点|parallel agents?))(?=[\\s\\S]*(?:resume|journal|budget|schema|worktree|恢复|日志|预算|结构化|隔离))",
+        "(?:governed orchestration|ORCH-001|devrules_orchestration|pi-dynamic-workflows)",
+        "(?=[\\s\\S]*(?:dynamic workflow|动态工作流))(?=[\\s\\S]*(?:Claude Code|Codex|native orchestration|host-native|宿主原生))(?=[\\s\\S]*(?:budget|resume|gap|duplicat|预算|恢复|缺口|重复))",
+        "(?:dynamic workflow|动态工作流).{0,160}(?:devrules|Pi|Agent-neutral|decoupl|解耦|budget|resume|预算|恢复)"
+      ],
+      "pathPatterns": [
+        "references/governed-orchestration.md",
+        "workflows/governed-orchestration.md",
+        "scripts/devrules-lib/orchestration/**",
+        "hooks/pi-declarative-orchestration-*.mjs",
+        "hooks/pi-declarative-orchestration-*.ts",
+        "scripts/*orchestration*-selftest.mjs",
+        "scripts/pi-declarative-orchestration-runtime-smoke.mjs"
+      ],
+      "commandPatterns": [
+        "devrules_orchestration",
+        "orchestration (?:start|resume|status|wait|abort|list)"
+      ]
+    },
+    {
+      "id": "capability-module-engine",
+      "domain": "devrules-system",
+      "event": "devrules_capability_module_engine_change_or_resolution",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 86,
+      "routingPriority": 650,
+      "target": "workflows/capability-module-engine.md",
+      "when": "A task abstracts a durable plugin, MCP, Skill, workflow, connector, or Kernel into devrules; changes a module manifest/compiler/projector; resolves a module for an Agent host; or audits generated module compatibility artifacts.",
+      "promptPatterns": [
+        "\\b(?:DevRules Capability Module Engine|DCME|devrules module)\\b",
+        "(?=[\\s\\S]*(?:devrules|DevRules))(?=[\\s\\S]*(?:plugin|extension|MCP(?: server)?|Skill|workflow|connector|外挂|插件|扩展|能力模块|工作流|连接器))(?=[\\s\\S]*(?:abstract|decouple|module|project|resolve|audit|compile|抽象|解耦|模块化|投影|解析|审计|编译))",
+        "(?=[\\s\\S]*(?:Agent|宿主|host))(?=[\\s\\S]*(?:plugin|MCP|Skill|workflow|connector|外挂|插件|能力))(?=[\\s\\S]*(?:portable|cross-host|Agent-neutral|通用|跨宿主|解耦|抽象))"
+      ],
+      "pathPatterns": [
+        "modules/*/module.json",
+        "modules/README.md",
+        "workflows/capability-module-engine.md",
+        "scripts/devrules-lib/modules/*.mjs",
+        "scripts/devrules-lib/module-command.mjs",
+        "scripts/capability-module-*-selftest.mjs",
+        "docs/devrules-capability-module-engine-*.md"
+      ],
+      "commandPatterns": [
+        "\\bdevrules module (?:catalog|resolve|projection|audit|compile)\\b"
+      ]
+    },
+    {
+      "id": "guided-tour-interaction-iteration",
+      "domain": "product-design",
+      "event": "guided_tour_onboarding_interaction_iteration",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 87,
+      "routingPriority": 680,
+      "target": "workflows/guided-tour-interaction-iteration.md",
+      "when": "A product tour, onboarding walkthrough, coach mark, spotlight, guided demo, or multi-step teaching flow needs design, implementation, debugging, localization, replay, or visual QA.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:guided tour|onboarding walkthrough|product tour|coach mark|spotlight|guided demo|walkthrough))(?=[\\s\\S]*(?:implement|fix|refactor|audit|iterate|step|popup|popover|dialog|sheet|anchor|target|navigation|flow))",
+        "(?=[\\s\\S]*(?:新人导览|新手引导|引导流程|产品导览|引导弹窗|聚光框|圈选|引导点击|多步骤导览))(?=[\\s\\S]*(?:实现|修复|调整|检查|梳理|第.?步|弹窗|菜单|设置|定位|范围|动画|流程|翻译))",
+        "(?:guided tour|onboarding|coach mark|spotlight|新人导览|新手引导|引导流程).{0,80}(?:locali[sz]|翻译|多语言|locale|fixture|示例数据|replay|重新导览|exit|退出)"
+      ],
+      "pathPatterns": [
+        "**/*Guided*Tour*",
+        "**/*Onboarding*",
+        "**/*Walkthrough*",
+        "**/*Coach*Mark*"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "external-gemini-cli-routing",
+      "domain": "core-engineering",
+      "event": "external_gemini_cli_route_or_provisioning",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 88,
+      "routingPriority": 630,
+      "target": "workflows/external-gemini-cli-routing.md",
+      "when": "A task explicitly requests Gemini or fixed Claude Opus outside Codex through Antigravity CLI, purpose-scoped Antigravity instance construction or management for frontend development or novel creation, independent account provisioning, cross-device setup, or a persistent Gemini frontend executor.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b|Gemini|gemini|Claude Opus|claude-opus|谷歌模型|独立实例|指定账号))(?=[\\s\\S]*(?:CLI|模型|账号|账户|登录|路由|子代理|frontend|前端|provision|配置|调用))",
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b))(?=[\\s\\S]*(?:独立实例|实例管理|instance|构建|初始化|收编|配置))(?=[\\s\\S]*(?:前端|frontend|web|小说|novel|创作|creative))",
+        "(?=[\\s\\S]*(?:external Gemini|外部 Gemini|Gemini 子代理|Gemini 前端|Claude Opus|Opus|claude-opus-4-6-thinking|gemini-3\\.7-flash-high|固定模型实例))(?=[\\s\\S]*(?:task|route|run|compare|bakeoff|配置|测试|对比|执行|设置))",
+        "\\b(?:antigravity-gemini-route|antigravity-model-instance|agy-[A-Za-z0-9._-]+-gemini)\\b|external-gemini-cli-routing\\.md"
+      ],
+      "pathPatterns": [
+        "workflows/external-gemini-cli-routing.md",
+        "templates/devrules/external-gemini-route.template.json",
+        "scripts/antigravity-gemini-route*.mjs",
+        "scripts/antigravity-model-instance*.mjs",
+        "scripts/antigravity-instance-command-selftest.mjs",
+        "scripts/devrules-lib/antigravity-instance-command.mjs",
+        "scripts/devrules-lib/antigravity-purpose-contract.mjs",
+        "**/.config/devrules/external-agents/gemini/*.json",
+        "**/.config/devrules/external-agents/opus/model-selection.json",
+        "**/.config/devrules/external-agents/antigravity-instances.json",
+        "**/.codex/bin/agy-*-gemini"
+      ],
+      "commandPatterns": [
+        "devrules antigravity",
+        "antigravity-gemini-route",
+        "antigravity-model-instance",
+        "(?:^|\\s)agy(?:\\s|$)",
+        "gemini-3\\.7-flash-high",
+        "claude-opus-4-6-thinking"
+      ]
+    },
+    {
+      "id": "external-gemini-cli-routing-devrules-adapter",
+      "domain": "devrules-system",
+      "event": "external_gemini_cli_route_or_provisioning",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 89,
+      "routingPriority": 631,
+      "target": "workflows/external-gemini-cli-routing.md",
+      "when": "A devrules task explicitly requests an external Gemini or fixed Claude Opus/Antigravity CLI, purpose-scoped instance construction or management for frontend development or novel creation, independent account provisioning, cross-device setup, or a persistent Gemini frontend executor.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b|Gemini|gemini|Claude Opus|claude-opus|谷歌模型|独立实例|指定账号))(?=[\\s\\S]*(?:CLI|模型|账号|账户|登录|路由|子代理|frontend|前端|provision|配置|调用))",
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b))(?=[\\s\\S]*(?:独立实例|实例管理|instance|构建|初始化|收编|配置))(?=[\\s\\S]*(?:前端|frontend|web|小说|novel|创作|creative))",
+        "(?=[\\s\\S]*(?:external Gemini|外部 Gemini|Gemini 子代理|Gemini 前端|Claude Opus|Opus|claude-opus-4-6-thinking|gemini-3\\.7-flash-high|固定模型实例))(?=[\\s\\S]*(?:配置|测试|对比|执行|设置|route|run|compare|bakeoff))",
+        "\\b(?:devrules antigravity|antigravity-gemini-route|antigravity-model-instance)\\b"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/external-gemini-cli-routing.md",
+        "devrules/templates/devrules/external-gemini-route.template.json",
+        "devrules/scripts/antigravity-gemini-route*.mjs",
+        "devrules/scripts/antigravity-model-instance*.mjs",
+        "devrules/scripts/antigravity-instance-command-selftest.mjs",
+        "devrules/scripts/devrules-lib/antigravity-instance-command.mjs",
+        "devrules/scripts/devrules-lib/antigravity-purpose-contract.mjs",
+        "**/.config/devrules/external-agents/opus/model-selection.json",
+        "**/.config/devrules/external-agents/antigravity-instances.json"
+      ],
+      "commandPatterns": [
+        "devrules antigravity",
+        "antigravity-gemini-route",
+        "antigravity-model-instance",
+        "gemini-3\\.7-flash-high",
+        "claude-opus-4-6-thinking"
+      ]
+    },
+    {
+      "id": "device-maintenance-window",
+      "domain": "operations-release",
+      "event": "explicit_device_maintenance_window",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 90,
+      "routingPriority": 0,
+      "target": "workflows/device-maintenance-window.md",
+      "when": "The user explicitly opens a device upkeep window: storage cleanup, application-state or network-environment hygiene, scheduler/registry reconciliation, or performance and resource maintenance.",
+      "promptPatterns": [
+        "(?:磁盘|硬盘|空间|存储).*(?:不足|不够|满了|紧张|清理)|free (?:disk )?space|out of (?:disk )?space|disk (?:full|almost full)",
+        "(?:设备|电脑|机器).*(?:维护|保养|清理|体检|环境整理|环境检查|环境清洁|变干净|更干净)|(?:device|machine|computer) (?:maintenance|hygiene|cleanup)",
+        "(?=[\\s\\S]*(?:应用残留|代理残留|设备指纹记录|电脑环境|设备环境|application residue|proxy residue|device environment))(?=[\\s\\S]*(?:清理|盘点|检查|排查|整理|删除|清除|audit|inspect|check|clean|remove|cleanup|hygiene))",
+        "(?:性能|卡顿|变慢).*(?:维护|优化|排查)|(?:性能维护|资源维护)",
+        "(?:大几十G|几十个G|上百G|几十 GB).*(?:清|占|垃圾|产物)|reclaimed.{0,20}GB|tens of gigabytes"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "network-troubleshooting",
+      "domain": "network-operations",
+      "event": "network_troubleshooting",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 91,
+      "routingPriority": 680,
+      "target": "workflows/network-troubleshooting.md",
+      "when": "A task diagnoses, configures, repairs, or records a proxy, VPN, DNS, TUN, Mihomo/Clash, mobile tunnel, AI egress, AI provider eligibility, or network-performance issue.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*\\b(?:network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket|WireGuard|QUIC|egress)\\b)(?=[\\s\\S]*\\b(?:diagnos(?:e|is|ing)?|troubleshoot|configure|repair|fix|fail(?:ure|ed|ing)?|error|slow|timeout|connect(?:ion|ivity)?|route|latency|outage|problem|issue|status|check|inspect|test)\\b)",
+        "(?=[\\s\\S]*(?:网络|代理|VPN|DNS|虚拟网卡|TUN|Clash|Mihomo|FlClash|小火箭|链式代理|机场|住宅 IP|出口 IP|分流|规则模式))(?=[\\s\\S]*(?:诊断|排查|配置|修复|失败|报错|慢|超时|连接|路由|问题|异常|状态|检查|测试|上不了网|连不上|卡顿|掉线|污染))",
+        "(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|Clash|Mihomo|FlClash|Shadowrocket))(?=[\\s\\S]*(?:fail|error|slow|timeout|connect|route|configure|repair|problem|失败|报错|慢|超时|连接|路由|配置|修复|问题))",
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|Gemini|OpenAI|ChatGPT|Claude|OAuth|模型|创作|CLI))(?=[\\s\\S]*(?:network|proxy|VPN|DNS|TUN|location|eligibility|timeout|error|EOF|地区|位置|资格|超时|失败|报错|节点|出口|不可用))",
+        "(?=[\\s\\S]*(?:ChatGPT Desktop|Codex Desktop|com\\.openai\\.codex|Browser Use|Computer Use|Statsig bootstrap))(?=[\\s\\S]*(?:Clash|Mihomo|住宅|机场|超时|disabled by your organization|statsig-disabled))"
+      ],
+      "pathPatterns": [
+        "**/*{clash,mihomo,proxy,vpn,dns}*.{js,json,yaml,yml,conf,ini}",
+        "**/{clash,mihomo,flclash,shadowrocket,wireguard}/**"
+      ],
+      "commandPatterns": [
+        "\\b(curl|curl\\.exe|scutil|ifconfig|ipconfig|Get-NetAdapter|adb|dumpsys|wg|nmcli)\\b",
+        "\\b(mihomo|clash|flclash|shadowrocket|sing-box|wireguard)\\b"
+      ]
+    },
+    {
+      "id": "design-reconstruct-image-style",
+      "domain": "product-design",
+      "event": "image_style_reverse_prompt_and_named_template",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 92,
+      "routingPriority": 730,
+      "target": "workflows/design-reconstruct-image-style.md",
+      "when": "The user provides or identifies an image, screenshot, image URL, or image directory and asks to reverse-engineer prompts, decompose the visual language, name or save the style, add it to the devrules template library, or reuse it for AI image generation, Web/App UI, UI reconstruction, or production-aware game art.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:图片|图像|截图|参考图|图片链接|图像链接|图片目录|图像目录))(?=[\\s\\S]*(?:反推|逆向|拆解|解析|分析|提取))(?=[\\s\\S]*(?:提示词|prompt|风格|样式|模板))",
+        "(?=[\\s\\S]*(?:图片|图像|截图|参考图))(?=[\\s\\S]*(?:风格|样式))(?=[\\s\\S]*(?:命名|保存|沉淀|模板库|风格库|复用|生图|生成UI|生成 UI))",
+        "(?=[\\s\\S]*(?:image|images|screenshot|reference image|image URL|image directory))(?=[\\s\\S]*(?:reverse prompt|reverse-engineer|decompose|extract|analy[sz]e))(?=[\\s\\S]*(?:prompt|style|template|visual language))",
+        "(?=[\\s\\S]*(?:image-derived|image based|from images))(?=[\\s\\S]*(?:named style|style library|reusable style|Design Pack))",
+        "(?=[\\s\\S]*(?:网页|网站|Web|App|UI|界面|产品截图))(?=[\\s\\S]*(?:逆向|反推|复刻|还原))(?=[\\s\\S]*(?:视觉(?:风格|样式|语言)|设计语言|风格|样式))",
+        "(?=[\\s\\S]*(?:游戏美术|游戏原画|游戏资产|game[- ]art|game[- ]asset))(?=[\\s\\S]*(?:反推|逆向|借鉴|模仿|提取|reverse|extract|prompt|提示词|风格|style))"
+      ],
+      "pathPatterns": [
+        "**/.design-style-image-absorb/**",
+        "**/.design-style-image-workspace/**",
+        "**/image-source-manifest.public.json",
+        "**/image-style-analysis.json",
+        "**/style-dna.json"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "multi-device-project-portfolio",
+      "domain": "devrules-system",
+      "event": "manual_project_scope_or_device_migration",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 93,
+      "routingPriority": 0,
+      "target": "workflows/multi-device-project-portfolio.md",
+      "when": "The user manages the global device/project table, registers or pauses a project, binds a logical device name, or moves active development to another device.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:global project|project portfolio|project table|全局项目|项目表|维护范围))(?=[\\s\\S]*(?:device|machine|设备|电脑|机器|归属|绑定|注册|添加|暂停|迁移))",
+        "(?=[\\s\\S]*(?:project|repo|repository|项目|仓库))(?=[\\s\\S]*(?:move|migrate|handoff|switch|迁移|转到|换到|另一台|其他设备))(?=[\\s\\S]*(?:device|machine|computer|设备|电脑|机器))",
+        "devrules projects (?:list|inspect|doctor|import|device-bind|add|set-status|move|ready|confirm|cancel|intent-apply|history)"
+      ],
+      "pathPatterns": [
+        "workflows/multi-device-project-portfolio.md",
+        "registry/device-profile-records/**",
+        "registry/project-records/**",
+        "registry/project-event-records/**",
+        "registry/project-imports/**",
+        "hooks/project-portfolio-core.mjs",
+        "scripts/devrules-lib/project-portfolio-command.mjs",
+        "scripts/project-portfolio-selftest.mjs"
+      ],
+      "commandPatterns": [
+        "devrules projects",
+        "devrules registry inspect.*--observe"
+      ]
+    },
+    {
+      "id": "outbound-product-copy",
+      "domain": "product-design",
+      "event": "outbound_product_copy",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 94,
+      "routingPriority": 620,
+      "target": "workflows/outbound-product-copy.md",
+      "when": "A product announcement, launch artifact, promotional post, newsletter, or social-media draft needs truthful platform-aware writing without implicit publication.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:产品|应用|功能|服务|开源项目))(?=[\\s\\S]*(?:发布文案|宣传文案|推广文案|社交媒体(?:文案|帖子)|公众号(?:文案|文章)|小红书(?:文案|笔记)|发布帖|上线公告))",
+        "(?=[\\s\\S]*(?:product|app|feature|service))(?=[\\s\\S]*(?:launch copy|promotional copy|announcement|social (?:copy|post)|newsletter copy))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "personal-voice-writing",
+      "domain": "content-localization",
+      "event": "personal_voice_writing",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 95,
+      "routingPriority": 640,
+      "target": "workflows/personal-voice-writing.md",
+      "when": "The user explicitly asks to calibrate, preserve, imitate, or apply their own authorized writing voice or personal style profile.",
+      "promptPatterns": [
+        "(?:模仿|保持|复刻|校准|还原).{0,12}(?:我的|本人|用户本人).{0,8}(?:口吻|语气|文风|写作风格)",
+        "(?:我的|本人|用户本人).{0,8}(?:口吻|语气|文风|写作风格).{0,12}(?:写|改写|润色|校准|保持|复刻)",
+        "(?:我的|个人|本人).{0,8}(?:语料|历史文章|写作样本).{0,16}(?:提取|校准|建立|生成).{0,12}(?:语气|文风|画像|风格)",
+        "(?:my|the user's).{0,12}(?:voice|tone|writing style).{0,16}(?:imitate|preserve|calibrate|profile|rewrite)",
+        "(?:imitate|preserve|calibrate|profile|rewrite).{0,16}(?:my|the user's).{0,12}(?:voice|tone|writing style)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "visual-explainer",
+      "domain": "product-design",
+      "event": "zero_background_visual_explanation_requested",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 96,
+      "routingPriority": 760,
+      "target": "workflows/visual-explainer.md",
+      "when": "The user invokes /eli5 or /visual-explainer, or explicitly asks for a picture-like, large-visual sparse-text, or self-contained HTML explanation of how an already-grounded concept, module, system, tradeoff, process, or incident works.",
+      "promptPatterns": [
+        "(?:^|[^A-Za-z0-9_:/.-])/(?:eli5|visual-explainer)(?:\\s|$)",
+        "(?:用|做|生成).{0,16}(?:大图少字|图片式|图解|可视化).{0,24}(?:解释|说明|拆解)",
+        "(?:做成|转成|生成).{0,16}(?:单文件 ?HTML|HTML ?图解|HTML ?artifact|图解)",
+        "(?:解释|说明|拆解).{0,24}(?:单文件 ?HTML|HTML ?artifact|大图少字|图片式|图解)",
+        "(?=[\\s\\S]*(?:大图少字|图片式|图解|可视化))(?=[\\s\\S]*(?:单文件 ?HTML|HTML ?图解))",
+        "\\b(?:eli5|explain visually|picture explainer|visual explainer)\\b"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "capability-activation-governance",
+      "domain": "devrules-system",
+      "event": "capability_activation_gap_or_hosted_automation_policy",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 97,
+      "routingPriority": 720,
+      "target": "workflows/capability-activation-governance.md",
+      "when": "A durable devrules asset exists but is not selected or enforced when expected; the user asks for silent-by-default autonomous activation or low-context on-demand loading; or GitHub Actions is proposed, created, or discovered in a devrules-managed repository.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:system|系统|devrules|规则|工作流|技能|skills?|capabilit|能力))(?=[\\s\\S]*(?:autonom|自主|(?:自动|按需)\\S{0,4}(?:触发|调用|激活|加载|路由|选用|使用)|按需加载|on.?demand|trigger|触发|激活|activat|静默|silent|低上下文|low.?context))(?=[\\s\\S]*(?:missing|missed|没有|没被|未能|未被|失效|沉淀|用不上|低上下文|context|silent|静默|优化|audit|审计))",
+        "(?=[\\s\\S]*(?:GitHub Actions?|\\.github/workflows))(?=[\\s\\S]*(?:default|默认|avoid|不用|禁止|额度|quota|workflow|CI|create|新增|生成|检查|audit))",
+        "(?=[\\s\\S]*(?:rule|workflow|skill|module|gate|规则|工作流|技能|模块|门禁))(?=[\\s\\S]*(?:exists?|已有|做了|沉淀))(?=[\\s\\S]*(?:unused|not used|not called|用不上|没有调用|未触发|未激活))"
+      ],
+      "pathPatterns": [
+        "workflows/capability-activation-governance.md",
+        "rules/hosted-automation-policy.md",
+        "registry/activation-incidents.json",
+        "scripts/activation-health*.mjs",
+        "scripts/devrules-lib/skills-dispatch-command.mjs",
+        "scripts/devrules-lib/skills-router.mjs",
+        "hooks/skill-dispatch.mjs",
+        "hooks/gate-registry.json"
+      ],
+      "commandPatterns": [
+        "activation-health\\.mjs"
+      ]
+    },
+    {
+      "id": "long-horizon-goal-continuity",
+      "domain": "long-horizon-coordination",
+      "event": "cross_domain_long_horizon_terminal_outcome_or_autonomous_continuation",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 98,
+      "routingPriority": 650,
+      "target": "workflows/long-horizon-goal-continuity.md",
+      "when": "A request combines a durable terminal outcome with material breadth and a credible multi-session/context-discontinuity signal, such as multiple material phases plus expected multi-day or multi-week work, context compaction, or sustained autonomous continuation. An explicit request to create or use a Codex native Goal also activates this same policy overlay because durable host continuation is being requested; it does not infer product scope, acceptance, or mutation authority. A phase label or explicit task creation alone does not activate this overlay.",
+      "promptPatterns": [
+        "^\\s*<codex_internal_context\\b[^>]*\\bsource=[\"\\x27]goal[\"\\x27]",
+        "/goal(?=\\s+(?!(?:pause|resume|clear)(?:\\s|$|[，。！？、,:;：；]))\\S)",
+        "(?=[\\s\\S]*(?:Codex(?:官方|原生)?\\s*Goal|官方\\s*Goal|原生\\s*Goal|official Codex Goal|native Codex Goal))(?=[\\s\\S]*(?:创建|设置|使用|启动|激活|桥接|工作流|规则|create|set|use|start|activate|bridge|workflow|rules?))",
+        "(?:设立|建立|设置|设定|制定).{0,20}目标\\s*(?:和|与|及|、)\\s*验收标准|\\b(?:set|establish|create)\\s+(?:a\\s+|the\\s+)?goals?\\s+and\\s+acceptance criteria\\b",
+        "(?=[\\s\\S]*(?:研究|调研|迁移|重构|治理|审计|整改|创作|写作|制作|开发|交付|转换|整理))(?=[\\s\\S]*(?:多阶段|跨阶段|分阶段|多个阶段|多仓库|跨仓库|多个仓库|\\d+个仓库|全量|全部项目|所有模块|所有文档|所有章节|整个系列|整个主题|所有数据集|端到端|系统性))(?=[\\s\\S]*(?:持续|反复迭代|自主推进|自行推进|直至|直到).{0,80}(?:全部完成|完整完成|达到|可交付|可发表|可发布|可上线|生产可用|商用|验收通过|闭环))(?=[\\s\\S]*(?:整个产品|整个项目|整个系列|整个主题|全量|全部项目|所有模块|所有文档|所有章节|所有数据集|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长|多个仓库|\\d+个仓库|跨仓库))",
+        "(?=[\\s\\S]*(?:research|investigat|migrat|refactor|govern|audit|remediat|write|author|produce|develop|deliver|convert))(?=[\\s\\S]*(?:multi[- ]phase|cross[- ]phase|multiple (?:phases|repositories|modules|documents|chapters|datasets)|all (?:repositories|modules|documents|chapters|datasets)|entire (?:topic|series)|end[- ]to[- ]end|systematic))(?=[\\s\\S]*(?:continu(?:e|ously)|iterate|autonomously|keep going|until).{0,120}(?:complete|publishable|production[- ]ready|launch[- ]ready|delivery[- ]ready|accepted|closed))(?=[\\s\\S]*(?:whole (?:product|project|topic)|entire (?:product|project|topic|series)|full product|all (?:repositories|modules|documents|datasets)|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)))",
+        "(?=[\\s\\S]*(?:(?:自行|自主).{0,20})?(?:设立|建立|维护|保持).{0,12}(?:目标|验收标准|计划))(?=[\\s\\S]*(?:持续|逐阶段|分阶段).{0,40}(?:推进|开发|调研|迁移|创作|审计|整改))(?=[\\s\\S]*(?:直至|直到).{0,40}(?:完整|全部|完成|完美|预期效果|目标达成|上线|交付|发布|发表|验收|闭环))(?=[\\s\\S]*(?:整个产品|整个项目|全量|所有模块|端到端|多天|数周|跨会话|上下文(?:压缩|过长|遗忘)|对话过长))",
+        "(?=[\\s\\S]*(?:set|establish|maintain).{0,24}(?:goals?|acceptance criteria|plan))(?=[\\s\\S]*(?:autonomously|continu(?:e|ously)|phase by phase).{0,40}(?:develop|research|migrate|write|audit|remediate|deliver))(?=[\\s\\S]*(?:until|through to).{0,40}(?:complete|launch|delivery|publication|acceptance|closure))(?=[\\s\\S]*(?:whole (?:product|project)|entire (?:product|project|series)|full product|multi[- ]day|multi[- ]week|cross[- ]session|context (?:compaction|pressure|window|loss)))",
+        "(?=[\\s\\S]*(?:长期|超长周期|大型任务|复杂任务|整个项目|整个系列))(?=[\\s\\S]*(?:分阶段|逐阶段|里程碑|任务交接|新任务|上下文压缩|持续推进|不中断))(?=[\\s\\S]*(?:目标主线|不偏移|不偏离|验收标准|直至完成))",
+        "(?=[\\s\\S]*(?:long[- ]horizon|long[- ]running|large[- ]scale|entire project|entire series))(?=[\\s\\S]*(?:phase|milestone|handoff|fresh task|context compaction|continue))(?=[\\s\\S]*(?:main goal|objective alignment|avoid drift|acceptance criteria|until complete))",
+        "^(?![\\s\\S]*(?:不需要|无需|不要|不用).{0,12}(?:跨会话|分阶段))(?=[\\s\\S]*(?:研究|调研))(?=[\\s\\S]*(?:对比|分析))(?=[\\s\\S]*(?:实施|交付))(?=[\\s\\S]*验收)(?=[\\s\\S]*(?:分阶段|多阶段))(?=[\\s\\S]*跨会话)(?=[\\s\\S]*(?:直到|直至)(?:全部|完整)?完成)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "codex-task-transition",
+      "domain": "long-horizon-coordination",
+      "event": "explicit_codex_delegation_task_transition",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 99,
+      "routingPriority": 720,
+      "target": "workflows/codex-task-transition.md",
+      "when": "A valid Codex delegation envelope explicitly authorizes creating a fresh task and beginning the delegated work. This transport boundary is independent of the long-horizon overlay: the source task remains the stable initiative anchor and the recipient is one bounded child task.",
+      "promptPatterns": [
+        "<codex_delegation\\b[\\s\\S]*?(?:明确授权|明确允许|explicitly\\s+authori[sz]ed|user\\s+(?:has\\s+been\\s+)?authori[sz]ed)[\\s\\S]*?(?:创建|新建|新开|create|creating|open|opening|start|starting)[\\s\\S]{0,40}(?:任务|对话|线程|task|conversation|thread)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "operator-proxy-decision-hub",
+      "domain": "long-horizon-coordination",
+      "event": "delegated_project_decision_or_operator_proxy_handoff",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 100,
+      "routingPriority": 780,
+      "target": "workflows/operator-proxy-decision-hub.md",
+      "when": "The user explicitly designates or invokes an operator proxy, user proxy, decision hub, main reasoning conversation, or equivalent role to decide a project-internal question on the user's behalf, synthesize specialist advice, or determine whether zero, one, or multiple child agents are useful. Ordinary implementation, generic discussion of authority, and a request for real legal, financial, identity, credential, third-party, or destructive external authorization do not by themselves grant proxy authority.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:操作者代理|用户代理|决策中枢|决策主脑|主脑对话|主对话))(?=[\\s\\S]*(?:代我|替我|代表我|判断|做决定|决策|授权|批准|汇总|复核|子代理|跨设备))",
+        "(?=[\\s\\S]*(?:把|将|发送|交给).{0,24}(?:前因后果|上下文|问题|方案|意见))(?=[\\s\\S]*(?:主对话|主脑|决策中枢|操作者代理))",
+        "(?=[\\s\\S]*(?:operator proxy|user proxy|decision hub|primary reasoning thread|persistent decision thread))(?=[\\s\\S]*(?:decide|approve|authori[sz]e|delegate|synthesi[sz]e|subagents?|cross[- ]device|on my behalf))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "workrules-office-task",
+      "domain": "content-localization",
+      "event": "workrules_office_task",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 101,
+      "routingPriority": 520,
+      "target": "workflows/workrules-office-task.md",
+      "when": "The user requests a bounded office transformation such as evidence to management brief, meeting notes to decisions/actions, approved intent to a formal document, policy to SOP/checklist, spreadsheet to insight report, brief to presentation, a communication draft, or an authorized document set to Knowledge Compiler intake. Generic file inspection, translation, greetings, and software/release changes are not office-primary merely because they produce a document; engineering or operations remains primary for mixed tasks.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:research|evidence|sources?|investigation|研究|调研|证据|来源|资料分析))(?=[\\s\\S]*(?:management brief|executive brief|decision brief|research brief|管理层简报|决策简报|研究简报|汇报材料|备忘录))",
+        "(?=[\\s\\S]*(?:meeting|minutes|transcript|会议|纪要|录音转写|访谈记录))(?=[\\s\\S]*(?:actions?|action items?|decisions?|owners?|due dates?|行动项|待办|决策|负责人|截止时间))",
+        "(?=[\\s\\S]*(?:policy|standard|manual|regulation|制度|政策|规范|标准|手册|规章))(?=[\\s\\S]*(?:SOP|standard operating procedure|checklist|操作流程|检查清单|执行步骤))",
+        "(?=[\\s\\S]*(?:spreadsheet|Excel|XLSX|CSV|worksheet|table data|表格|电子表格|数据表))(?=[\\s\\S]*(?:insight|trend|anomal|variance|analysis report|洞察|趋势|异常|差异|分析报告|管理报告|图表))",
+        "(?=[\\s\\S]*(?:brief|report|research findings?|outline|proposal|简报|报告|研究结论|提纲|方案))(?=[\\s\\S]*(?:presentation|slide deck|slides?|PowerPoint|PPTX?|演示文稿|演示结构|幻灯片))",
+        "(?=[\\s\\S]*(?:memo|proposal|business report|office document|formal document|备忘录|方案文档|业务报告|正式文档|办公文档))(?=[\\s\\S]*(?:draft|write|produce|revise|review|起草|撰写|制作|修订|审阅))",
+        "(?=[\\s\\S]*(?:email|announcement|notice|stakeholder update|communication package|邮件|公告|通知|干系人更新|沟通材料))(?=[\\s\\S]*(?:draft|write|prepare|revise|package|起草|撰写|准备|修订|整理))",
+        "(?=[\\s\\S]*(?:release report|deployment report|handoff memo|发布报告|上线报告|交付报告|发布说明))(?=[\\s\\S]*(?:write|prepare|draft|generate|撰写|准备|起草|生成|整理))",
+        "(?=[\\s\\S]*(?:book|PDF|EPUB|document set|manual|research dossier|书籍|文档集|资料集|研究材料|制度文件))(?=[\\s\\S]*(?:internaliz|absorb|compile into (?:a )?skill|turn into (?:a )?skill|knowledge compiler|内化|吸收|沉淀|编译成技能|转成技能|知识编译))"
+      ],
+      "disabledByFacts": [
+        "workrules.enabled",
+        "route.workrules-office-task.enabled",
+        "project.modules.workrules"
+      ],
+      "invocation_policy": "evidence_triggered",
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "devspace-chatgpt-mcp-setup",
+      "domain": "developer-services",
+      "event": "devspace_chatgpt_mcp_setup",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 102,
+      "routingPriority": 480,
+      "target": "workflows/devspace-chatgpt-mcp-setup.md",
+      "when": "A task sets up, exposes, or reconnects a local DevSpace MCP server to ChatGPT through a user-owned HTTPS endpoint, Cloudflare Named Tunnel, cloudflared, or a similar reverse proxy.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:DevSpace|devspace))(?=[\\s\\S]*(?:MCP|ChatGPT|cloudflared|Cloudflare|tunnel|隧道|连接器))",
+        "(?=[\\s\\S]*(?:ChatGPT|MCP|连接器|远程 MCP))(?=[\\s\\S]*(?:DevSpace|本地开发|local DevSpace))",
+        "(?=[\\s\\S]*(?:cloudflared|Cloudflare Named Tunnel|Named Tunnel|Cloudflare 隧道|公网隧道))(?=[\\s\\S]*(?:DevSpace|MCP|ChatGPT))",
+        "(?=[\\s\\S]*(?:DevSpace|devspace|MCP|ChatGPT|连接器))(?=[\\s\\S]*(?:多台设备|多设备|不同账号|账号对齐|device.?account|multi.?account|隔离|加密|隐私|secure|private))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "\\b(?:devspace|cloudflared)\\b",
+        "\\bMCP\\b"
+      ]
+    },
+    {
+      "id": "device-daily-update",
+      "domain": "devrules-system",
+      "event": "device_daily_update_or_bootstrap",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 103,
+      "routingPriority": 0,
+      "target": "workflows/device-daily-update.md",
+      "when": "A user enables, repairs, extends, or audits the daily device-update task, bootstraps devrules on a new device (runtime locator, launcher, agent surfaces, skill governance, device baseline), or asks why a governed agent-surface capability such as the pi Goal extension is missing from the host while the module catalog is healthy.",
+      "promptPatterns": [
+        "(daily|每日|每天|定时).*(sync|同步|任务|更新|调度)",
+        "(new device|新设备|新机器|设备初始化|bootstrap)",
+        "(goal|能力|extension|扩展|投射|projection).*(missing|缺失|没接入|未接入|接入|安装)",
+        "(pi|agent surface|设备面).*(install|安装|投射|projection|同步)",
+        "device-daily-update"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": [
+        "device-daily-update",
+        "global-devrules install"
+      ]
+    },
+    {
+      "id": "super-watcher",
+      "domain": "devrules-system",
+      "event": "explicit_recoverable_mission_supervision",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 104,
+      "routingPriority": 0,
+      "target": "workflows/managed-agent-thread-orchestration.md",
+      "when": "The user explicitly asks for Super Watcher, /watcher, unattended mission supervision, recoverable work selection, or durable wait/wake continuation.",
+      "promptPatterns": [
+        "(?:Super Watcher|super-watcher|/watcher|无人值守模式|任务监督器)",
+        "(?=[\\s\\S]*(?:mission|任务|计划))(?=[\\s\\S]*(?:recover|resume|wait|wake|恢复|继续|等待|唤醒))(?=[\\s\\S]*(?:watcher|supervisor|监督|值守))"
+      ],
+      "pathPatterns": [
+        "devrules/docs/super-watcher.md",
+        "devrules/modules/super-watcher/**",
+        "devrules/hooks/pi-super-watcher-extension.ts",
+        "devrules/scripts/**/watcher*.mjs"
+      ],
+      "commandPatterns": [
+        "devrules watcher"
+      ]
+    },
+    {
+      "id": "product-version-control",
+      "domain": "product-design",
+      "event": "internal_product_versions_release_trains_and_build_lineage",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 105,
+      "routingPriority": 610,
+      "target": "workflows/product-version-control.md",
+      "when": "The project asks for internal development version planning, release trains, or tracing requirements through builds and candidates. Git branch/tag tasks alone do not trigger this association layer.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:产品|内部|开发|需求))(?=[\\s\\S]*(?:版本体系|版本控制体系|内部版本|版本规划|发布列车|发布批次|需求.{0,20}(?:构建|build).{0,20}追溯))",
+        "(?:internal (?:development |product )?versions?|release trains?|requirement.to.build (?:trace|lineage)|product version (?:control|plan|history))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "project-structure-adaptation",
+      "domain": "core-engineering",
+      "event": "existing_project_adaptation",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 106,
+      "routingPriority": 0,
+      "target": "devrules/workflows/project-directory-contracts.md",
+      "when": "An existing project needs structure and Agent-information adaptation while preserving business behavior.",
+      "promptPatterns": [
+        "(?:现有|已有|存量).{0,12}(?:项目|仓库|工程).{0,24}(?:适配|目录整理|结构整理|资料归位)",
+        "(?:适配|整理).{0,16}(?:项目|仓库).{0,16}(?:devrules|目录|结构|Agent|记忆|进度)",
+        "(?:existing[- ]project adaptation|adapt (?:an? )?existing (?:project|repository)|repository structure adaptation)",
+        "devrules directory (?:inventory|adapt-plan|adapt-apply|adapt-rollback)"
+      ],
+      "pathPatterns": [
+        "**/project-adaptation*.mjs"
+      ],
+      "commandPatterns": [
+        "devrules directory (?:inventory|adapt-plan|adapt-apply|adapt-rollback)"
+      ]
+    },
+    {
+      "id": "olares-service-access",
+      "domain": "network-operations",
+      "event": "olares_service_access",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 107,
+      "routingPriority": 640,
+      "target": "workflows/olares-service-access.md",
+      "when": "A task explicitly targets Olares service access, app entrances, host-service bridging or protocol exposure; generic subdomain/ingress/service wording does not select this provider.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*\\b(?:Olares|LarePass|olares\\.local|olares\\.com)\\b)(?=[\\s\\S]*\\b(?:deploy|expose|access|reach|route|package|install|entrance|subdomain|service|port|URL)\\b)",
+        "^(?![\\s\\S]*(?:(?:不使用|不用|不涉及|不要使用)\\s*(?:Olares|olares|LarePass)|(?:do not use|not using)\\s+(?:Olares|LarePass)))(?=[\\s\\S]*(?:Olares|olares|拉雷斯|LarePass))(?=[\\s\\S]*(?:访问|部署|暴露|打包|安装|子域名|入口|端口|服务|URL))"
+      ],
+      "pathPatterns": [
+        "**/OlaresManifest.yaml",
+        "**/OlaresManifest.yml",
+        "**/workflows/olares-service-access.md"
+      ],
+      "commandPatterns": [
+        "\\bolares-cli\\b",
+        "\\bkubectl\\s+get\\s+applications\\.app\\.bytetrade\\.io\\b"
+      ]
+    },
+    {
+      "id": "ui-dissatisfaction-diagnosis",
+      "domain": "product-design",
+      "event": "ui_dissatisfaction",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 108,
+      "routingPriority": 750,
+      "target": "workflows/design-refactor-existing-project.md",
+      "when": "The user expresses dissatisfaction with current UI appearance, coherence or repeated visual rework. Diagnose both project-standard conformance and visual direction, then follow the existing UI execution and refactor owners within current authority.",
+      "promptPatterns": [
+        "(?:UI|界面|页面|视觉|设计语言).{0,32}(?:不满意|不好看|难看|丑|不统一|不一致|没设计感|没有设计感|缺乏设计感|没有效果|反复调整|总在调|不符合.*标准)",
+        "(?:不满意|不好看|难看|不统一|不一致).{0,24}(?:UI|界面|页面|视觉|设计语言)",
+        "\\b(?:UI|interface|screens?|pages?|visual design)\\b.{0,48}\\b(?:ugly|generic|inconsistent|unpolished|disappointing|unsatisfactory)\\b",
+        "\\b(?:unhappy|dissatisfied)\\b.{0,40}\\b(?:UI|interface|screens?|visual design)\\b"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "cloud-github-development",
+      "domain": "core-engineering",
+      "event": "staged_cloud_repository_research_or_delivery",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 109,
+      "routingPriority": 640,
+      "target": "workflows/cloud-github-development.md",
+      "when": "The user requests repository research or delivery through ChatGPT web, hosted agents or a cloud connector, including phase recovery. Route selection does not authorize code changes, PR publication or a scheduler; research-only requests remain research-only.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:不要|不使用|不用|do not use|don.t use).{0,30}(?:云开发|cloud (?:GitHub )?development|ChatGPT.{0,8}(?:网页|web)))(?=[\\s\\S]*(?:ChatGPT.{0,12}(?:网页|web)|网页端|云端|hosted agent|cloud connector|cloud GitHub development))(?=[\\s\\S]*(?:云开发|分阶段|续推|阶段恢复|Draft PR|pull request|cloud development|resume.{0,20}phase))",
+        "^(?![\\s\\S]*(?:不要|不使用|不用|do not use|don.t use).{0,30}(?:云开发|cloud (?:GitHub )?development|ChatGPT.{0,8}(?:网页|web)))(?=[\\s\\S]*(?:云开发|cloud GitHub development))(?=[\\s\\S]*(?:GitHub|仓库|repository|repo|PR|交付|吸收))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "game-promotion",
+      "domain": "game-development",
+      "event": "game_promotion_preparation",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 110,
+      "routingPriority": 710,
+      "target": "workflows/game-promotion.md",
+      "when": "A game or prototype needs a public-facing promotion package, including Steam/store materials, promotional copy, screenshots, capsule or key art, gameplay capture, a trailer or short-form edit, or a building-in-public update.",
+      "promptPatterns": [
+        "(?![\\s\\S]*(?:Steam|store).{0,24}(?:API|SDK|integration|接口|接入|代码))(?=[\\s\\S]*(?:game|游戏))(?=[\\s\\S]*(?:promotion|promotional|marketing|宣发|宣传|推广|营销|Steam|store page|商店页|trailer|预告片|screenshot|截图|gameplay capture|screen recording|录屏|video edit|视频剪辑|building in public|公开开发))",
+        "(?![\\s\\S]*(?:Steam|store).{0,24}(?:API|SDK|integration|接口|接入|代码))(?=[\\s\\S]*(?:Steam|store page|商店页|trailer|预告片|gameplay capture|screen recording|录屏|video edit|视频剪辑|building in public|公开开发))(?=[\\s\\S]*(?:game|游戏))"
+      ],
+      "pathPatterns": [
+        "**/{game-promotion,gameplay-capture,store-assets,building-public,trailers}/**"
+      ],
+      "commandPatterns": [
+        "\\b(?:ffmpeg|ffprobe|obs|screen recording)\\b|录屏|视频剪辑|Steam"
+      ]
+    },
+    {
+      "id": "prd-authoring",
+      "domain": "product-design",
+      "event": "product_prd_authoring",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 111,
+      "routingPriority": 640,
+      "target": "workflows/prd-authoring.md",
+      "when": "A product idea exists but no Approved PRD does, or the human asks to draft, review, or approve a PRD and upfront conventions.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:PRD|product requirements? doc(?:ument)?|requirements? doc(?:ument)?|product spec))(?=[\\s\\S]*(?:draft|write|author|prepare|interview|review|approve))",
+        "(?=[\\s\\S]*(?:PRD|产品需求文档|需求文档|产品规格))(?=[\\s\\S]*(?:起草|撰写|编写|拟|评审|审阅|批准|过一遍|讨论.{0,8}需求))(?![\\s\\S]*根据.{0,20}(?:PRD|需求文档).{0,20}(?:开发|迭代))",
+        "(?:写|整理|梳理)(?:成|一份|个|一个|份|下)?[^，,。；;\\n]{0,12}(?:PRD|产品需求文档|需求文档|需求说明)"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/prd-authoring.md"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "post-launch-operating-reflux",
+      "domain": "product-design",
+      "event": "product_post_launch_operating_reflux",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 112,
+      "routingPriority": 630,
+      "target": "workflows/post-launch-operating-reflux.md",
+      "when": "A launched product needs operating evidence collected, mapped to PRD success criteria, and refluxed into product decisions.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:launched|live|in production|post-launch|after (?:the )?launch|store listing|production (?:metrics|health|data)))(?=[\\s\\S]*(?:operat(?:e|ing|ion)|review|health|metrics|analytics|crash|retention|ratings?|reviews?|growth|reflux|feedback loop))",
+        "(?=[\\s\\S]*(?:已上线|上线(?:后|之后|了|以来)|上线.{0,6}(?:天|周|个月|年)|发布(?:后|之后)|线上运营))(?=[\\s\\S]*(?:运营|复盘|回顾|数据|指标|分析|健康|崩溃|留存|评分|评价|增长|反馈|回流))(?![\\s\\S]*(?:还没上线|尚未上线|上线前|发布前))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/post-launch-operating-reflux.md"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "resident-operator-supervision",
+      "domain": "long-horizon-coordination",
+      "event": "device_resident_unattended_continuation_or_operator_residency",
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "order": 113,
+      "routingPriority": 760,
+      "target": "workflows/resident-operator-supervision.md",
+      "when": "The user asks to keep their own long-running Agent work alive on a device, to continue or advance stalled sessions without repeatedly typing 'continue', to have a device-resident proxy push tasks forward, or invokes the resident operator commands or its device scheduler. A single stalled turn, an ordinary bounded task, a live session whose active Goal is already owned by the in-session kernel, and read-only repositories do not by themselves activate unattended adoption.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:常驻|保活|驻留|无人值守|自动续跑|自动接续|替(?:我|用户)(?:说|点)?(?:一声)?(?:继续|接续)))(?=[\\s\\S]*(?:代理|Agent|设备|会话|任务|Goal|目标))",
+        "(?=[\\s\\S]*(?:resident\\s*(?:operator|agent)|keep[- ]?alive|keep\\s+tasks?\\s+alive|auto[- ]?continu(?:e|ation)|unattended))(?=[\\s\\S]*(?:continu|advance|task|session|goal|agent|device))",
+        "\\bdevrules\\s+resident\\b",
+        "(?=[\\s\\S]*(?:代理|Agent|resident))(?=[\\s\\S]*(?:自主研究|主动思考.{0,12}(?:学习|研究)|模糊.{0,8}(?:意图|目标)|autonomous research|research mode))",
+        "(?=[\\s\\S]*(?:会话|任务|对话).{0,24}(?:停了|停下来|停滞|中断|挂起))(?=[\\s\\S]*(?:继续|推进|唤醒|接续|恢复))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "trading-domain",
+      "domain": "trading-domain",
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "order": 118,
+      "routingPriority": 0,
+      "target": "devrules/rules/trading-domain-boundary.md",
+      "when": "The work concerns trading itself — markets, venues, instruments, contract identity, sources, research, backtesting, simulation, execution, approvals, risk, reconciliation, accounting, or market monitoring — rather than general engineering.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:交易|量化|回测|行情|持仓|撮合|下单|风控|对账|资金费率|合约地址|代币|链上))(?=[\\s\\S]*(?:策略|系统|平台|产品|数据|监控|分析|执行|风险|收益|仓位|登记表|身份))",
+        "(?=[\\s\\S]*(?:trading|quant|backtest|market data|position|execution|reconciliation))(?=[\\s\\S]*(?:strateg|system|platform|product|monitor|risk|venue|instrument))",
+        "(?=[\\s\\S]*(?:加密|美股|证券|期货|现货|crypto|equit|securit|futures|spot))(?=[\\s\\S]*(?:价格|报价|行情|price|quote|venue|交易所|exchange))",
+        "(?=[\\s\\S]*(?:价差|基差|溢价|折价|basis|premium|discount))(?=[\\s\\S]*(?:代币|美股|标的|token|equity|instrument))"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    },
+    {
+      "id": "project-showcase",
+      "domain": "product-design",
+      "event": "repository_showcase_page_generation_or_refresh",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 119,
+      "routingPriority": 640,
+      "target": "workflows/project-showcase.md",
+      "when": "The user asks for a repository- or system-level showcase page — a self-contained HTML overview that tells the project's story to investors or decision makers and explains its architecture, modules and flows to builders — or to refresh such a page for a new release.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:eli5|visual-explainer))(?=[\\s\\S]*(?:展示页|全景页|全景展示|展示网页|介绍页|项目主页|系统全景|showcase))(?=[\\s\\S]*(?:仓库|项目|系统|repo|repository|产品))",
+        "^(?![\\s\\S]*(?:eli5|visual-explainer))(?=[\\s\\S]*(?:投资(?:机构|人|方)|融资|路演|pitch|investor))(?=[\\s\\S]*(?:架构|技术|模块|architecture))(?=[\\s\\S]*(?:HTML|html|网页|页面|page))",
+        "^(?![\\s\\S]*(?:eli5|visual-explainer))[\\s\\S]*(?:(?:project|system|repository|repo)[ -]showcase|showcase (?:page|site) for (?:the|this|my|our) (?:repo|repository|project|system))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/project-showcase.md",
+        "**/docs/showcase/content.json",
+        "**/docs/showcase/index.html",
+        "**/docs/system-showcase/content.json"
+      ],
+      "commandPatterns": []
+    },
+    {
+      "id": "website-reconstruction",
+      "domain": "product-design",
+      "event": "website_reconstruction",
+      "kind": "workflow",
+      "impactScope": "local",
+      "order": 200,
+      "routingPriority": 710,
+      "target": "workflows/website-reconstruction.md",
+      "when": "Rebuild the visible website experience from a live URL or identified website, including route/state/resource coordination and actual project implementation; not source research or git clone.",
+      "promptPatterns": [
+        "^(?!\\s*(?:(?:请帮我|麻烦看下[，,]?|请|帮我|please\\s+|could you help(?::|\\s+to)?\\s*)\\s*)*(?:深度|深入)?(?:研究|分析|调研))(?![\\s\\S]*(?:只(?:做|需|要)?(?:研究|分析|调研)|仅(?:做)?(?:研究|分析|调研)|不要(?:实现|开发|复刻|克隆)|不(?:需要|要)写代码|git\\s+clone))(?=[\\s\\S]*(?:https?://(?!\\S+\\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|\\s|$))|(?:这个|该|现有|参考)(?:网站|网页)|网站克隆|网页复刻))(?=[\\s\\S]*(?:克隆|复刻|还原|重建|复制))",
+        "^(?!\\s*(?:(?:please\\s+|could you help(?::|\\s+to)?\\s*|请帮我|麻烦看下[，,]?|请|帮我)\\s*)*(?:research|analy[sz]e|explain|review)\\b)(?![\\s\\S]*(?:research[ -]only|only (?:research|analy[sz]e)|do not (?:build|implement|clone|rebuild)|git\\s+clone))(?=[\\s\\S]*(?:https?://(?!\\S+\\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|\\s|$))|(?:this|that|existing|reference) (?:website|site|web ?page)))(?=[\\s\\S]*\\b(?:clone|rebuild|replicate|recreate|reproduce)\\b)",
+        "^(?:请|帮我|please\\s+)?(?:克隆网站|复刻网站|重建网站|clone website|rebuild website)(?:\\s|[：:]|$)"
+      ],
+      "pathPatterns": [],
+      "commandPatterns": []
+    }
+  ]
+}

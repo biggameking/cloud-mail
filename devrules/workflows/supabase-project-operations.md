@@ -17,11 +17,26 @@ deploys, audits, or removes Supabase resources. Read
 inventory, environment-file, selection-group, preflight, deployment, and
 verification contract. Run `developer-service-configuration-governance.md`
 first for account, project, credential, environment, consumer, reuse, and
-lifecycle decisions. This workflow owns Supabase operations;
-`supabase-edge-function-deploy.md` owns the smaller targeted Edge Function
-deployment procedure.
+lifecycle decisions. This workflow is the Supabase coordinator. When a selected
+Supabase PAT, OAuth credential, or other API secret value must be captured,
+stored, or activated, invoke `developer-service-api-credential-automation.md`
+as a leaf, receive its non-secret result, then continue Supabase identity
+readback here. `supabase-edge-function-deploy.md` owns the smaller targeted
+Edge Function deployment procedure.
 
 ## Required Project Record
+
+Every registered project that contains Supabase usage also keeps a lightweight
+`project.serviceAccounts` entry for the exact device, with the explicit
+non-secret login email/label and optional browser profile references. Maintain
+that entry with `devrules projects service-account set`; it is separate from
+the detailed project/resource inventory below and never contains the Supabase
+URL key, service-role key, PAT, or any other credential value.
+
+Authenticated Supabase remote automation requires the provider-scoped managed
+binding described by the core workflow. If it is absent, discover the exact
+organization/project through the resumable missing-binding bootstrap before
+any remote write.
 
 Follow the core inventory contract. The Supabase-specific non-secret fields
 for `devrules/memory/developer-services-inventory.md` are:
@@ -45,6 +60,10 @@ Supabase project URLs, public keys, server keys, management tokens, database
 URLs, and integration credentials follow the core `.env.local`/`.env`
 contract. After resolving a multi-account profile, verify the active project
 reference and URL.
+Keep a long-lived management PAT in the encrypted credential authority and
+inject `SUPABASE_ACCESS_TOKEN` only into the bounded CLI/API process. Accept
+Supabase CLI native credential storage only after verifying that it did not
+fall back to a plaintext token file.
 
 ## Identity And Credential Lanes
 
@@ -55,6 +74,31 @@ reference and URL.
 | Management automation | Supabase personal access token or approved management credential | CLI, CI, Management API automation | Bind to the explicit operator/service identity and automation purpose; never use as an application runtime credential. |
 | Database administration | Direct or pooler database URL/password | Migration runner, backup/restore, approved server component | Project and environment specific; distinguish direct, session-pooler, and transaction-pooler use. |
 | Integration secret | Webhook authorization token, SMTP/API credential, OAuth client secret | Named function or provider integration | One explicit purpose and environment unless provider scope proves safe sharing. |
+
+### Management credential bootstrap
+
+- A Supabase PAT is a long-lived user credential with that user's Management
+  API privileges, not a project runtime key. Create/manage it from the exact
+  account token page, then hand the one-time value to the credential leaf
+  without Agent-visible extraction.
+- Prefer scoped, short-lived OAuth2 for a third-party application acting on
+  behalf of users. Keep its consent scopes and refresh-token authority separate
+  from direct operator automation.
+- A project-scoped organization role can narrow what its user can see or
+  change, but the automation record must still name the user/account,
+  organization, explicit project refs, purpose, and consumers.
+- After capture, use CLI/Management API for routine work and read back the
+  organization/project identity. `401`, `403`, a wrong project ref, or a broken
+  local adapter is not a browser fallback.
+- Reuse a healthy in-app Dashboard session for the one-time discovery/token
+  bootstrap. If login invokes Touch ID, a passkey, MFA, or another native
+  prompt, set the bootstrap to `awaiting-user-presence`, preserve the page, and
+  resume after the account holder completes it. Never automate the prompt or
+  switch accounts/Chrome profiles to avoid it.
+- Once the PAT or approved OAuth profile is stored securely and identity
+  readback passes, routine project discovery and management uses CLI/Management
+  API. The Dashboard session remains a bounded bootstrap/manual lane, not the
+  durable automation credential.
 
 Use canonical application variable names, such as a project URL plus a
 client-public key and a separately named server-secret key. Multi-account local
@@ -97,7 +141,9 @@ Treat versioned migrations in the repository as the schema source of truth.
    project, then establish a clean migration baseline.
 2. Create a forward migration for each schema, function, trigger, extension,
    grant, RLS policy, seed-contract, or storage-policy change.
-3. Test from a clean local reset or isolated branch when available. Run schema,
+3. Test from a clean local reset on the configured default branch. Use an
+   isolated branch only under `rules/git-topology-minimization.md`; prefer an
+   isolated local database/environment over extra Git topology. Run schema,
    application, RLS, and generated-type checks.
 4. Review destructive operations, data transforms, locking risk, backup
    readiness, and the forward-repair plan before production.
@@ -182,5 +228,8 @@ The core Done Criteria apply, plus:
 - [Supabase database migrations](https://supabase.com/docs/guides/deployment/database-migrations)
 - [Supabase production checklist](https://supabase.com/docs/guides/deployment/going-into-prod)
 - [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
+- [Supabase Management API authentication](https://supabase.com/docs/reference/api/getting-started)
+- [Supabase organization and project access control](https://supabase.com/docs/guides/platform/access-control)
+- [Supabase CLI authentication and credential storage](https://supabase.com/docs/reference/cli/supabase-orgs-list)
 
-Last updated: 2026-07-19
+Last updated: 2026-07-28

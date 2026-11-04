@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "happy-path",
+  "kind": "happy-path",
+  "title": "Research Trace: Happy Path",
+  "surface": "research-workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "idle",
+      "actor": "system",
+      "statusText": "Research Trace — Idle",
+      "component": "trace-timeline"
+    },
+    {
+      "state": "queued",
+      "actor": "agent",
+      "statusText": "Research Trace — Queued",
+      "component": "trace-timeline"
+    },
+    {
+      "state": "connecting",
+      "actor": "system",
+      "statusText": "Research Trace — Connecting",
+      "component": "trace-timeline"
+    },
+    {
+      "state": "streaming",
+      "actor": "agent",
+      "statusText": "Research Trace — Streaming",
+      "component": "trace-timeline"
+    },
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Research Trace — Executing",
+      "component": "trace-timeline",
+      "action": "start-research"
+    },
+    {
+      "state": "succeeded",
+      "actor": "agent",
+      "statusText": "Research Trace — Succeeded",
+      "component": "trace-timeline",
+      "renderer": "research-report"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-template",
+  "structuralFamily": "replace-with-reviewed-structural-family",
+  "hierarchyStrategy": "replace-with-reviewed-hierarchy-strategy",
+  "typographyRoles": {},
+  "paletteLogic": {},
+  "componentVoice": {},
+  "materialAndImagery": {},
+  "motionLanguage": {},
+  "signatureMove": "replace-with-product-specific-signature-move",
+  "antiReference": "replace-with-explicit-anti-reference",
+  "implementationRisk": {},
+  "sourceMechanisms": []
+}

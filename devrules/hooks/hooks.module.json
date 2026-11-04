@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 3,
+  "description": "Template-owned conditional routes supplied by capability modules. Project hooks.local.json may override the same id without changing the shared generated routing catalog.",
+  "hooks": [
+    {
+      "id": "design-intelligence-hub",
+      "domain": "product-design",
+      "order": 810000,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "outputs": [
+        "strict Design Hub contract, authority-current Design Brief, deterministic Design Intent, rights-aware knowledge receipt, unselected direction candidate set, or create-only Session plan"
+      ],
+      "verification": [
+        "scripts/design-hub-contract-selftest.mjs",
+        "scripts/design-hub-cli-selftest.mjs",
+        "scripts/design-hub-routing-selftest.mjs",
+        "scripts/design-hub-module-selftest.mjs",
+        "scripts/design-hub-intent-contract-selftest.mjs",
+        "scripts/design-hub-intent-selftest.mjs",
+        "scripts/design-hub-intent-cli-selftest.mjs",
+        "scripts/design-hub-intent-module-selftest.mjs",
+        "scripts/design-hub-knowledge-contract-selftest.mjs",
+        "scripts/design-hub-knowledge-retrieval-selftest.mjs",
+        "scripts/design-hub-knowledge-real-catalog-selftest.mjs",
+        "scripts/design-hub-source-governance-selftest.mjs",
+        "scripts/design-hub-clean-room-selftest.mjs",
+        "scripts/design-hub-knowledge-cli-selftest.mjs",
+        "scripts/design-hub-knowledge-module-selftest.mjs",
+        "scripts/design-hub-knowledge-routing-selftest.mjs",
+        "scripts/design-hub-direction-contract-selftest.mjs",
+        "scripts/design-hub-direction-synthesis-selftest.mjs",
+        "scripts/design-hub-direction-workspace-selftest.mjs",
+        "scripts/design-hub-direction-cli-selftest.mjs",
+        "scripts/design-hub-direction-module-selftest.mjs"
+      ],
+      "invocation_policy": "default_standard",
+      "routingPriority": 790,
+      "event": "design_intelligence_hub_contract_source_session_intent_knowledge_or_direction_work",
+      "when": "The user explicitly asks to inspect, implement, validate, or use the Design Intelligence Hub, source registry, strict contracts, storage policy, Design Brief, Design Session, deterministic Design Intent, design knowledge retrieval, source freshness, clean-room design mechanisms, or Phase 3 direction candidate compilation.",
+      "promptPatterns": [
+        "(?:Design Intelligence Hub|Design Hub|design-hub(?![/\\\\])|Design Intent|design knowledge retrieval|direction candidates|clean-room design|设计智能中枢|设计中枢|美学中枢|审美中枢|设计意图|设计知识检索|方向候选|设计方向编译|净室设计)",
+        "(?=[\\s\\S]*(?:design|设计|UI|视觉))(?=[\\s\\S]*(?:source registry|source atlas|knowledge retrieval|direction candidates|structural diversity|ontology|freshness|clean-room|来源注册|来源目录|知识检索|方向候选|结构差异|本体|新鲜度|净室))",
+        "(?=[\\s\\S]*(?:visual design|interface design|UI design|视觉设计|界面设计|设计意图|设计中枢|Design Hub|Design Intelligence Hub))(?=[\\s\\S]*(?:contract|schema|storage policy|session bundle|intent graph|retrieval receipt|candidate set|合同|契约|模式|存储边界|会话包|意图图|检索凭据|候选集))(?=[\\s\\S]*(?:hub|中枢|devrules))"
+      ],
+      "pathPatterns": [
+        "design-hub/*.json",
+        "devrules/design-hub/*.json",
+        "docs/design-hub/**",
+        "modules/design-intelligence-hub/**",
+        "modules/design-intent-compiler/**",
+        "modules/design-knowledge-retrieval/**",
+        "modules/design-direction-synthesis/**",
+        "rules/design-intelligence-hub.md",
+        "rules/design-intent-compiler.md",
+        "rules/design-knowledge-retrieval.md",
+        "rules/design-direction-synthesis.md",
+        "workflows/design-hub-session.md",
+        "workflows/design-intent-compilation.md",
+        "workflows/design-knowledge-retrieval.md",
+        "workflows/design-direction-synthesis.md",
+        "templates/design-hub/**",
+        "scripts/devrules-lib/design-hub/**",
+        "scripts/devrules-lib/design-hub-command.mjs",
+        "scripts/design-hub-direction.mjs",
+        "scripts/design-hub-*-selftest.mjs",
+        "hooks/hooks.module.json"
+      ],
+      "read": [
+        {
+          "target": "rules/design-intelligence-hub.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-intent-compiler.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-knowledge-retrieval.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-direction-synthesis.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "direction|candidate|structural diversity|方向|候选|结构差异",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "workflows/design-hub-session.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "session|会话|report bundle|报告包",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "workflows/design-intent-compilation.md",
+          "activation": "always"
+        },
+        {
+          "target": "workflows/design-knowledge-retrieval.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "knowledge|retrieval|source|ontology|freshness|clean-room|知识|检索|来源|本体|新鲜度|净室",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "workflows/design-direction-synthesis.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "direction|candidate|multiple directions|方向|候选|多套方案",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "docs/design-hub/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/foundation-status.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/intent-compiler-status.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/knowledge-retrieval-status.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "knowledge|retrieval|source|知识|检索|来源",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "docs/design-hub/direction-candidates-status.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "direction|candidate|方向|候选",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "design-hub/source-registry.json",
+          "activation": "always"
+        },
+        {
+          "target": "design-hub/storage-policy.json",
+          "activation": "always"
+        },
+        {
+          "target": "design-hub/knowledge-registry.json",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "knowledge|retrieval|source|direction|知识|检索|来源|方向",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "design-hub/ontology-crosswalk.json",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "knowledge|retrieval|ontology|direction|知识|检索|本体|方向",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "the target repository's product truth, project design authority, production UI, component owners, authentic content, and current runtime evidence",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "session|brief|intent|knowledge|direction|project|product|surface|会话|项目|产品|页面|界面|意图|知识|方向",
+            "flags": "i"
+          }
+        }
+      ],
+      "run": [
+        "devrules design-hub status --repo <repo> --json before project-bound work",
+        "devrules design-hub source list --json or source inspect --id <source-id> --json for metadata-only source review",
+        "devrules design-hub source freshness --as-of <YYYY-MM-DD> --json before relying on time-bounded sources",
+        "devrules design-hub brief --repo <repo> --input <brief.json> --json before Design Intent compilation",
+        "devrules design-hub intent compile --repo <repo> --input <brief.json> --json for deterministic read-only intent",
+        "devrules design-hub knowledge status --json before retrieval",
+        "devrules design-hub knowledge retrieve --input <query.json> [--project-input <project-knowledge.json>] --json for bounded mechanisms",
+        "devrules design-hub-direction compile --request <request.json> --intent <intent.json> --knowledge <knowledge-receipt.json> --json for Phase 3 candidates",
+        "devrules design-hub session init --repo <repo> --input <brief.json> --session-id <id> --json before any explicit --apply"
+      ],
+      "workflows": [
+        {
+          "target": "design-intent-compilation.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "design-knowledge-retrieval.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "knowledge|retrieval|source|ontology|freshness|clean-room|知识|检索|来源|本体|新鲜度|净室",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "design-direction-synthesis.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "direction|candidate|multiple directions|方向|候选|多套方案",
+            "flags": "i"
+          }
+        },
+        {
+          "target": "design-hub-session.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "session|会话|report bundle|报告包",
+            "flags": "i"
+          }
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "resolve-design-hub-phase-boundary",
+            "description": "Confirm that design.hub-contract@1, design.intent@1, design.knowledge-retrieval@1, and design.direction-synthesis@1 are implemented while critique, pairwise preference learning, project compilation, and portfolio evolution remain unavailable.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "resolve-current-project-authorities",
+            "description": "Bind project work to current product and project design authority digests without promoting a Hub report, Intent projection, retrieval result, or candidate set to authority.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "preserve-unresolved-design-decisions",
+            "description": "Keep product, design, content, state, platform, and ownership questions explicit; do not replace them with generic defaults or accidental UI.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          },
+          {
+            "id": "enforce-knowledge-rights-fit-and-freshness",
+            "description": "Keep blocked sources excluded, research/stale sources opt-in, notFor as an exclusion, project authority first, and external source bytes unavailable.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "no-knowledge-retrieval"
+            ]
+          },
+          {
+            "id": "enforce-direction-same-content-and-unselected-boundary",
+            "description": "When Phase 3 runs, bind every candidate to the same content/state/viewport locks, enforce macrostructure plus three-axis diversity, and keep the set unselected and outside project authority.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "no-direction-synthesis"
+            ]
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "design-hub-contract-intent-knowledge-and-direction-proof",
+            "description": "Current strict-schema, source-integrity, storage-boundary, authority-discovery, deterministic-intent, real-catalog retrieval, rights, freshness, clean-room, direction diversity, anti-template, device-private workspace, CLI, routing, and module evidence for the affected scope.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "read-only-analysis"
+            ]
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "experimental",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "id": "design-direction-exploration",
+      "domain": "product-design",
+      "order": 810001,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "ui-design-standards"
+      ],
+      "outputs": [
+        "authority-current Design Brief, deterministic Design Intent, rights-aware mechanism receipt, and two or three same-content unselected structurally distinct direction candidates"
+      ],
+      "verification": [
+        "scripts/design-hub-routing-selftest.mjs",
+        "scripts/design-hub-intent-selftest.mjs",
+        "scripts/design-hub-knowledge-retrieval-selftest.mjs",
+        "scripts/design-hub-knowledge-real-catalog-selftest.mjs",
+        "scripts/design-hub-direction-selftest.mjs",
+        "scripts/ui-visual-quality-selftest.mjs"
+      ],
+      "invocation_policy": "default_standard",
+      "routingPriority": 680,
+      "event": "open_high_impact_or_flagship_design_direction_work",
+      "when": "A new product primary surface, flagship experience, broad visual redesign, or materially open high-impact design direction needs authority-bound intent, rights-safe mechanism retrieval, two or three structurally distinct candidates, product specificity, signature moves, and explicit anti-references. Ordinary established UI maintenance and exact reference reproduction are excluded.",
+      "promptPatterns": [
+        "(?![\\s\\S]*(?:pixel[ -]?perfect|high[ -]?fidelity|exact reproduction|clone the screenshot|Figma reproduction|截图复刻|像素级|高保真还原|按图还原))(?=[\\s\\S]*(?:new product|new app|main interface|primary screen|flagship|major redesign|broad redesign))(?=[\\s\\S]*(?:design direction|multiple directions|2[-–— ]?3 directions|structurally distinct|signature move|product specificity|anti-reference))",
+        "(?![\\s\\S]*(?:像素级|高保真|复刻截图|还原截图|Figma还原|按图复刻))(?=[\\s\\S]*(?:新产品|新应用|主界面|主屏|旗舰体验|重大改版|整体重构|广泛重构))(?=[\\s\\S]*(?:设计方向|多个方向|多套方案|2[-–—到至 ]?3个方向|结构差异|标志性动作|产品辨识度|反参考))",
+        "(?=[\\s\\S]*(?:新产品|新应用|主界面|主屏))(?=[\\s\\S]*(?:设计|改版))(?=[\\s\\S]*(?:两|三|多|2|3)(?:种|套|个)[^。；\\n]{0,20}(?:候选方案|设计方案|结构不同|结构差异))"
+      ],
+      "read": [
+        {
+          "target": "rules/design-intelligence-hub.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-intent-compiler.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-knowledge-retrieval.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-direction-synthesis.md",
+          "activation": "always"
+        },
+        {
+          "target": "workflows/design-intent-compilation.md",
+          "activation": "always"
+        },
+        {
+          "target": "workflows/design-knowledge-retrieval.md",
+          "activation": "always"
+        },
+        {
+          "target": "workflows/design-direction-synthesis.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/agent-workflows.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/evaluation-and-preference-learning.md",
+          "activation": "always"
+        },
+        {
+          "target": "design-hub/storage-policy.json",
+          "activation": "always"
+        },
+        {
+          "target": "the target project's product/IA truth, approved design authority, production UI and authentic content fixtures",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules design-hub status --repo <repo> --json",
+        "devrules design-hub brief --repo <repo> --input <brief.json> --json",
+        "devrules design-hub intent compile --repo <repo> --input <brief.json> --json",
+        "devrules design-hub knowledge retrieve --input <query.json> [--project-input <project-knowledge.json>] --json",
+        "author two or three candidate seeds with the selected UI-quality Skill using one immutable content lock",
+        "devrules design-hub-direction compile --request <request.json> --intent <intent.json> --knowledge <knowledge-receipt.json> --json",
+        "devrules design-hub-direction workspace plan --candidate-set <candidate-set.json> --workspace-root <device-private>/design-hub/candidates --created-at <ISO> --json before any workspace write"
+      ],
+      "workflows": [
+        {
+          "target": "design-intent-compilation.md",
+          "activation": "always"
+        },
+        {
+          "target": "design-knowledge-retrieval.md",
+          "activation": "always"
+        },
+        {
+          "target": "design-direction-synthesis.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "ui-visual-quality",
+            "alternatives": [
+              "frontend-design",
+              "design-taste-frontend"
+            ],
+            "requiredAt": "activation",
+            "reason": "The UI-quality method authors product-specific direction seeds and later fresh-render work; Phase 3 mechanically compiles, constrains and isolates candidates but does not approve them."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "author-authentic-design-brief",
+            "description": "Define primary task, authentic content, hierarchy, states, viewports, protected behavior, current owners, open questions, signature intent, and anti-references before direction work.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "compile-authority-current-design-intent",
+            "description": "Compile a deterministic open/high-impact Intent from the current Brief and authority graph before direction work.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "retrieve-rights-safe-design-mechanisms",
+            "description": "Retrieve only fit-compatible, rights-safe, fresh or explicitly opted-in mechanisms; project authority remains first.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "lock-comparable-direction-content",
+            "description": "Use one immutable content, state, viewport, locale, appearance and protected-behavior lock for every candidate.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "compile-structurally-distinct-direction-candidates",
+            "description": "Compile two or three candidates that differ on at least three semantic axes including macrostructure and pass generic-copy, fake-metric, gradient, containment, owner, rights and risk checks.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "preserve-unselected-candidate-boundary",
+            "description": "Keep all candidates unselected, candidate-only, device-private and outside project authority; do not claim critique, preference learning or runtime acceptance.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "high-impact-design-direction-candidate-proof",
+            "description": "Evidence that current authority and Intent govern scope, Phase 2 mechanisms are rights-safe, all candidates share one content lock, every pair passes macrostructure plus three-axis diversity, anti-template checks pass, the workspace is device-private, and project writes remain zero.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "experimental",
+      "decision_owner": "project",
+      "side_effects": "local"
+    }
+  ]
+}

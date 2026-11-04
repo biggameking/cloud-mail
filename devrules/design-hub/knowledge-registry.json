@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-knowledge-registry",
+  "capability": "design.knowledge-retrieval@1",
+  "defaultRightsMode": "reference-only",
+  "catalogs": [
+    {
+      "id": "visual-taxonomy",
+      "owner": "design-knowledge",
+      "path": "design-hub/knowledge/taxonomy.json",
+      "normalizer": "taxonomy",
+      "rightsMode": "reference-index",
+      "status": "current",
+      "priority": 620,
+      "fit": [
+        "cross-language visual classification",
+        "query expansion",
+        "mechanism vocabulary"
+      ],
+      "notFor": [
+        "product truth",
+        "automatic art direction"
+      ]
+    },
+    {
+      "id": "visual-recipes",
+      "owner": "design-knowledge",
+      "path": "design-hub/knowledge/recipe-catalog.json",
+      "normalizer": "recipes",
+      "rightsMode": "original",
+      "status": "current",
+      "priority": 760,
+      "fit": [
+        "production recipe",
+        "quality contract",
+        "portable design mechanism"
+      ],
+      "notFor": [
+        "project authority",
+        "one-size-fits-all template"
+      ]
+    },
+    {
+      "id": "style-presets",
+      "owner": "design-knowledge",
+      "path": "design-hub/knowledge/style-presets.json",
+      "normalizer": "style-presets",
+      "rightsMode": "original",
+      "status": "current",
+      "priority": 720,
+      "fit": [
+        "semantic visual preset",
+        "portable mechanism",
+        "cross-target style research"
+      ],
+      "notFor": [
+        "artist imitation",
+        "automatic product identity"
+      ]
+    },
+    {
+      "id": "design-styles",
+      "owner": "design-styles",
+      "path": "design-hub/styles/catalog.json",
+      "normalizer": "design-styles",
+      "rightsMode": "original",
+      "status": "current",
+      "priority": 820,
+      "fit": [
+        "reviewed Design Pack",
+        "style DNA",
+        "implementation-aware visual direction"
+      ],
+      "notFor": [
+        "universal devrules house style",
+        "blind cross-product reuse"
+      ]
+    },
+    {
+      "id": "experience-packs",
+      "owner": "experience-packs",
+      "path": "design-hub/experience-packs/catalog.json",
+      "normalizer": "experience-packs",
+      "rightsMode": "original",
+      "status": "current",
+      "priority": 840,
+      "fit": [
+        "interaction topology",
+        "state and recovery pattern",
+        "experience architecture"
+      ],
+      "notFor": [
+        "visual identity replacement",
+        "decorative interaction"
+      ]
+    },
+    {
+      "id": "external-source-atlas",
+      "owner": "design-hub",
+      "path": "docs/design-hub/source-atlas.json",
+      "normalizer": "source-atlas",
+      "rightsMode": "reference-only",
+      "status": "current",
+      "priority": 300,
+      "fit": [
+        "standards",
+        "optional adapter research",
+        "benchmark and bibliography discovery"
+      ],
+      "notFor": [
+        "source byte ingestion",
+        "automatic dependency adoption",
+        "product identity copying"
+      ]
+    }
+  ],
+  "rankingPolicy": {
+    "ownerOrder": [
+      "project-authority",
+      "project-preference",
+      "experience-packs",
+      "design-styles",
+      "design-knowledge",
+      "canonical-standard",
+      "reference-only",
+      "research-only"
+    ],
+    "excludedStatuses": [
+      "blocked"
+    ],
+    "defaultExcludedStatuses": [
+      "research-only",
+      "benchmark-only"
+    ],
+    "staleDisposition": "exclude-unless-requested",
+    "notForDisposition": "exclude",
+    "maximumResults": 20
+  },
+  "queryPolicy": {
+    "supportedTargets": [
+      "ui",
+      "image",
+      "game-art",
+      "interaction",
+      "motion",
+      "typography",
+      "color",
+      "asset",
+      "benchmark",
+      "general"
+    ],
+    "supportedLocales": [
+      "auto",
+      "en",
+      "zh"
+    ],
+    "defaultMaxResults": 8,
+    "noNetwork": true,
+    "noSourceByteIngestion": true
+  }
+}

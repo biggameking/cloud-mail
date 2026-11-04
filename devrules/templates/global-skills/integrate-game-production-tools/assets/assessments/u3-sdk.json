@@ -1,0 +1,32 @@
+{
+  "assessment_id": "assessment.u3-sdk.31c61a83",
+  "assessment_status": "reviewed-rejected-default",
+  "integration_id": "github:smartlydressedgames/u3-sdk",
+  "repository_url": "https://github.com/SmartlyDressedGames/U3-SDK",
+  "reviewed_commit": "31c61a83cb53ef817f521e30a2de203c46094985",
+  "tree_hash": "7c6a9444d68f7d7e85c0b722d67e2b08718dafb4",
+  "license_evidence_hash": "09124acfb090945a83dc98db26e0dcee704dbd93897bd9f4f030223e6451d49c",
+  "reviewed_at": "2026-08-10",
+  "repository_roles": ["restricted-target-sdk", "unity-source"],
+  "license": {"spdx": "U3-SDK-Proprietary", "status": "reviewed", "evidence": "LICENSE.txt", "commercial": "non-commercial-PC-Mod-only"},
+  "evidence": ["LICENSE.txt", "Unity BuildMethods", "NetGen", "AssetBundle/CI reports"],
+  "hard_gates": {
+    "license_clear": true,
+    "commercial_terms_compatible": false,
+    "platform_terms_compatible": false,
+    "redistribution_terms_compatible": false,
+    "notices_attribution_pass_through_trademark": false,
+    "safe_code_loading": false,
+    "safe_paths": true,
+    "no_credential_or_data_exfiltration": false,
+    "paid_calls_approved": false,
+    "trusted_serialization": true,
+    "implementation_evidence": true,
+    "no_upstream_drift": true
+  },
+  "scores": {"relevance": 2, "maturity": 4, "automation": 3, "integration_cost": 5, "governance_risk": 5},
+  "capabilities": [
+    {"capability_id": "u3-sdk.build-and-bundle", "decision": "conditional_target", "status": "rejected", "reasons": ["special non-commercial PC Mod license; not a general game production tool"], "promotion_prerequisites": ["project is a free non-commercial PC Mod", "required notices/pass-through/trademark disclaimer", "legal review"]},
+    {"capability_id": "u3-sdk.jenkins-steam-publish", "decision": "reject", "status": "rejected", "reasons": ["remote script/token URL, Steam upload and TLS bypass are prohibited by default"], "promotion_prerequisites": ["none; keep prohibited unless policy changes"]}
+  ]
+}

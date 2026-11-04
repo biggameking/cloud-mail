@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-component-catalog",
+  "components": [
+    {
+      "id": "review-queue",
+      "role": "ordered decision workload"
+    },
+    {
+      "id": "risk-summary",
+      "role": "impact and reversibility"
+    },
+    {
+      "id": "approval-card",
+      "role": "decision surface"
+    },
+    {
+      "id": "evidence-panel",
+      "role": "supporting evidence"
+    },
+    {
+      "id": "status-banner",
+      "role": "recovery and stale-state notice"
+    }
+  ],
+  "actions": [
+    {
+      "id": "inspect",
+      "risk": "low",
+      "confirmation": "never"
+    },
+    {
+      "id": "approve",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "deny",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "request-changes",
+      "risk": "medium",
+      "confirmation": "conditional"
+    },
+    {
+      "id": "retry",
+      "risk": "medium",
+      "confirmation": "conditional"
+    }
+  ],
+  "renderers": [
+    {
+      "id": "diff-card",
+      "accepts": [
+        "diff",
+        "patch"
+      ]
+    },
+    {
+      "id": "evidence-card",
+      "accepts": [
+        "evidence",
+        "report"
+      ]
+    }
+  ]
+}

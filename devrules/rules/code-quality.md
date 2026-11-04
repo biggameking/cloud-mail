@@ -13,6 +13,11 @@ side_effects: none
 Apply this rule whenever production code, tests, scripts, configuration code,
 or generated-code inputs are created or changed.
 
+When a test is created or materially changed, also apply
+`rules/meaningful-testing.md` and `workflows/meaningful-testing.md`. Code quality
+owns implementation clarity; the meaningful-testing contract owns whether the
+test is capable of proving the intended behavior.
+
 ## Priority
 
 1. Correct behavior and explicit contracts.
@@ -52,6 +57,12 @@ language. Use the repository formatter as the mechanical source of truth.
   looking alternative is unsafe.
 - Document public contracts and surprising edge cases without restating names
   or signatures.
+- When an intentional simplification has a known operating ceiling, record the
+  ceiling and an observable revisit trigger or upgrade path at the nearest
+  durable owner. Keep a local constraint near the code; use a project decision
+  only when the tradeoff governs several boundaries. Preserve the safety floor,
+  remove or update the note when the trigger or implementation changes, and do
+  not create a project-branded marker or debt ledger for an obvious local fact.
 - Delete commented-out code. Version control already preserves history.
 - Update or remove stale comments in the same change that invalidates them.
 - If a function needs headings that narrate several internal phases, first ask
@@ -103,11 +114,37 @@ should avoid materially worsening the relevant risk without justification.
 ## Verification
 
 Run the closest formatter check, lint, typecheck, test, build, or static
-analysis appropriate to the changed boundary. When available, run:
+analysis appropriate to the changed boundary. When a test is created or
+materially changed, run the focused behavior check and the evidence audit with
+the real changed path or Git base; do not substitute a broad green suite for a
+missing claim, independent oracle, observation boundary, or challenge:
+
+```bash
+node devrules/scripts/test-evidence-audit.mjs --repo <repo> --changed <test-path> --strict
+```
+
+When the repository declares it as an applicable gate or current evidence shows
+touched-file health pressure, run:
 
 ```bash
 node devrules/scripts/code-health.mjs audit --repo <repo>
 ```
+
+For a repository that keeps immutable release snapshots, the audit reports
+maintained-source and snapshot findings separately. The default `--all` scan
+still includes every non-excluded source file, so historical findings are never
+silently hidden. During incident triage or a release stop, narrow the readout
+without changing the policy with:
+
+```bash
+node devrules/scripts/code-health.mjs audit --repo <repo> --all --scope maintained --strict
+node devrules/scripts/code-health.mjs audit --repo <repo> --all --scope snapshot --json
+```
+
+`maintained` is the fast current-source stop/fix surface; `snapshot` is an
+explicit historical-snapshot review. Both remain read-only and retain the same
+warning/error rules. A project may add its own immutable snapshot globs through
+`codeHealth.snapshotPaths`; the built-in `releases/**` path is always included.
 
 Report checks that could not run and the residual risk. Do not claim quality
 from inspection alone when a repeatable check exists.

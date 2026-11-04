@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "pack_id": "godogen.proof-loop",
+  "pack_version": "1.0.0",
+  "transitions": [
+    {"transition_id": "LIFE-001", "from": null, "to": "draft", "reason": "Materialized the previously curated method as an explicit Capability Pack.", "evidence": ["assets/assessments/godogen.json", "transformation-ledger.json"], "changed_at": "2026-08-21T00:00:00Z"},
+    {"transition_id": "LIFE-002", "from": "draft", "to": "validated", "reason": "Pack structure, source identity, transformations, artifacts, and digest passed deterministic validation.", "evidence": ["python scripts/validate_capability_packs.py"], "changed_at": "2026-08-21T00:00:01Z"},
+    {"transition_id": "LIFE-003", "from": "validated", "to": "pilot", "reason": "Retained the prior curated method approval as a bounded migration pilot with project gate review.", "evidence": ["assets/catalog/integration-catalog.json", "scripts/selftest.py"], "changed_at": "2026-08-21T00:00:02Z"},
+    {"transition_id": "LIFE-004", "from": "pilot", "to": "trusted", "reason": "Catalog, selector, project binding, lock-drift, and cross-Skill overlay regression evidence passed for the method-only contract.", "evidence": ["python scripts/selftest.py", "python scripts/validate_registry.py"], "changed_at": "2026-08-21T00:00:03Z"}
+  ]
+}

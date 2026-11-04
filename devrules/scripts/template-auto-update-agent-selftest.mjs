@@ -39,20 +39,31 @@ async function main() {
     await fs.writeFile(options.launcherPath, '#!/bin/sh\n', { mode: 0o755 });
     const dryRun = await ensureTemplateAutoUpdateAgent(options);
     assert.equal(dryRun.status, 'dry-run');
+    assert.match(dryRun.trustModel, /exact-annotated-tag-verification/);
+    assert.match(dryRun.trustModel, /publisher-signature-not-verified/);
     assert.equal(await exists(path.join(options.homeDir, '.config/devrules/template-auto-update-policy.json')), false);
     const installed = await ensureTemplateAutoUpdateAgent({ ...options, apply: true, reconcileOwnership: true });
     assert.equal(installed.status, 'pass');
     assert.equal(installed.allowMajor, false);
     assert.equal(installed.reconcileOwnership, true);
+    assert.deepEqual(installed.deviceUpdateTask.checks, [
+      'template-release-refresh',
+      'registered-project-convergence',
+    ]);
     assert.equal(installed.launcherAvailable, true);
     const wrapper = await fs.readFile(installed.wrapper, 'utf8');
     assert.equal(wrapper.includes(`'${process.execPath}' '${options.launcherPath}'`), true, 'launchd wrapper must use an absolute Node executable');
     assert.match(wrapper, /run' '--apply' '--device-opt-in'/);
+    assert.doesNotMatch(wrapper, /--all-projects|--activity-projects/,
+      'scheduled convergence must use only the global project maintenance registry');
     assert.doesNotMatch(wrapper, /--allow-major/);
     assert.match(wrapper, /--reconcile-ownership/);
     const windows = buildTemplateAutoUpdateAgentSpec({ ...options, platform: 'win32', nodePath: 'C:\\Node\\node.exe' });
     assert.match(windows.wrapperContent, /C:\\Node\\node\.exe.*devrules/);
-    const windowsTaskXml = `<Task><Triggers><CalendarTrigger><StartBoundary>2026-01-01T11:35:00</StartBoundary><ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger></Triggers><Settings><Enabled>true</Enabled></Settings><Actions><Exec><Command>powershell.exe</Command><Arguments>-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;${windows.wrapper}&quot;</Arguments></Exec></Actions></Task>`;
+    assert.match(windows.taskCommand, /^wscript\.exe ".*wrap-devrules-template-auto-update\.vbs"$/);
+    assert.match(windows.vbsContent, /CreateObject\("WScript\.Shell"\)\.Run """powershell\.exe"" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File ""/);
+    assert.match(windows.vbsContent, /template-auto-update-agent\.ps1""", 0, False\n$/);
+    const windowsTaskXml = `<Task><Triggers><CalendarTrigger><StartBoundary>2026-01-01T11:35:00</StartBoundary><ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger></Triggers><Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><Hidden>true</Hidden><Enabled>true</Enabled></Settings><Actions><Exec><Command>wscript.exe</Command><Arguments>&quot;${windows.vbsPath}&quot;</Arguments></Exec></Actions></Task>`;
     assert.equal(templateAutoUpdateWindowsTaskCurrent(windows, windowsTaskXml), true);
     assert.equal(templateAutoUpdateWindowsTaskCurrent(windows,
       windowsTaskXml.replace('<Enabled>true</Enabled>', '<Enabled>false</Enabled>')), false,
@@ -61,11 +72,14 @@ async function main() {
       windowsTaskXml.replace('<ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay>', '<ScheduleByWeek><WeeksInterval>1</WeeksInterval></ScheduleByWeek>')), false,
     'a non-daily trigger is never healthy');
     assert.equal(templateAutoUpdateWindowsTaskCurrent(windows,
-      windowsTaskXml.replace('<Command>powershell.exe</Command>', '<Command>cmd.exe</Command>')), false,
+      windowsTaskXml.replace('<Command>wscript.exe</Command>', '<Command>cmd.exe</Command>')), false,
     'a task with the wrong executable is never healthy');
     assert.equal(templateAutoUpdateWindowsTaskCurrent(windows,
-      windowsTaskXml.replace('-ExecutionPolicy Bypass', '-ExecutionPolicy Restricted')), false,
-    'a task with incomplete PowerShell arguments is never healthy');
+      windowsTaskXml.replace('<Hidden>true</Hidden>', '<Hidden>false</Hidden>')), false,
+    'a task without the hidden setting is never healthy');
+    assert.equal(templateAutoUpdateWindowsTaskCurrent(windows,
+      windowsTaskXml.replace(`&quot;${windows.vbsPath}&quot;`, `&quot;${path.join(root, 'elsewhere.vbs')}&quot;`)), false,
+    'a task with the wrong wrapper path is never healthy');
     assert.equal((await templateAutoUpdateAgentStatus(options)).healthy, true);
     const staleRegistration = await templateAutoUpdateAgentStatus({
       ...options,

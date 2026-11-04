@@ -1,0 +1,251 @@
+:root {
+  --mono-panel: color-mix(in srgb, var(--color-background) 72%, var(--color-card));
+  --mono-signal-soft: color-mix(in srgb, var(--color-primary) 16%, var(--color-card));
+  --mono-signal-mid: color-mix(in srgb, var(--color-primary) 42%, var(--color-card));
+}
+
+body {
+  background:
+    radial-gradient(circle at 88% 7%, var(--mono-signal-soft), transparent 22rem),
+    var(--color-background);
+}
+
+.preview-shell {
+  padding-inline: var(--space-lg);
+}
+
+.preview-section {
+  border-bottom-color: color-mix(in srgb, var(--color-border) 70%, transparent);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-inline: clamp(var(--space-lg), 5vw, var(--space-2xl));
+  border: var(--border-thin) solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  border-radius: calc(var(--rounded-lg) + var(--space-sm));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 92%, transparent), var(--color-card));
+  box-shadow: var(--elevation-card);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -12% -28% 18%;
+  height: 54%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 24% 55%, color-mix(in srgb, var(--color-primary) 32%, transparent), transparent 48%),
+    radial-gradient(ellipse at 58% 48%, color-mix(in srgb, var(--color-primary) 56%, white), transparent 42%),
+    radial-gradient(ellipse at 82% 66%, color-mix(in srgb, var(--color-primary) 34%, transparent), transparent 44%);
+  filter: blur(24px);
+  opacity: .64;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 7% 7% 52%;
+  height: 22%;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 38%, transparent) 1px, transparent 1.5px);
+  background-size: 8px 8px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+  opacity: .48;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy {
+  color: var(--color-muted-foreground);
+}
+
+.button {
+  position: relative;
+  border-radius: var(--rounded-full);
+  font-weight: var(--font-label-md-weight);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--color-foreground) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 62%, transparent);
+}
+
+.button:active {
+  transform: translateY(1px) scale(.99);
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--color-foreground) 9%, transparent),
+    inset 0 1px 3px color-mix(in srgb, var(--color-foreground) 10%, transparent);
+}
+
+.secondary,
+.ghost {
+  background: color-mix(in srgb, var(--color-card) 86%, transparent);
+  border-color: color-mix(in srgb, var(--color-border) 78%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card,
+.feature-card,
+.metric-card,
+.form-card,
+.metric,
+.activity {
+  border-color: color-mix(in srgb, var(--color-border) 78%, transparent);
+  background: linear-gradient(150deg, var(--color-card), color-mix(in srgb, var(--color-card) 88%, var(--color-muted)));
+}
+
+.card {
+  min-height: 14rem;
+  overflow: hidden;
+}
+
+.card:nth-child(1)::after,
+.card:nth-child(2)::after,
+.card:nth-child(3)::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4rem;
+  margin-top: var(--space-lg);
+  border-radius: var(--rounded-md);
+}
+
+.card:nth-child(1)::after {
+  background: linear-gradient(180deg, var(--color-card), var(--mono-panel));
+  box-shadow: inset 0 0 0 var(--border-thin) var(--color-border), 0 7px 18px color-mix(in srgb, var(--color-foreground) 8%, transparent);
+}
+
+.card:nth-child(2)::after {
+  background-image: radial-gradient(circle, var(--color-muted-foreground) 1px, transparent 1.5px);
+  background-size: 8px 8px;
+  background-color: var(--mono-signal-soft);
+  mask-image: linear-gradient(90deg, transparent, black 24%, black 76%, transparent);
+}
+
+.card:nth-child(3)::after {
+  background: linear-gradient(105deg, transparent 18%, var(--mono-signal-mid) 42%, var(--color-primary) 50%, var(--mono-signal-mid) 58%, transparent 82%);
+  filter: blur(7px);
+  opacity: .76;
+}
+
+.accent-card {
+  border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-border));
+}
+
+.index,
+.badge {
+  color: var(--color-muted-foreground);
+  border: var(--border-thin) solid color-mix(in srgb, var(--color-border) 76%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 70%, transparent);
+}
+
+.accent-card .index,
+.feature-card .badge {
+  color: var(--color-primary);
+  background: var(--mono-signal-soft);
+  border-color: color-mix(in srgb, var(--color-primary) 34%, var(--color-border));
+}
+
+.swatch {
+  min-height: calc(var(--swatch-height) * .72);
+  border-radius: var(--rounded-lg);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 54%, transparent);
+}
+
+.component-board {
+  align-items: stretch;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  width: 18rem;
+  height: 18rem;
+  right: -8rem;
+  bottom: -11rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 52%, white), transparent 66%);
+  filter: blur(14px);
+  opacity: .62;
+}
+
+.progress {
+  border: var(--border-thin) solid color-mix(in srgb, var(--color-border) 68%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-foreground) 10%, transparent);
+}
+
+.progress span {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 52%, white), var(--color-primary));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-primary) 42%, transparent);
+}
+
+.form-card input,
+.form-card select {
+  background: color-mix(in srgb, var(--color-background) 86%, var(--color-card));
+  border-color: color-mix(in srgb, var(--color-input) 76%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-foreground) 8%, transparent);
+}
+
+.form-card .checkbox {
+  min-height: var(--control-height);
+}
+
+.status-dot {
+  box-shadow: 0 0 0 5px var(--mono-signal-soft), 0 0 16px color-mix(in srgb, var(--color-primary) 42%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: mono-breathe 6s var(--motion-ease) infinite alternate;
+  }
+
+  .card:nth-child(3)::after {
+    animation: mono-sweep 4.8s var(--motion-ease) infinite;
+  }
+}
+
+@keyframes mono-breathe {
+  from { transform: translate3d(-1.5%, 2%, 0) scale(.96); opacity: .5; }
+  to { transform: translate3d(1.5%, -2%, 0) scale(1.04); opacity: .74; }
+}
+
+@keyframes mono-sweep {
+  0%, 28% { transform: translateX(-42%); opacity: 0; }
+  44%, 56% { opacity: .76; }
+  72%, 100% { transform: translateX(42%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .card:nth-child(3)::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    min-height: 34rem;
+    padding-inline: var(--space-lg);
+  }
+
+  .hero::after {
+    inset-inline: 34% 2%;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

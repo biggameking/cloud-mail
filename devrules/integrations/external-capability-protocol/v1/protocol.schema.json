@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/biggameking/devrules/integrations/external-capability-protocol/v1/protocol.schema.json",
+  "title": "devrules federated external capability protocol v1",
+  "description": "Closed portable records. Executable validation remains authoritative.",
+  "oneOf": [
+    {
+      "$ref": "request-bindings.schema.json"
+    },
+    {
+      "$ref": "adapters-realizations.schema.json"
+    },
+    {
+      "$ref": "plans-receipts.schema.json"
+    }
+  ]
+}

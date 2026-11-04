@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.invalid/run-game-production/plan-handoff.schema.json",
+  "title": "Plan-owned handoff into the game production runner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "handoff_id", "project", "plan_baseline", "projected_stage", "target_milestone", "artifact_maturity", "production_profile", "authority_scope", "gate_owner", "candidate_evidence_destination", "packages", "protected_actions", "known_gaps", "created_at"],
+  "properties": {
+    "schema_version": {"const": "3.0.0"},
+    "handoff_id": {"$ref": "#/$defs/id"},
+    "project": {"type": "object", "additionalProperties": false, "required": ["id", "name", "engine", "engine_version", "platforms"], "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"type": "string", "minLength": 1}, "engine": {"type": "string", "minLength": 1}, "engine_version": {"type": "string"}, "platforms": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}}},
+    "plan_baseline": {"type": "object", "additionalProperties": false, "required": ["version", "digest", "source"], "properties": {"version": {"type": "string", "minLength": 1}, "digest": {"$ref": "#/$defs/digest"}, "source": {"$ref": "#/$defs/path"}}},
+    "projected_stage": {"type": "string", "minLength": 1},
+    "target_milestone": {"type": "object", "additionalProperties": false, "required": ["id", "title", "player_visible_outcome_required"], "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"type": "string", "minLength": 1}, "player_visible_outcome_required": {"type": "boolean"}}},
+    "artifact_maturity": {"type": "object", "additionalProperties": false, "required": ["authority", "artifact_id", "current", "target"], "properties": {"authority": {"const": "plan-game-production"}, "artifact_id": {"$ref": "#/$defs/id"}, "current": {"$ref": "#/$defs/maturity"}, "target": {"$ref": "#/$defs/maturity"}}},
+    "production_profile": {"type": "object", "additionalProperties": false, "required": ["mode", "rationale", "max_concurrency", "snapshot_triggers", "evidence_requirements"], "properties": {"mode": {"enum": ["FAST_DEMO", "DIRECTED_SLICE", "INDUSTRIAL_PRODUCTION"]}, "rationale": {"type": "string", "minLength": 1}, "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 64}, "snapshot_triggers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "evidence_requirements": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/profileEvidenceRequirement"}}}},
+    "authority_scope": {"$ref": "#/$defs/authorityScope"},
+    "gate_owner": {"type": "string", "minLength": 1},
+    "candidate_evidence_destination": {"$ref": "#/$defs/path"},
+    "packages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/package"}},
+    "protected_actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "known_gaps": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "created_at": {"$ref": "#/$defs/timestamp"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "maturity": {"enum": ["NO_RUNNABLE_ARTIFACT", "MACHINE_RUNNABLE", "DEVELOPER_PLAYABLE", "OWNER_ONE_CLICK_PLAYABLE", "EXTERNAL_PLAYTEST_READY", "VERTICAL_SLICE_CANDIDATE", "RELEASE_CANDIDATE"]},
+    "outcomeClass": {"enum": ["player_visible", "enabling", "risk_reduction", "maintenance"]},
+    "binding": {"type": "object", "additionalProperties": false, "required": ["capability_id", "version", "digest", "status"], "properties": {"capability_id": {"$ref": "#/$defs/id"}, "version": {"type": "string", "minLength": 1}, "digest": {"$ref": "#/$defs/digest"}, "status": {"enum": ["authorized", "pilot"]}}},
+    "authorityScope": {"type": "object", "additionalProperties": false, "required": ["scope_id", "source", "digest", "delegated_actions", "protected_actions", "expires_at"], "properties": {"scope_id": {"$ref": "#/$defs/id"}, "source": {"$ref": "#/$defs/path"}, "digest": {"$ref": "#/$defs/digest"}, "delegated_actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "protected_actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "expires_at": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}}},
+    "profileEvidenceRequirement": {"type": "object", "additionalProperties": false, "required": ["id", "applies_to", "claim", "type", "state_predicate", "required"], "properties": {"id": {"$ref": "#/$defs/id"}, "applies_to": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/outcomeClass"}}, "claim": {"type": "string", "minLength": 1}, "type": {"type": "string", "minLength": 1}, "state_predicate": {"type": "string"}, "required": {"type": "boolean"}}},
+    "evidenceRequirement": {"type": "object", "additionalProperties": false, "required": ["claim", "type", "state_predicate", "required"], "properties": {"claim": {"type": "string", "minLength": 1}, "type": {"type": "string", "minLength": 1}, "state_predicate": {"type": "string"}, "required": {"type": "boolean"}}},
+    "successorLineage": {"type": "object", "additionalProperties": false, "required": ["parent_execution_package_id", "changed_hypothesis", "new_evidence_claims", "player_visible_delta"], "properties": {"parent_execution_package_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}, "changed_hypothesis": {"type": ["string", "null"]}, "new_evidence_claims": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "player_visible_delta": {"type": "boolean"}}},
+    "stylePreflight": {"type": "object", "additionalProperties": false, "required": ["phase", "physical_feel_contract_ref", "visual_style_contract_ref", "style_bible_id", "style_bible_hash", "feedback_revision", "supersedes_refs", "canary_evidence_ref", "fixed_state_review_ref", "lock_status"], "properties": {"phase": {"enum": ["not_applicable", "canary", "batch"]}, "physical_feel_contract_ref": {"type": ["string", "null"]}, "visual_style_contract_ref": {"type": ["string", "null"]}, "style_bible_id": {"type": ["string", "null"]}, "style_bible_hash": {"anyOf": [{"$ref": "#/$defs/digest"}, {"type": "null"}]}, "feedback_revision": {"type": ["string", "null"]}, "supersedes_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, "canary_evidence_ref": {"type": ["string", "null"]}, "fixed_state_review_ref": {"type": ["string", "null"]}, "lock_status": {"enum": ["not_applicable", "preflight", "locked"]}}},
+    "evidenceBudget": {"type": "object", "additionalProperties": false, "required": ["mode", "expected_bytes", "expected_minutes", "expected_attempts", "retention_class", "dedup_key", "raw_evidence_policy", "reproduction_recipe"], "properties": {"mode": {"enum": ["signal", "hard"]}, "expected_bytes": {"type": ["integer", "null"], "minimum": 0}, "expected_minutes": {"type": ["number", "null"], "minimum": 0}, "expected_attempts": {"type": ["integer", "null"], "minimum": 1}, "retention_class": {"enum": ["hot", "cold", "archive", "ephemeral"]}, "dedup_key": {"type": "string", "minLength": 1}, "raw_evidence_policy": {"type": "string", "minLength": 1}, "reproduction_recipe": {"type": "string", "minLength": 1}}},
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["StateWorkItemID", "ExecutionPackageID", "PackagePath", "PackageDigest", "Readiness", "Title", "OutcomeClass", "PlayableDeltaID", "ContentDomain", "PlayerOutcome", "ArtifactMaturityCandidate", "IntegrationCheckpoint", "SuccessorLineage", "StylePreflight", "EvidenceBudget", "OperationalPriority", "RiskOrderingSignal", "WriteBoundary", "EvidenceDestination", "Dependencies", "AcceptanceCriteria", "EvidenceRequirements", "RetryPolicy", "RollbackOrRecovery", "CapabilityBindings"],
+      "properties": {
+        "StateWorkItemID": {"$ref": "#/$defs/id"}, "ExecutionPackageID": {"$ref": "#/$defs/id"}, "PackagePath": {"$ref": "#/$defs/path"}, "PackageDigest": {"$ref": "#/$defs/digest"}, "Readiness": {"const": "accepted"}, "Title": {"type": "string", "minLength": 1},
+        "OutcomeClass": {"$ref": "#/$defs/outcomeClass"}, "PlayableDeltaID": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}, "ContentDomain": {"enum": ["gameplay", "systems", "art", "content", "audio", "ui", "tools", "qa", "production"]}, "PlayerOutcome": {"type": "string", "minLength": 1}, "ArtifactMaturityCandidate": {"$ref": "#/$defs/maturity"}, "IntegrationCheckpoint": {"type": ["string", "null"]}, "SuccessorLineage": {"$ref": "#/$defs/successorLineage"}, "StylePreflight": {"$ref": "#/$defs/stylePreflight"}, "EvidenceBudget": {"$ref": "#/$defs/evidenceBudget"},
+        "OperationalPriority": {"type": "number"}, "RiskOrderingSignal": {"type": "number"}, "WriteBoundary": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/path"}}, "EvidenceDestination": {"$ref": "#/$defs/path"}, "Dependencies": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "AcceptanceCriteria": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "EvidenceRequirements": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidenceRequirement"}},
+        "RetryPolicy": {"type": "object", "additionalProperties": false, "required": ["max_attempts", "stopping_condition", "uncertain_effect_action"], "properties": {"max_attempts": {"type": ["integer", "null"], "minimum": 1}, "stopping_condition": {"type": "string", "minLength": 1}, "uncertain_effect_action": {"const": "block_for_reconciliation"}}}, "RollbackOrRecovery": {"type": "string", "minLength": 1}, "CapabilityBindings": {"type": "array", "items": {"$ref": "#/$defs/binding"}}
+      }
+    }
+  }
+}

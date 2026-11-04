@@ -23,11 +23,7 @@ outputs:
   - dependency direction
   - review checklist
 case_sources:
-  - SetMail architecture
-  - structureUI packages/domain
-  - DeGit services and pages
-  - NovelEditor modules
-  - OpsHub apps/packages
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/devrules-audit.md
 last_reviewed: 2026-06-11

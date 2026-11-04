@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-bridge",
+  "revision": 1,
+  "archetypes": [
+    "mcp"
+  ],
+  "owner": "scripts/devrules-lib/agent-bridge-mcp-server.mjs",
+  "summary": "Explicit stdio MCP projection for the local pull-only Agent bridge with reference-only handles.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "mcp-entry",
+      "kind": "mcp-server",
+      "mode": "file",
+      "source": "scripts/agent-bridge-mcp.mjs"
+    },
+    {
+      "id": "mcp-runtime",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib",
+      "files": [
+        "agent-bridge-contract.mjs",
+        "agent-bridge-credentials.mjs",
+        "agent-bridge-mcp-server.mjs",
+        "agent-bridge-orchestration.mjs",
+        "agent-bridge-state-machine.mjs",
+        "safe-files.mjs"
+      ]
+    }
+  ],
+  "projections": {
+    "generic": {
+      "strategy": "resource",
+      "channel": "module-bundle",
+      "distribution": "explicit",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "mcp-entry",
+          "target": "agent-bridge-mcp.mjs"
+        },
+        {
+          "resource": "mcp-runtime",
+          "target": "devrules-lib"
+        }
+      ],
+      "limitations": [
+        "explicit-client-registration",
+        "local-pull-only"
+      ]
+    },
+    "codex": {
+      "strategy": "resource",
+      "channel": "module-bundle",
+      "distribution": "explicit",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "mcp-entry",
+          "target": "agent-bridge-mcp.mjs"
+        },
+        {
+          "resource": "mcp-runtime",
+          "target": "devrules-lib"
+        }
+      ],
+      "limitations": [
+        "explicit-client-registration",
+        "local-pull-only"
+      ]
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "module-bundle",
+      "distribution": "explicit",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "mcp-entry",
+          "target": "agent-bridge-mcp.mjs"
+        },
+        {
+          "resource": "mcp-runtime",
+          "target": "devrules-lib"
+        }
+      ],
+      "limitations": [
+        "explicit-client-registration",
+        "local-pull-only"
+      ]
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "module-bundle",
+      "distribution": "explicit",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "mcp-entry",
+          "target": "agent-bridge-mcp.mjs"
+        },
+        {
+          "resource": "mcp-runtime",
+          "target": "devrules-lib"
+        }
+      ],
+      "limitations": [
+        "explicit-client-registration",
+        "local-pull-only",
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "module-bundle",
+      "distribution": "explicit",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "mcp-entry",
+          "target": "agent-bridge-mcp.mjs"
+        },
+        {
+          "resource": "mcp-runtime",
+          "target": "devrules-lib"
+        }
+      ],
+      "limitations": [
+        "explicit-client-registration",
+        "local-pull-only"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "explicit",
+    "routes": [
+      "local-agent-bridge"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "reference-only",
+    "credentialRefs": [
+      "DEVRULES_AGENT_BRIDGE_STATE",
+      "DEVRULES_AGENT_HANDLE_FILE",
+      "DEVRULES_AGENT_ID"
+    ],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "explicit-opt-in"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/agent-bridge-mcp-selftest.mjs",
+      "test:scripts/agent-bridge-local-e2e-selftest.mjs",
+      "test:scripts/agent-bridge-hardening-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "mcp": {
+      "id": "agent-bridge",
+      "resource": "mcp-entry",
+      "transport": "stdio",
+      "activation": "explicit",
+      "toolPrefix": "agent_bridge_",
+      "credentialRefs": [
+        "DEVRULES_AGENT_BRIDGE_STATE",
+        "DEVRULES_AGENT_HANDLE_FILE",
+        "DEVRULES_AGENT_ID"
+      ]
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:agent-bridge",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "test:scripts/agent-bridge-mcp-selftest.mjs"
+    ]
+  }
+}

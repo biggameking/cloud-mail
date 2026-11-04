@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "CR-EXAMPLE-001",
+  "status": "DRAFT",
+  "project_id": "example-game",
+  "requested_by": "production-director",
+  "domain": "engine",
+  "current_authority": "docs/game/technical-direction.md",
+  "problem": "Example: approved target cannot meet the hardware budget without changing rendering approach.",
+  "trigger": {"kind": "manual", "signals": [], "automatic_threshold_used": false},
+  "evidence_ids": [],
+  "options": [
+    {
+      "option_id": "A",
+      "description": "Keep rendering identity and reduce content density.",
+      "pros": [
+        "Preserves visual authority"
+      ],
+      "cons": [
+        "Reduces scene richness"
+      ],
+      "cost": {},
+      "risk": [
+        "May weaken environmental density pillar"
+      ]
+    },
+    {
+      "option_id": "B",
+      "description": "Change the rendering technique.",
+      "pros": [
+        "Potential performance gain"
+      ],
+      "cons": [
+        "Requires art revalidation"
+      ],
+      "cost": {},
+      "risk": [
+        "Major visual change"
+      ]
+    }
+  ],
+  "recommended_option": "A",
+  "impact": {
+    "scope": "major",
+    "schedule": "unknown"
+  },
+  "approval_required": true,
+  "decision": {},
+  "created_at": "2026-08-21T07:46:58Z",
+  "updated_at": null
+}

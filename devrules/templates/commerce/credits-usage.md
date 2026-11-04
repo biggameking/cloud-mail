@@ -24,11 +24,7 @@ outputs:
   - reconciliation checklist
   - user/admin usage UI checklist
 case_sources:
-  - NovelWiki/src/lib/credits
-  - NovelWiki/src/components/credits
-  - planner-v0/lib/ai/usage-tracking.ts
-  - planner-v0/lib/ai/usage-types.ts
-  - structureUI/services/api/src/lib/ai-rate-limit.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

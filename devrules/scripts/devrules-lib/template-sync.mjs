@@ -2,7 +2,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { isExactGitWorktree, readGitBlobs, runGit } from './git-repository.mjs';
-import { fetchTemplateSource, readTemplateSource } from './template-authority.mjs';
+import {
+  fetchTemplateSource,
+  readTemplateSource,
+  reuseVerifiedTemplateAuthority,
+} from './template-authority.mjs';
 import { fileFingerprint, fingerprintMatches, hash } from './template-file-fingerprint.mjs';
 import {
   assertManagedDestinationParents,
@@ -12,6 +16,12 @@ import {
   normalizeRel,
 } from './template-path-safety.mjs';
 import { withTemplateSyncLock } from './template-sync-storage.mjs';
+import { planSeedFile } from './template-seed-merge.mjs';
+import { planChangedSharedFile } from './template-shared-file.mjs';
+import {
+  markModuleResourceFiles,
+  resolveTemplateSyncModuleResources,
+} from './template-sync-module-resources.mjs';
 import {
   classifyManagedTemplateFiles,
   defaultTemplateModule,
@@ -26,6 +36,7 @@ import {
   validateTemplateSyncStateProvenance,
 } from './template-sync-state.mjs';
 import { applyTemplateSyncPlan } from './template-sync-transaction.mjs';
+import { removedUncustomizedSeedOperation, templateFileOperation } from './template-sync-operation.mjs';
 
 export { readTemplateSource } from './template-authority.mjs';
 export { recoverTemplateSyncTransaction } from './template-sync-storage.mjs';
@@ -220,11 +231,12 @@ async function collectTree(directory, relPrefix, output) {
   }
 }
 
-export async function collectManagedTemplateFiles(templateRoot, directoryNames, rootFiles) {
-  const normalizedDirectories = [...new Set(directoryNames.map(normalizeRel).filter(isSafeRelativePath))];
-  const normalizedRootFiles = new Set(rootFiles.map(normalizeRel).filter(isSafeRelativePath));
+export async function collectManagedTemplateFiles(templateRoot, directoryNames, rootFiles, resolvedScope = null) {
+  const scope = resolvedScope || await resolveTemplateSyncModuleResources(templateRoot, directoryNames, rootFiles);
+  const normalizedDirectories = scope.directoryNames;
+  const normalizedRootFiles = new Set(scope.rootFiles);
   const gitFiles = await collectGitManagedFiles(templateRoot, normalizedDirectories, normalizedRootFiles);
-  if (gitFiles) return gitFiles;
+  if (gitFiles) return markModuleResourceFiles(gitFiles, scope.moduleResourcePaths);
 
   const output = [];
   for (const directoryName of normalizedDirectories) {
@@ -238,7 +250,7 @@ export async function collectManagedTemplateFiles(templateRoot, directoryNames, 
     const mode = await fs.stat(sourcePath).then((stat) => stat.mode & 0o777).catch(() => 0o644);
     output.push({ relPath: normalizeRel(fileName), sourcePath, sourceKind: 'filesystem', sourceHash: hash(content), content, mode });
   }
-  return output.sort((a, b) => a.relPath.localeCompare(b.relPath));
+  return markModuleResourceFiles(output.sort((a, b) => a.relPath.localeCompare(b.relPath)), scope.moduleResourcePaths);
 }
 
 function publicSource(source) {
@@ -448,6 +460,11 @@ function deferredModuleActions(modulePlan, reason) {
 
 function sourceTransitionErrors(previousSource, source, options) {
   const errors = [];
+  const rollbackRelease = options.rollbackRelease;
+  const exactRollback = rollbackRelease && source.authoritative === true && /^[a-f0-9]{40,64}$/.test(source.commit || '') && ['templateId', 'version', 'revision', 'commit']
+    .every((key) => rollbackRelease[key] === source[key]);
+  if (rollbackRelease && !exactRollback) errors.push('rollback release does not match the exact template authority');
+
   const fixedReleaseAuthority = source.detached === true
     && source.fixedReleaseAuthority === true;
   if (source.remoteFetchAttempted && !source.remoteFetchOk) errors.push('template fetch failed; remote source authority could not be verified');
@@ -465,7 +482,7 @@ function sourceTransitionErrors(previousSource, source, options) {
   if (!fixedReleaseAuthority && source.upstream && !source.published) errors.push('template commit is not published to its upstream');
   if (!source.tagAnnotated) errors.push(`template release tag ${source.tagName || '<missing>'} is missing or is not annotated`);
   if (source.tagAnnotated && !source.tagMatchesCommit) errors.push(`template release tag ${source.tagName} does not point to the template commit`);
-  if ((options.apply === true || options.verifyRemoteTag === true) && source.tagAnnotated && source.tagMatchesCommit && !source.tagPublished) errors.push(`template release tag ${source.tagName} is not published exactly to the configured remote`);
+  if (!exactRollback && (options.apply === true || options.verifyRemoteTag === true) && source.tagAnnotated && source.tagMatchesCommit && !source.tagPublished) errors.push(`template release tag ${source.tagName} is not published exactly to the configured remote`);
   for (const issue of source.managedIntegrityIssues || []) errors.push(`${issue.relPath}: ${issue.message}`);
   if (!source.managedCommitMatches) errors.push('managed template payload was not collected from the current Git commit');
   if (source.dirty) errors.push('template Git worktree is dirty; commit the template before applying it');
@@ -474,7 +491,7 @@ function sourceTransitionErrors(previousSource, source, options) {
     errors.push(`template identity changed from ${previousSource.templateId} to ${source.templateId}`);
   }
   const previousRevision = Number(previousSource?.revision);
-  if (Number.isFinite(previousRevision) && previousRevision > source.revision) {
+  if (Number.isFinite(previousRevision) && previousRevision > source.revision && !exactRollback) {
     errors.push(`template downgrade blocked: target revision ${previousRevision} is newer than source revision ${source.revision}`);
   }
   if (
@@ -535,33 +552,19 @@ function publicAction(action) {
   };
 }
 
-function moduleOperation(file, destination, target, reason) {
-  return {
-    action: 'copy',
-    path: destination,
-    relPath: file.relPath,
-    moduleId: file.moduleId,
-    sourceOwnership: file.sourceOwnership,
-    reason,
-    beforeHash: target.exists ? target.hash : '',
-    afterHash: file.sourceHash,
-    content: file.content,
-    mode: file.mode,
-    sourcePath: file.sourcePath,
-    sourceKind: file.sourceKind,
-  };
-}
-
 async function planTemplateModule(options) {
   const {
     moduleId,
     repoPath,
+    templateRoot,
     source,
     baseState,
     files,
     managedByPath,
     adoptCurrentBaseline,
     reconcileOwnership,
+    historicalContentCache,
+    rollbackRelease,
   } = options;
   const state = cloneState(baseState);
   const actions = [];
@@ -597,21 +600,36 @@ async function planTemplateModule(options) {
     }
 
     if (file.sourceOwnership === 'seed') {
-      if (!previous && !retired && !target.exists) {
-        recordFile(state, file, source, file.sourceHash, 'project');
-        const operation = moduleOperation(file, destination, target, 'install project-owned seed file');
-        operations.push(operation);
-        actions.push(operation);
-      } else if (!target.exists) {
-        recordAbsentFile(state, file, source);
-        actions.push({ ...detail, action: 'skip', reason: 'preserve project-owned seed deletion' });
-      } else {
-        recordFile(state, file, source, target.hash, 'project');
-        actions.push({ ...detail, action: previous || retired ? 'skip' : 'adopt-baseline', reason: 'preserve project-owned seed content after initial installation' });
-      }
+      const seedPlan = await planSeedFile({
+        repoPath,
+        templateRoot,
+        file,
+        target,
+        previous,
+        retired,
+        detail,
+        adoptCurrentBaseline,
+        reconcileOwnership,
+        historicalContentCache,
+        recordCurrentFile: (syncedHash) => recordFile(state, file, source, syncedHash, 'project'),
+        recordCurrentAbsent: () => recordAbsentFile(state, file, source),
+        createTemplateOperation: (reason) => templateFileOperation(file, destination, target, reason),
+      });
+      operations.push(...seedPlan.operations);
+      actions.push(...seedPlan.actions);
       continue;
     }
 
+    if (rollbackRelease && file.sourceOwnership === 'shared') {
+      recordFile(state, file, source, file.sourceHash, 'template');
+      if (!target.exists || target.hash !== file.sourceHash) {
+        const operation = templateFileOperation(file, destination, target,
+          'restore shared runtime; preserve replaced content in the transaction backup');
+        operations.push(operation);
+        actions.push(operation);
+      } else actions.push({ ...detail, action: 'skip', reason: 'already current' });
+      continue;
+    }
     if (target.exists && target.hash === file.sourceHash) {
       const ownership = retired ? 'project' : previousOwnership;
       recordFile(state, file, source, target.hash, ownership);
@@ -634,7 +652,7 @@ async function planTemplateModule(options) {
         continue;
       }
       recordFile(state, file, source, file.sourceHash);
-      const operation = moduleOperation(file, destination, target, 'missing devrules template file');
+      const operation = templateFileOperation(file, destination, target, 'missing devrules template file');
       operations.push(operation);
       actions.push(operation);
       continue;
@@ -647,7 +665,7 @@ async function planTemplateModule(options) {
     if (!baselineHash) {
       if (reconcileOwnership) {
         recordFile(state, file, source, file.sourceHash, 'template');
-        const operation = moduleOperation(file, destination, target, 'reconcile shared file to the authoritative template');
+        const operation = templateFileOperation(file, destination, target, 'reconcile shared file to the authoritative template');
         operations.push(operation);
         actions.push(operation);
       } else if (adoptCurrentBaseline) {
@@ -659,18 +677,17 @@ async function planTemplateModule(options) {
       continue;
     }
     if (target.hash !== baselineHash) {
-      if (adoptCurrentBaseline) {
-        recordFile(state, file, source, target.hash, 'project');
-        actions.push({ ...detail, action: 'adopt-baseline', reason: 'adopt locally changed project file; preserve local edits' });
-      } else {
-        actions.push({ ...detail, action: 'conflict', reason: 'project instance file changed since last template sync' });
-      }
+      const changedPlan = await planChangedSharedFile({
+        adoptCurrentBaseline, baselineHash, destination, detail, file, historicalContentCache,
+        recordFile: (targetHash, ownership) => recordFile(state, file, source, targetHash, ownership),
+        source, target, templateRoot,
+      });
+      operations.push(...changedPlan.operations); actions.push(...changedPlan.actions);
       continue;
     }
     recordFile(state, file, source, file.sourceHash);
-    const operation = moduleOperation(file, destination, target, 'sync devrules template file');
-    operations.push(operation);
-    actions.push(operation);
+    const operation = templateFileOperation(file, destination, target, 'sync devrules template file');
+    operations.push(operation); actions.push(operation);
   }
 
   for (const [relPath, previous] of Object.entries(baseState.files)) {
@@ -684,9 +701,21 @@ async function planTemplateModule(options) {
     } else if (!target.exists) {
       retireFile(state, relPath, previous, 'absent', '', 'project');
       actions.push({ ...detail, action: 'remove-baseline', reason: 'template and project both removed the path; preserve project-owned absence' });
+    } else if (rollbackRelease && previous.sourceOwnership === 'shared') {
+      retireFile(state, relPath, previous, 'absent', '', 'template');
+      const operation = { ...detail, action: 'delete',
+        reason: 'retire newer shared runtime; preserve content in the transaction backup',
+        beforeHash: target.hash, afterHash: '', content: null, mode: target.mode };
+      operations.push(operation);
+      actions.push(operation);
+    } else if (previous.sourceOwnership === 'seed' && target.hash === previous.sourceHash) {
+      retireFile(state, relPath, previous, 'absent', '', 'template');
+      const operation = removedUncustomizedSeedOperation(detail, target);
+      operations.push(operation);
+      actions.push(operation);
     } else if (previous.ownership === 'project' || previous.sourceOwnership !== 'shared') {
       retireFile(state, relPath, previous, 'present', target.hash, 'project');
-      actions.push({ ...detail, action: 'remove-baseline', reason: 'template removed a project-owned file; retire the baseline and preserve project content' });
+      actions.push({ ...detail, action: 'remove-baseline', reason: 'template removed a customized seed or project-owned file; retire the baseline and preserve project content' });
     } else if (target.hash === baselineHash) {
       retireFile(state, relPath, previous, 'absent', '', 'template');
       const operation = {
@@ -712,6 +741,22 @@ async function planTemplateModule(options) {
     const detail = { path: destination, relPath, moduleId, sourceOwnership: retired.sourceOwnership };
     if (target.exists && !target.regular) {
       actions.push({ ...detail, action: 'conflict', reason: `retired managed target leaf is a ${target.kind}; preserve its filesystem topology for explicit resolution` });
+    } else if (target.exists && retired.ownership === 'template') {
+      if (target.hash === retired.sourceHash) {
+        const operation = {
+          ...detail,
+          action: 'delete',
+          reason: 'remove a restored original retired template file',
+          beforeHash: target.hash,
+          afterHash: '',
+          content: null,
+          mode: target.mode,
+        };
+        operations.push(operation);
+        actions.push(operation);
+      } else {
+        actions.push({ ...detail, action: 'conflict', reason: 'retired template file has local changes; migrate valuable content to the current contract before removing the obsolete path' });
+      }
     } else if (target.exists && (retired.ownership !== 'project' || retired.targetPresence !== 'present' || retired.syncedHash !== target.hash)) {
       state.removedFiles[relPath] = { ...retired, syncedHash: target.hash, targetPresence: 'present', ownership: 'project' };
       actions.push({ ...detail, action: 'adopt-baseline', reason: 'preserve a project file created or changed while the template path is retired' });
@@ -745,27 +790,50 @@ async function buildTemplateSyncPlan(options) {
   const statePath = path.join(repoPath, 'devrules', SYNC_STATE_FILE);
   if (!(await isExactGitWorktree(repoPath))) throw new Error(`template sync target must be the exact root of a Git working tree: ${repoPath}`);
 
-  const collectedFiles = await collectManagedTemplateFiles(templateRoot, options.directoryNames, options.rootFiles);
+  const scope = await resolveTemplateSyncModuleResources(templateRoot, options.directoryNames, options.rootFiles);
+  const collectedFiles = await collectManagedTemplateFiles(
+    templateRoot,
+    scope.directoryNames,
+    scope.rootFiles,
+    scope,
+  );
   const policy = classifyManagedTemplateFiles(collectedFiles);
   const managedFiles = policy.files;
   const managedByPath = new Map(managedFiles.map((file) => [file.relPath, file]));
   await assertManagedDestinationParents(repoPath, [...managedFiles.map((file) => file.relPath), SYNC_STATE_FILE]);
   const stateAtPlanStart = await fileFingerprint(statePath);
-  const verifyRemote = options.apply === true || options.verifyRemoteTag === true;
-  const remotePreflight = verifyRemote ? await fetchTemplateSource(templateRoot) : null;
-  const source = await readTemplateSource(templateRoot, managedFiles, { verifyRemoteTag: remotePreflight?.ok === true });
+  const verifyRemote = !options.rollbackRelease && (options.apply === true || options.verifyRemoteTag === true);
+  const verifiedAuthority = options.rollbackRelease ? null : options.verifiedTemplateAuthority;
+  const remotePreflight = verifyRemote && !verifiedAuthority ? await fetchTemplateSource(templateRoot) : null;
+  let source = await readTemplateSource(templateRoot, managedFiles, { verifyRemoteTag: remotePreflight?.ok === true });
   source.remoteFetchAttempted = remotePreflight !== null;
   source.remoteFetchOk = remotePreflight?.ok === true;
+  const authorityReuse = verifiedAuthority
+    ? reuseVerifiedTemplateAuthority(source, verifiedAuthority)
+    : { source, valid: false, reason: '' };
+  source = authorityReuse.source;
 
-  const loadedState = await loadTemplateSyncState(repoPath, options.directoryNames, options.rootFiles);
+  const loadedState = await loadTemplateSyncState(repoPath, scope.directoryNames, scope.rootFiles);
   const stateTrustErrors = [...loadedState.validationErrors];
+  let provenanceRoot = templateRoot;
+  let provenanceSource = source;
+  if (options.rollbackRelease && options.rollbackFromRoot) {
+    provenanceRoot = path.resolve(options.rollbackFromRoot);
+    const baselineFiles = await collectManagedTemplateFiles(provenanceRoot, scope.directoryNames, scope.rootFiles);
+    provenanceSource = await readTemplateSource(provenanceRoot, baselineFiles);
+    const ancestor = await runGit(provenanceRoot, ['merge-base', '--is-ancestor', source.commit, provenanceSource.commit], { allowFailure: true });
+    if (!provenanceSource.authoritative || provenanceSource.templateId !== source.templateId
+      || provenanceSource.declaredRemote !== source.declaredRemote || !ancestor.ok) {
+      stateTrustErrors.push('rollback provenance must be a clean release from the same repository containing the target history');
+    }
+  }
   if (!stateTrustErrors.length) {
     stateTrustErrors.push(...await validateTemplateSyncStateProvenance({
       state: loadedState,
-      templateRoot,
-      currentSource: source,
-      directoryNames: options.directoryNames,
-      rootFiles: options.rootFiles,
+      templateRoot: provenanceRoot,
+      currentSource: provenanceSource,
+      directoryNames: scope.directoryNames,
+      rootFiles: scope.rootFiles,
     }));
   }
 
@@ -785,9 +853,9 @@ async function buildTemplateSyncPlan(options) {
   if (reconcileRequested && stateTrustErrors.length && policy.policyMode !== 'classified') {
     reconcileErrors.push('ownership reconciliation requires a template whose managed Markdown has classified ownership metadata');
   }
-  const reconcileAllowed = reconcileRequested && stateTrustErrors.length > 0 && reconcileErrors.length === 0;
-  const rebuildUntrustedState = stateTrustErrors.length > 0 && (options.adoptCurrentBaseline === true || reconcileAllowed);
-  const emptyState = normalizeTemplateSyncState({}, options.directoryNames, options.rootFiles);
+  const reconcileAllowed = reconcileRequested && (stateTrustErrors.length > 0 || !stateAtPlanStart.exists) && reconcileErrors.length === 0;
+  const rebuildUntrustedState = (stateTrustErrors.length > 0 || !stateAtPlanStart.exists) && (options.adoptCurrentBaseline === true || reconcileAllowed);
+  const emptyState = normalizeTemplateSyncState({}, scope.directoryNames, scope.rootFiles);
   const previousState = rebuildUntrustedState ? emptyState : loadedState;
   await assertManagedDestinationParents(repoPath, Object.keys(previousState.files));
 
@@ -829,6 +897,9 @@ async function buildTemplateSyncPlan(options) {
   const transitionErrors = [
     ...(!rebuildUntrustedState ? stateTrustErrors.map((error) => `invalid template sync state: ${error}`) : []),
     ...reconcileErrors,
+    ...(verifiedAuthority && !authorityReuse.valid
+      ? [`verified template authority receipt is invalid: ${authorityReuse.reason}`]
+      : []),
     ...authorityErrors,
   ];
   for (const reason of transitionErrors) actions.push({ action: 'blocked', path: templateRoot, relPath: '', reason });
@@ -867,6 +938,7 @@ async function buildTemplateSyncPlan(options) {
   }
 
   const safeOperations = [];
+  const historicalContentCache = new Map();
   const plannedModules = new Map();
   const modulePlans = [];
   let successfulModules = 0;
@@ -874,12 +946,15 @@ async function buildTemplateSyncPlan(options) {
     const modulePlan = await planTemplateModule({
       moduleId,
       repoPath,
+      templateRoot,
       source,
       baseState,
       files,
       managedByPath,
       adoptCurrentBaseline: options.adoptCurrentBaseline === true,
       reconcileOwnership: reconcileAllowed,
+      historicalContentCache,
+      rollbackRelease: !globalBlocked && options.rollbackRelease,
     });
     plannedModules.set(moduleId, modulePlan);
   }
@@ -937,6 +1012,21 @@ async function buildTemplateSyncPlan(options) {
   const operations = globalBlocked ? [] : safeOperations;
   const stateContent = globalBlocked ? currentStateContent : proposedStateContent;
   const blocked = globalBlocked || blockedModules.length > 0;
+  if (options.rollbackRelease && !blocked) {
+    const manifestPath = path.join(repoPath, 'devrules', 'manifest.json');
+    await assertManagedDestinationParents(repoPath, ['manifest.json']);
+    const manifestFile = await fileFingerprint(manifestPath);
+    if (!manifestFile.regular) throw new Error('rollback requires a regular project instance manifest');
+    const manifest = JSON.parse(manifestFile.content.toString('utf8'));
+    if (manifest.devrulesVersion !== source.version) {
+      const content = Buffer.from(`${JSON.stringify({ ...manifest, devrulesVersion: source.version }, null, 2)}\n`);
+      const operation = { action: 'copy', path: manifestPath, relPath: 'manifest.json',
+        reason: 'record recovered project runtime version', beforeHash: manifestFile.hash,
+        afterHash: hash(content), content, mode: manifestFile.mode };
+      operations.push(operation);
+      actions.push(operation);
+    }
+  }
   const partial = !globalBlocked && blockedModules.length > 0 && (successfulModules > 0 || operations.length > 0 || stateChanged);
   const planId = planIdentifier(source, operations, stateContent);
   if (stateChanged) actions.push({

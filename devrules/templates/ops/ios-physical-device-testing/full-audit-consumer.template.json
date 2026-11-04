@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "recordType": "full-audit-external-gate",
+  "gateId": "ios-physical-device-testing",
+  "receiptRef": "docs/testflight/device-sessions/<receipt>.json",
+  "requiredStage": "candidate",
+  "requiredStatus": "passed",
+  "bindings": {
+    "candidateId": "<candidate-id>",
+    "marketingVersion": "<marketing-version>",
+    "buildNumber": "<build-number>",
+    "sourceCommit": "<source-commit>",
+    "appleBuildId": "<app-store-connect-build-id>",
+    "ipaSha256": "<ipa-sha256>"
+  }
+}

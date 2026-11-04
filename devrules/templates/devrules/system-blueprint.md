@@ -78,11 +78,18 @@ repo/
 
 | Level | Artifact | Purpose |
 | --- | --- | --- |
-| Repository | Entry files plus `devrules/memory/project-profile.md` | Project identity, stack, source roots, commands, verification. |
+| Repository | Entry files plus `devrules/memory/project-profile.md` and `project-truth.md` when durable project memory is active | Project identity, stack, source roots, commands, verification, durable requirements and preferences, owner-declared external facts, observed reality, causal constraints, and current gaps. |
 | Source root | Managed README anchors under active roots | Where code lives and which broad lane owns which behavior. |
 | Semantic module | Managed README anchors under high-signal modules | Public interfaces, dependencies, side effects, checks, update rules. |
 
 Leaf anchors are optional. Add them only for complex or risky subdirectories.
+
+The same locality principle applies to devrules itself. Routing-system
+evolution follows `fractal-routing-architecture.md`: a stable L0 kernel routes
+to bounded domains, domain capsules own their leaves, and shared prerequisites
+form an audited DAG. Local impact is the default; legitimate cross-domain or
+global policies declare their broader impact and full-corpus verification
+explicitly.
 
 ## Feedback Memory Loop
 
@@ -91,6 +98,9 @@ Leaf anchors are optional. Add them only for complex or risky subdirectories.
 2. Agent asks whether the interaction produced durable context.
 3. Agent writes the shortest useful note into project memory when authorized;
    read-only requests may report a proposed note without writing it:
+   - product outcome, direct requirement/correction, preference, external fact,
+     causal constraint, meaningful goal revision, or unmet gap:
+     `project-truth.md`;
    - project map or command: `project-profile.md`;
    - durable choice: `decisions.md`;
    - reusable failure/root cause: `lessons.md`;
@@ -111,6 +121,7 @@ Use:
 devrules workspace scan
 devrules workspace readiness
 devrules workspace apply-ready --apply
+devrules automation audit --root <workspace> --recursive --json
 ```
 
 For an explicit parent:
@@ -121,13 +132,19 @@ devrules batch apply-ready --root <parent> --apply
 ```
 
 `apply-ready` should skip repositories that are already ready or need review.
+Every initialization or synchronization apply checks the mandatory Project
+Truth source. When it is missing, the same idempotent bootstrap creates it and
+may seed a bounded redacted candidate inbox from the device-private
+retrospective index.
 
 ## Dynamic Maintenance
 
 Project facts and reusable learning are maintained by normal Agent interactions.
 Separately, a device may explicitly install the released-template updater to
 verify immutable releases and converge eligible project instances without a
-SessionStart write. The updater never invents or promotes project-local facts.
+SessionStart write. The updater may initialize the mandatory Project Truth
+candidate inbox, but it never invents or promotes project-local facts into the
+Truth Ledger.
 
 | Event | Route |
 | --- | --- |
@@ -135,9 +152,11 @@ SessionStart write. The updater never invents or promotes project-local facts.
 | Before non-trivial edit | Read nearest README anchors and route through workflow management. |
 | File or boundary change | Update README anchors or project profile when responsibilities change. |
 | Failure | Use root-cause debugging and write a lesson only when reusable. |
-| User correction or durable preference | Write a decision or project-profile note. |
+| Product requirement, correction, preference, external fact, causal constraint, meaningful goal refinement, or satisfaction evidence | Reconcile `project-truth.md`; distinguish authority, verification, scope, freshness, consequence, conflicts, and inference. |
+| Workflow correction or durable preference | Write a decision or project-profile note. |
 | Cross-project pattern | Write an evolution suggestion in the project instance. |
 | Noisy interaction log | Compact memory and archive raw notes. |
+| Automation or DevOps review | Run `devrules automation audit`; route proven stable recurrence through the repeatable-task or script-automation workflow. |
 | Published template release | An opted-in device scheduler verifies and installs the release, then safely converges clean/equal projects; ineligible projects remain deferred. |
 
 This keeps the repository instance current while preventing the shared template from absorbing project-local private details.

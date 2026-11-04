@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "context-management",
+  "revision": 9,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/context-management",
+  "summary": "Cache-aware reversible Pi context checkpoints with deterministic tool-result evidence admission, bounded raw recovery from the host session, project-memory reflection, historical recovery, host injection telemetry, game-production packet specialization, and Codex resume/compact packet rehydration without replacing either host's session or native overflow owner.",
+  "provides": {
+    "capabilities": [
+      "conversation.context-management@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "capability-runtime-foundation",
+      "project-memory"
+    ],
+    "capabilities": [
+      "memory.project@1"
+    ],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/context-management",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-context-management-extension.ts"
+    },
+    {
+      "id": "pi-tools",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-context-management-tools.ts"
+    },
+    {
+      "id": "pi-lifecycle",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-context-management-lifecycle.ts"
+    },
+    {
+      "id": "pi-automation",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-context-management-automation.ts"
+    },
+    {
+      "id": "pi-evidence-adapter",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-context-evidence-extension.ts"
+    },
+    {
+      "id": "pi-game-memory-support",
+      "kind": "host-adapter",
+      "mode": "file",
+      "source": "hooks/pi-context-game-memory.ts"
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-context-management-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/context-management",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "conversation.context-management@1"
+      ],
+      "requiredEvents": [
+        "onSessionStart",
+        "onPrompt",
+        "onAgentSettled",
+        "injectContext"
+      ],
+      "requiresModules": [
+        "capability-runtime-foundation",
+        "project-memory"
+      ],
+      "requiresCapabilities": [
+        "memory.project@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "context-management"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": "pi-context-management-extension.ts"
+        },
+        {
+          "resource": "pi-tools",
+          "target": "pi-context-management-tools.ts"
+        },
+        {
+          "resource": "pi-lifecycle",
+          "target": "pi-context-management-lifecycle.ts"
+        },
+        {
+          "resource": "pi-automation",
+          "target": "pi-context-management-automation.ts"
+        },
+        {
+          "resource": "pi-evidence-adapter",
+          "target": "pi-context-evidence-extension.ts"
+        },
+        {
+          "resource": "pi-game-memory-support",
+          "target": "pi-context-game-memory.ts"
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-context-management-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "context-management",
+        "after": [
+          "project-memory"
+        ]
+      },
+      "limitations": [
+        "pi-only-default-runtime-adapter",
+        "game-packet-specialization-is-game-production-only",
+        "native-overflow-compaction-retained",
+        "host-session-is-raw-evidence-owner",
+        "device-private-candidate-storage",
+        "cache-ttl-hints-are-overridable-runtime-signals",
+        "no-semantic-or-result-cache-store",
+        "no-automatic-repository-truth-promotion",
+        "no-network-or-auto-update"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [],
+    "commands": [
+      "devrules-context",
+      "devrules-context-evidence"
+    ],
+    "capabilities": [
+      "conversation.context-management@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E3",
+    "fixtures": [
+      "test:scripts/context-management-selftest.mjs",
+      "test:scripts/context-evidence-selftest.mjs",
+      "test:scripts/context-evidence-plane-selftest.mjs",
+      "test:scripts/context-evidence-goal-binding-selftest.mjs",
+      "test:scripts/context-evaluation-selftest.mjs",
+      "test:scripts/game-context-packet-selftest.mjs",
+      "test:scripts/pi-context-management-extension-selftest.mjs",
+      "test:scripts/pi-context-evidence-extension-selftest.mjs",
+      "test:scripts/pi-context-management-runtime-smoke.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "pi-context-management"
+    ],
+    "conflicts": [],
+    "supersedes": [
+      "npm:billion-context-pi"
+    ]
+  },
+  "origin": {
+    "kind": "absorbed-external",
+    "source": "npm:billion-context-pi@0.1.45",
+    "sourceRevision": "fe55b1624fa2bf9b9642126ede769e16d8597c50",
+    "reviewedAt": "2026-08-26",
+    "evidenceRefs": [
+      "repo:memory/decisions.md#billion-context-pi",
+      "test:scripts/context-management-selftest.mjs",
+      "test:scripts/context-evidence-selftest.mjs",
+      "test:scripts/context-evidence-plane-selftest.mjs",
+      "test:scripts/context-evidence-goal-binding-selftest.mjs",
+      "test:scripts/context-evaluation-selftest.mjs",
+      "test:scripts/game-context-packet-selftest.mjs",
+      "test:scripts/pi-context-management-runtime-smoke.mjs"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "pi-context-management"
+  }
+}

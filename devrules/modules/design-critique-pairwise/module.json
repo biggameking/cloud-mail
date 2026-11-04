@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "design-critique-pairwise",
+  "revision": 9,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/design-hub",
+  "summary": "Evidence-bound multi-role critique, non-overridable vetoes, blind candidate decisions and private review workspaces. Separates cloud-development continuity from local-only runtime verification and exact acceptance; preserves project authority and zero project/preference writes.",
+  "provides": {
+    "capabilities": [
+      "design.critique@1",
+      "design.pairwise-preference@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "design-intelligence-hub",
+      "design-intent-compiler",
+      "design-knowledge-retrieval",
+      "design-direction-synthesis",
+      "safeguard"
+    ],
+    "capabilities": [
+      "design.hub-contract@1",
+      "design.intent@1",
+      "design.knowledge-retrieval@1",
+      "design.direction-synthesis@1"
+    ],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "review-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/design-hub",
+      "files": [
+        "critique-contract-primitives.mjs",
+        "critique-contract-evidence.mjs",
+        "critique-contract-observation.mjs",
+        "critique-contract-bundle.mjs",
+        "critique-contract-pairwise.mjs",
+        "critique-contract.mjs",
+        "review-evidence.mjs",
+        "private-pilot-files.mjs",
+        "private-pilot-snapshot.mjs",
+        "critique.mjs",
+        "pairwise.mjs",
+        "blind-review-board.mjs",
+        "review-workspace.mjs"
+      ]
+    },
+    {
+      "id": "review-contract-data",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "design-hub",
+      "files": [
+        "critic-registry.json",
+        "critique-schema-registry.json"
+      ]
+    },
+    {
+      "id": "review-command",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "scripts/design-hub-review.mjs"
+    },
+    {
+      "id": "review-acceptance-tools",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts",
+      "files": [
+        "design-hub-critique-private-pilot.mjs",
+        "design-hub-phase4-acceptance.mjs",
+        "design-hub-phase4-acceptance-contract.mjs",
+        "design-hub-phase4-acceptance-runtime.mjs",
+        "design-hub-review-fixtures.mjs"
+      ]
+    },
+    {
+      "id": "review-routes",
+      "kind": "route",
+      "mode": "file",
+      "source": "hooks/hooks.review.module.json"
+    },
+    {
+      "id": "review-status",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "docs/design-hub/critic-pairwise-status.md"
+    },
+    {
+      "id": "review-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/design-critique-pairwise.md"
+    },
+    {
+      "id": "review-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/design-critique-pairwise.md"
+    },
+    {
+      "id": "review-templates",
+      "kind": "template",
+      "mode": "set",
+      "source": "templates/design-hub",
+      "files": [
+        "critic-registry.template.json",
+        "candidate-evidence-bundle.template.json",
+        "candidate-evidence-verification.template.json",
+        "critique-request.template.json",
+        "critic-observation-set.template.json",
+        "evidence-bound-critique-bundle.template.json",
+        "pairwise-comparison-request.template.json",
+        "blind-pairwise-board.template.json",
+        "pairwise-decision-input.template.json",
+        "pairwise-decision-receipt.template.json",
+        "repair-cycle-plan.template.json",
+        "review-workspace-receipt.template.json"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "design-candidate-evaluation"
+    ],
+    "commands": [
+      "design-hub-review"
+    ],
+    "capabilities": [
+      "design.critique@1",
+      "design.pairwise-preference@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/design-hub-critique-contract-selftest.mjs",
+      "test:scripts/design-hub-review-evidence-selftest.mjs",
+      "test:scripts/design-hub-critique-selftest.mjs",
+      "test:scripts/design-hub-pairwise-selftest.mjs",
+      "test:scripts/design-hub-review-workspace-selftest.mjs",
+      "test:scripts/design-hub-review-cli-selftest.mjs",
+      "test:scripts/design-hub-critique-module-selftest.mjs",
+      "test:scripts/design-hub-critique-routing-selftest.mjs",
+      "test:scripts/design-hub-critique-pilot-selftest.mjs",
+      "test:scripts/design-hub-critique-private-pilot-selftest.mjs",
+      "test:scripts/design-hub-phase4-acceptance-selftest.mjs",
+      "test:scripts/design-hub-review-intake-selftest.mjs",
+      "test:scripts/design-hub-review-filesystem-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:design-intelligence-hub-phase-4",
+    "sourceRevision": "revision:9",
+    "reviewedAt": "2026-08-29",
+    "evidenceRefs": [
+      "test:scripts/design-hub-critique-contract-selftest.mjs",
+      "test:scripts/design-hub-review-evidence-selftest.mjs",
+      "test:scripts/design-hub-critique-selftest.mjs",
+      "test:scripts/design-hub-pairwise-selftest.mjs",
+      "test:scripts/design-hub-review-workspace-selftest.mjs",
+      "test:scripts/design-hub-review-cli-selftest.mjs",
+      "test:scripts/design-hub-critique-module-selftest.mjs",
+      "test:scripts/design-hub-critique-routing-selftest.mjs",
+      "test:scripts/design-hub-critique-pilot-selftest.mjs",
+      "test:scripts/design-hub-critique-private-pilot-selftest.mjs",
+      "test:scripts/design-hub-phase4-acceptance-selftest.mjs",
+      "test:scripts/design-hub-review-intake-selftest.mjs",
+      "test:scripts/design-hub-review-filesystem-selftest.mjs"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-visual-style-preset",
+  "profile": "devrules-visual-style-preset@1",
+  "id": "named-style-preset",
+  "labels": {
+    "en": "Named Style Preset",
+    "zh": "命名风格预设"
+  },
+  "aliases": ["search alias", "检索别名"],
+  "description": "An original, portable visual language that is not evidence-backed until a reviewed source analysis is attached.",
+  "suitableFor": ["appropriate image work", "appropriate product or game work"],
+  "avoidFor": ["literal source identity reproduction", "uses that conflict with target readability"],
+  "classifications": {
+    "visualStyles": ["editorial"],
+    "techniques": ["grid-system"],
+    "moodIntents": ["calm"],
+    "keywordFamilies": ["composition-grid"]
+  },
+  "portableStyle": {
+    "summary": "Describe the portable relationship among hierarchy, shape, color, line, material, depth, and rhythm.",
+    "mechanisms": [
+      {
+        "id": "primary-hierarchy",
+        "axis": "composition",
+        "instruction": "State one reproducible visual mechanism without source subject, copy, logo, character, or brand identity.",
+        "targets": ["image", "ui", "game-art"]
+      },
+      {
+        "id": "semantic-palette",
+        "axis": "color",
+        "instruction": "Define a bounded color relationship with semantic roles, contrast, and an explicit accent policy.",
+        "targets": ["image", "ui", "game-art"]
+      },
+      {
+        "id": "shape-language",
+        "axis": "line-shape",
+        "instruction": "Define a consistent family of contours, corners, strokes, and negative-space behavior.",
+        "targets": ["image", "ui", "game-art"]
+      },
+      {
+        "id": "material-behavior",
+        "axis": "texture-material",
+        "instruction": "Describe material response and texture scale without copying a source asset or surface identity.",
+        "targets": ["image", "ui", "game-art"]
+      },
+      {
+        "id": "type-hierarchy",
+        "axis": "typography",
+        "instruction": "Specify type hierarchy and readable text zones while preserving exact caller-owned copy.",
+        "targets": ["image", "ui", "game-art"]
+      },
+      {
+        "id": "role-readability",
+        "axis": "gameplay-readability",
+        "instruction": "Protect subject, component, or asset role recognition at the target viewing distance.",
+        "targets": ["image", "ui", "game-art"]
+      }
+    ],
+    "exclusions": ["Do not copy source content.", "Do not imitate a living artist.", "Do not trade away target usability for surface resemblance."]
+  },
+  "targetFit": {
+    "image": {
+      "status": "supported",
+      "rationale": "Explain how the language transfers to a new subject.",
+      "adaptations": ["Adapt hierarchy to the requested ratio.", "Keep the new subject authoritative."],
+      "constraints": ["Use caller-owned content only.", "Keep exact required text verbatim."],
+      "acceptance": ["The new subject is preserved.", "The named mechanisms are visible.", "No source identity leaks."],
+      "preferredRecipes": ["illustration-art-style"]
+    },
+    "ui": {
+      "status": "supported",
+      "rationale": "Explain how the language becomes an implementable product system.",
+      "adaptations": ["Translate mechanisms into semantic tokens.", "Protect component hierarchy and state clarity."],
+      "constraints": ["Meet accessibility requirements.", "Do not turn decoration into fake controls."],
+      "acceptance": ["The UI is responsive.", "Interaction states remain clear.", "The style is recognizable without copied content."],
+      "preferredRecipes": ["production-ui-surface"]
+    },
+    "game-art": {
+      "status": "supported",
+      "rationale": "Explain how the language becomes production-aware game art.",
+      "adaptations": ["Bind the style to camera and asset role.", "Preserve silhouette and gameplay readability."],
+      "constraints": ["Respect engine and asset constraints.", "Do not infer gameplay rules."],
+      "acceptance": ["Role silhouettes remain distinct.", "Camera and value hierarchy support play.", "Production constraints are explicit."],
+      "preferredRecipes": ["game-art-style-bible"]
+    }
+  },
+  "sourceBasis": {
+    "kind": "original-preset",
+    "reference": "devrules-visual-taxonomy@1"
+  }
+}

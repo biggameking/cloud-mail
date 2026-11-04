@@ -1,0 +1,2702 @@
+{
+  "schemaVersion": 1,
+  "id": "core-engineering",
+  "description": "Universal engineering changes, architecture, diagnosis, Git safety, and task feedback.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 0,
+      "kind": "policy",
+      "impactScope": "global",
+      "impactRationale": "Defines the universal session entry and therefore affects every governed domain.",
+      "requires": [],
+      "id": "session-start",
+      "invocation_policy": "core_invariant",
+      "event": "session_start",
+      "when": "A new Agent session starts in this repository.",
+      "read": [
+        {
+          "target": "devrules/always-readme.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.session-start.project-profile",
+            "equals": true
+          },
+          "note": "devrules/memory/project-profile.md when project shape or commands are not already known"
+        },
+        {
+          "target": "devrules/scripts/runtime-location.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.session-start.runtime-location",
+            "equals": true
+          },
+          "note": "devrules/scripts/runtime-location.md when this is the shared template workspace"
+        },
+        {
+          "target": "devrules/registry/README.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.session-start.readme",
+            "equals": true
+          },
+          "note": "devrules/registry/README.md when this is the shared template workspace"
+        },
+        {
+          "target": "devrules/rules/cross-cutting-invariants.md",
+          "activation": "always",
+          "note": "always-on index of the cross-cutting engineering invariants; read the named rule only when its trigger applies"
+        }
+      ],
+      "run": [
+        "devrules template status when this is the shared template workspace before template writes or synchronization",
+        "devrules skills consistency --json at SessionStart; this is read-only and compares synced device observations with the local authority catalog",
+        "before local writes, inspect the exact repository and capture a task-owned baseline; preserve unrelated dirty bytes and continue safe scoped work. Fetch-backed clean/equal history protects synchronization and publication, not ordinary edits or diagnosis",
+        "devrules idle agent-status --json on Windows or macOS; SessionStart is always read-only, and scheduler repair runs only as a separate explicit maintenance command"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "always",
+      "enforcement": "hard",
+      "decision_owner": "devrules",
+      "side_effects": "none"
+    },
+    {
+      "order": 4,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Protects shared Git history and device handoff across all domains that write or publish.",
+      "requires": [],
+      "id": "git-multi-device-sync",
+      "invocation_policy": "default_standard",
+      "event": "git_pre_edit_publish_or_device_handoff",
+      "when": "Before the first local write in a GitHub-backed repository; before creating/switching branches or linked worktrees; before final Git commit/push publication; when a repository is opened on another device, handed off, or found ahead, behind, dirty, detached, or diverged; or when the exact current project location is a registered replica.",
+      "promptPatterns": [
+        "\\b(ahead|behind|diverged|detached)\\b",
+        "git.*(sync|handoff|另一台|多设备)",
+        "多设备.*(git|同步)",
+        "(创建|新建|新增|create|add|new).*(分支|工作树|branch|worktree)",
+        "(分支|工作树|branch|worktree).*(创建|新建|新增|create|add|new|切换|switch)",
+        "(commit|push|提交|推送).*(github|git|仓库|主干|分支)",
+        "(github|git|仓库|主干|分支).*(commit|push|提交|推送)",
+        "(?=[\\s\\S]*(?:换|切换|迁移|搬|交接|move|moved|switch|transfer|handoff).*(?:设备|电脑|机器|Mac|device|machine|computer))(?=[\\s\\S]*(?:git|github|仓库|repo|开发|写代码|同步|sync|continue development|worktree|branch))",
+        "(另一台|新设备|多设备|别的电脑|another|other|new).*(开发|继续|接着|写代码|同步|sync|工作|continue|develop|repo)",
+        "(?:仓库|repo).{0,28}(?:落后|领先|不同步|交接|handoff|behind|ahead|diverged)",
+        "(?:replica|副本项目|副本|非主设备|活跃开发设备|主要开发设备).{0,40}(?:开发|编辑|修改|同步|提交|推送|项目|仓库)",
+        "(?:开发|编辑|修改|同步|提交|推送).{0,40}(?:replica|副本项目|副本|非主设备|活跃开发设备|主要开发设备)"
+      ],
+      "commandPatterns": [
+        "git (commit|pull|push|fetch|rebase|merge|branch|switch|checkout|worktree)",
+        "gh repo (create|edit)",
+        "devrules projects (inspect|move|claim)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/git-multi-device-sync.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/git-topology-minimization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/developer-service-registry-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.git-multi-device-sync.developer-service-registry-governance",
+            "equals": true
+          },
+          "note": "devrules/rules/developer-service-registry-governance.md when the remote is GitHub"
+        },
+        {
+          "target": "devrules/workflows/multi-device-project-portfolio.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "replica|副本项目|副本|活跃开发设备|主要开发设备|projects inspect"
+          },
+          "note": "Load project-role facts when the repository may be a registered replica; do not infer replica status from wording alone."
+        },
+        {
+          "target": "devrules/workflows/git-multi-device-sync/registered-replica-lane.md",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "replica|副本项目|副本|活跃开发设备|主要开发设备|projects inspect"
+          },
+          "note": "Load the replica development lane only when the repository may be a registered replica."
+        },
+        {
+          "target": "devrules/workflows/multi-device-registry-handoff.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.git-multi-device-sync.multi-device-registry-handoff",
+            "equals": true
+          },
+          "note": "devrules/workflows/multi-device-registry-handoff.md when this is the shared template"
+        }
+      ],
+      "run": [
+        "use the existing primary worktree and configured default branch; create the minimum branch only for necessary concurrent related-feature lanes or a hard repository policy, and add a linked worktree only for simultaneous checkout",
+        "shared-template maintenance resolves the mutable clone with devrules location source; immutable releases/v<version> runtimes are execution-only and must never be edited or switched onto a branch",
+        "template release publication and auto-update convergence always run from the source clone's current primary worktree; do not spawn a dedicated branch or worktree for release or sync only",
+        "devrules repo preflight --repo <repo> --fetch --expect-sha <handoff-sha> before remote sync, publication, or handoff; before local edits, record a scoped baseline and ownership assessment instead of requiring clean/equal history",
+        "devrules repo publish-readiness --repo <repo> --fetch --verify-host before final commit/push publication; classify intentional unfinished branches with --wip-branches",
+        "when projects inspect proves an exact registered replica and the task needs PR-like remote delivery, use the replica development lane: preflight and fast-forward the clean default branch, create one short-lived replica/<task> branch, then run devrules repo publish-readiness --repo <repo> --fetch --verify-host --replica-branch <branch> before and after pushing; for local-only work or an explicitly user-authorized local commit, do not create a branch solely to satisfy this gate; keep activeDeviceId unchanged",
+        "per rules/update-convention.md, each shared-template finalizer commits and pushes only its owned delta; excluded parallel work resolves to a completed checkpoint, while the final no-exclusion task publishes all accumulated commits (then: devrules template status --fetch --json, devrules template release-audit, immediate devrules template auto-update run --apply --reconcile-ownership)",
+        "devrules repo handoff --repo <repo> --fetch after committing and pushing"
+      ],
+      "workflows": [
+        {
+          "target": "git-multi-device-sync.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "repository-preflight",
+            "description": "Prove the repository identity, attached branch, upstream, fetched divergence, and worktree classification before remote sync, publication, or handoff; local mutation uses a scoped ownership baseline.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "publication-readiness",
+            "description": "Rerun current publication readiness before commit or push.",
+            "requiredAt": "pre_release"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "repository-state-receipt",
+            "description": "Fresh repository preflight receipt bound to the current repository state.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "remote-publication-readback",
+            "description": "Fresh remote branch, commit, and host identity readback after publication.",
+            "requiredAt": "pre_release"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 5,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Provides the universal executable-change gate before domain-local implementation.",
+      "requires": [],
+      "id": "before-edit-route",
+      "invocation_policy": "default_standard",
+      "event": "before_edit",
+      "when": "Before non-trivial code or documentation edits.",
+      "promptPatterns": [
+        "^(?!(?=[\\s\\S]*(?:写|撰写|起草|编写|整理|拟|\\bdraft|\\bwrite|\\bauthor|\\bprepare)[^，,。；;\\n]{0,24}(?:\\bPRD\\b|产品需求文档|需求文档|需求说明|报告|方案文档|设计文档|会议纪要|\\bspec(?:ification)?\\b|requirements? doc(?:ument)?|\\breport\\b|\\bproposal\\b|\\bmemo\\b|write-?up))(?![\\s\\S]*(?:实现|开发|编码|写代码|修复|修改代码|重构|接入|\\bimplement|\\bdevelop|\\bcode\\b|\\bfix\\b|\\brefactor|\\bbuild\\b)))(?!\\s*(?:please[,:]?\\s*)?(?:do not|don't|no need to|not yet).{0,20}(?:(?:edit|modify|change)(?: (?:the )?(?:code|files|repo(?:sitory)?))|write code|implement (?:the )?(?:change|code)|(?:edit|modify|change|implement)(?=\\s*(?:[.!?,;]|$))))(?![\\s\\S]*(?:analy[sz]e|diagnose|plan|design|review|discuss|explain|advise)[\\s\\S]{0,80}(?:do not|don't|not yet|without|no need to).{0,20}(?:(?:edit|modify|change)(?: (?:the )?(?:code|files|repo(?:sitory)?))|write code|implement (?:the )?(?:change|code)|(?:edit|modify|change|implement)(?=\\s*(?:[.!?,;]|$))))(?!(?=[\\s\\S]*(?:review|inspect|audit|check))(?=[\\s\\S]*(?:code changes?|diff|patch|pull request|\\bPR\\b|commit(?: range)?|staged|unstaged|working tree|uncommitted changes?|code review feedback)))(?!(?=[\\s\\S]*(?:full|complete|comprehensive|repository-wide|repo-wide|whole repository|entire repository))(?=[\\s\\S]*(?:code|repository|repo|architecture|technical))(?=[\\s\\S]*(?:audit|review|assessment)))[\\s\\S]*(?:\\b(?:add|change|create|debug|delete|develop|extend|fix|implement|migrate|modify|optimi[sz]e|refactor|remove|rename|repair|replace|update|upgrade)\\b|\\bbuild\\s+(?:a|an|the|this|that|new|my|our|web|app|application|feature|component|service|module|tool|system|site|page|api)\\b)",
+        "^(?!(?=[\\s\\S]*(?:写|撰写|起草|编写|整理|拟|\\bdraft|\\bwrite|\\bauthor|\\bprepare)[^，,。；;\\n]{0,24}(?:\\bPRD\\b|产品需求文档|需求文档|需求说明|报告|方案文档|设计文档|会议纪要|\\bspec(?:ification)?\\b|requirements? doc(?:ument)?|\\breport\\b|\\bproposal\\b|\\bmemo\\b|write-?up))(?![\\s\\S]*(?:实现|开发|编码|写代码|修复|修改代码|重构|接入|\\bimplement|\\bdevelop|\\bcode\\b|\\bfix\\b|\\brefactor|\\bbuild\\b)))(?!\\s*(?:请(?:先)?|麻烦)?(?:暂不|先不|无需|不需要|不必|不要).{0,4}(?:(?:修改|改动|编辑)(?:代码|文件|仓库)|写代码|编码|(?:实现|落地)(?:代码|改动|修改)|(?:修改|改动|编辑|实现|落地)(?=\\s*(?:[。.!！,，;；]|$))))(?![\\s\\S]*(?:分析|诊断|规划|设计|评审|审查|讨论|解释|建议)[\\s\\S]{0,48}(?:不|暂不|先不|不要|无需|不需要|不必).{0,8}(?:(?:修改|改动|编辑)(?:代码|文件|仓库)|写代码|编码|(?:实现|落地)(?:代码|改动|修改)|(?:修改|改动|编辑|实现|落地)(?=\\s*(?:[。.!！,，;；]|$))))(?!(?=[\\s\\S]*(?:审查|审计|审核|评审|检查|看看))(?=[\\s\\S]*(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交|审查反馈|评审反馈|审查意见|评审意见)))(?!(?=[\\s\\S]*(?:全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:审计|审核|评审|检查)))[\\s\\S]*(?:写.{0,8}代码|编写|编码|开发|实现|新增|增加|添加|加(?:一个|个)?|补(?:一个|个)?|调整|调到|调成|改动|修改|修正|修复|重构|搭建|接入|优化|迁移|删除|删掉|移除|更新.{0,6}(?:依赖|版本|包|库|SDK)|重命名|改名|替换|升级|降级)",
+        "(?:帮我|请|继续)?(?:把|将)?(?:这个|整个|当前)?(?:项目|工程)(?:做完|完成剩余开发|继续做完)"
+      ],
+      "read": [
+        {
+          "target": "nearest README anchor",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.before-edit-route.nearest-readme-anchor",
+            "equals": true
+          }
+        },
+        {
+          "target": "devrules/workflows/code-change.md",
+          "activation": "always"
+        },
+        {
+          "target": "matching devrules/profiles/*.md language profile only when repository guidance is insufficient",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.before-edit-route.context-3",
+            "equals": true
+          }
+        },
+        {
+          "target": "devrules/rules/architecture-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.before-edit-route.architecture-governance",
+            "equals": true
+          },
+          "note": "devrules/rules/architecture-governance.md only for medium+ or cross-boundary changes"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "code-change.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.before-edit-route.architecture-change-review",
+            "equals": true
+          },
+          "note": "architecture-change-review.md when adding a medium+ feature, broad behavior, shared capability, or cross-boundary change"
+        },
+        {
+          "target": "documentation-update.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.before-edit-route.documentation-update",
+            "equals": true
+          },
+          "note": "documentation-update.md when structure/interfaces change"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredEvidence": [
+          {
+            "id": "closest-change-proof",
+            "description": "The closest sufficient existing check or applicable repository gate for the changed boundary, plus final diff review.",
+            "requiredAt": "before_completion",
+            "skipForWriteScopes": [
+              "documents_only"
+            ]
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "outcomeSignals": {
+        "modes": [
+          "executable"
+        ],
+        "promptPatterns": [
+          "\\b(?:devrules|code|repository|repo|module|component|API|database|config(?:uration)?|script|function|feature|sync|login|build|test)\\b|代码|仓库|模块|组件|接口|数据库|配置|脚本|函数|功能|同步|登录|构建|测试|丢数据|按钮|控件|\\b(?:button|control)\\b"
+        ],
+        "excludePromptPatterns": [
+          "(?:review|inspect|audit|check).{0,50}(?:code|diff|patch|commit|repository|\\bPR\\b)|(?:审查|审计|审核|评审|检查|看看).{0,28}(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交)|代码审查反馈|代码评审反馈",
+          "(?=[\\s\\S]*(?:full|comprehensive|repository-wide|全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:code|repository|repo|architecture|代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:audit|review|assessment|审计|审核|评审|检查))",
+          "\\b(?:production|deploy|publish)\\b|生产环境|线上环境|发布到|部署到",
+          "(?=[\\s\\S]*(?:写|撰写|起草|编写|整理|拟|\\bdraft|\\bwrite|\\bauthor|\\bprepare)[^，,。；;\\n]{0,24}(?:\\bPRD\\b|产品需求文档|需求文档|需求说明|报告|方案文档|设计文档|会议纪要|\\bspec(?:ification)?\\b|requirements? doc(?:ument)?|\\breport\\b|\\bproposal\\b|\\bmemo\\b|write-?up))(?![\\s\\S]*(?:实现|开发|编码|写代码|修复|修改代码|重构|接入|\\bimplement|\\bdevelop|\\bcode\\b|\\bfix\\b|\\brefactor|\\bbuild\\b))"
+        ],
+        "phases": [
+          "diagnose"
+        ]
+      },
+      "excludedOutcomeModes": [
+        "read_only"
+      ]
+    },
+    {
+      "order": 59,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "A bounded implementation-reference decision can arise during engineering, debugging, design tooling, export/media work, release-material preparation, or other domains without becoming always-on context.",
+      "requires": [],
+      "id": "open-source-implementation-reference",
+      "event": "implementation_reference_research",
+      "when": "A common non-core capability has substantial unfamiliar end-to-end logic, mature public implementations are likely to improve the design decision, or direct attempts keep missing an explicit acceptance target without yielding a productive local hypothesis.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:开源|GitHub|公开仓库).{0,32}(?:搜索|查找|调研|研究|参考|借鉴).{0,64}(?:实现|逻辑|机制|方案|代码|仓库)",
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:搜索|查找|调研|研究|参考|借鉴).{0,32}(?:开源|GitHub|公开仓库).{0,64}(?:实现|逻辑|机制|方案|代码|仓库)",
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:非核心|通用|常见).{0,48}(?:复杂|整套|多阶段|端到端).{0,48}(?:实现|逻辑|功能|方案)",
+        "^(?![\\s\\S]*(?:不需要|无需|不要).{0,20}(?:搜索|查找|调研|研究|参考|借鉴|引入).{0,20}(?:开源|GitHub|公开仓库))[\\s\\S]*(?:反复|多次|一直).{0,32}(?:效果|验收|实现).{0,32}(?:不满意|未达到|达不到|偏离|失败).{0,80}(?:开源|GitHub|别人的实现|参考方案)",
+        "(?:从|把).{0,16}(?:GitHub|开源仓库|公开仓库).{0,32}(?:复制|照搬|套用|移植|抄|改名).{0,64}(?:代码|实现|逻辑)",
+        "(?:open[ -]source|GitHub|public repositor(?:y|ies)).{0,48}(?:search|research|study|inspect|reference|learn from).{0,80}(?:implementation|logic|mechanism|pattern|approach|code)",
+        "(?:search|research|study|inspect|reference|learn from).{0,48}(?:open[ -]source|GitHub|public repositor(?:y|ies)).{0,80}(?:implementation|logic|mechanism|pattern|approach|code)",
+        "(?:non[ -]core|commodity|common).{0,48}(?:complex|multi[ -]stage|end[ -]to[ -]end).{0,48}(?:implementation|logic|capability|pipeline)",
+        "(?:copy|port|transplant|rename).{0,48}(?:code|implementation|logic).{0,48}(?:from|out of).{0,24}(?:GitHub|open[ -]source|public repositor(?:y|ies))"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/open-source-implementation-reference.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/rules/external-evidence-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.open-source-implementation-reference.devrules-evolution",
+            "equals": true
+          },
+          "note": "only when the external source may change shared or project devrules rather than a product implementation"
+        },
+        {
+          "target": "devrules/workflows/software-copyright-registration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.open-source-implementation-reference.rights-registration",
+            "equals": true
+          },
+          "note": "only when formal software-copyright evidence or registration is in scope"
+        },
+        {
+          "target": "devrules/references/web-acquisition.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.open-source-implementation-reference.web-tool-pi",
+            "equals": true
+          },
+          "note": "when governed Web acquisition is available, use WEB-001 search/fetch receipts instead of raw scraping; host tool names are adapter details"
+        }
+      ],
+      "run": [
+        "state the mechanism question, acceptance target, and non-core/protected classification before searching",
+        "use devrules/references/web-acquisition.md for bounded discovery/fetch and retain source receipts; a search summary is not implementation evidence",
+        "screen canonical source, revision, license, provenance, maintenance, security, execution, and product-fit evidence before cloning or running candidate material",
+        "implement from a concise mechanism note through project-native interfaces and rerun the original acceptance path"
+      ],
+      "outputs": [
+        "bounded reference ledger for materially influential candidates",
+        "project-native independent implementation decision or an explicit escalation to dependency/license/security adoption review"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "none"
+    },
+    {
+      "order": 85,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "A bounded Agent DAG can support research, review, migration, testing, or implementation; host-native ownership and ORCH-001 semantics must be selected independently of the task domain.",
+      "requires": [],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredCapabilities": [
+          {
+            "id": "orchestration.fanout",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "orchestration.pipeline",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "orchestration.structured-result",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "orchestration.budget",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "orchestration.journal",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "orchestration.isolation",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "orchestration.background",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          }
+        ]
+      },
+      "id": "governed-orchestration",
+      "event": "bounded_declarative_agent_graph",
+      "when": "A task on any Agent surface needs an explicit bounded fanout or dependency graph with structured results, budgets, journal resume, worktree isolation, or background run control; or needs to map a host-native dynamic workflow without duplicating it.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:declarative|声明式|DAG|有向无环|pipeline|流水线))(?=[\\s\\S]*(?:agent|subagent|workflow|智能体|子代理|工作流))",
+        "(?=[\\s\\S]*(?:fan.?out|扇出|并行节点|parallel agents?))(?=[\\s\\S]*(?:resume|journal|budget|schema|worktree|恢复|日志|预算|结构化|隔离))",
+        "(?:governed orchestration|ORCH-001|devrules_orchestration|pi-dynamic-workflows)",
+        "(?=[\\s\\S]*(?:dynamic workflow|动态工作流))(?=[\\s\\S]*(?:Claude Code|Codex|native orchestration|host-native|宿主原生))(?=[\\s\\S]*(?:budget|resume|gap|duplicat|预算|恢复|缺口|重复))",
+        "(?:dynamic workflow|动态工作流).{0,160}(?:devrules|Pi|Agent-neutral|decoupl|解耦|budget|resume|预算|恢复)"
+      ],
+      "commandPatterns": [
+        "devrules_orchestration",
+        "orchestration (?:start|resume|status|wait|abort|list)"
+      ],
+      "pathPatterns": [
+        "references/governed-orchestration.md",
+        "workflows/governed-orchestration.md",
+        "scripts/devrules-lib/orchestration/**",
+        "hooks/pi-declarative-orchestration-*.mjs",
+        "hooks/pi-declarative-orchestration-*.ts",
+        "scripts/*orchestration*-selftest.mjs",
+        "scripts/pi-declarative-orchestration-runtime-smoke.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/governed-orchestration.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/references/governed-orchestration.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "resolve only the required ORCH-001 capability slice and prefer host-native owners before selecting an adapter",
+        "compile the closed declarative graph, budgets, schemas, dependencies, effects, allowed paths, and acceptance owner before any worker starts",
+        "resolve exact capability/tool closure before node-started; fail closed on missing, degraded, extra, or hidden worker capabilities",
+        "require a task-owned Git worktree for mutation and prove exact cleanup; never merge or accept a worker patch automatically",
+        "resume only from current run/session/task/repository/graph identities and invalidate changed nodes plus every downstream node"
+      ],
+      "outputs": [
+        "ORCH-001 run and synthesis receipt with graph/node/input/output digests, budget usage, closure, reuse/invalidation, cleanup, limitations, and acceptance owner"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "verification": [
+        "scripts/native-orchestration-mapping-selftest.mjs",
+        "scripts/orchestration-contract-selftest.mjs",
+        "scripts/pi-declarative-orchestration-extension-selftest.mjs",
+        "scripts/pi-declarative-orchestration-runtime-smoke.mjs"
+      ]
+    },
+    {
+      "order": 77,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Web research can arise during engineering, debugging, design, product, release-material, or content work without becoming always-on context; host and provider differences live in capability adapters, not in the task domain.",
+      "requires": [],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredCapabilities": [
+          {
+            "id": "web.search",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "web.fetch",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "web.check",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "web.retrieve",
+            "version": 1,
+            "minimumEvidenceLevel": "E1",
+            "requiredAt": "activation"
+          }
+        ]
+      },
+      "id": "web-research-acquisition",
+      "event": "web_research_online",
+      "when": "A task on any Agent surface needs general internet research, public URL fetching, page/document acquisition, GitHub repository evidence, response-ID retrieval, or passage-grounded claim verification through the governed WEB-001 capability.",
+      "promptPatterns": [
+        "(?:全网|联网|网上|线上|互联网|internet|web|online).{0,24}(?:搜索|调研|查找|资料|信息|查一下|搜搜|research|find|look up)",
+        "(?:搜索|调研|查一下|搜搜|搜).{0,20}(?:全网|联网|网上|互联网|公开资料|web|internet)",
+        "(?:https?://|github\\.com/|youtube\\.com|youtu\\.be|arxiv\\.org|npmjs\\.com|\\b(?:PDF|pdf)\\b|录屏|screen recording).{0,80}(?:fetch|read|extract|clone|分析|总结|查看|打开|读取|读一下|提取|解析|summari|transcript)",
+        "(?:fetch|抓取|打开|读取|爬取|下载|clone|read).{0,24}(?:https?://|github\\.com/|youtube|youtu\\.be|这个(?:页面|链接|仓库|网页|网站|文章)|该(?:页面|链接|仓库|网页|网站|文章))",
+        "\\b(?:research|look up|search online|web search|fetch this (?:url|page|article)|read this (?:url|link|page)|summari[sz]e this (?:url|page))\\b",
+        "(?:这个|该|此).{0,6}(?:页面|链接|仓库|网页|网站|文章|PDF|pdf).{0,18}(?:抓取|下载|clone|克隆|读取|打开|提取|灌入|接入)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/web-research-acquisition.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/references/web-acquisition.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "use WEB-001 search only for discovery, direct bounded fetch for public source bodies, passage-grounded check for claims, and response-ID retrieval for bounded follow-up reading",
+        "prefer official APIs/CLIs for GitHub and versioned services; acquisition evidence never authorizes installing, building, or executing third-party source",
+        "route PDF/Office/HTML semantics through file-content-inspection and visual/layout claims through its targeted visual lane",
+        "route JS-rendered, login-gated, browser-cookie, CAPTCHA, MFA, passkey, or 2FA pages through browser-execution-lane; hosted fetch is not an authentication bypass",
+        "keep authenticated direct fetch, browser-cookie access, hosted processing, and authenticated caching as separate target-bound opt-ins"
+      ],
+      "outputs": [
+        "bounded sourced answer with WEB-001 operation/source/backend/egress/cache/truncation receipts",
+        "passage IDs, offsets, hashes, quality signals, and uncertainty when a claim status is requested"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "none"
+    },
+    {
+      "order": 78,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Input interpretation precedes any domain: complex, voice, or ambiguous input can arrive in any task without becoming always-on context, so the structuring step must be available cross-domain but trigger only on strong signals.",
+      "requires": [],
+      "id": "prompt-middle-layer",
+      "event": "input_interpretation_required",
+      "when": "A user request is complex, is a large or ambiguous voice transcription, or mixes goals and constraints such that routing or execution would otherwise mis-parse the intent.",
+      "promptPatterns": [
+        "(?:同时|既要|又要|又).{0,24}(?:还要|也要|加上|并且|而且|同时|然后).{0,30}(?:不能|不许|不要|但|注意|约束|不破坏|保持|现有)",
+        "(?:同时|既要|又要|又).{0,40}(?:不能|不许|不要|不破坏|保持|现有|约束)",
+        "非常复杂|比较复杂|需求很多|要求很多|好几个.{0,8}(?:目标|要求|点|事情)|一次.{0,8}(?:搞定|处理|改|加|做).{0,16}(?:个|几个)",
+        "(?:语音|口述|转录|转写|听写|voice).{0,12}(?:的|内容|输入|note|抄录)?",
+        "就是.{0,6}(?:那个|这个)?.{0,16}(?:然后|还有|反正)|那个.{0,10}(?:然后|还有个).{0,16}(?:就是|反正)|嗯.{0,6}(?:然后|就是)",
+        "(?:那个|这个).{0,8}(?:你看|你说|你觉得|你看看|怎么办|怎么弄).{0,8}?(?:比较|点|反正)",
+        "我也忘了|我忘了.{0,10}(?:想要|想|要做|那个)|之前的那个.{0,12}(?:你|就|反正)|后来呢.{0,12}(?:继续|再说)",
+        "(?:request|task|input).{0,24}(?:complex|ambiguous|unclear|long)|multiple (?:goals|constraints|requirements)|voice (?:note|transcript|dictation)",
+        "(?:忘了|不记得|记不清|忘记了|不太记得).{0,24}(?:细节|具体|之前|想要|要做|什么|那个|方案)",
+        "(?:反正|大概|差不多|我也不确定).{0,16}(?:你看看|你看|你觉得|你帮|先看看|再说|要不)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/prompt-middle-layer.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/workflows/prompt-structuring.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "when the trigger checklist in rules/prompt-middle-layer.md matches, structure the raw input into templates/prompt/structured-prompt.md before routing; low-complexity input passes through unchanged",
+        "normalize voice input (fillers, run-on fragments, low-confidence ASR spans) without guessing spans",
+        "ask at most one material open question once in the user's language; resolve the rest with defaults and proceed (never poll)",
+        "feed routeHints into devrules routing query, execute through the routed path, and keep a structured-prompt receipt"
+      ],
+      "outputs": [
+        "schema-valid structured prompt used as the working prompt head",
+        "structured-prompt receipt whose routeHints are consumed by fractal routing"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "user",
+      "side_effects": "none",
+      "verification": [
+        "scripts/routing-architecture-selftest.mjs",
+        "scripts/prompt-middle-layer-selftest.mjs"
+      ]
+    },
+    {
+      "order": 79,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "A large feature can arrive in any product or engineering domain; before building it the agent should prioritize researching high-star public implementations and reuse them when safe, so this guidance must be routable cross-domain without becoming always-on context.",
+      "requires": [],
+      "id": "large-feature-reference-reuse",
+      "invocation_policy": "evidence_triggered",
+      "event": "large_feature_implementation_reference_reuse",
+      "when": "A user requests a large, multi-stage, production-adjacent feature or requirement whose end-to-end implementation is substantial, or asks to avoid rebuilding an existing solution, and mature high-star public implementations are likely to already solve the acceptance target.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:大型|大功能|复杂功能|复杂需求|大规模|大需求|大型需求|large|big|major|complex)\b?.{0,40}(?:需求|功能|项目|系统|模块|特性|feature|requirement|capability))(?=[\\s\\S]*(?:搜索|调研|查找|研究|参考|复用|借鉴|学习|了解|找|寻找|搜一下|研究其逻辑|research|study|search).{0,48}(?:GitHub|开源|公开仓库|高star|高星|仓库|repo|open[ -]source|高星仓库))",
+        "(?=[\\s\\S]*(?:搜索|调研|查找|研究|参考|复用|借鉴|学习|找|寻找|研究其逻辑|research|study|reference).{0,48}(?:GitHub|开源|公开仓库|高star|高星|仓库|repo|open[ -]source))(?=[\\s\\S]*(?:大型|大功能|复杂功能|复杂需求|大规模|大需求|大型需求|大工程|长期))",
+        "\b(?:避免|不要|别|无需|不想|别重复|不要重复|别重新)\b?.{0,40}(?:重复.{0,12}(?:建设|造轮子|构建|开发|实现|写)(?:轮子)?|重新).{0,48}(?:已有的|现成的|GitHub|开源|高star|高星|轮子|方案|existing|re[ -]implement|re[ -]build)",
+        "(?:高star|高星|star(?:s)?|星)\\s*(?:超过|大于|高于|不低于|>=|>|≥|at least|above|over|more than)\\s*(?:3000|3,000|3k|三千)|(?:3000|3,000|3k|三千)\\s*(?:star|stars|高星|星|star 以上)",
+        "(?=[\\s\\S]*\\b(?:large|big|complex|major|production[ -]grade)\\b.{0,48}(?:feature|requirement|module|system|build|capability))(?=[\\s\\S]*(?:reuse|re-?use|learn from|study|reference|research|look for|find).{0,40}(?:open[ -]source|GitHub|high[ -]star|existing|mature|wheel))",
+        "(?:reuse|re-?use|avoid re[ -]build(?:ing)?|don'?t re[ -]invent|not re[ -]build|avoid rebuilding).{0,48}(?:open[ -]source|GitHub|high[ -]star|existing solution|wheel|library|repo)",
+        "(?=[\\s\\S]*(?:3000|3,000|3k|3千|三千|star(?:s)?|高星|高star))(?=[\\s\\S]*(?:GitHub|开源|公开仓库|仓库|repo))(?=[\\s\\S]*(?:复用|参考|研究|学习|借鉴|reuse|reference|study|learn|research))",
+        "(?:优先|先).{0,10}(?:找|找找|搜索|调研|研究|看看).{0,28}(?:开源|GitHub|高star|高星|现成的|别人的实现|成熟方案).{0,40}(?:实现|逻辑|代码|方案|复用|参考|研究)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/large-feature-reference-reuse.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/rules/open-source-implementation-reference.md",
+          "activation": "always",
+          "note": "bounded reference screens and search strategy apply when the same research feeds implementation decisions"
+        },
+        {
+          "target": "devrules/rules/external-evidence-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.large-feature-reference-reuse.devrules-evolution",
+            "equals": true
+          },
+          "note": "only when the external source may change shared or project devrules rather than a product implementation"
+        }
+      ],
+      "run": [
+        "when the task is a large requirement, first search GitHub for high-star candidates (stars:>=3000) solving the same problem, then narrow by language, license, recency, and archive state",
+        "study the winning candidate's implementation logic; decide reuse vs independent build before writing new code, preferring reuse when a mature wheel already meets the acceptance target",
+        "screen license, security, provenance, maintenance, and product-fit before cloning or integrating; never transplant trust-critical logic or execute unknown code outside a sandbox",
+        "record the canonical URL, license, and examined commit/tag for reused material"
+      ],
+      "outputs": [
+        "documented reuse or independent-build decision with safety and license basis",
+        "attribution record for any reused code or logic"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "none"
+    },
+    {
+      "order": 80,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Research and development-time searches happen in every domain; when the subject has official documentation it must be understood before secondary sources, so this reading-priority guidance is routable cross-domain without becoming always-on context.",
+      "requires": [],
+      "id": "official-documentation-first",
+      "invocation_policy": "evidence_triggered",
+      "event": "subject_has_official_documentation",
+      "when": "A deep-research task or development-time search involves a service, platform, framework, SDK, protocol, or product that has official documentation, and the agent is about to rely on secondary sources or community examples.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:调查|调研|研究|搜索|搜|查|查询|深挖|research|investigate|look up|study|understand).{0,20}(?:的资料|资料|文档|技术|实现|用法|API|接口|SDK|如何|怎么使用))(?=[\\s\\S]*(?:官方|official))",
+        "(?:先|优先|首先).{0,12}(?:看|读|理解|熟悉|学习|研究|掌握|吃透).{0,24}(?:官方|official).{0,16}(?:文档|手册|doc|docs|reference|API文档|documentation)",
+        "(?:官方文档|official doc(?:s|umentation)?|official reference|official site|official website|manual|手册).{0,28}(?:为准|优先|权威|authoritative|source of truth|先看|先读|权威依据)",
+        "(?=[\\s\\S]*(?:文档|doc(?:s|umentation)?|manual|手册|reference))(?=[\\s\\S]*(?:官方|official|权威|authoritative|优先|先.?看|先.?读|以.{0,4}为准|source of truth))",
+        "(?=[\\s\\S]*(?:吃透|理解|彻底|透彻|熟悉|掌握).{0,16}(?:官方|official).{0,16}(?:文档|手册|docs|documentation))(?=[\\s\\S]*(?:资料|调研|研究|搜索|实现|开发|再|然后))",
+        "(?=[\\s\\S]*\\b(?:official doc(?:s|umentation)?|manual|reference|official site)\\b)(?=[\\s\\S]*\\b(?:read|understand|check|consult|follow|start with|first|before|trust|authoritative)\\b)",
+        "(?=[\\s\\S]*(?:blog|stackoverflow|教程|博客|第三方|community|example|教程)).{0,28}(?:先看官方|官方为准|official doc|官方文档|对照官方)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/official-documentation-first.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/rules/external-evidence-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.official-documentation-first.devrules-evolution",
+            "equals": true
+          },
+          "note": "only when external material may change shared or project devrules"
+        },
+        {
+          "target": "devrules/references/web-acquisition.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.official-documentation-first.web-tool-pi",
+            "equals": true
+          },
+          "note": "use the host mapping for WEB-001 discovery/fetch and retain the official-source receipt; do not depend on a Pi package or tool name"
+        }
+      ],
+      "run": [
+        "locate the official documentation for any involved service before acting on secondary sources, and read the relevant sections in full",
+        "for every involved service that has official docs: read those docs first and thoroughly, and only then use secondary sources for gaps or illustration",
+        "trust the official documentation when a secondary source or AI answer conflicts with it, unless the official changelog proves it outdated",
+        "note the documented version/tier and confirm it matches the version in use; record official citations for material decisions"
+      ],
+      "outputs": [
+        "official-documentation-grounded understanding with version and citation notes"
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "none"
+    },
+    {
+      "order": 6,
+      "kind": "check",
+      "impactScope": "cross-domain",
+      "impactRationale": "Selects sufficient completion proof for executable deltas across language and product domains.",
+      "requires": [],
+      "id": "code-health-change",
+      "invocation_policy": "default_standard",
+      "event": "after_code_change",
+      "when": "Production code, tests, scripts, build logic, or executable configuration changed; use the closest sufficient proof and only applicable repository gates.",
+      "pathPatterns": [
+        "**/*.{ts,tsx,js,jsx,mjs,cjs,py,rs,go,swift,kt,java,c,cc,cpp,h,hpp,m,mm,rb,php,sh,gd,sql}"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/code-change.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "the closest sufficient existing check for the changed boundary",
+        "node devrules/scripts/verification-plan.mjs --repo <repo> only when ownership, impact, or the sufficient proof is unclear",
+        "node devrules/scripts/code-health.mjs audit --repo <repo> only when it is an applicable repository gate or touched-file health pressure is evidenced"
+      ],
+      "workflows": [
+        {
+          "target": "code-change.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.code-health-change.debug-root-cause",
+            "equals": true
+          },
+          "note": "debug-root-cause.md when a check fails"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 8,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates structural changes that may cross established domain boundaries.",
+      "requires": [],
+      "id": "architecture-change-review",
+      "invocation_policy": "default_standard",
+      "event": "feature_request_or_cross_boundary_change",
+      "when": "A user requests a medium+ feature, broad behavior change, shared capability, or implementation spanning multiple modules.",
+      "promptPatterns": [
+        "(?:(?:change|modify|refactor|redesign|restructure|migrate|replace|introduce|build).{0,24}(?:architecture|architectural boundary)|(?:architecture|architectural boundary).{0,24}(?:change|modify|refactor|redesign|restructure|migrate|replace|introduce|build))|decoupl",
+        "(?:(?:重构|调整|修改|改造|设计|搭建|迁移|拆分|替换|新增).{0,16}(?:架构|架构边界)|(?:架构|架构边界).{0,16}(?:重构|调整|修改|改造|设计|搭建|迁移|拆分|替换|新增))|解耦",
+        "cross[ -]?(module|boundary)|跨.{0,12}(?:模块|边界|层)|(?:模块|责任|依赖).{0,12}边界",
+        "(?:new|medium|large|major|broad)[ -]?(?:sized )?(?:feature|capability)|(?:feature|capability).{0,20}(?:multiple modules|shared infrastructure|core service)",
+        "中型功能|大型功能|大功能|共享能力|跨多个模块|跨模块修改|职责混杂|混合职责|核心模块.{0,20}(?:臃肿|过大|继续增加|继续扩大)|臃肿.{0,12}(?:核心|模块|服务)",
+        "(?=[\\s\\S]*(?:[5-9]\\d{2,}|\\d{4,})\\s*(?:lines?|行))(?=[\\s\\S]*(?:mixed responsibilit|coupl|split|refactor|decoupl|职责混杂|混合职责|耦合|拆分|重构|解耦))"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/architecture-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-architecture-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.architecture-change-review.product-architecture-review",
+            "equals": true
+          },
+          "note": "devrules/workflows/product-architecture-review.md when user-facing product inputs define capabilities, domains, navigation, broad journeys, ownership, or visible states"
+        },
+        {
+          "target": "devrules/templates/product-architecture-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.architecture-change-review.product-architecture-brief",
+            "equals": true
+          },
+          "note": "devrules/templates/product-architecture-brief.md when the product-architecture gate applies"
+        },
+        {
+          "target": "devrules/workflows/architecture-change-review.md",
+          "activation": "always"
+        },
+        {
+          "target": "nearest README anchor",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.architecture-change-review.nearest-readme-anchor",
+            "equals": true
+          }
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "product-architecture-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.architecture-change-review.product-architecture-review",
+            "equals": true
+          },
+          "note": "product-architecture-review.md before architecture-change-review.md when its applicability is required"
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 72,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "code-review",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 540,
+      "event": "bounded_code_change_review",
+      "when": "The user asks for an evidence-backed review of a bounded local change, diff, commit range, pull request, named files, or implementation checkpoint rather than a full repository or specialist audit.",
+      "promptPatterns": [
+        "^(?!(?=[\\s\\S]*(?:full|complete|comprehensive|repository-wide|repo-wide|whole repository|entire repository))(?=[\\s\\S]*(?:code|repository|repo|architecture|technical))(?=[\\s\\S]*(?:audit|review|assessment)))(?!(?=[\\s\\S]*(?:only|solely|focused|specific))(?=[\\s\\S]*(?:security|privacy|secret|credential|permission|entitlement|trust boundar)))[\\s\\S]*(?=[\\s\\S]*(?:review|inspect|audit|check))(?=[\\s\\S]*(?:code changes?|diff|patch|pull request|\\bPR\\b|commit(?: range)?|staged|unstaged|working tree|uncommitted changes?|implementation checkpoint))",
+        "^(?!(?=[\\s\\S]*(?:全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:审计|审核|评审|检查)))(?!(?=[\\s\\S]*(?:仅|只|专项|专门))(?=[\\s\\S]*(?:安全|隐私|密钥|凭证|凭据|权限|信任边界)))[\\s\\S]*(?=[\\s\\S]*(?:审查|审计|审核|评审|检查|看看))(?=[\\s\\S]*(?:代码|改动|变更|差异|PR|拉取请求|工作区|暂存|未提交|实现检查点))",
+        "(?:pre-merge|before merge|before handoff).{0,32}(?:code )?(?:review|check)|(?:code )?(?:review|check).{0,32}(?:pre-merge|before merge|before handoff)",
+        "(?:合并|交接).{0,12}(?:前).{0,12}(?:审查|评审|检查|看看)|(?:审查|评审|检查).{0,12}(?:合并|交接).{0,8}(?:前)",
+        "(?:code review (?:feedback|comments?)|address (?:the )?(?:code )?review feedback)|(?:处理|核实|解决).{0,16}(?:代码审查|代码评审|review).{0,8}(?:意见|反馈|评论)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/code-review.md",
+          "activation": "always"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "code-review.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "none"
+    },
+    {
+      "order": 55,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates complete repository inventory, risk-weighted code and architecture review, remediation, integrated verification, and local acceptance while consuming rather than duplicating specialist controls.",
+      "requires": [],
+      "id": "full-repository-audit",
+      "routingPriority": 570,
+      "event": "full_repository_code_or_architecture_audit",
+      "when": "The user explicitly requests a full, comprehensive, or repository-wide code, architecture, or technical audit.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:full|complete|comprehensive|repository-wide|repo-wide|whole repository|entire repository))(?=[\\s\\S]*(?:code|repository|repo|architecture|technical))(?=[\\s\\S]*(?:audit|review|assessment))",
+        "(?=[\\s\\S]*(?:全量|全仓库|全部|所有|完整|全面))(?=[\\s\\S]*(?:代码|架构|技术|模块|仓库))(?=[\\s\\S]*(?:审计|审核|评审|检查))",
+        "(?:审计|审核|评审|检查).{0,32}(?:全量|全仓库|全部|所有|完整|全面).{0,24}(?:代码|架构|技术|模块|仓库)",
+        "(?=[\\s\\S]*(?:审视|审查|审计|审核|检查))(?=[\\s\\S]*(?:整个|整套).{0,20}(?:DRO|devrules|系统|仓库))(?=[\\s\\S]*(?:逐个|各个|所有|全部).{0,20}(?:模块|工作流|流程|系统))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/full-repository-audit.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/outcome-evidence-governance.md",
+          "activation": "always",
+          "note": "bind each audit claim to current claim-appropriate evidence and block on duplicated proof or unresolved counterevidence"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "full-repository-audit.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "complete-repository-inventory",
+            "description": "Build the full repository, subsystem, dependency, automation, and risk inventory before narrowing findings.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "execute-five-audit-gates",
+            "description": "Complete every declared full-audit macro gate without silently narrowing scope.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "integrated-audit-verification",
+            "description": "Fresh focused and integrated verification with all findings dispositioned and residual risks named.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "explicit",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 56,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Reconciles product intent, release scope, critical journeys, experience quality, and candidate evidence across product, design, engineering, and release boundaries.",
+      "requires": [],
+      "id": "product-acceptance",
+      "routingPriority": 560,
+      "event": "release_candidate_product_acceptance",
+      "when": "A release candidate needs PRD conformance, product acceptance, critical-journey acceptance, or a final product-versus-scope verdict.",
+      "promptPatterns": [
+        "(?:PRD|product|release candidate|critical journey).*(?:acceptance|conformance|scope reconciliation|final verification)",
+        "(?:acceptance|conformance|scope reconciliation|final verification).*(?:PRD|product|release candidate|critical journey)",
+        "(?:产品需求|产品范围|候选版本|关键旅程|核心流程|PRD).*(?:验收|符合性|对照|上线前检查)",
+        "(?:验收|符合性|对照|上线前检查).*(?:产品需求|产品范围|候选版本|关键旅程|核心流程|PRD)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/product-acceptance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-development-lifecycle.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/outcome-evidence-governance.md",
+          "activation": "always",
+          "note": "treat evidence directories and status records as candidate inputs until exact product claims pass cross-validation"
+        }
+      ],
+      "run": [
+        "devrules assurance audit --repo <repo> --track product-acceptance --candidate <candidate-id> --apply after project-owned acceptance evidence is complete"
+      ],
+      "workflows": [
+        {
+          "target": "product-acceptance.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredEvidence": [
+          {
+            "id": "product-acceptance-receipt",
+            "description": "A product-acceptance assurance receipt from `devrules assurance audit --track product-acceptance` bound to the exact candidate, with PRD scope reconciled and every release-critical journey passing on the candidate build.",
+            "requiredAt": "before_completion",
+            "proofKinds": [
+              "artifact",
+              "command-receipt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "order": 46,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Security and privacy review spans code, configuration, data, credentials, platform permissions, provider boundaries, and release evidence without belonging to one product stack.",
+      "requires": [],
+      "id": "security-privacy-review",
+      "invocation_policy": "default_standard",
+      "routingPriority": 460,
+      "completionGate": {
+        "mode": "advisory",
+        "evidence": "machine-observable",
+        "reason": "advisory-review-evidence; protected actions retain their owning gates"
+      },
+      "event": "security_privacy_or_trust_boundary_review",
+      "when": "A task audits or reviews security, privacy, secrets, credentials, sensitive data, permissions, entitlements, privacy manifests, signing authority, or trust boundaries.",
+      "promptPatterns": [
+        "(?:security|privacy|secret|credential|permission|entitlement|privacy manifest|signing authority|trust boundar).*(?:audit|review|scan|inspect|threat)|(?:audit|review|scan|inspect|threat).*(?:security|privacy|secret|credential|permission|entitlement|privacy manifest|signing authority|trust boundar)",
+        "(?:安全|隐私|密钥|凭证|凭据|敏感数据|权限|隐私清单|签名权限|信任边界).*(?:审计|审查|审核|检查|评审|扫描|威胁)|(?:审计|审查|审核|检查|评审|扫描|威胁).*(?:安全|隐私|密钥|凭证|凭据|敏感数据|权限|隐私清单|签名权限|信任边界)",
+        "(?:add|implement|store|configure|handle|change|rotate|remove).{0,32}(?:secret|credential|private key|permission|entitlement|privacy|sensitive data)|(?:secret|credential|private key|permission|entitlement|privacy|sensitive data).{0,32}(?:add|implement|store|configure|handle|change|rotate|remove)",
+        "(?:新增|实现|存储|保存|配置|处理|修改|轮换|删除).{0,24}(?:密钥|凭证|凭据|私钥|权限|隐私|敏感数据)|(?:密钥|凭证|凭据|私钥|权限|隐私|敏感数据).{0,24}(?:新增|实现|存储|保存|配置|处理|修改|轮换|删除)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/security-privacy-review.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/security/secrets-privacy.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.security-privacy-review.secrets-privacy",
+            "equals": true
+          },
+          "note": "devrules/templates/security/secrets-privacy.md when secrets, credentials, private keys, private content, retention, or redaction are in scope"
+        },
+        {
+          "target": "devrules/templates/security/local-security.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.security-privacy-review.local-security",
+            "equals": true
+          },
+          "note": "devrules/templates/security/local-security.md when local files, keychain, IPC, localhost APIs, or desktop trust boundaries are in scope"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "security-privacy-review.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.security-privacy-review.release",
+            "equals": true
+          },
+          "note": "release.md when the review protects a release or deployed contract"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "trust-boundary-inventory",
+            "description": "Identify affected data, credential, permission, provider, retention, and trust boundaries before conclusions.",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "security-privacy-verification",
+            "description": "Fresh secret-safe security and privacy checks with sensitive values redacted and findings dispositioned.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "none"
+    },
+    {
+      "order": 14,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Owns the shared diagnostic response to failures from every executable domain.",
+      "requires": [],
+      "id": "failure-root-cause",
+      "invocation_policy": "default_standard",
+      "event": "on_failure",
+      "when": "A test, build, lint, browser check, runtime path, reported product behavior, or repeated repair attempt fails or remains wrong.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:maintain|update|revise|design|plan|review).{0,24}(?:rules?|polic(?:y|ies)|workflows?|guidance|documentation|templates?).{0,80}(?:fallback|guard|retry|crash protection|error handling|failure behavior))[\\s\\S]*(?:\\b(?:fail(?:s|ed|ing)?|errors?|bugs?|crash(?:es|ed|ing)?|exceptions?|broken|unresponsive|freez(?:e|es|ed|ing)|hang(?:s|ing)?|hung|glitches|glitch|incorrect)\\b|not responding|does not work|does nothing|internal server error|timed?\\s?out|(?:returns?|returned|returning|got|getting|responds? with)\\s+(?:an?\\s+|a\\s+status\\s+(?:of\\s+)?)?(?:HTTP\\s*)?[45]\\d{2}\\b|\\b(?:HTTP\\s*)?[45]\\d{2}\\s+(?:error|status|response)\\b)",
+        "^(?![\\s\\S]*(?:maintain|update|revise|design|plan|review|improve).{0,24}(?:rules?|polic(?:y|ies)|workflows?|guidance|documentation|templates?|devrules).{0,80}(?:debug|fix|issue|problem|failure))[\\s\\S]*(?:(?:previous|earlier|last).{0,16}fix.{0,24}(?:did not|didn't|does not|doesn't).{0,12}(?:fix|solve|work)|(?:issue|problem|bug|wrong behavior).{0,20}(?:remain|persist|recur|still)|(?:behavior|result|output|screen|feature).{0,16}(?:is|looks|remains).{0,8}(?:wrong|unexpected|incorrect|misaligned)|reproduc(?:e|ible)|regression)",
+        "^(?![\\s\\S]*(?:维护|调整|更新|修订|设计|规划|评审|审查).{0,16}(?:规则|工作流|规范|策略|原则|文档|模板).{0,48}(?:兜底|防护|重试|崩溃|异常|错误|失败))[\\s\\S]*(?:报错|出错|失败|崩溃|闪退|异常|坏了|不工作|无法|无响应|卡死|不生效|没反应|错位|显示异常|白屏|黑屏|卡顿|点不动|点不了|不显示|超时|挂了|(?:返回|报|出现|响应|状态码)\\s*(?:了\\s*)?[45]\\d{2}|[45]\\d{2}\\s*(?:错误|报错|了))",
+        "^(?![\\s\\S]*(?:维护|调整|更新|修订|设计|规划|评审|审查|优化|改进).{0,20}(?:规则|工作流|规范|策略|原则|文档|模板|devrules).{0,64}(?:调试|排障|修复|问题|故障|bug))[\\s\\S]*(?:(?:修了|修过|修复后|改了|调整后).{0,20}(?:还是|仍然|依旧|没有|没能|未能).{0,12}(?:解决|修好|生效|正确|恢复|存在)|(?:问题|故障|bug).{0,16}(?:还在|还是|仍然|依旧|未解决|没解决|反复|复发|重现|复现)|(?:行为|结果|表现|输出|页面|功能|样式|位置).{0,12}(?:不对|错误|异常|偏了|偏移|不一致|与预期不符)|(?:定位|查明|找到|分析).{0,12}(?:问题|故障|bug).{0,12}(?:根因|原因))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/debug-root-cause.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/decision-threshold-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.failure-root-cause.long-running-or-threshold",
+            "equals": true
+          },
+          "note": "decision-threshold-governance.md only when elapsed time, retries, age, counts, or process state could trigger a consequential action"
+        },
+        {
+          "target": "devrules/workflows/debug-experience-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.failure-root-cause.material-recurring-or-unclear",
+            "equals": true
+          },
+          "note": "debug-experience-maintenance.md only for a material, recurring, non-local, or causally unclear failure"
+        },
+        {
+          "target": "devrules/rules/architecture-governance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.failure-root-cause.structural-root-cause",
+            "equals": true
+          },
+          "note": "architecture-governance.md only when code and runtime evidence classify the root cause as Structural"
+        }
+      ],
+      "run": [
+        "define one observable problem oracle and preserve its pre-change reproduced, not-reproduced, blocked, or inconclusive result",
+        "separate experiment execution outcome from causal support, refutation, or inconclusive evidence; classify the root cause as Local, Structural, or Undetermined from ownership and runtime evidence",
+        "before claiming fixed, require the same oracle to fail before and pass after the change, then run the nearest affected regression or boundary check and inspect the final diff"
+      ],
+      "workflows": [
+        {
+          "target": "debug-root-cause.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "debug-experience-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.failure-root-cause.material-recurring-or-unclear",
+            "equals": true
+          },
+          "note": "durable Debug case maintenance only after the focused failure path needs escalation"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "baseline",
+            "description": "Define the exact action, material environment binding, failure signal, and pass signal; run it before editing and record reproduced, not-reproduced, blocked, or inconclusive without claiming an unobserved failure.",
+            "requiredAt": "activation",
+            "proofKinds": [
+              "observation",
+              "test-receipt",
+              "command-receipt"
+            ]
+          },
+          {
+            "id": "causal-disposition",
+            "description": "Record a falsifiable hypothesis, its predicted discriminating observation, the controlled variable or boundary inspected, and whether evidence supports, refutes, or is inconclusive independently of command success.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "fix-proof",
+            "description": "For a fixed claim, the same problem oracle failed before and passed after the change with the same material binding, followed by the nearest affected regression or boundary evidence and final-diff review; otherwise preserve an explicit not-fixed disposition and limitation.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "no-code-change",
+              "diagnosis-only"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "id": "cause-scope",
+            "description": "Classify the evidenced cause as Local, Structural, or Undetermined from owner, callers, state, side effects, recurrence, and experiment results.",
+            "fact": "cause-scope",
+            "allowedOutcomes": [
+              "local",
+              "structural",
+              "undetermined"
+            ],
+            "requiredAt": "before_completion",
+            "activateRoute": {
+              "routeId": "architecture-change-review",
+              "domain": "core-engineering",
+              "whenOutcomes": [
+                "structural"
+              ]
+            }
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "outcomeSignals": {
+        "modes": [
+          "executable"
+        ],
+        "phases": [
+          "diagnose"
+        ],
+        "excludePromptPatterns": [
+          "^(?![\\s\\S]*(?:报错|出错|失败|崩溃|闪退|异常|白屏|黑屏|卡死|卡顿|没反应|无响应|打不开|加载不了|\\b(?:bugs?|errors?|crash(?:es)?|fail(?:s|ed|ing)?|broken)\\b))[\\s\\S]*(?:拥挤|太空|布局|样式|视觉|配色|颜色|字体|间距|对齐|不好看|难看|丑|设计感|美观|\\b(?:layout|spacing|styling|visual|cluttered|crowded|ugly)\\b)",
+          "(?:维护|调整|更新|修订|设计|规划|评审|审查|优化|改进).{0,20}(?:规则|工作流|规范|策略|原则|文档|模板|devrules)",
+          "(?:maintain|update|revise|design|plan|review|improve).{0,24}(?:rules?|polic(?:y|ies)|workflows?|guidance|documentation|templates?|devrules)"
+        ]
+      }
+    },
+    {
+      "order": 75,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Maintains one portable Debug experience contract used by Web, Apple, Android, desktop, backend, and other executable domains.",
+      "requires": [],
+      "id": "debug-experience-maintenance",
+      "event": "debug_library_maintenance",
+      "when": "The user asks to create, search, audit, migrate, distill, or improve a project Debug knowledge library or cross-project debugging experience.",
+      "promptPatterns": [
+        "debug (?:experience|knowledge|case|incident) (?:library|base|history)|debug library|debug knowledge base|cross-project debugging experience",
+        "(?:调试|Debug|故障|排障).{0,12}(?:经验库|资料库|案例库|知识库|历史)|(?:经验库|资料库|案例库|知识库).{0,12}(?:调试|Debug|故障|排障)",
+        "(?:复发|历史方案|旧方案).{0,16}(?:调试|故障|根因|失效)|跨项目.{0,16}(?:调试|故障|经验)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/debug-experience-maintenance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/memory-governance.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules debug search --repo <repo> --text <symptom> --json",
+        "devrules debug audit --repo <repo> --json",
+        "devrules debug distill --repo <repo> --json"
+      ],
+      "workflows": [
+        {
+          "target": "debug-experience-maintenance.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 15,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "terminal-popup-diagnostics",
+      "event": "terminal_popup_or_visible_console",
+      "when": "The user reports flashing terminal windows, visible cmd.exe/PowerShell windows, or dev-server console popup flicker.",
+      "promptPatterns": [
+        "(terminal|console|窗口).*(flash|popup|弹|闪)",
+        "cmd\\.exe|PowerShell window",
+        "弹窗.*(终端|命令行)|终端.*弹窗"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/terminal-popup-diagnostics.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules workspace terminal-audit"
+      ],
+      "workflows": [
+        {
+          "target": "terminal-popup-diagnostics.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 20,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Captures durable project context produced by otherwise independent domains.",
+      "requires": [],
+      "id": "memory-distill",
+      "event": "after_decision_or_repeated_lesson",
+      "when": "A durable decision, repeated user preference, repeated failure, or reusable lesson appears.",
+      "promptPatterns": [
+        "记住|以后都|每次都|remember (this|that)|from now on",
+        "(durable|repeated) (decision|preference|lesson)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/memory-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-memory-maintenance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-feedback-update.md",
+          "activation": "always"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "devrules-feedback-update.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules-memory-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.memory-distill.devrules-memory-maintenance",
+            "equals": true
+          },
+          "note": "devrules-memory-maintenance.md when compaction is needed"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 21,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Routes reusable feedback and evolution evidence after tasks in every domain.",
+      "requires": [],
+      "id": "post-task-feedback",
+      "event": "after_task_feedback",
+      "when": "A completed task reveals a durable project convention, command, source-root fact, reusable lesson, or template improvement idea.",
+      "read": [
+        {
+          "target": "devrules/rules/memory-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/devrules-feedback-update.md",
+          "activation": "always"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "devrules-feedback-update.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 44,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "A Web delivery coordinator must require an explicit public-discoverability applicability decision and hand applicable public surfaces to the product-design SEO owner without absorbing that specialist workflow.",
+      "requires": [
+        "architecture-change-review"
+      ],
+      "id": "web-application-development",
+      "routingPriority": 475,
+      "event": "web_application_build_standardization_or_reference_extraction",
+      "when": "A Web application, SaaS, admin platform, or AI/data Web system needs coordinated delivery guidance, or the user explicitly asks to standardize, modularize, template, scaffold, or extract a reusable reference implementation.",
+      "promptPatterns": [
+        "(?:start|bootstrap|build|create|standardize|standardise|template|reference implementation|starter|scaffold|modulari[sz]e).*(?:web app|web application|SaaS|admin (?:app|platform|console)|AI (?:app|gateway|system))",
+        "(?:web app|web application|SaaS|admin (?:app|platform|console)|AI (?:app|gateway|system)).*(?:start|bootstrap|build|create|standardize|standardise|template|reference implementation|starter|scaffold|modulari[sz]e)",
+        "(?:网站|网页应用|Web应用|SaaS|管理后台|运营后台|AI系统|AI网关).*(?:搭建|启动|新建|创建|标准化|模板化|母版|参考实现|脚手架|快速开发|模块化)",
+        "(?:搭建|启动|新建|创建|标准化|模板化|母版|参考实现|脚手架|快速开发|模块化).*(?:网站|网页应用|Web应用|SaaS|管理后台|运营后台|AI系统|AI网关)",
+        "(?:operations|administration|moderation|support|back[ -]?office).*(?:control plane|admin console|operations console).*(?:standardize|standardise|template|modular|scalable|extensible)",
+        "(?:standardize|standardise|template|modular|scalable|extensible).*(?:operations|administration|moderation|support|back[ -]?office).*(?:control plane|admin console|operations console)",
+        "(?:运营后台|管理控制面|客服后台|审核后台|平台控制面).*(?:标准化|模板化|母版|模块化|可扩展|技术架构)",
+        "(?:标准化|模板化|母版|模块化|可扩展|技术架构).*(?:运营后台|管理控制面|客服后台|审核后台|平台控制面)",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:build|create|develop|start)\\b[\\s\\S]{0,80}\\b(?:website|frontend(?:\\s+(?:page|application))?s?)\\b",
+        "^(?:(?:please\\s+)|(?:could you help(?::|\\s+to)?\\s*)|(?:(?:请帮我|麻烦看下[，,]?|请|帮我|给我)\\s*))?(?:开发|创建|新建|搭建|制作|启动)[\\s\\S]{0,80}(?:网站|网页应用|Web应用|SaaS|管理后台|前端)"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/web-application-development.md",
+        "devrules/templates/web/web-application-reference-brief.md",
+        "devrules/templates/web/operations-control-plane-brief.md",
+        "devrules/templates/web/operations-control-plane.schema.json",
+        "devrules/templates/web/operations-control-plane.template.json"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/web-application-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/web/web-application-reference-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-application-development.reference-mode",
+            "equals": true
+          },
+          "note": "only in explicit Reference mode for a reusable template, starter, scaffold, standard, or reference implementation"
+        },
+        {
+          "target": "devrules/templates/web/operations-control-plane-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-application-development.operations-control-plane",
+            "equals": true
+          },
+          "note": "when privileged operations, support, moderation, configuration, diagnostics, recovery, or organization administration is in scope"
+        },
+        {
+          "target": "devrules/templates/architecture/modular-boundaries.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-application-development.architecture",
+            "equals": true
+          },
+          "note": "when responsibility or dependency boundaries must change"
+        },
+        {
+          "target": "devrules/templates/quality/verification-gates.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-application-development.quality",
+            "equals": true
+          },
+          "note": "when defining machine-readable local/environment/release gates"
+        }
+      ],
+      "run": [
+        "the target repository's focused contracts and native checks selected by the affected Delivery boundaries; in explicit Reference mode also run the selected reference brief, clean-target starter rehearsal, and reusable-contract evidence"
+      ],
+      "workflows": [
+        {
+          "target": "web-application-development.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-application-development.architecture",
+            "equals": true
+          },
+          "note": "when Delivery or Reference work changes module or dependency boundaries"
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.web-application-development.release",
+            "equals": true
+          },
+          "note": "when an environment release or deployment is in scope"
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "delivery-boundary-selection",
+            "description": "Select the applicable frontend, backend, data, operations, security, and release boundaries before implementation.",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "native-web-verification",
+            "description": "Fresh focused tests, static checks, build, and runtime evidence for the affected Web delivery boundaries.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "decisions": [
+          {
+            "id": "public-discoverability",
+            "description": "Decide whether the changed Web surface is public and intended for organic search, answer extraction, or AI citation.",
+            "fact": "public-discoverability",
+            "allowedOutcomes": [
+              "applicable",
+              "not-public",
+              "internal-only"
+            ],
+            "requiredAt": "before_completion",
+            "activateRoute": {
+              "routeId": "web-search-discoverability",
+              "domain": "product-design",
+              "whenOutcomes": [
+                "applicable"
+              ]
+            }
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 74,
+      "kind": "workflow",
+      "impactScope": "local",
+      "impactRationale": "Coordinates browser-extension entrypoints, truthful hot feedback, browser-specific manifests, real-browser evidence, and candidate boundaries without conflating extension products with agent browser automation.",
+      "requires": [
+        "architecture-change-review"
+      ],
+      "id": "browser-extension-development",
+      "routingPriority": 485,
+      "event": "browser_extension_development_or_feedback_standardization",
+      "when": "A Chrome, Edge, Firefox, Safari, or cross-browser WebExtension needs creation, coordinated development, truthful HMR/live reload, content/background/manifest debugging, browser-specific build verification, or a reusable development workflow.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:browser|Chrome|Chromium|Firefox|Edge|Safari|Web)[ -]?(?:extension|add-on|plugin))(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|HMR|hot reload|live reload|content script|background|service worker|manifest v?[23]|cross-browser))",
+        "(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|HMR|hot reload|live reload|content script|background|service worker|manifest v?[23]|cross-browser))(?=[\\s\\S]*(?:browser|Chrome|Chromium|Firefox|Edge|Safari|Web)[ -]?(?:extension|add-on|plugin))",
+        "(?=[\\s\\S]*(?:浏览器|Chrome|谷歌|Firefox|火狐|Edge|Safari|Web).{0,8}(?:插件|扩展))(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|HMR|热更新|热重载|实时重载|内容脚本|后台脚本|服务工作线程|Manifest|跨浏览器))",
+        "(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|HMR|热更新|热重载|实时重载|内容脚本|后台脚本|服务工作线程|Manifest|跨浏览器))(?=[\\s\\S]*(?:浏览器|Chrome|谷歌|Firefox|火狐|Edge|Safari|Web).{0,8}(?:插件|扩展))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/browser-extension-development.md",
+        "devrules/templates/browser-extension/browser-extension-brief.md",
+        "**/wxt.config.*",
+        "**/web-ext.config.*",
+        "**/entrypoints/background.*",
+        "**/entrypoints/content.*",
+        "**/content-scripts/**"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/browser-extension-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/browser-extension/browser-extension-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.browser-extension-development.brief",
+            "equals": true
+          },
+          "note": "when a new extension, target-browser matrix, reusable workflow, or missing project authority needs a durable brief"
+        },
+        {
+          "target": "devrules/workflows/security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.browser-extension-development.security-privacy",
+            "equals": true
+          },
+          "note": "when permissions, host access, collected data, remote code, credentials, or store disclosures change"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/verification-plan.mjs --repo <repo> --browser-extension-profile --json",
+        "the target repository's native WXT, Plasmo, CRXJS, or web-ext fast loop for the affected entrypoint",
+        "focused contracts plus real-browser evidence only for each claimed and affected target",
+        "production manifest, permission, CSP, remote-code, and package-content audit before candidate handoff"
+      ],
+      "workflows": [
+        {
+          "target": "browser-extension-development.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.browser-extension-development.architecture",
+            "equals": true
+          },
+          "note": "when entrypoint, messaging, storage, permission, or browser-adapter boundaries change"
+        },
+        {
+          "target": "security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.browser-extension-development.security-privacy",
+            "equals": true
+          },
+          "note": "when permissions, host access, collected data, remote code, credentials, or store disclosures change"
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.browser-extension-development.release",
+            "equals": true
+          },
+          "note": "when signing, store upload, review, distribution, or publication is explicitly in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 67,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "android-emulator-ownership-handoff",
+      "routingPriority": 700,
+      "event": "android_emulator_ensure_target_verify_or_handoff",
+      "when": "An Android app task ensures, starts, targets, mutates, tests, visually verifies, or hands off an Android Emulator/AVD; or several projects, adb devices, connected tests, or automation workers may contend for emulator state.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Android|安卓))(?=[\\s\\S]*(?:emulator|AVD|模拟器|adb|connectedAndroidTest|instrumentation))",
+        "(?=[\\s\\S]*(?:Android|安卓|AVD|adb|connectedAndroidTest|instrumentation))(?=[\\s\\S]*(?:emulator|AVD|模拟器|adb|connectedAndroidTest|instrumentation))(?=[\\s\\S]*(?:project|项目|应用|app|serial|设备|device))",
+        "(?:one|single|dedicated|project[- ]owned).{0,24}(?:Android (?:emulator|AVD)|AVD)|(?:一个项目一个|项目专用|专用安卓).{0,16}(?:安卓)?模拟器"
+      ],
+      "pathPatterns": [
+        "devrules/rules/android-emulator-ownership.md",
+        "devrules/workflows/android-emulator-handoff.md",
+        "devrules/templates/quality/android-emulator-device-profile.template.json",
+        "devrules/memory/android-emulator-device-profile.json"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)(?:adb|emulator|avdmanager)(?:\\s|$)",
+        "connected[A-Za-z]*AndroidTest|managedDevice"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/android-emulator-ownership.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/android-emulator-handoff.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/idle-resource-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-emulator-ownership-handoff.idle-resource-maintenance",
+            "equals": true
+          },
+          "note": "when resource pressure, duplicate heavy lanes, or proven-inactive emulator cleanup affects the pending boot/test"
+        },
+        {
+          "target": "devrules/workflows/debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-emulator-ownership-handoff.debug-root-cause",
+            "equals": true
+          },
+          "note": "when the wrong AVD, package contamination, offline serial, fan-out test, or repeated emulator failure already occurred"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/android-emulator-profile.mjs ensure --repo <repo> --dry-run --json",
+        "node devrules/scripts/android-emulator-profile.mjs audit-packages --profile <profile> --serial <exact-serial> --json",
+        "node devrules/scripts/android-emulator-profile.mjs lease-claim --profile <profile> --task-id <task-id> --serial <exact-serial> --apply --json"
+      ],
+      "workflows": [
+        {
+          "target": "android-emulator-handoff.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "idle-resource-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-emulator-ownership-handoff.idle-resource-maintenance",
+            "equals": true
+          },
+          "note": "when resource pressure or proven-inactive emulator cleanup affects the pending boot/test"
+        },
+        {
+          "target": "debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-emulator-ownership-handoff.debug-root-cause",
+            "equals": true
+          },
+          "note": "when wrong-target, contamination, offline, fan-out, or repeated failure evidence exists"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 68,
+      "kind": "workflow",
+      "impactScope": "local",
+      "impactRationale": "Coordinates native Android and Apple-linked cross-platform app architecture, truthful fast feedback, shared/native ownership, target-bound verification, and candidate boundaries.",
+      "requires": [
+        "architecture-change-review"
+      ],
+      "id": "android-cross-platform-app-development",
+      "routingPriority": 490,
+      "event": "android_or_cross_platform_app_development_or_feedback_standardization",
+      "when": "A native Android app or Android-and-Apple product needs creation, coordinated architecture, fast feedback, Kotlin Multiplatform, Compose Multiplatform, Flutter, React Native/Expo, platform parity, or reusable development workflow decisions.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Android (?:app|application)|Jetpack Compose|Kotlin Multiplatform|\\bKMP\\b|cross[- ]platform mobile (?:app|application)|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:Android|iOS|iPhone|mobile)|(?:Android|iOS|iPhone|mobile).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|architecture|fast feedback|hot reload|Live Edit|Fast Refresh|platform parity))",
+        "(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|architecture|fast feedback|hot reload|Live Edit|Fast Refresh|platform parity))(?=[\\s\\S]*(?:Android (?:app|application)|Jetpack Compose|Kotlin Multiplatform|\\bKMP\\b|cross[- ]platform mobile (?:app|application)|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:Android|iOS|iPhone|mobile)|(?:Android|iOS|iPhone|mobile).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))",
+        "(?=[\\s\\S]*(?:安卓应用|Android应用|Android App|安卓和苹果|苹果和安卓|跨平台App|全平台App|全平台应用|Kotlin Multiplatform|\\bKMP\\b|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台)|(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|架构|快速反馈|热更新|热重载|Live Edit|Fast Refresh|平台一致性|串联))",
+        "(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|架构|快速反馈|热更新|热重载|Live Edit|Fast Refresh|平台一致性|串联))(?=[\\s\\S]*(?:安卓应用|Android应用|Android App|安卓和苹果|苹果和安卓|跨平台App|全平台App|全平台应用|Kotlin Multiplatform|\\bKMP\\b|(?:Compose Multiplatform|Flutter|React Native|Expo).{0,80}(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台)|(?:安卓|Android|苹果|iOS|iPhone|移动端|跨平台|全平台).{0,80}(?:Compose Multiplatform|Flutter|React Native|Expo)))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/android-cross-platform-app-development.md",
+        "devrules/templates/mobile/android-cross-platform-app-brief.md",
+        "**/AndroidManifest.xml",
+        "**/android/**",
+        "**/{commonMain,commonTest,androidMain,iosMain}/**",
+        "**/metro.config.*"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/android-cross-platform-app-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/mobile/android-cross-platform-app-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.brief",
+            "equals": true
+          },
+          "note": "when a new app, stack/sharing decision, target matrix, reusable workflow, or missing project authority needs a durable brief"
+        },
+        {
+          "target": "devrules/workflows/ios-live-preview-ui-iteration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.apple-ui",
+            "equals": true
+          },
+          "note": "when the affected target includes Apple UI, Preview, Simulator, or shared UI rendered through an Apple host"
+        },
+        {
+          "target": "devrules/workflows/security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.security-privacy",
+            "equals": true
+          },
+          "note": "when permissions, entitlements, personal data, secrets, native capabilities, or store disclosures change"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/verification-plan.mjs --repo <repo> --mobile-app-profile --json",
+        "the target repository's selected Compose Preview/Live Edit/Apply Changes, KMP common test, Flutter Hot Reload, or React Native/Expo Fast Refresh lane",
+        "focused contracts plus independent affected Android and Apple host builds and runtime evidence",
+        "release-mode identifier, permission/entitlement, privacy, signing-boundary, and candidate-content audit before handoff"
+      ],
+      "workflows": [
+        {
+          "target": "android-cross-platform-app-development.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.architecture",
+            "equals": true
+          },
+          "note": "when sharing, domain/data, platform port, native host, bridge/plugin, or generated-source boundaries change"
+        },
+        {
+          "target": "ios-live-preview-ui-iteration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.apple-ui",
+            "equals": true
+          },
+          "note": "when Apple UI or an Apple host is affected"
+        },
+        {
+          "target": "ios-physical-device-testing.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.apple-device",
+            "equals": true
+          },
+          "note": "when affected Apple behavior requires physical-device evidence"
+        },
+        {
+          "target": "security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.security-privacy",
+            "equals": true
+          },
+          "note": "when permissions, entitlements, privacy, credentials, or platform capabilities change"
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.android-cross-platform-app-development.release",
+            "equals": true
+          },
+          "note": "when signing, store upload, tester distribution, review, rollout, or publication is explicitly in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 69,
+      "kind": "workflow",
+      "impactScope": "local",
+      "impactRationale": "Coordinates WeChat Mini Program source/watch ownership, truthful DevTools hot and full reload boundaries, simulator/device evidence, privacy, package, and provider-write gates.",
+      "requires": [
+        "architecture-change-review"
+      ],
+      "id": "wechat-mini-program-development",
+      "routingPriority": 492,
+      "event": "wechat_mini_program_development_or_feedback_standardization",
+      "when": "A native, Taro, uni-app, or compiler-driven WeChat Mini Program needs creation, coordinated development, DevTools hot reload/full compile, partial compile, simulator/device debugging, CI packaging, or a reusable workflow.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:WeChat|Weixin|微信)[ -]?(?:Mini Program|Mini App|小程序))(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|hot reload|compile|partial compile|DevTools|Taro|uni-app|preview|real device))",
+        "(?=[\\s\\S]*(?:build|create|develop|debug|standardize|standardise|workflow|hot reload|compile|partial compile|DevTools|Taro|uni-app|preview|real device))(?=[\\s\\S]*(?:WeChat|Weixin|微信)[ -]?(?:Mini Program|Mini App|小程序))",
+        "(?=[\\s\\S]*(?:微信小程序|微信 Mini Program|微信 Mini App))(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|热更新|热重载|编译|局部编译|开发者工具|Taro|uni-app|预览|真机))",
+        "(?=[\\s\\S]*(?:开发|搭建|创建|调试|标准化|工作流|热更新|热重载|编译|局部编译|开发者工具|Taro|uni-app|预览|真机))(?=[\\s\\S]*(?:微信小程序|微信 Mini Program|微信 Mini App))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/wechat-mini-program-development.md",
+        "devrules/templates/wechat-mini-program/wechat-mini-program-brief.md",
+        "**/project.private.config.json",
+        "**/*.{wxml,wxss,wxs}",
+        "**/miniprogram/**"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/wechat-mini-program-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/wechat-mini-program/wechat-mini-program-brief.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.wechat-mini-program-development.brief",
+            "equals": true
+          },
+          "note": "when a new Mini Program, source model, page/package matrix, reusable workflow, or missing project authority needs a durable brief"
+        },
+        {
+          "target": "devrules/workflows/security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.wechat-mini-program-development.security-privacy",
+            "equals": true
+          },
+          "note": "when permissions, privacy declarations, user data, domains, login, payment, server secrets, or upload credentials change"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/verification-plan.mjs --repo <repo> --wechat-mini-program-profile --json",
+        "the target repository's native or compiler-driven source watch plus the affected WeChat DevTools simulator route",
+        "focused contracts, full compile, and real-device evidence only for affected device/client APIs",
+        "production config, package/subpackage, source-map, version, and credential-bound upload audit before candidate handoff"
+      ],
+      "workflows": [
+        {
+          "target": "wechat-mini-program-development.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.wechat-mini-program-development.architecture",
+            "equals": true
+          },
+          "note": "when source/generated authority, domain, page/component, WeChat adapter, storage, cloud/server, or package boundaries change"
+        },
+        {
+          "target": "security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.wechat-mini-program-development.security-privacy",
+            "equals": true
+          },
+          "note": "when permissions, privacy, domains, personal data, secrets, login, payment, or upload keys change"
+        },
+        {
+          "target": "release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.wechat-mini-program-development.release",
+            "equals": true
+          },
+          "note": "when preview upload, candidate upload, review, rollout, or publication is explicitly in scope"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 70,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "architecture-change-review"
+      ],
+      "id": "multi-platform-product-development",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 495,
+      "event": "multi_platform_product_development_or_adaptation_standardization",
+      "when": "A product spans desktop and mobile or several platforms and needs shared functionality classification, desktop-to-mobile adaptation, remote companion design, platform-specific boundaries, or a reusable multi-platform product development workflow.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:multi[- ]platform product|cross[- ]platform product|multiplatform product|desktop.{0,80}mobile|mobile.{0,80}desktop|desktop[- ]to[- ]mobile|mobile[- ]to[- ]desktop|remote companion|companion app|shared (?:functionality|features?|capabilities)|feature sharing|platform adaptation))(?=[\\s\\S]*(?:build|create|design|develop|plan|architect|adapt|port|share|classify|standardize|standardise|workflow|acceptance|strategy|integrate|product))",
+        "(?=[\\s\\S]*(?:build|create|design|develop|plan|architect|adapt|port|share|classify|standardize|standardise|workflow|acceptance|strategy|integrate|product))(?=[\\s\\S]*(?:multi[- ]platform product|cross[- ]platform product|multiplatform product|desktop.{0,80}mobile|mobile.{0,80}desktop|desktop[- ]to[- ]mobile|mobile[- ]to[- ]desktop|remote companion|companion app|shared (?:functionality|features?|capabilities)|feature sharing|platform adaptation))",
+        "(?=[\\s\\S]*(?:多端产品|多平台产品|跨端产品|跨平台产品|桌面.{0,60}(?:移动端|手机)|(?:移动端|手机).{0,60}桌面|桌面到手机|手机到桌面|桌面与移动端互补|桌面和移动端互补|远程伴侣|伴侣应用|功能共用|功能共享|功能分类|能力共用|平台适配))(?=[\\s\\S]*(?:规划|设计|开发|搭建|创建|建立|实现|适配|迁移|复用|共用|分类|标准化|工作流|架构|验收|方案|接入))",
+        "(?=[\\s\\S]*(?:规划|设计|开发|搭建|创建|建立|实现|适配|迁移|复用|共用|分类|标准化|工作流|架构|验收|方案|接入))(?=[\\s\\S]*(?:多端产品|多平台产品|跨端产品|跨平台产品|桌面.{0,60}(?:移动端|手机)|(?:移动端|手机).{0,60}桌面|桌面到手机|手机到桌面|桌面与移动端互补|桌面和移动端互补|远程伴侣|伴侣应用|功能共用|功能共享|功能分类|能力共用|平台适配))"
+      ],
+      "pathPatterns": [
+        "devrules/workflows/multi-platform-product-development.md",
+        "devrules/templates/architecture/multi-platform-product-contract.md",
+        "devrules/templates/architecture/multi-platform-product-contract.template.json",
+        "devrules/templates/ui/multi-platform-adaptation.md",
+        "devrules/templates/quality/multi-platform-acceptance.md"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/multi-platform-product-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/architecture/multi-platform-product-contract.md",
+          "activation": "always",
+          "invocation_policy": "suggested_asset",
+          "note": "suggest when defining shared, platform-specific, and companion-product capability ownership"
+        },
+        {
+          "target": "devrules/templates/architecture/multi-platform-product-contract.template.json",
+          "activation": "always",
+          "invocation_policy": "suggested_asset",
+          "note": "suggest as the machine-readable platform and capability discovery sidecar"
+        },
+        {
+          "target": "devrules/templates/ui/multi-platform-adaptation.md",
+          "activation": "always",
+          "invocation_policy": "suggested_asset",
+          "note": "suggest when adapting interaction and information architecture between desktop and mobile"
+        },
+        {
+          "target": "devrules/templates/quality/multi-platform-acceptance.md",
+          "activation": "always",
+          "invocation_policy": "suggested_asset",
+          "note": "suggest when defining shared-journey, platform-specific, and remote-companion acceptance evidence"
+        }
+      ],
+      "outputs": [
+        "selected multi-platform product workflow and applicable companion assets",
+        "shared, platform-specific, and remote-companion capability classification",
+        "desktop/mobile adaptation and platform-bound acceptance plan"
+      ],
+      "verification": [
+        "scripts/routing-architecture-selftest.mjs",
+        "scripts/routing-coverage-selftest.mjs",
+        "scripts/routing-surface-parity-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "multi-platform-product-development.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.multi-platform-product-development.architecture",
+            "equals": true
+          },
+          "note": "when shared, platform-specific, adapter, synchronization, or companion boundaries change"
+        },
+        {
+          "target": "security-privacy-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.multi-platform-product-development.security-privacy",
+            "equals": true
+          },
+          "note": "when cross-device identity, remote control, permissions, personal data, or trust boundaries change"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 81,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "external-capability-adoption",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 610,
+      "event": "external_agent_capability_adoption_or_observation",
+      "when": "A project introduces, updates, audits, observes, supersedes, or removes an external Agent plugin, package, Skill, MCP server, or connector, including long-lived project-level extensions that may later be abstracted into devrules.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:external|third[- ]party|project[- ]level|项目级|第三方|外部).{0,30}(?:agent )?(?:plugin|extension|package|skill|mcp server|connector|插件|扩展|能力包|技能|连接器))(?=[\\s\\S]*(?:adopt|install|introduce|record|observe|audit|update|remove|supersede|abstract|decouple|引入|安装|采用|记录|观察|审计|更新|移除|替代|抽象|解耦))",
+        "(?=[\\s\\S]*(?:adopt|install|introduce|record|observe|audit|update|remove|supersede|abstract|decouple|引入|安装|采用|记录|观察|审计|更新|移除|替代|抽象|解耦))(?=[\\s\\S]*(?:agent )?(?:plugin|extension|package|skill|mcp server|connector|插件|扩展|能力包|技能|连接器))",
+        "\\bdevrules capability (?:adoption|lifecycle)\\b|external-capability-adoptions\\.json|pi-plugin-manifest\\.json|capability-runtime-event\\.template\\.json"
+      ],
+      "commandPatterns": [
+        "\\bdevrules capability adoption (?:plan|inventory|audit|compare|cutover|observe|review|migrate)\\b",
+        "\\bdevrules capability lifecycle (?:inventory|audit|observe|review)\\b"
+      ],
+      "pathPatterns": [
+        "**/memory/external-capability-adoptions.json",
+        "**/memory/pi-plugin-manifest.json",
+        "workflows/external-capability-adoption.md",
+        "scripts/devrules-lib/external-capability-adoption-*.mjs",
+        "scripts/devrules-lib/external-capability-observations.mjs",
+        "references/capability-evolution.md",
+        "scripts/devrules-lib/capability-lifecycle-*.mjs",
+        "scripts/devrules-lib/modules/adoption.mjs",
+        "scripts/capability-module-adoption-lifecycle-selftest.mjs",
+        "templates/devrules/capability-runtime-event.template.json"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/external-capability-adoption.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/references/capability-evolution.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.external-capability-adoption.promoted-implementation",
+            "equals": true
+          },
+          "note": "when an external dependency is abstracted into a monitored devrules or host-native implementation"
+        },
+        {
+          "target": "devrules/workflows/capability-module-engine.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.external-capability-adoption.promoted-implementation",
+            "equals": true
+          },
+          "note": "when an accepted external behavior is implemented as a shared static devrules module"
+        }
+      ],
+      "run": [
+        "devrules capability adoption inventory --repo <repo> --json before changing an external capability",
+        "devrules capability adoption plan --repo <repo> --host <host> --kind <kind> --source <source> --capability <id@version> --reason <why> --json to produce a read-only generic registry delta",
+        "devrules capability adoption audit --repo <repo> --json after a host adapter mutation",
+        "devrules capability adoption observe --repo <repo> --id <adoption-id> --input <reviewed-or-local-observation.json> --apply --json only within the declared privacy and review boundary",
+        "devrules capability adoption review --repo <repo> --id <adoption-id> --json to emit a candidate-only evolution bridge",
+        "devrules module catalog --json plus devrules module audit --json after an authorized shared implementation is represented by a module manifest",
+        "devrules capability lifecycle audit --json after promoting or changing a shared capability implementation",
+        "devrules capability lifecycle review --repo <repo> --implementation <id> --json to inspect candidate-only monitored/proven/revise/native-map/retired signals"
+      ],
+      "outputs": [
+        "one canonical external-capability adoption record or an explicit unmanaged observation",
+        "structural reconciliation plus privacy-safe local aggregate and reviewed evidence boundary",
+        "candidate-only evolution disposition with no automatic promotion",
+        "runtime/revision-bound monitored implementation evidence with no automatic lifecycle transition"
+      ],
+      "verification": [
+        "scripts/external-capability-adoption-selftest.mjs",
+        "scripts/capability-lifecycle-selftest.mjs",
+        "scripts/capability-module-adoption-lifecycle-selftest.mjs",
+        "scripts/routing-architecture-selftest.mjs",
+        "scripts/routing-surface-parity-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "external-capability-adoption.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 82,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [
+        "external-capability-adoption"
+      ],
+      "id": "pi-plugin-management",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 600,
+      "event": "pi_plugin_management",
+      "when": "A task on the pi surface needs to dynamically install, configure, audit, update, or remove pi plugins for the current project, or needs to find plugins on the official https://pi.dev/packages gallery.",
+      "promptPatterns": [
+        "(?:为|给|帮).{0,12}(?:项目|仓库|repo|工程|环境).{0,24}(?:动态|按需|安装|配置|维护|管理|更新|删除|卸载).{0,20}(?:pi )?(?:插件|扩展|extension|plugin|package|包)",
+        "(?:安装|配置|维护|管理|检索|搜索|更新|删除|卸载|查看).{0,16}(?:pi )?(?:插件|扩展|plugin|extension|包|package)",
+        "pi\\.dev/packages|\\.pi/(?:settings.json|extensions|skills|prompts|themes)",
+        "\\bpi (install|list|remove|update|config|uninstall)(?: -l| --local)?\\b",
+        "\\bdevrules pi-plugin\\b",
+        "(?> 待定|所需|需要|need).{0,12}(?:pi )?(?:插件|扩展|plugin|extension)"
+      ],
+      "commandPatterns": [
+        "\\bpi (install|list|remove|update|config|uninstall)\\b",
+        "\\bdevrules pi-plugin\\b"
+      ],
+      "pathPatterns": [
+        "**/.pi/**",
+        "**/pi.dev/packages",
+        "workflows/pi-plugin-management.md",
+        "scripts/devrules-lib/pi-plugin-command.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/pi-plugin-management.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules pi-plugin search --query <keywords> --json to find plugins on the official pi.dev/packages gallery",
+        "devrules pi-plugin list --repo <repo> --json to inspect installed packages (project + global scope)",
+        "devrules pi-plugin plan --repo <repo> --operation install --source <source> --capability <id@version> --reason <why> --json to inspect the exact project settings and generic adoption deltas before mutation",
+        "devrules pi-plugin install --repo <repo> --source <source> --capability <id@version> --reason <why> --apply to install project-locally and read back both Pi and generic adoption state (global requires explicit user request)",
+        "devrules pi-plugin remove --repo <repo> --source <source> --apply to remove a project-local plugin",
+        "devrules pi-plugin update --repo <repo> --json to report the fail-closed user/project scope boundary and route upgrades through a reviewed pinned-source install plan",
+        "devrules pi-plugin audit --repo <repo> --json plus devrules capability adoption audit --repo <repo> --json to detect structural drift, unmanaged installs, and adoption-record divergence"
+      ],
+      "workflows": [
+        {
+          "target": "pi-plugin-management.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "outputs": [
+        "selected plugin-management workflow and applicable project-local plugin guidance",
+        "audited project plugin state"
+      ],
+      "verification": [
+        "scripts/routing-architecture-selftest.mjs",
+        "scripts/routing-coverage-selftest.mjs"
+      ]
+    },
+    {
+      "order": 83,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "isolated-side-inquiry",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 620,
+      "event": "isolated_side_inquiry_or_selective_context_transfer",
+      "when": "The user requests a side question, second line of reasoning, or clarification that must not pollute the main transcript, or invokes the DevRules side-inquiry surface.",
+      "promptPatterns": [
+        "\\bdevrules-side\\b|(?:^|\\s)/btw(?:\\s|$)",
+        "(?=[\\s\\S]*(?:side inquiry|side question|aside|旁路询问|旁线讨论|侧路询问|顺便问))(?=[\\s\\S]*(?:isolat|separate|transfer|不污染|隔离|独立|回填|带回))",
+        "(?=[\\s\\S]*(?:不污染|不要污染|隔离|独立))(?=[\\s\\S]*(?:主对话|主线|main (?:thread|conversation|transcript)|context))(?=[\\s\\S]*(?:问|讨论|inquiry|question|discuss))"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)/devrules-side(?:\\s|$)",
+        "(?:^|\\s)/btw(?:\\s|$)"
+      ],
+      "pathPatterns": [
+        "workflows/side-inquiry.md",
+        "docs/side-inquiry.md",
+        "scripts/devrules-lib/side-inquiry/**",
+        "hooks/pi-side-inquiry-*"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/side-inquiry.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules capability resolve --host <host> --capability conversation.snapshot@1 --capability conversation.isolated-thread@1 --capability conversation.selective-transfer@1 --minimum-evidence-level E2 --json before claiming isolation",
+        "capture one immutable redacted snapshot bound to the exact main session, branch, leaf, and transcript digest",
+        "run the side thread with no mutating tools and ephemeral-session retention",
+        "preview and explicitly confirm exactly one latest, suffix, line-range, text-range, or entire transfer into the editor",
+        "fail closed on transcript/editor drift, abort, reload, replacement, fork, tree navigation, stale preview, or second transfer"
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredCapabilities": [
+          {
+            "id": "conversation.snapshot",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "conversation.isolated-thread",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "conversation.selective-transfer",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "side-inquiry-lineage-receipt",
+            "description": "Immutable snapshot, main transcript baseline, and current lineage agree before transfer.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "selective-transfer-receipt",
+            "description": "Only the explicitly selected, source-labelled discussion payload changed editor text.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "outputs": [
+        "isolated read-only side discussion or explicit honest degradation",
+        "single selected editor payload labelled as discussion context rather than completed work"
+      ],
+      "verification": [
+        "scripts/side-inquiry-kernel-selftest.mjs",
+        "scripts/pi-side-inquiry-extension-selftest.mjs",
+        "scripts/pi-side-inquiry-runtime-smoke.mjs",
+        "scripts/routing-architecture-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "side-inquiry.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "none"
+    },
+    {
+      "order": 84,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "structured-review-exchange",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 625,
+      "event": "structured_plan_review_annotation_recovery_or_handoff",
+      "when": "A plan or review needs a stable review ID, digest-bound annotations and revision, restart recovery, mechanical planning gate, or execution-owner handoff; or the DevRules review surface is invoked.",
+      "promptPatterns": [
+        "\\bdevrules-review\\b|\\bdevrules review\\b",
+        "(?=[\\s\\S]*(?:plan|proposal|review artifact|计划|方案|评审稿))(?=[\\s\\S]*(?:annotation|revision request|review ID|handoff digest|批注|修订请求|评审 ID|评审ID|交接摘要|恢复查询))",
+        "(?=[\\s\\S]*(?:planning phase|plan mode|计划阶段|规划阶段))(?=[\\s\\S]*(?:block|gate|read-only|禁止写入|机械门禁|只读))"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)/devrules-review(?:\\s|$)",
+        "\\bdevrules review (?:create|list|get|recover|request|annotate|request-revision|revise|resolve|accept|handoff|claim|execute|close|cancel)\\b"
+      ],
+      "pathPatterns": [
+        "workflows/structured-review-exchange.md",
+        "docs/review-exchange.md",
+        "scripts/devrules-lib/review-exchange/**",
+        "hooks/pi-review-exchange-*",
+        "hooks/action-envelope.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/structured-review-exchange.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "resolve review.plan-mode, review.action-gate, review.annotations, review.async-recovery, and review.handoff for the active host before claiming E2/E3 behavior",
+        "bind one stable review ID to exact repository and artifact digests, then retain legal transitions and actor authority",
+        "recheck annotation selected-text hashes on every revision and show the before/after digest-bound diff",
+        "normalize every planning tool call before effect and block writes, cwd/path escape, credentials, external/destructive effects, and commands not proven read-only",
+        "handoff the full artifact, cwd, review receipt, digest, and explicit execution owner; never accept a path alone"
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredCapabilities": [
+          {
+            "id": "review.plan-mode",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "review.action-gate",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "review.annotations",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "review.async-recovery",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "review.handoff",
+            "version": 1,
+            "minimumEvidenceLevel": "E2",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "review-integrity-receipt",
+            "description": "The current artifact, revision/diff chain, annotations, acceptance actor, and recovery state match their persisted digests.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "planning-gate-effect-receipt",
+            "description": "Negative planning actions were intercepted before effect and the exact repository target remained unchanged.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "outputs": [
+        "recoverable structured review with stable ID, annotations, revision diff, and authority-correct acceptance",
+        "digest-bound execution handoff or explicit honest degradation"
+      ],
+      "verification": [
+        "scripts/review-exchange-kernel-selftest.mjs",
+        "scripts/review-exchange-cli-selftest.mjs",
+        "scripts/pi-review-exchange-extension-selftest.mjs",
+        "scripts/pi-review-exchange-runtime-smoke.mjs",
+        "scripts/routing-architecture-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "structured-review-exchange.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 88,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "An explicitly requested external model can affect agent routing, account boundaries, device provisioning, and persistent executor ownership; the provider-specific choice must remain device-local.",
+      "requires": [],
+      "id": "external-gemini-cli-routing",
+      "invocation_policy": "evidence_triggered",
+      "routingPriority": 630,
+      "event": "external_gemini_cli_route_or_provisioning",
+      "when": "A task explicitly requests Gemini or fixed Claude Opus outside Codex through Antigravity CLI, purpose-scoped Antigravity instance construction or management for frontend development or novel creation, independent account provisioning, cross-device setup, or a persistent Gemini frontend executor.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b|Gemini|gemini|Claude Opus|claude-opus|谷歌模型|独立实例|指定账号))(?=[\\s\\S]*(?:CLI|模型|账号|账户|登录|路由|子代理|frontend|前端|provision|配置|调用))",
+        "(?=[\\s\\S]*(?:Antigravity|antigravity|\\bagy\\b))(?=[\\s\\S]*(?:独立实例|实例管理|instance|构建|初始化|收编|配置))(?=[\\s\\S]*(?:前端|frontend|web|小说|novel|创作|creative))",
+        "(?=[\\s\\S]*(?:external Gemini|外部 Gemini|Gemini 子代理|Gemini 前端|Claude Opus|Opus|claude-opus-4-6-thinking|gemini-3\\.7-flash-high|固定模型实例))(?=[\\s\\S]*(?:task|route|run|compare|bakeoff|配置|测试|对比|执行|设置))",
+        "\\b(?:antigravity-gemini-route|antigravity-model-instance|agy-[A-Za-z0-9._-]+-gemini)\\b|external-gemini-cli-routing\\.md"
+      ],
+      "commandPatterns": [
+        "devrules antigravity",
+        "antigravity-gemini-route",
+        "antigravity-model-instance",
+        "(?:^|\\s)agy(?:\\s|$)",
+        "gemini-3\\.7-flash-high",
+        "claude-opus-4-6-thinking"
+      ],
+      "pathPatterns": [
+        "workflows/external-gemini-cli-routing.md",
+        "templates/devrules/external-gemini-route.template.json",
+        "scripts/antigravity-gemini-route*.mjs",
+        "scripts/antigravity-model-instance*.mjs",
+        "scripts/antigravity-instance-command-selftest.mjs",
+        "scripts/devrules-lib/antigravity-instance-command.mjs",
+        "scripts/devrules-lib/antigravity-purpose-contract.mjs",
+        "**/.config/devrules/external-agents/gemini/*.json",
+        "**/.config/devrules/external-agents/opus/model-selection.json",
+        "**/.config/devrules/external-agents/antigravity-instances.json",
+        "**/.codex/bin/agy-*-gemini"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/external-gemini-cli-routing.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/managed-agent-thread-orchestration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.external-gemini-cli-routing.frontend-lane",
+            "equals": true
+          },
+          "note": "when a persistent frontend executor is enabled after an explicit bakeoff acceptance"
+        }
+      ],
+      "run": [
+        "run devrules antigravity status --json first; it is read-only and never constructs an overlay",
+        "run devrules antigravity ensure only when the user explicitly requests Antigravity instance construction or adoption and names frontend, novel, or both; dry-run first and require --apply for writes",
+        "never construct from an ordinary frontend/novel task, SessionStart, dashboard refresh, template activation, project initialization, or Skill dispatch",
+        "node scripts/antigravity-gemini-route.mjs status --config <private-config> before reading or changing an account route",
+        "node scripts/antigravity-gemini-route.mjs init --config <private-config> --account-label <user-supplied-label> only after the device user has selected the account label",
+        "for an isolated route, run node scripts/antigravity-gemini-route.mjs preflight --config <private-config> and require a real nonce/session/error-free result before any model call; for an authorized ambient route, require the same real nonce result from the exact locked current-user CLI path",
+        "treat one timeout or location error as insufficient evidence about which layer failed; inspect the exact request host's configured rule and current egress with read-only probes, then diagnose account eligibility separately; do not repeat an unchanged model request or change routes without evidence of a route mismatch",
+        "never run a network test that can disconnect the active Codex/ChatGPT conversation; use a scoped child route or independent control channel, and stop with network-unverified when neither exists",
+        "keep the creative/frontend task unchanged: pause only the model-dependent stage, then rerun the same preflight and return to the exact caller stage",
+        "treat each external model call as a bounded substep: freeze the caller stage, pause only the model-dependent action on failure, and return to the exact caller stage after the original preflight passes",
+        "never mutate the active Codex/ChatGPT control-plane proxy, TUN/VPN, DNS, Mihomo/Clash route, subscription, or selected group/dialer as incidental model troubleshooting; use a scoped child route or an explicitly authorized standalone network task",
+        "for an interactive frontend instance, use the purpose-specific Opus selection, require a fresh nonce preflight, and launch one enrolled opaque route",
+        "for novel creation, use the purpose-specific serialized Gemini pool with quota-only switching when the device status says the instance pool is active; when it says unused, use only the explicitly authorized ambient current-user route with no account rotation or failover",
+        "for an active instance pool, use the exact wrapper recorded by its private config; for an unused pool, use only the fixed official CLI path under the real current-user home through the project/device guard; never invoke global q, IDE/Desktop/Cockpit, copied auth, or a fallback provider",
+        "keep frontendSubagent.enabled false until the user accepts the same-task bakeoff; then map one bounded lane through the managed-agent workflow",
+        "do not parallelize routes or aggregate quota; use process-group cleanup so closing the owning terminal terminates the instance"
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredEvidence": [
+          {
+            "id": "external-gemini-account-boundary",
+            "description": "The route mode is explicit for this device: an isolated route uses only its user-selected opaque label and dedicated home; an unused-pool route uses only the user-authorized official CLI login under the real current-user home, without account discovery or credential copying.",
+            "requiredAt": "activation",
+            "allowedSkipReasons": [
+              "status-only",
+              "management-code-only",
+              "ambient-current-user-route"
+            ]
+          },
+          {
+            "id": "antigravity-purpose-management-proof",
+            "description": "Status remained read-only; any construction named an explicit purpose, was dry-run before --apply, touched only device-local metadata, and preserved independent frontend/novel selections across platform capability differences.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "external-gemini-route-preflight",
+            "description": "For an actual model execution, the route's fixed guarded CLI reaches the locked Antigravity model and returns a nonce-bearing, session-present, error-free response; use the dedicated home for an isolated route and the real current-user home when the instance pool is unused.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "management-only",
+              "no-model-execution"
+            ]
+          },
+          {
+            "id": "external-fixed-model-instance",
+            "description": "For an actual interactive instance, the selected purpose uses existing-device authentication, a fresh nonce preflight, and owning-terminal process-group cleanup.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "management-only",
+              "no-interactive-instance"
+            ]
+          },
+          {
+            "id": "frontend-bakeoff-acceptance",
+            "description": "A same-task comparison artifact exists for each actually executed model; the user explicitly accepts the Gemini result before the persistent frontend lane is enabled.",
+            "requiredAt": "before_completion",
+            "allowedSkipReasons": [
+              "management-only",
+              "persistent-frontend-not-enabled"
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        "purpose-aware, privacy-safe device-local status for frontend development and novel creation",
+        "dry-run-by-default explicit construction plan or an exact device/provisioning blocker",
+        "real fixed-model preflight evidence only for an actual execution, or an honest blocked result",
+        "independent frontend and novel selections with no parallel quota aggregation or lingering-process path",
+        "disabled-by-default persistent frontend lane until same-task bakeoff acceptance"
+      ],
+      "verification": [
+        "scripts/antigravity-gemini-route-selftest.mjs",
+        "scripts/antigravity-model-instance-selftest.mjs",
+        "scripts/antigravity-instance-command-selftest.mjs",
+        "scripts/cli-command-registry-selftest.mjs",
+        "scripts/routing-architecture-selftest.mjs"
+      ],
+      "workflows": [
+        {
+          "target": "external-gemini-cli-routing.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "local"
+    },
+    {
+      "order": 106,
+      "id": "project-structure-adaptation",
+      "event": "existing_project_adaptation",
+      "when": "An existing project needs structure and Agent-information adaptation while preserving business behavior.",
+      "promptPatterns": [
+        "(?:现有|已有|存量).{0,12}(?:项目|仓库|工程).{0,24}(?:适配|目录整理|结构整理|资料归位)",
+        "(?:适配|整理).{0,16}(?:项目|仓库).{0,16}(?:devrules|目录|结构|Agent|记忆|进度)",
+        "(?:existing[- ]project adaptation|adapt (?:an? )?existing (?:project|repository)|repository structure adaptation)",
+        "devrules directory (?:inventory|adapt-plan|adapt-apply|adapt-rollback)"
+      ],
+      "commandPatterns": [
+        "devrules directory (?:inventory|adapt-plan|adapt-apply|adapt-rollback)"
+      ],
+      "pathPatterns": [
+        "**/project-adaptation*.mjs"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/project-directory-contracts.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "devrules/docs/project-adaptation/README.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "Inventory the exact project; review native structure, information owners and protected behavior.",
+        "Compile a bounded plan and review its exact digest and verification commands before authorized apply.",
+        "Verify resulting behavior and reconcile omissions; preserve later user edits during recovery."
+      ],
+      "outputs": [
+        "Reviewed adaptation plan and bounded behavior/recovery evidence"
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local",
+      "verification": [
+        "scripts/project-adaptation-selftest.mjs",
+        "scripts/routing-architecture-selftest.mjs"
+      ],
+      "workflows": []
+    },
+    {
+      "order": 109,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates staged cloud research and PR delivery under existing domain and delivery owners without granting writes or scheduling authority.",
+      "requires": [],
+      "id": "cloud-github-development",
+      "routingPriority": 640,
+      "event": "staged_cloud_repository_research_or_delivery",
+      "when": "The user requests repository research or delivery through ChatGPT web, hosted agents or a cloud connector, including phase recovery. Route selection does not authorize code changes, PR publication or a scheduler; research-only requests remain research-only.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:不要|不使用|不用|do not use|don.t use).{0,30}(?:云开发|cloud (?:GitHub )?development|ChatGPT.{0,8}(?:网页|web)))(?=[\\s\\S]*(?:ChatGPT.{0,12}(?:网页|web)|网页端|云端|hosted agent|cloud connector|cloud GitHub development))(?=[\\s\\S]*(?:云开发|分阶段|续推|阶段恢复|Draft PR|pull request|cloud development|resume.{0,20}phase))",
+        "^(?![\\s\\S]*(?:不要|不使用|不用|do not use|don.t use).{0,30}(?:云开发|cloud (?:GitHub )?development|ChatGPT.{0,8}(?:网页|web)))(?=[\\s\\S]*(?:云开发|cloud GitHub development))(?=[\\s\\S]*(?:GitHub|仓库|repository|repo|PR|交付|吸收))"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/cloud-github-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/cloud-phase-report.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "classify research-only versus authorized implementation from the current user request before choosing the phase and its owner",
+        "recover one active Phase Goal Card and reconcile durable evidence before selecting one bounded next action",
+        "verify remote PR identity, full file coverage and content before reporting cloud delivery; observe host scheduling before claiming automatic continuation"
+      ],
+      "workflows": [
+        {
+          "target": "cloud-github-development.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "none"
+    }
+  ]
+}

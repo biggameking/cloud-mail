@@ -5,6 +5,13 @@ import { resolveGitDirectory, runGit } from './git-repository.mjs';
 import { atomicWriteFile } from './safe-files.mjs';
 import { fileFingerprint, fingerprintMatches, hash } from './template-file-fingerprint.mjs';
 import {
+  ProjectTestCompatibilityError,
+  auditProjectTestEvidence,
+  captureProjectTestInventory,
+  classifyProjectTestAssetPath,
+  compareProjectTestInventories,
+} from './test-evidence-audit.mjs';
+import {
   assertManagedDestinationParents,
   assertSafeDirectoryChain,
   normalizeRel,
@@ -13,6 +20,7 @@ import {
 import { restoreTemplateSyncEntries } from './template-sync-storage.mjs';
 
 const SYNC_STATE_FILE = '.template-sync.json';
+const TEST_COMPATIBILITY_SCHEMA_VERSION = 1;
 
 function publicSource(source) {
   return {
@@ -68,6 +76,82 @@ function publicPlan(plan) {
   };
 }
 
+function compactTestEvidenceAudit(audit) {
+  return {
+    status: audit.status,
+    inventoryDigest: audit.inventory.digest,
+    manifest: {
+      present: audit.manifest.present,
+      path: audit.manifest.path,
+      schemaVersion: audit.manifest.schemaVersion,
+      digest: audit.manifest.digest,
+      recordCount: audit.manifest.recordCount,
+    },
+    summary: audit.summary,
+    issueSample: audit.issues.slice(0, 20).map((entry) => ({
+      severity: entry.severity,
+      code: entry.code,
+      ...(entry.path ? { path: entry.path } : {}),
+    })),
+  };
+}
+
+function managedProjectRoots(plan) {
+  const relativeStateParent = normalizeRel(path.relative(plan.repo, path.dirname(plan.statePath)));
+  if (!relativeStateParent || relativeStateParent === '.') return [];
+  return [relativeStateParent];
+}
+
+function isWithinRoot(relativePath, root) {
+  return relativePath === root || relativePath.startsWith(`${root}/`);
+}
+
+function assertTemplatePlanDoesNotOwnProjectTests(plan, inventory, managedRoots) {
+  const protectedPaths = new Set(inventory.assets.map((asset) => asset.path));
+  for (const operation of plan.operations) {
+    const relativePath = normalizeRel(path.relative(plan.repo, operation.path));
+    if (managedRoots.some((root) => isWithinRoot(relativePath, root))) continue;
+    const category = protectedPaths.has(relativePath)
+      ? inventory.assets.find((asset) => asset.path === relativePath)?.category
+      : classifyProjectTestAssetPath(relativePath);
+    if (category) {
+      throw new Error(`template sync cannot own project test asset (${category}): ${relativePath}`);
+    }
+  }
+}
+
+function preparedTestCompatibility(audit, managedRoots) {
+  return {
+    schemaVersion: TEST_COMPATIBILITY_SCHEMA_VERSION,
+    status: 'prepared',
+    managedRoots,
+    beforeDigest: audit.inventory.digest,
+    afterDigest: null,
+    audit: compactTestEvidenceAudit(audit),
+    drift: {
+      addedCount: 0,
+      removedCount: 0,
+      modifiedCount: 0,
+      paths: [],
+    },
+  };
+}
+
+function completedTestCompatibility(prepared, comparison) {
+  return {
+    ...prepared,
+    status: comparison.status,
+    afterDigest: comparison.afterDigest,
+    drift: {
+      ...comparison.summary,
+      paths: [...comparison.added, ...comparison.removed, ...comparison.modified]
+        .map((entry) => entry.path)
+        .sort()
+        .slice(0, 50),
+    },
+  };
+}
+
 async function validateOperation(operation, repoPath) {
   await assertManagedDestinationParents(repoPath, [operation.relPath]);
   const target = await fileFingerprint(operation.path);
@@ -114,6 +198,13 @@ export async function applyTemplateSyncPlan(plan) {
       reason: plan.blockedModules?.length ? 'all changed modules are blocked by conflicts' : 'template sync is already current',
     };
   }
+
+  const managedRoots = managedProjectRoots(plan);
+  const testEvidenceAudit = await auditProjectTestEvidence(plan.repo, { managedRoots });
+  const beforeTestInventory = testEvidenceAudit.inventory;
+  assertTemplatePlanDoesNotOwnProjectTests(plan, beforeTestInventory, managedRoots);
+  let testCompatibility = preparedTestCompatibility(testEvidenceAudit, managedRoots);
+
   await assertManagedDestinationParents(plan.repo, [...plan.operations.map((operation) => operation.relPath), SYNC_STATE_FILE]);
   if (plan.source.gitRepository) {
     const currentCommit = await runGit(plan.templateRoot, ['rev-parse', 'HEAD'], { allowFailure: true });
@@ -154,6 +245,7 @@ export async function applyTemplateSyncPlan(plan) {
     source: publicSource(plan.source),
     modules: plan.modules,
     createdAt: new Date().toISOString(),
+    testCompatibility,
     entries,
   };
   await atomicWriteFile(journalPath, `${JSON.stringify(journal, null, 2)}\n`);
@@ -170,6 +262,13 @@ export async function applyTemplateSyncPlan(plan) {
       appliedOperations += 1;
       if (Number(process.env.DEVRULES_TEST_FAIL_AFTER_OPERATIONS || 0) === appliedOperations) throw new Error('injected template sync failure');
     }
+
+    const afterTestInventory = await captureProjectTestInventory(plan.repo, { managedRoots });
+    const comparison = compareProjectTestInventories(beforeTestInventory, afterTestInventory);
+    testCompatibility = completedTestCompatibility(testCompatibility, comparison);
+    journal.testCompatibility = testCompatibility;
+    if (comparison.status !== 'compatible') throw new ProjectTestCompatibilityError(comparison);
+
     if (plan.stateChanged) {
       const currentState = await fileFingerprint(plan.statePath);
       if (!fingerprintMatches(currentState, plan.stateBefore)) throw new Error('template sync state changed after transaction backup');
@@ -184,6 +283,7 @@ export async function applyTemplateSyncPlan(plan) {
       apply: true,
       applied: true,
       transaction: { id: plan.planId, journalPath, status: journal.status },
+      testCompatibility,
       actions: plan.actions.map((action) => ['copy', 'delete', 'write'].includes(action.action)
         ? { ...action, mode: 'applied' }
         : action),
@@ -193,6 +293,7 @@ export async function applyTemplateSyncPlan(plan) {
     await restoreTemplateSyncEntries(appliedEntries, plan.repo);
     journal.status = 'rolled-back';
     journal.error = error.message;
+    journal.testCompatibility = testCompatibility;
     journal.rolledBackAt = new Date().toISOString();
     await atomicWriteFile(journalPath, `${JSON.stringify(journal, null, 2)}\n`);
     throw new Error(`template sync failed and was rolled back (${plan.planId}): ${error.message}`);

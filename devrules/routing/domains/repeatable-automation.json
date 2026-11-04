@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "repeatable-automation",
+  "description": "Tool-neutral Agent operation recipes, coherent interaction variation, optional batch manifests, resumable execution, and reconciliation.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs",
+      "scripts/repeatable-task-automation-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 53,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Audits automation coverage and repeated manual work across otherwise independent project domains.",
+      "requires": [],
+      "id": "automation-opportunity-audit",
+      "event": "automation_or_devops_audit",
+      "when": "The user requests a comprehensive automation or DevOps review, wants recurring manual work identified, or asks what should be standardized into scripts, workflows, templates, verification, recovery, or receipts.",
+      "promptPatterns": [
+        "(全面|系统|全局).*(自动化|DevOps|研发效能|人工压力).*(检查|审计|梳理|优化|改进)",
+        "(自动化|DevOps|研发效能).*(全面|系统|全局).*(检查|审计|梳理|优化|改进)",
+        "(能够自动化|能自动化|重复工作|人工流程).*(尽量自动化|脚本|工作流|模板|标准化|降低人工)",
+        "(comprehensive|system-wide|full).*(automation|devops|developer productivity).*(audit|review|improve|optimi)",
+        "(automation|devops|developer productivity).*(coverage|opportunit|manual work|standardiz|audit|review)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/automation-opportunity-audit.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules automation audit --repo <repo> --json"
+      ],
+      "workflows": [
+        {
+          "target": "automation-opportunity-audit.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "none"
+    },
+    {
+      "order": 38,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Provides one tool-neutral recipe and optional resumable execution contract for repeated human or Agent-operated procedures originating from otherwise independent task domains.",
+      "requires": [],
+      "id": "repeatable-task-automation",
+      "event": "repeatable_task_or_workflow_capture",
+      "when": "Two or more items or runs share one stable action and success predicate; the user asks to capture or solidify a repeated human or Agent-operated procedure, changing invocation inputs, coherent click, pointer, typing, pause, correction, or interruption behavior; or an approved repeatable-task manifest should resume.",
+      "promptPatterns": [
+        "(重复|反复|多次|经常|每次|批量|循环|逐个|逐一).*(操作|动作|流程|任务|功能|作业).*(固化|录制|记录|自动化|复用|批量|循环|执行)",
+        "(固化|录制|记录|自动化|复用).*(重复|反复|多次|经常|每次|批量|循环|逐个|逐一).*(操作|动作|流程|任务|功能|作业)",
+        "(前\\s*\\d+|top\\s*\\d+|每个|全部|批量|逐个|逐一).*(项目|条目|文件|记录|页面).*(获取|下载|上传|导出|截图|抓取|录入|处理|执行)",
+        "(repeat(?:ed|able|ing)?|recurring|batch|loop).*(task|operation|action|workflow|job).*(record|capture|automate|reuse|replay|solidif|run)",
+        "(record|capture|automate|reuse|solidif).*(repeat(?:ed|able|ing)?|recurring|batch).*(task|operation|action|workflow|job)",
+        "(top\\s*\\d+|each|every|all).*(item|project|file|record|page).*(download|upload|export|capture|process|run)",
+        "(继续|续跑|恢复|断点).*(批量|重复|循环|逐个|清单|manifest|任务)",
+        "(resume|continue|recover).*(batch|repeatable|manifest|checkpoint|unfinished)",
+        "(?=[\\s\\S]*(?:点击速度|鼠标轨迹|输入间隔|输入停顿|错字修正|连续点击|操作习惯|交互风格))(?=[\\s\\S]*(?:模拟|固化|记录|规则|工作流|模板|Agent))",
+        "(?=[\\s\\S]*(?:动态|不同|每次变化).*(?:内容|文案|文本|图片|素材|文件))(?=[\\s\\S]*(?:同一|重复|复用|固化|自动化|模板).*(?:流程|操作|发布|发帖|录入|提交))",
+        "(?=[\\s\\S]*(?:内容|文案|文本|图片|素材|文件).*(?:不同|变化|动态))(?=[\\s\\S]*(?:同一|重复|复用|固化|自动化|模板).*(?:流程|操作|发布|发帖|录入|提交))",
+        "(?=[\\s\\S]*(?:人工|人类|真人).*(?:操作|点击|输入|交互))(?=[\\s\\S]*(?:中断|停顿|过一会).*(?:继续|恢复|接着))",
+        "(?=[\\s\\S]*(?:human(?:-like)? interaction|mouse (?:paths?|trajector(?:y|ies))|typing cadence|input pause|typo correction|click burst))(?=[\\s\\S]*(?:simulate|capture|solidif|recipe|workflow|agent))"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/repeatable-operation-contract.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/repeatable-task-automation.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/repeatable-operation.template.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/devrules/repeatable-task-run.template.json",
+          "activation": "conditional",
+          "condition": {
+            "source": "context",
+            "pattern": "(批量|断点|续跑|恢复|跨会话|清单|manifest|checkpoint|batch|resume|reconciliation)"
+          },
+          "note": "Load the full run manifest only when durable batch state, cross-session continuation, duplicate-effect protection, or reconciliation is needed"
+        },
+        {
+          "target": "devrules/rules/browser-automation-page-ownership.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.repeatable-task-automation.browser-automation-page-ownership",
+            "equals": true
+          },
+          "note": "devrules/rules/browser-automation-page-ownership.md when a browser lane is selected"
+        },
+        {
+          "target": "devrules/workflows/error-continue.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.repeatable-task-automation.error-continue",
+            "equals": true
+          },
+          "note": "devrules/workflows/error-continue.md when a cross-session narrative handoff is needed in addition to the canonical manifest"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "repeatable-task-automation.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "external"
+    }
+  ]
+}

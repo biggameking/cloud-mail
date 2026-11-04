@@ -1,0 +1,79 @@
+{
+  "colors": {
+    "background": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.91,0.81,0.64]}},
+    "foreground": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.055,0.12,0.16]}},
+    "card": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.965,0.89,0.74]}},
+    "card-foreground": {"$type":"color","$value":"{colors.foreground}"},
+    "primary": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.055,0.17,0.22]}},
+    "primary-foreground": {"$type":"color","$value":{"colorSpace":"srgb","components":[1,0.96,0.86]}},
+    "secondary": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.50,0.66,0.63]}},
+    "secondary-foreground": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.04,0.11,0.14]}},
+    "muted": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.84,0.72,0.52]}},
+    "muted-foreground": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.25,0.20,0.15]}},
+    "accent": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.75,0.27,0.16]}},
+    "accent-foreground": {"$type":"color","$value":{"colorSpace":"srgb","components":[1,0.97,0.89]}},
+    "border": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.43,0.36,0.25]}},
+    "input": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.32,0.27,0.19]}},
+    "ring": {"$type":"color","$value":"{colors.accent}"}
+  },
+  "spacing": {
+    "$type":"dimension",
+    "none":{"$value":{"value":0,"unit":"px"}},
+    "xs":{"$value":{"value":5,"unit":"px"}},
+    "sm":{"$value":{"value":10,"unit":"px"}},
+    "md":{"$value":{"value":18,"unit":"px"}},
+    "lg":{"$value":{"value":28,"unit":"px"}},
+    "xl":{"$value":{"value":46,"unit":"px"}},
+    "2xl":{"$value":{"value":88,"unit":"px"}}
+  },
+  "rounded": {
+    "$type":"dimension",
+    "md":{"$value":{"value":3,"unit":"px"}},
+    "lg":{"$value":{"value":8,"unit":"px"}},
+    "full":{"$value":{"value":9999,"unit":"px"}}
+  },
+  "typography": {
+    "display":{"$type":"typography","$value":{"fontFamily":["Iowan Old Style","Palatino Linotype","Book Antiqua","Georgia","serif"],"fontSize":{"value":58,"unit":"px"},"fontWeight":700,"lineHeight":1.02,"letterSpacing":{"value":-1.2,"unit":"px"}}},
+    "h2":{"$type":"typography","$value":{"fontFamily":["Iowan Old Style","Palatino Linotype","Book Antiqua","Georgia","serif"],"fontSize":{"value":34,"unit":"px"},"fontWeight":700,"lineHeight":1.12,"letterSpacing":{"value":-0.3,"unit":"px"}}},
+    "h3":{"$type":"typography","$value":{"fontFamily":["-apple-system","BlinkMacSystemFont","Segoe UI","sans-serif"],"fontSize":{"value":18,"unit":"px"},"fontWeight":700,"lineHeight":1.3}},
+    "body-md":{"$type":"typography","$value":{"fontFamily":["-apple-system","BlinkMacSystemFont","Segoe UI","sans-serif"],"fontSize":{"value":16,"unit":"px"},"fontWeight":450,"lineHeight":1.62}},
+    "label-md":{"$type":"typography","$value":{"fontFamily":["-apple-system","BlinkMacSystemFont","Segoe UI","sans-serif"],"fontSize":{"value":12,"unit":"px"},"fontWeight":750,"lineHeight":1.3,"letterSpacing":{"value":1,"unit":"px"}}}
+  },
+  "layout": {
+    "content":{"$type":"dimension","$value":{"value":1160,"unit":"px"}},
+    "reading":{"$type":"dimension","$value":{"value":720,"unit":"px"}},
+    "hero-min":{"$type":"dimension","$value":{"value":590,"unit":"px"}},
+    "form":{"$type":"dimension","$value":{"value":660,"unit":"px"}},
+    "feature-columns":{"$type":"string","$value":"1.45fr 0.8fr"}
+  },
+  "border": {
+    "$type":"dimension",
+    "thin":{"$value":{"value":1,"unit":"px"}},
+    "focus":{"$value":{"value":3,"unit":"px"}},
+    "emphasis":{"$value":{"value":4,"unit":"px"}}
+  },
+  "control":{"height":{"$type":"dimension","$value":{"value":48,"unit":"px"}}},
+  "swatch":{"height":{"$type":"dimension","$value":{"value":190,"unit":"px"}}},
+  "progress":{"height":{"$type":"dimension","$value":{"value":9,"unit":"px"}}},
+  "check":{"size":{"$type":"dimension","$value":{"value":19,"unit":"px"}}},
+  "status":{"size":{"$type":"dimension","$value":{"value":11,"unit":"px"}}},
+  "motion": {
+    "fast":{"$type":"duration","$value":{"value":150,"unit":"ms"}},
+    "none":{"$type":"duration","$value":{"value":0,"unit":"ms"}},
+    "ease":{"$type":"cubicBezier","$value":[0.2,0.75,0.25,1]},
+    "lift":{"$type":"dimension","$value":{"value":-2,"unit":"px"}}
+  },
+  "elevation": {
+    "card":{"$type":"shadow","$value":{"color":{"colorSpace":"srgb","components":[0.04,0.1,0.13],"alpha":0.22},"offsetX":{"value":6,"unit":"px"},"offsetY":{"value":8,"unit":"px"},"blur":{"value":0,"unit":"px"},"spread":{"value":0,"unit":"px"}}}
+  },
+  "components": {
+    "button-primary":{"backgroundColor":{"$type":"color","$value":"{colors.primary}"},"textColor":{"$type":"color","$value":"{colors.primary-foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.md}"},"height":{"$type":"dimension","$value":"{control.height}"}},
+    "button-secondary":{"backgroundColor":{"$type":"color","$value":"{colors.secondary}"},"textColor":{"$type":"color","$value":"{colors.secondary-foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.md}"},"height":{"$type":"dimension","$value":"{control.height}"}},
+    "button-ghost":{"backgroundColor":{"$type":"color","$value":"{colors.background}"},"textColor":{"$type":"color","$value":"{colors.foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.md}"},"height":{"$type":"dimension","$value":"{control.height}"}},
+    "button-destructive":{"backgroundColor":{"$type":"color","$value":"{colors.accent}"},"textColor":{"$type":"color","$value":"{colors.accent-foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.md}"},"height":{"$type":"dimension","$value":"{control.height}"}},
+    "input-field":{"backgroundColor":{"$type":"color","$value":"{colors.card}"},"textColor":{"$type":"color","$value":"{colors.foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.md}"},"height":{"$type":"dimension","$value":"{control.height}"}},
+    "dialog":{"backgroundColor":{"$type":"color","$value":"{colors.card}"},"textColor":{"$type":"color","$value":"{colors.card-foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.lg}"}},
+    "card":{"backgroundColor":{"$type":"color","$value":"{colors.card}"},"textColor":{"$type":"color","$value":"{colors.card-foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.lg}"}},
+    "badge":{"backgroundColor":{"$type":"color","$value":"{colors.muted}"},"textColor":{"$type":"color","$value":"{colors.muted-foreground}"},"rounded":{"$type":"dimension","$value":"{rounded.full}"}}
+  }
+}

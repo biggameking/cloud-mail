@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.invalid/plan-game-production/game-intent.schema.json",
+  "title": "Governed game intent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "compiler_version",
+    "project_id",
+    "status",
+    "source_refs",
+    "player_promise",
+    "target_player",
+    "core_loop",
+    "distinctive_hook",
+    "current_slice",
+    "art_intent",
+    "platform",
+    "assertions",
+    "risks",
+    "runtime_profile",
+    "blocking_questions"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "compiler_version": { "const": "devrules-game-intent-v1" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "status": { "enum": ["Candidate", "Accepted", "Superseded"] },
+    "source_refs": { "$ref": "#/$defs/nonEmptyStrings" },
+    "player_promise": { "$ref": "#/$defs/assertion" },
+    "target_player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "context", "session_range_minutes"],
+      "properties": {
+        "description": { "$ref": "#/$defs/assertion" },
+        "context": { "$ref": "#/$defs/assertion" },
+        "session_range_minutes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum", "classification", "source_refs"],
+          "properties": {
+            "minimum": { "type": ["number", "null"], "minimum": 0 },
+            "maximum": { "type": ["number", "null"], "minimum": 0 },
+            "classification": { "$ref": "#/$defs/classification" },
+            "source_refs": { "$ref": "#/$defs/strings" }
+          }
+        }
+      }
+    },
+    "core_loop": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "player_action", "feedback", "consequence", "classification", "source_refs"],
+        "properties": {
+          "step": { "type": "integer", "minimum": 1 },
+          "player_action": { "type": "string", "minLength": 1 },
+          "feedback": { "type": "string", "minLength": 1 },
+          "consequence": { "type": "string", "minLength": 1 },
+          "classification": { "$ref": "#/$defs/classification" },
+          "source_refs": { "$ref": "#/$defs/strings" }
+        }
+      }
+    },
+    "distinctive_hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "mechanical_or_spatial_basis", "anti_template_checks"],
+      "properties": {
+        "summary": { "$ref": "#/$defs/assertion" },
+        "mechanical_or_spatial_basis": { "$ref": "#/$defs/nonEmptyStrings" },
+        "anti_template_checks": { "$ref": "#/$defs/nonEmptyStrings" }
+      }
+    },
+    "current_slice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["player_outcome", "start_condition", "end_condition", "content_bounds", "non_goals", "evidence_questions"],
+      "properties": {
+        "player_outcome": { "type": "string", "minLength": 1 },
+        "start_condition": { "type": "string", "minLength": 1 },
+        "end_condition": { "type": "string", "minLength": 1 },
+        "content_bounds": { "$ref": "#/$defs/nonEmptyStrings" },
+        "non_goals": { "$ref": "#/$defs/nonEmptyStrings" },
+        "evidence_questions": { "$ref": "#/$defs/nonEmptyStrings" }
+      }
+    },
+    "art_intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emotional_targets", "observable_attributes", "reference_translations", "forbidden_copying"],
+      "properties": {
+        "emotional_targets": { "$ref": "#/$defs/nonEmptyStrings" },
+        "observable_attributes": { "$ref": "#/$defs/nonEmptyStrings" },
+        "reference_translations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_ref", "liked_attributes", "project_translation"],
+            "properties": {
+              "source_ref": { "type": "string", "minLength": 1 },
+              "liked_attributes": { "$ref": "#/$defs/nonEmptyStrings" },
+              "project_translation": { "$ref": "#/$defs/nonEmptyStrings" }
+            }
+          }
+        },
+        "forbidden_copying": { "$ref": "#/$defs/nonEmptyStrings" }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targets", "inputs", "online_status", "engine_status", "engine"],
+      "properties": {
+        "targets": { "$ref": "#/$defs/nonEmptyStrings" },
+        "inputs": { "$ref": "#/$defs/nonEmptyStrings" },
+        "online_status": { "enum": ["required", "excluded", "unresolved"] },
+        "engine_status": { "enum": ["accepted", "preferred", "open", "unresolved"] },
+        "engine": { "type": ["string", "null"] }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "classification", "source_refs", "impact_if_wrong", "validation"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "statement": { "type": "string", "minLength": 1 },
+          "classification": { "$ref": "#/$defs/classification" },
+          "source_refs": { "$ref": "#/$defs/strings" },
+          "impact_if_wrong": { "enum": ["low", "medium", "high"] },
+          "validation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "statement", "priority_rationale", "cheapest_test", "stop_condition"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "category": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "priority_rationale": { "type": "string", "minLength": 1 },
+          "cheapest_test": { "type": "string", "minLength": 1 },
+          "stop_condition": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "runtime_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "rationale", "evidence_requirements"],
+      "properties": {
+        "mode": { "enum": ["FAST_DEMO", "DIRECTED_SLICE", "INDUSTRIAL_PRODUCTION"] },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence_requirements": { "$ref": "#/$defs/nonEmptyStrings" }
+      }
+    },
+    "blocking_questions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "decision_impact"],
+        "properties": {
+          "question": { "type": "string", "minLength": 1 },
+          "decision_impact": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "classification": { "enum": ["Accepted fact", "Assumption", "Open question", "Constraint", "Excluded scope"] },
+    "strings": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "nonEmptyStrings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "classification", "source_refs", "validation"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "classification": { "$ref": "#/$defs/classification" },
+        "source_refs": { "$ref": "#/$defs/strings" },
+        "validation": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -7,6 +7,19 @@
     "displayName": "Example Project",
     "status": "draft"
   },
+  "bootstrap": {
+    "status": "not-started",
+    "discoveryOrder": [
+      "project-local-evidence",
+      "recorded-api-or-cli",
+      "in-app-browser",
+      "exact-chrome-profile",
+      "manual-account-holder"
+    ],
+    "pendingProviders": [],
+    "lastAttempt": null,
+    "nextAction": "Detect provider usage and resolve one verified binding before remote automation."
+  },
   "serviceBindings": [],
   "lastReviewed": null
 }

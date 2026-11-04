@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "awaiting-approval",
+  "kind": "awaiting-approval",
+  "title": "Research Trace: Awaiting Approval",
+  "surface": "research-workspace",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Research Trace — Executing",
+      "component": "trace-timeline"
+    },
+    {
+      "state": "awaiting-user",
+      "actor": "agent",
+      "statusText": "Research Trace — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "approved",
+      "actor": "system",
+      "statusText": "Research Trace — Approved",
+      "component": "trace-timeline",
+      "action": "approve-navigation"
+    }
+  ]
+}

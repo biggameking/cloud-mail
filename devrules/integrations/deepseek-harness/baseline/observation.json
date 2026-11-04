@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-15T10:12:22.205Z",
+  "isolated": true,
+  "package": "@deepseek-ai/dsh@0.1.0-rc.6",
+  "runtime": {
+    "node": "v24.18.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "dumps": {
+    "web": {
+      "bytes": 15329,
+      "sha256": "74dc4fde49cdf7cc4f118326b27f434a45349a363982b576adefb1b3b4fa9449"
+    },
+    "headless": {
+      "bytes": 10569,
+      "sha256": "a0a0e9f380872097cb7f8b7356f36433a2afeb8de5044a9e63d4ed47b4bee9f5"
+    }
+  },
+  "upstreamStandardPreset": {
+    "bytes": 13047,
+    "sha256": "cb98756a9ed76ca351a45a0ba138a97bf0ab7eead4fe2f1e9d1c9f9ec97937f0"
+  },
+  "managedPreset": {
+    "bytes": 13140,
+    "sha256": "9bb334a1745e1194c50e45484c20ef299ba3a1b183d1bae3a7b3c5f1e2039f20"
+  },
+  "skills": {
+    "catalogDigest": "sha256:ee4690740704759a67315fdc2219e96767ed6c2665fa9b57deaecc3862523c2d",
+    "profileDigest": "sha256:41ccdf9070b9d77243cdc222cfa6c4a6cfab51c515a3333286fa3cc3242b4b7d",
+    "metrics": {
+      "empty": {
+        "skillCount": 0,
+        "catalogBytes": 0,
+        "estimatedTokens": 0
+      },
+      "hot": {
+        "skillCount": 7,
+        "catalogBytes": 3909,
+        "estimatedTokens": 978
+      },
+      "full": {
+        "skillCount": 39,
+        "catalogBytes": 17351,
+        "estimatedTokens": 4338
+      }
+    }
+  },
+  "caveats": [
+    "estimatedTokens uses four UTF-8 bytes per token only as a stable local cost proxy; model-tokenizer budgets require provider-specific measurement",
+    "Goal lifecycle requiring a model or durable interactive session is covered by composition and scripted-runtime smoke, not this keyless dump capture"
+  ]
+}

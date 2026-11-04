@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "2.0.0",
+  "status": "draft",
+  "repository": {
+    "owner": "__REPLACE_REPOSITORY_OWNER__",
+    "name": "__REPLACE_REPOSITORY_NAME__"
+  },
+  "designSystemMode": "project_native",
+  "authority": {
+    "paths": [],
+    "digest": "sha256:__REPLACE_CURRENT_AUTHORITY_DIGEST__"
+  },
+  "coverage": {
+    "mode": "affected-ready",
+    "surfaceIds": [],
+    "categories": {
+      "product-and-content-hierarchy": "incomplete",
+      "visual-foundations-and-semantic-tokens": "incomplete",
+      "component-pattern-owners-and-states": "incomplete",
+      "responsive-platform-and-localization": "incomplete",
+      "accessibility-motion-and-performance": "incomplete",
+      "enforcement-exceptions-migrations-and-evidence": "incomplete"
+    }
+  },
+  "componentOwners": [],
+  "antiAi": {
+    "mode": "strict",
+    "exceptions": []
+  },
+  "acceptedAt": null,
+  "acceptedBy": null,
+  "notes": "Replace every placeholder from current production evidence. Do not mark status accepted while any category is incomplete."
+}

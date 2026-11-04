@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "candidate-template",
+  "deterministicChecks": [],
+  "critics": [
+    {
+      "role": "evidence-auditor",
+      "verdict": "not-observed",
+      "evidenceBindings": [],
+      "largestResidual": "",
+      "nextRepairHypothesis": "",
+      "criticalVeto": false,
+      "limitations": [
+        "runtime-evidence-not-attached"
+      ]
+    }
+  ],
+  "contradictions": [],
+  "criticalVetoes": [],
+  "repairHypotheses": []
+}

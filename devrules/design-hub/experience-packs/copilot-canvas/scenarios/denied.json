@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "denied",
+  "kind": "denied",
+  "title": "Copilot Canvas: Denied",
+  "surface": "product-canvas",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "awaiting-user",
+      "actor": "system",
+      "statusText": "Copilot Canvas — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "denied",
+      "actor": "agent",
+      "statusText": "Copilot Canvas — Denied",
+      "component": "shared-canvas",
+      "action": "deny-change"
+    }
+  ]
+}

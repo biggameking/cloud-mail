@@ -23,10 +23,7 @@ outputs:
   - sync and retention plan
   - review checklist
 case_sources:
-  - magic-novel-forge project inbox
-  - NovelEditor project inbox
-  - planner-v0 dashboard inbox sync
-  - SetMail local message/API model
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/devrules-memory-maintenance.md
 last_reviewed: 2026-06-11

@@ -27,15 +27,7 @@ outputs:
   - prompt publishing workflow
   - prompt QA checklist
 case_sources:
-  - magic-novel-forge/docs/templates early AI service experience
-  - NovelEditor/src/services/promptDefinitionService.ts
-  - NovelEditor/src/services/promptAssemblyService.ts
-  - NovelEditor/src/services/promptTemplateService.ts
-  - NovelEditor/src/modules/production-prompt-library
-  - NovelWiki/src/lib/prompts
-  - NovelWiki/src/components/prompts
-  - DeGit/src/pages/Prompts
-  - auto-threads/src/components/prompt
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/documentation-update.md
   - devrules/workflows/debug-root-cause.md
@@ -192,7 +184,7 @@ Before publishing:
 
 ## Case Hints
 
-- NovelEditor's prompt assembly pattern is a useful model for resolving prompt definitions, variables, and runtime context.
-- NovelWiki's prompt templates and A/B components show prompt operations as a product feature, not only developer config.
-- DeGit's prompt manager separates prompt skill modeling, details UI, analysis cache, and tests.
-- auto-threads separates scenario, role, and prompt configuration, which is a useful mental model for agent prompt composition.
+- Resolve prompt definitions, variables, and runtime context through one explicit assembly boundary.
+- Treat prompt templates and comparisons as a product feature, not only developer configuration.
+- Separate prompt modeling, detail UI, analysis cache, and focused tests.
+- Keep scenario, role, and prompt configuration distinct when composing agents.

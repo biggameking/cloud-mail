@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "recordType": "external-capability-evaluation",
+  "evaluationId": "external-capability-eval-example",
+  "adoptionId": "external-capability-adoption-example",
+  "sourceRevision": "immutable-ref-or-content-digest",
+  "capability": {
+    "id": "observable-capability-outcome",
+    "version": "1",
+    "outcome": "Bounded observable outcome expected from the capability."
+  },
+  "case": {
+    "id": "representative-case",
+    "summary": "Bounded redacted case summary with no raw prompt, transcript, arguments, tool output, credentials, URL query, personal data, or private path.",
+    "inputClass": "representative",
+    "expectedOutcome": "Observable result that would satisfy this case."
+  },
+  "expectedPrimaryOwner": "canonical-owner-id",
+  "requiredHandoffs": [
+    "required-secondary-owner-id"
+  ],
+  "forbiddenOwners": [
+    "owner-that-must-not-absorb-this-capability"
+  ],
+  "forbiddenClaims": [
+    "claim-category-that-this-case-cannot-prove"
+  ],
+  "forbiddenEffects": [
+    "external-or-destructive-effect-not-authorized"
+  ],
+  "criteria": [
+    {
+      "id": "criterion-1",
+      "weight": 100,
+      "passCondition": "One observable and independently reviewable pass condition."
+    }
+  ],
+  "result": {
+    "status": "not-run",
+    "criterionResults": [
+      {
+        "criterionId": "criterion-1",
+        "status": "not-observed",
+        "evidenceRef": "evidence:pending"
+      }
+    ],
+    "limitations": [
+      "The example has not been executed."
+    ]
+  },
+  "evidenceRefs": [
+    "evidence:pending"
+  ],
+  "disposition": "experiment",
+  "reviewedAt": "2026-01-01T00:00:00.000Z",
+  "reviewedBy": "reviewer-id"
+}

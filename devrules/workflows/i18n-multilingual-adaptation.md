@@ -1,375 +1,287 @@
 ---
-description: Universal workflow for adding, maintaining, and automating multilingual product adaptation.
+description: End-to-end Agent workflow for introducing and continuously maintaining multilingual product support.
 ownership: shared
 governs: product
 activation: conditional
-enforcement: advisory
+enforcement: gate
 decision_owner: project
 side_effects: local
 ---
 
 # i18n Multilingual Adaptation
 
-Use this workflow when a project needs to add multilingual support, add or
-remove locales, migrate hardcoded user-facing copy, update translation
-resources, detect source content changes, or automate translation and
-validation.
+Use this workflow when the request says “use devrules to introduce
+multilingual support,” asks for localization/i18n/l10n, adds locales, changes
+user-facing copy, or reports missing/stale translations.
 
-This workflow is template-owned and provider-neutral. Project instances should
-add local commands, locale lists, source roots, and platform-specific resource
-paths in their own hooks or memory.
+That one-sentence request authorizes the complete local project integration:
+discover, configure, build the product surface tree, migrate source copy,
+implement native resources, validate, gather local runtime evidence, approve
+the current inventory, and wire continuous checks. It does not authorize paid
+provider calls, credentials, production/release writes, public URL/SEO changes,
+or approval of legal/regulatory copy.
 
-## Purpose
+## Outcome
 
-Multilingual adaptation is not only translation. Treat it as a loop across
-product copy, locale architecture, source extraction, translation jobs,
-validation, UI fit, release safety, and future content drift detection.
+The product has a reproducible multilingual system in which:
 
-The target outcome is a repeatable system where new or changed user-facing copy
-is found automatically, converted into stable localization units, translated or
-queued safely, validated across every supported locale, and reviewed where human
-judgment is required.
+- every shipped user-facing surface is represented in a top-down product
+  surface tree;
+- source copy is behind the project’s native localization boundary;
+- every required locale has valid resources and format contracts;
+- changed copy creates exact implementation/translation work;
+- catalogs have stable modules and bounded capacity;
+- runtime behavior proves selection, persistence, formatting, accessibility,
+  direction, and platform-specific state handling;
+- future UI/content changes automatically trigger i18n verification.
 
-## Inputs
+## Irreducible Inputs
 
-Collect these before editing:
+Infer from the repository before asking. Ask only when evidence cannot resolve:
 
-- current supported locales and planned locales;
-- source locale and product-default fallback policy;
-- UI source roots, content roots, email/notification templates, docs-like
-  surfaces, and generated-copy boundaries;
-- existing localization resources such as JSON, ICU messages, String Catalogs,
-  `strings.xml`, gettext files, database-backed translations, or CMS records;
-- existing translation helper APIs, locale providers, routing, user preference
-  models, and formatting helpers;
-- test, lint, typecheck, build, screenshot, or preview commands that prove i18n
+- the authoritative source locale;
+- at least one release target locale;
+- a product-wide precedence or interaction decision with materially different
   behavior;
-- privacy, legal, billing, safety, or regulated-copy surfaces that require
-  human review.
+- translation-provider credentials/cost/data transfer;
+- legal, billing, privacy, security, brand, safety, or regulated-copy approval.
 
-### Resolve The Requested Locale Scope
+Never ask the user to repeat locale or architecture choices already recorded in
+project configuration.
 
-Determine the locale set before planning or editing, using this precedence:
+## Acceptance Gates
 
-1. Languages or locales explicitly named in the current user request.
-2. The project-local default in `devrules/config.json:i18n.requiredLocales`,
-   reinforced by project memory when useful.
-3. Locales already declared by the product's authoritative localization
-   resources or platform configuration.
-4. The source locale only when no broader scope is available; ask before
-   expanding release scope if that choice would materially affect the product.
+| Gate | Pass condition |
+| --- | --- |
+| G0 Scope | Source locale, target locales, platforms, source roots, resources, and protected decisions are explicit. |
+| G1 Surface closure | Product surface hierarchy is resolved; every unit/reference belongs to a surface; parent completeness includes descendants and states. |
+| G2 Architecture | Locale resolution, fallback, interaction, formatting, direction, and non-UI delivery contracts are documented or evident in code. |
+| G3 Source boundary | No unapproved hardcoded user copy or missing referenced key remains. |
+| G4 Resource parity | Every required locale passes syntax, value, placeholder, rich-tag, plural, link, duplicate, and capacity checks. |
+| G5 Change closure | Current inventory, diff, and implementation plan match current source; all required jobs are closed or explicitly protected. |
+| G6 Native verification | Project-native lint/typecheck/test/build/resource compilation passes. |
+| G7 Runtime evidence | Every required platform/locale has current inventory-bound evidence for required checks and leaf surfaces; RTL is covered when applicable. |
+| G8 Approval | Generated inventory is current, validation is clean, approval digest matches, and full audit passes. |
+| G9 Continuity | Project verification planning automatically schedules i18n validation for relevant future source/resource changes. |
 
-An explicit user scope applies to the current task and must not silently replace
-the project's durable default unless the user also asks to change that default.
-Conversely, do not ask the user to repeat a locale list that is already recorded
-in project configuration. Keep locale lists project-local: this universal
-workflow owns the resolution rule, not any one product's supported languages.
+Do not claim complete from translation files alone. Static validation, native
+build/test proof, runtime proof, and release/provider state are distinct.
 
-## Done Criteria
+## Phase 0: Baseline And Discovery
 
-The task is done only when:
+1. Read the project devrules entry and preserve unrelated work.
+2. Run:
 
-1. Locale architecture and ownership are clear.
-2. User-facing source copy is either localized or intentionally excluded.
-3. Added or changed source copy has generated translation work for every
-   required locale.
-4. Missing keys, stale keys, placeholder drift, rich-text tag drift, plural
-   drift, and empty translations are detected.
-5. Development and tests expose missing translations instead of silently hiding
-   them behind production fallback behavior.
-6. Translation automation is dry-run first, resumable, provider-neutral, and
-   reviewable.
-7. Dense or important UI surfaces have text-fit verification for representative
+   ```bash
+   devrules i18n discover --repo <repo> --json
+   devrules i18n init --repo <repo> --json
+   ```
+
+3. Inspect detected platforms, frameworks, source roots, resource types, and
    locales.
-8. Local project commands, hooks, and memory explain how future Agents rerun the
-   same loop.
+4. If source/target locale decisions are unresolved, supply them:
 
-## Phase 1: Classify The Work
+   ```bash
+   devrules i18n init --repo <repo> \
+     --source-locale <source> --locale <target> --apply --json
+   ```
 
-Choose the smallest lane that covers the request:
+5. Review the dry-run before `--apply`. Init writes only
+   `devrules/config.json` and generated i18n reports.
 
-| Lane | Use when | Primary output |
-| --- | --- | --- |
-| Architecture | The project is not localized yet or locale resolution is unclear. | Locale strategy, resource layout, runtime integration. |
-| Hardcoded scan | Existing UI copy lives directly in source files. | Classified scan report and migration plan. |
-| Content update detection | Copy or content changes over time and should trigger translation work. | Source-unit manifest, diff report, job queue. |
-| Translation update | Locale resources exist and need missing or changed translations. | Translation job batches and review report. |
-| Validation | Locale resources changed or i18n checks failed. | Key, placeholder, plural, syntax, and UI-fit evidence. |
-| Platform local tuning | A project already has a generic workflow plus stack-specific rules. | Project-local hook, commands, tests, and exceptions. |
+Exit: G0 is satisfied and init is idempotent.
 
-For a new multilingual rollout, run the lanes in this order:
+## Phase 1: Build The Product Surface Tree
 
-1. Architecture
-2. Hardcoded scan
-3. Content update detection
-4. Translation update
-5. Validation
-6. Platform local tuning
+Read `devrules/templates/i18n/product-surface-tree.md`.
 
-## Phase 2: Define Locale Architecture
-
-Use `devrules/templates/i18n/localization-architecture.md`.
-
-Decide and document:
-
-- source locale;
-- required locales for release and optional locales for future work;
-- locale resolution order such as user setting, workspace setting, route,
-  system/browser language, then product default;
-- whether UI locale, user content locale, AI output locale, and documentation
-  locale can differ;
-- resource layout by domain, surface, route, package, or platform bundle;
-- key naming convention and namespace ownership;
-- runtime fallback policy for production and no-fallback policy for development
-  checks;
-- how dates, numbers, currency, lists, plurals, gender, and relative time are
-  formatted;
-- how right-to-left layout will be handled if any supported locale needs it.
-
-Keep business logic independent from translated strings. Translate error codes,
-status labels, and validation messages at display boundaries.
-
-## Phase 3: Scan And Classify Existing Copy
-
-Use `devrules/templates/i18n/hardcoded-scan.md`.
-
-Scan before migrating. Classify findings as:
-
-- translate now;
-- translate later;
-- not user-facing;
-- key already exists;
-- generated or user-authored content;
-- external provider copy;
-- unsafe automated change.
-
-Prefer AST or framework-aware extraction when available. Use literal search only
-as a first pass. Do not blindly replace strings that may be route names, CSS
-classes, analytics event names, test identifiers, enum values, API error codes,
-storage keys, product configuration, secrets, or developer logs.
-
-Migrate by surface or namespace, not by massive global replacement. Keep the
-diff reviewable and run tests after each meaningful batch.
-
-## Phase 4: Detect Source Content Updates
-
-Use `devrules/templates/i18n/content-change-detection.md`.
-
-Every project that expects ongoing multilingual maintenance should maintain a
-project-local source-unit inventory. The inventory should be generated, not
-hand-authored.
-
-Default template automation: run the `scan` (dry-run first, then `--apply`)
-and `diff` steps of the canonical command loop in
-[Phase 8](#phase-8-wire-continuous-detection).
-
-Use the dry-run scan first to tune `devrules/config.json:i18n` source roots,
-resource files, exclusions, source locale, and required locales. Use `--apply`
-only to write `devrules/reports/i18n/source-units.json` after the scan scope is
-reasonable.
-
-Each extracted unit should capture enough data to decide whether translation
-work is needed:
-
-- stable key when one exists;
-- source file or content record;
-- product surface or namespace;
-- source text or structured message;
-- source locale;
-- placeholders, ICU variables, rich-text tags, plural categories, and link
-  tokens;
-- developer context or translator note when available;
-- semantic path such as route, component, email template, settings panel, or
-  package;
-- normalized source fingerprint;
-- last-seen timestamp or commit reference.
-
-Diff the current inventory against the previous approved inventory:
-
-| Diff | Meaning | Automation action |
-| --- | --- | --- |
-| Added unit | New user-facing source copy appeared. | Create keys or translation jobs for all required locales. |
-| Changed fingerprint | Existing source meaning or placeholders changed. | Mark all target translations stale and queue updates. |
-| Moved only | Same key/fingerprint moved to another file. | Update inventory, do not retranslate. |
-| Removed unit | Source copy disappeared. | Report stale locale keys; remove only after review. |
-| Placeholder drift | Variables changed without matching target updates. | Block validation until fixed. |
-| Excluded unit | Scanner found intentional non-UI text. | Record exclusion reason in the report or project config. |
-
-Do not use English text alone as identity. Prefer stable keys. For unkeyed
-legacy copy, derive a temporary identity from semantic path plus normalized text
-so copy moves do not produce uncontrolled duplicate translation jobs.
-
-## Phase 5: Translate Or Queue Updates
-
-Use `devrules/templates/i18n/translation-automation.md`.
-
-Translation work creation uses the `plan` step (dry-run first, then
-`--apply`) of the canonical command loop in
-[Phase 8](#phase-8-wire-continuous-detection). This creates reviewable translation jobs under `devrules/reports/i18n/`. It
-does not call a provider and does not write locale files. Project-local
-translation automation may consume the job plan only after provider credentials,
-batching, glossary, retry, review, and apply rules are explicit.
-
-Translation automation must be:
-
-- dry-run first;
-- resumable after partial failure;
-- provider-neutral;
-- batch-limited;
-- glossary-aware;
-- placeholder-preserving;
-- safe around legal, billing, privacy, safety, and security copy;
-- explicit about human-review requirements.
-
-Automation may fill missing translations or update stale translations after a
-source change. It must not silently rewrite reviewed copy, change product names,
-change placeholders, alter legal meaning, or invent source keys.
-
-Keep provider credentials out of devrules files. Use project-local environment
-variables, secret stores, or admin settings. Never write API keys, translated
-private user data, or provider responses containing sensitive data into memory
-files.
-
-## Phase 6: Validate And Self-Heal
-
-Use `devrules/templates/i18n/validation-self-heal.md`.
-
-Default template validation uses the `validate` step (dry-run first, then
-`--apply`) of the canonical command loop in
-[Phase 8](#phase-8-wire-continuous-detection).
-
-`--apply` writes only `devrules/reports/i18n/validation-report.json`. It does
-not repair resources. Keep project-local self-heal commands separate and make
-their write scope explicit.
-
-Validation should check at least:
-
-- locale resource syntax;
-- key parity across required locales;
-- missing required namespaces;
-- stale keys;
-- empty values;
-- placeholder parity;
-- ICU plural/select validity;
-- rich-text tag parity;
-- link token parity;
-- duplicate keys;
-- untranslated source copy in target locales when disallowed;
-- hardcoded user-facing string regressions when the scanner is stable.
-
-Self-heal is allowed only for obvious, reviewable repairs:
-
-- normalize ordering or formatting;
-- create a dry-run report for stale keys;
-- queue missing translations;
-- insert temporary marked fallback only when the project explicitly allows that
-  during migration.
-
-Self-heal must not hide architecture defects. If missing translations should be
-visible in development, tests should fail or show missing-key markers instead of
-falling back silently.
-
-## Phase 7: Verify UI And Platform Behavior
-
-Run the closest project checks:
-
-- locale validation tests;
-- typecheck or compiler checks;
-- unit tests for locale resolution and formatter behavior;
-- screen or component tests for important surfaces;
-- visual previews or screenshots for dense layouts;
-- build checks for platforms that compile localization resources.
-
-Manually or automatically inspect representative locales:
-
-- one short Latin locale;
-- one long Latin locale such as German or French;
-- one CJK locale if supported;
-- one right-to-left locale if supported;
-- any region-specific locale such as `pt-BR`, `zh-Hans`, or `zh-Hant`.
-
-Watch for overflow in buttons, tabs, segmented controls, navigation bars,
-tables, empty states, dialogs, billing copy, onboarding, notifications, and
-settings screens.
-
-## Phase 8: Wire Continuous Detection
-
-In a project instance, add or update hooks so future Agents run this workflow
-when any of these change:
-
-- localization resource files;
-- supported locale lists;
-- locale provider, routing, or user preference code;
-- UI component files with user-facing literals;
-- email, notification, markdown, CMS seed, help, or docs-like templates that
-  ship inside the product;
-- translation automation scripts;
-- scanner, validator, or content fingerprint config.
-
-Recommended automation shape:
-
-1. `scan`: extract source units and write a report.
-2. `diff`: compare source-unit inventory with the previous approved inventory.
-3. `plan`: generate added, changed, removed, stale, and unsafe-review buckets.
-4. `translate`: create or update target locale values only with explicit apply.
-5. `validate`: enforce key, placeholder, plural, and syntax parity.
-6. `review`: mark legal, billing, privacy, security, and high-visibility copy
-   for human review.
-7. `approve`: update the approved inventory only after checks pass.
-
-The shared script implements this report-first loop. This is the canonical
-command block; Phases 4-6 run its individual steps:
+Run:
 
 ```bash
-node devrules/scripts/i18n-maintenance.mjs scan --repo <repo> --apply
-node devrules/scripts/i18n-maintenance.mjs diff --repo <repo> --apply
-node devrules/scripts/i18n-maintenance.mjs plan --repo <repo> --apply
-node devrules/scripts/i18n-maintenance.mjs validate --repo <repo> --apply
-node devrules/scripts/i18n-maintenance.mjs approve --repo <repo> --apply
+devrules i18n surface --repo <repo> --json
 ```
 
-Approve only after the diff and validation output have been reviewed. Approval
-copies the generated source-unit inventory to the approved baseline, so future
-diffs detect only new or changed source copy.
+Traverse top-down:
 
-For very large products with thousands of strings, keep the loop incremental:
+1. product roots and navigation shells;
+2. first-level routes/tabs/menus;
+3. child routes/screens;
+4. components and reusable overlays;
+5. states such as loading, empty, error, success, disabled, offline, and
+   permission-denied;
+6. non-UI delivery such as notification, email, export, help, and store-facing
+   copy.
 
-- configure `sourceRoots`, `sourceGlobs`, `resourceFiles`, and `excludeGlobs`
-  by product surface or namespace instead of scanning the entire repository;
-- prefer resource-file inventory as the source of truth once keys exist;
-- batch translation jobs by namespace, target locale, risk, and reviewer;
-- cap provider batches in project-local translator scripts and save progress
-  after each batch;
-- run full validation in CI, but run focused scans for the touched namespace
-  during normal development;
-- keep generated inventories out of human memory files and review summaries;
-  link reports instead of pasting thousands of strings.
+Confirm unresolved navigation parents with narrow `i18n.surfaceOverrides`.
+Do not invent visual requirements. Stable surface IDs are the future join point
+for design and UI workflows, but this workflow governs localization coverage
+only.
 
-CI should validate and report. It should not call external translation providers
-or rewrite locale files unless the project has deliberately designed that path.
+Exit: G1 is satisfied.
 
-## Project-Local Documentation
+## Phase 2: Establish Platform Architecture
 
-After adapting this workflow to a repository, record:
+Read:
 
-- supported locales and release tiers in `devrules/memory/project-profile.md`;
-- project-specific workflow or hook entries for resource paths and commands;
-- durable fallback/no-fallback decisions in `devrules/memory/decisions.md`;
-- reusable cross-project improvements in
-  `devrules/memory/evolution-suggestions.md`;
-- scanner false-positive rules in the project-local config or workflow.
+- `localization-architecture.md`
+- `platform-interaction-contracts.md`
+- `resource-modularity-performance.md`
 
-Do not record secrets, private translation provider payloads, or raw user
-content in devrules memory.
+Follow existing framework patterns. Define locale resolution, persistence,
+switch semantics, fallback, missing-key behavior, formatters, RTL, accessibility,
+non-UI locale ownership, catalog modules, and capacity.
 
-## When Not To Use
+Prefer platform-native behavior:
 
-Do not use this workflow for:
+- Web: URL/preference/browser policy, SSR/hydration parity, `lang`/`dir`,
+  route preservation, locale-aware cache, lazy namespace bundles.
+- Apple: system/per-app language by default, compiled catalogs and package/target
+  ownership, Foundation formatters, state restoration.
+- Android: platform/AppCompat per-app language, resource qualifiers, recreation
+  state, plurals and arrays.
+- Flutter/cross-platform: generated localization APIs plus native host resources.
 
-- developer-only logs;
-- internal identifiers;
-- test fixtures that are not visible product copy;
-- user-authored content that should stay in the user's original language;
-- one-off copy edits in a single-language product with no localization plan.
+Exit: G2 is satisfied.
 
-Last updated: 2026-07-19
+## Phase 3: Scan And Migrate Source Copy
+
+Read `hardcoded-scan.md`, then run:
+
+```bash
+devrules i18n scan --repo <repo> --apply --json
+devrules i18n diff --repo <repo> --apply --json
+devrules i18n plan --repo <repo> --apply --json
+```
+
+The scanner recognizes framework localization calls and reports unsupported,
+oversized, unreadable, or truncated inputs as findings. It does not silently
+declare incomplete scanning successful.
+
+Consume each implementation-required job:
+
+1. review the suggested stable key, namespace, surface, source path, and target
+   resource path;
+2. replace the user-facing literal with the project-native localization API;
+3. add the source-locale value and all target-locale values;
+4. preserve placeholders, rich tags, plural categories, links, translator
+   context, and meaning;
+5. run the smallest native check for that batch;
+6. rerun scan/plan/validate.
+
+Migrate by surface/namespace, not a repository-wide blind replacement. Never
+rewrite route names, CSS classes, analytics IDs, enum values, storage keys,
+secrets, developer logs, or user-authored content merely because they are
+strings.
+
+Exit: G3 is satisfied.
+
+## Phase 4: Translate And Close Content Drift
+
+Read `content-change-detection.md` and `translation-automation.md`.
+
+The plan covers added/changed source units, missing locales, hardcoded source,
+and referenced keys missing from resources. Jobs include operation, stable
+source fingerprint, suggested key, surface, namespace, risk, source/target
+resource paths, and whether a resource decision or human review remains.
+
+The Agent may implement ordinary product copy directly from supplied project
+requirements. It must not invent product claims or silently approve high-risk
+copy. Provider automation is dry-run first, resumable, batch-limited,
+placeholder-preserving, glossary-aware, and explicitly authorized for
+credentials, cost, and data transfer.
+
+After each batch:
+
+```bash
+devrules i18n scan --repo <repo> --apply --json
+devrules i18n diff --repo <repo> --apply --json
+devrules i18n plan --repo <repo> --apply --json
+devrules i18n validate --repo <repo> --apply --json
+```
+
+Validation must inspect both whole-value equality and partial source-language
+residue. In particular, a translated category followed by an unchanged source
+descriptor (for example, `Ambiente • Candle Pulse`) remains an untranslated
+finding even though the complete target value differs from the source. Triage
+brand names, formats, product tiers, technical identifiers, and true cognates
+separately; never silence the whole class of warnings to close a release gate.
+
+Exit: G4 and G5 are satisfied.
+
+## Phase 5: Native And Runtime Verification
+
+Run project-native formatter/lint/typecheck/tests/build/resource compilation.
+Then exercise every required platform and locale. At minimum prove:
+
+- localized rendering on leaf product surfaces;
+- locale-aware formatting;
+- selection and persistence;
+- navigation/state preservation;
+- accessibility language/labels;
+- platform-specific document language, host resources, or recreation behavior;
+- RTL direction and mirroring when any required locale is RTL;
+- long-string/dense-surface fit for representative locales.
+
+Record only real observations:
+
+```bash
+devrules i18n evidence --repo <repo> \
+  --input <runtime-observations.json> --apply --json
+```
+
+Evidence is bound to current inventory and surface digests. A source, resource,
+locale, or surface change makes old evidence stale.
+
+Exit: G6 and G7 are satisfied.
+
+## Phase 6: Approve And Audit
+
+Run:
+
+```bash
+devrules i18n validate --repo <repo> --apply --json
+devrules i18n approve --repo <repo> --apply --json
+devrules i18n audit --repo <repo> --stage runtime --apply --json
+```
+
+Approval rescans current code and refuses stale generated inventory. Full audit
+requires clean validation, resolved surface closure, current approval, and
+current runtime evidence for every platform and locale.
+
+Exit: G8 is satisfied.
+
+## Phase 7: Continuous Development
+
+Keep `i18n.enabled: true` in project configuration. The shared verification
+planner adds i18n `diff` and `validate` gates when locale resources, configured
+source roots, or user-facing platform source changes. CI should validate and
+report; it must not call providers or rewrite product source/resources unless a
+separate project-owned, explicitly authorized path exists.
+
+When future copy changes:
+
+1. scan current code;
+2. compare with approved inventory;
+3. implement generated jobs;
+4. validate native/static contracts;
+5. refresh runtime evidence where affected;
+6. approve only the new current digest.
+
+Exit: G9 is satisfied.
+
+## Handoff
+
+Report:
+
+- source/target locales and platform interaction choices;
+- surface counts, unresolved states, and coverage;
+- resource modules, capacity, and loading/compilation strategy;
+- implemented and protected translation jobs;
+- static/native/runtime checks and exact verdicts;
+- provider, human-review, device, or release work that remains separately
+  authorized.
+
+Do not store credentials, private provider payloads, or raw user content in
+devrules memory or generated reports.
+
+Last updated: 2026-07-30

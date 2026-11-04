@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/visual-taxonomy.schema.json",
+  "title": "devrules Visual Taxonomy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "format", "profile", "sourceBasis", "separationRules", "dimensions", "externalMappings"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "format": { "const": "devrules-visual-taxonomy" },
+    "profile": { "const": "devrules-visual-taxonomy@1" },
+    "sourceBasis": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "separationRules": { "type": "array", "minItems": 5, "items": { "type": "string", "minLength": 1 } },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outputCategories", "visualStyles", "techniques", "sceneContexts", "moodIntents", "artifactClasses", "gameAssetTypes", "keywordFamilies"],
+      "properties": {
+        "outputCategories": { "$ref": "#/$defs/dimension" },
+        "visualStyles": { "$ref": "#/$defs/dimension" },
+        "techniques": { "$ref": "#/$defs/dimension" },
+        "sceneContexts": { "$ref": "#/$defs/dimension" },
+        "moodIntents": { "$ref": "#/$defs/dimension" },
+        "artifactClasses": { "$ref": "#/$defs/dimension" },
+        "gameAssetTypes": { "$ref": "#/$defs/dimension" },
+        "keywordFamilies": { "$ref": "#/$defs/dimension" }
+      }
+    },
+    "externalMappings": { "type": "object", "minProperties": 1 }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": { "en": { "type": "string", "minLength": 1 }, "zh": { "type": "string", "minLength": 1 } }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "labels", "aliases"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "labels": { "$ref": "#/$defs/labels" },
+        "aliases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "dimension": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/term" } },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url", "revision", "rightsMode", "use"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "url": { "type": "string", "format": "uri" },
+        "revision": { "type": "string", "minLength": 7 },
+        "rightsMode": { "const": "reference-only" },
+        "use": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

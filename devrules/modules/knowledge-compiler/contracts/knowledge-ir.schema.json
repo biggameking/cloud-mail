@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/knowledge-ir.schema.json",
+  "title": "Knowledge Compiler Knowledge IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "irId", "runId", "compilerDigest", "policyDigest", "sourceIds", "units", "claims", "operationalization", "governance", "coverage"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "irId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "runId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "compilerDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "policyDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "sourceIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "units": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["unitId", "sourceId", "kind", "ordinal", "contentDigest"], "properties": {"unitId": {"type": "string", "minLength": 1}, "sourceId": {"type": "string", "minLength": 1}, "kind": {"type": "string", "minLength": 1}, "ordinal": {"type": "integer", "minimum": 0}, "contentDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}, "parentUnitId": {"type": "string"}, "title": {"type": "string"}, "sourceLocator": {"type": "string", "minLength": 1}}}},
+    "claims": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["claimId", "claimType", "statement", "supportingUnitIds", "evidenceState", "operationalUse"], "properties": {"claimId": {"type": "string", "minLength": 1}, "claimType": {"enum": ["source-fact", "author-claim", "compiler-inference", "cross-source-consensus", "conflict", "unknown"]}, "statement": {"type": "string", "minLength": 1}, "supportingUnitIds": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}, "evidenceState": {"enum": ["supported", "conflicting", "unknown", "stale"]}, "operationalUse": {"enum": ["core", "reference", "example", "constraint", "none"]}, "timeScope": {"type": "string"}, "limits": {"type": "array", "items": {"type": "string"}}}}},
+    "operationalization": {"type": "object", "additionalProperties": false, "required": ["targetTasks", "triggers", "inputs", "outputs", "validations", "stopConditions"], "properties": {"targetTasks": {"type": "array", "items": {"type": "string"}}, "triggers": {"type": "array", "items": {"type": "string"}}, "inputs": {"type": "array", "items": {"type": "string"}}, "outputs": {"type": "array", "items": {"type": "string"}}, "validations": {"type": "array", "items": {"type": "string"}}, "stopConditions": {"type": "array", "items": {"type": "string"}}}},
+    "governance": {"type": "object", "additionalProperties": false, "required": ["sourceBound", "generatedExecutablePresent", "securityFindings", "rightsFindings", "allowedPromotionTargets"], "properties": {"sourceBound": {"type": "boolean"}, "generatedExecutablePresent": {"type": "boolean"}, "securityFindings": {"type": "array", "items": {"type": "string"}}, "rightsFindings": {"type": "array", "items": {"type": "string"}}, "allowedPromotionTargets": {"type": "array", "uniqueItems": true, "items": {"enum": ["none", "project-specific", "maintained-private", "public-review-required"]}}}},
+    "coverage": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["unitId", "disposition"], "properties": {"unitId": {"type": "string", "minLength": 1}, "disposition": {"enum": ["used-core", "used-reference", "used-example", "duplicate", "superseded", "conflict-preserved", "excluded-low-signal", "excluded-rights", "excluded-security", "excluded-unreadable", "unresolved"]}, "reason": {"type": "string"}}}}
+  }
+}

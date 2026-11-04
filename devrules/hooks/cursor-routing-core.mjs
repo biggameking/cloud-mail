@@ -19,7 +19,10 @@ export function mergeHookRegistries(sharedRegistry, localRegistry) {
 export function globToRegExp(pattern) {
   let source = String(pattern);
   source = source.replace(/[.+^$()|[\]\\]/g, '\\$&');
-  source = source.replace(/\{([^}]+)\}/g, (_, body) => `(?:${body.split(',').join('|')})`);
+  // Use a regular capture group here. A non-capturing group contains `?`,
+  // which the later glob pass would otherwise misread as a one-character
+  // wildcard and corrupt every brace expansion.
+  source = source.replace(/\{([^}]+)\}/g, (_, body) => `(${body.split(',').join('|')})`);
   source = source
     .replace(/\*\*\//g, '\u0001')
     .replace(/\/\*\*/g, '\u0002')
@@ -33,6 +36,13 @@ export function globToRegExp(pattern) {
 }
 
 const ROUTE_ACTIVATIONS = new Set(['always', 'conditional', 'explicit']);
+export const INVOCATION_POLICIES = new Set([
+  'core_invariant',
+  'default_standard',
+  'evidence_triggered',
+  'suggested_asset',
+  'explicit_protected',
+]);
 
 function targetToken(value) {
   return String(value || '').trim().match(/(?:devrules\/)?(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.md\b/)?.[0] || '';
@@ -104,6 +114,115 @@ function eligibleRoute(entry, context) {
   return false;
 }
 
+function invocationPolicy(value, fallback = 'evidence_triggered') {
+  return INVOCATION_POLICIES.has(value) ? value : fallback;
+}
+
+function isSuggestedAsset(target) {
+  return /(?:^|\/)(?:templates|design-styles|design-hub\/styles|profiles)\//i.test(String(target))
+    || /(?:^|\/)[^/]*(?:example|sample)[^/]*\.md$/i.test(String(target));
+}
+
+function skipPolicyFor(policy) {
+  if (policy === 'core_invariant') {
+    return { skippable: false, requiresReason: false, allowedReasons: [] };
+  }
+  if (policy === 'default_standard') {
+    return {
+      skippable: true,
+      requiresReason: true,
+      allowedReasons: ['not_applicable', 'superseded_by_project_authority'],
+    };
+  }
+  if (policy === 'explicit_protected') {
+    return {
+      skippable: true,
+      requiresReason: false,
+      allowedReasons: ['not_authorized', 'not_requested'],
+    };
+  }
+  return { skippable: true, requiresReason: false, allowedReasons: ['not_applicable'] };
+}
+
+function entryTarget(entry, { prefix, directory }) {
+  return joinRoutePrefix(prefix, directory, entry.target);
+}
+
+/**
+ * Resolve the complete route surface for one matched node. The primary target
+ * remains backward-compatible, while companion reads are classified into
+ * machine-readable invocation lanes instead of being silently discarded.
+ */
+export function collectHookTargets(hook, { prefix = '', context = {} } = {}) {
+  const policy = invocationPolicy(hook?.invocation_policy);
+  const workflowEntries = (Array.isArray(hook?.workflows) ? hook.workflows : [])
+    .map(normalizeRouteEntry)
+    .filter(Boolean);
+  const readEntries = (Array.isArray(hook?.read) ? hook.read : [])
+    .map(normalizeRouteEntry)
+    .filter(Boolean);
+  const primaryWorkflow = selectRouteEntry(workflowEntries, {
+    expectedTarget: hook?.id ? `${hook.id}.md` : '',
+    context,
+  });
+  const primaryEntry = primaryWorkflow || selectRouteEntry(readEntries, { context });
+  const primaryDirectory = primaryWorkflow ? 'workflows' : '';
+  const primaryTarget = primaryEntry
+    ? entryTarget(primaryEntry, { prefix, directory: primaryDirectory })
+    : joinRoutePrefix(prefix, '', 'always-readme.md');
+  const buckets = {
+    requiredReads: [],
+    conditionalRoutes: [],
+    suggestedAssets: [],
+    authorityGates: [],
+  };
+  const seen = new Set([primaryTarget]);
+  for (const [entries, directory] of [[workflowEntries, 'workflows'], [readEntries, '']]) {
+    for (const entry of entries) {
+      const target = entryTarget(entry, { prefix, directory });
+      if (seen.has(target)) continue;
+      const entryPolicy = invocationPolicy(entry.invocation_policy, '');
+      if (entryPolicy === 'explicit_protected'
+        || entry.activation === 'explicit' && policy === 'explicit_protected') {
+        if (!seen.has(`authority:${target}`)) buckets.authorityGates.push(target);
+        seen.add(`authority:${target}`);
+        continue;
+      }
+      if (entry.activation === 'explicit') continue;
+      if (entry.activation === 'conditional' && !eligibleRoute(entry, context)) continue;
+      if (entryPolicy === 'suggested_asset'
+        || !entryPolicy && isSuggestedAsset(target)) {
+        buckets.suggestedAssets.push(target);
+        seen.add(target);
+        continue;
+      }
+      if (entry.activation === 'conditional') {
+        buckets.conditionalRoutes.push(target);
+        seen.add(target);
+        continue;
+      }
+      if (entry.activation === 'always') {
+        buckets.requiredReads.push(target);
+        seen.add(target);
+      }
+    }
+  }
+  if (policy === 'explicit_protected' && !buckets.authorityGates.includes(primaryTarget)) {
+    buckets.authorityGates.unshift(primaryTarget);
+  }
+  return {
+    invocationPolicy: policy,
+    primaryTarget,
+    ...buckets,
+    skipPolicy: skipPolicyFor(policy),
+    protectedAction: policy === 'explicit_protected' ? {
+      requiresExplicitAuthority: true,
+      enforcement: hook?.enforcement || 'gate',
+      sideEffects: hook?.side_effects || 'none',
+    } : null,
+  };
+}
+
 export function selectRouteEntry(entries, { expectedTarget = '', context = {} } = {}) {
   const normalized = (Array.isArray(entries) ? entries : [])
     .map(normalizeRouteEntry)
@@ -119,14 +238,7 @@ export function selectRouteEntry(entries, { expectedTarget = '', context = {} } 
 }
 
 export function selectHookTarget(hook, { prefix = '', context = {} } = {}) {
-  const workflow = selectRouteEntry(hook?.workflows, {
-    expectedTarget: hook?.id ? `${hook.id}.md` : '',
-    context,
-  });
-  if (workflow) return joinRoutePrefix(prefix, 'workflows', workflow.target);
-  const read = selectRouteEntry(hook?.read, { context });
-  if (read) return joinRoutePrefix(prefix, '', read.target);
-  return joinRoutePrefix(prefix, '', 'always-readme.md');
+  return collectHookTargets(hook, { prefix, context }).primaryTarget;
 }
 
 function pathBasename(target) {

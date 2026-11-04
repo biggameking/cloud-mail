@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/intelligence-kernel/outcome-observation.schema.json",
+  "title": "Intelligence Kernel Outcome Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "observationId",
+    "createdAt",
+    "cycleId",
+    "decisionId",
+    "contextKey",
+    "adapter",
+    "sourceOwner",
+    "sourceRef",
+    "classification",
+    "direction",
+    "realObserved",
+    "synthetic",
+    "testFixture",
+    "actualOutcomes",
+    "unexpectedEffects",
+    "userCorrection",
+    "regressionOrRework",
+    "costImpact",
+    "qualityImpact",
+    "causalAssessment",
+    "reusableLesson",
+    "lessonKey",
+    "applicability",
+    "counterexamples",
+    "evidence",
+    "candidateOnly",
+    "verification"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "observationId": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cycleId": {
+      "type": "string"
+    },
+    "decisionId": {
+      "type": "string"
+    },
+    "contextKey": {
+      "type": "string"
+    },
+    "adapter": {
+      "enum": [
+        "user-correction",
+        "rollback",
+        "regression",
+        "recurrence",
+        "rework",
+        "cost",
+        "quality",
+        "unexpected-outcome",
+        "validated-success"
+      ]
+    },
+    "sourceOwner": {
+      "type": "string"
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "classification": {
+      "enum": [
+        "success",
+        "partial",
+        "failure",
+        "rollback",
+        "evidence-insufficient"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "positive",
+        "negative",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "realObserved": {
+      "type": "boolean"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "testFixture": {
+      "type": "boolean"
+    },
+    "actualOutcomes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "unexpectedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "userCorrection": {
+      "type": "string"
+    },
+    "regressionOrRework": {
+      "type": "string"
+    },
+    "costImpact": {
+      "type": "string"
+    },
+    "qualityImpact": {
+      "type": "string"
+    },
+    "causalAssessment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reusableLesson": {
+      "type": "string"
+    },
+    "lessonKey": {
+      "type": "string"
+    },
+    "applicability": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "counterexamples": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "candidateOnly": {
+      "const": true
+    },
+    "verification": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "receiptRef",
+            "receiptDigest",
+            "receipt"
+          ],
+          "properties": {
+            "receiptRef": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receiptDigest": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            "receipt": {
+              "$ref": "outcome-owner-verification.schema.json"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

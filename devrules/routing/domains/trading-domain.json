@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "trading-domain",
+  "description": "Trading domain boundary: markets, venues, instruments, sources, research, execution, risk, reconciliation and monitoring. devrules keeps engineering practice and hands the domain rules off to the user's trading authority.",
+  "defaults": {
+    "kind": "policy",
+    "impactScope": "cross-domain",
+    "requires": [],
+    "outputs": [
+      "named owner for the trading rule under discussion"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 118,
+      "kind": "policy",
+      "impactScope": "cross-domain",
+      "impactRationale": "Trading is a domain with its own authority; the general standard must hand the domain rules off rather than absorb them, which affects how work is routed across both.",
+      "requires": [],
+      "id": "trading-domain",
+      "invocation_policy": "default_standard",
+      "when": "The work concerns trading itself — markets, venues, instruments, contract identity, sources, research, backtesting, simulation, execution, approvals, risk, reconciliation, accounting, or market monitoring — rather than general engineering.",
+      "read": [
+        {
+          "target": "devrules/rules/trading-domain-boundary.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "workflows": [],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "hard",
+      "decision_owner": "user",
+      "side_effects": "none",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:交易|量化|回测|行情|持仓|撮合|下单|风控|对账|资金费率|合约地址|代币|链上))(?=[\\s\\S]*(?:策略|系统|平台|产品|数据|监控|分析|执行|风险|收益|仓位|登记表|身份))",
+        "(?=[\\s\\S]*(?:trading|quant|backtest|market data|position|execution|reconciliation))(?=[\\s\\S]*(?:strateg|system|platform|product|monitor|risk|venue|instrument))",
+        "(?=[\\s\\S]*(?:加密|美股|证券|期货|现货|crypto|equit|securit|futures|spot))(?=[\\s\\S]*(?:价格|报价|行情|price|quote|venue|交易所|exchange))",
+        "(?=[\\s\\S]*(?:价差|基差|溢价|折价|basis|premium|discount))(?=[\\s\\S]*(?:代币|美股|标的|token|equity|instrument))"
+      ]
+    }
+  ]
+}

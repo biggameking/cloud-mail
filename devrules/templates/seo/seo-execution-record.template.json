@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "recordType": "seo-execution-record",
+  "recordId": "TODO",
+  "status": "planned",
+  "project": {
+    "id": "TODO",
+    "candidateId": "TODO",
+    "origins": [],
+    "markets": [],
+    "languages": [],
+    "pageFamilies": []
+  },
+  "capabilities": [],
+  "evidence": [],
+  "thresholds": [],
+  "auditRuns": [],
+  "issues": [],
+  "opportunityJoins": [],
+  "geoObservations": [],
+  "externalActions": [],
+  "acceptance": [],
+  "limitations": [],
+  "updatedAt": "TODO"
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "design-intelligence-hub",
+  "revision": 11,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "design-hub",
+  "summary": "Design Hub contracts, rights-aware sources and fail-closed project authority discovery with separate traversal and relevant-record budgets. Create-only Sessions and optional intent, knowledge, direction, critique, preference and zero-write project compilation retain separate owners. Website reconstruction composes current browser, UI, comparison and product owners through an on-demand workflow and bounded observer.",
+  "provides": {
+    "capabilities": [
+      "design.hub-contract@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "routing-runtime",
+      "safeguard"
+    ],
+    "capabilities": [
+      "routing.context-injection@1"
+    ],
+    "optionalCapabilities": [
+      "design.intent@1",
+      "design.knowledge-retrieval@1",
+      "design.direction-synthesis@1",
+      "design.critique@1",
+      "design.pairwise-preference@1",
+      "design.project-compilation@1",
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "design-hub-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/design-hub",
+      "files": [
+        "authority-discovery.mjs",
+        "authority-discovery-v2.mjs",
+        "contract.mjs",
+        "index.mjs",
+        "session.mjs",
+        "source-registry.mjs",
+        "bounded-project-source.mjs",
+        "reference-observation.mjs"
+      ]
+    },
+    {
+      "id": "design-hub-command",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "scripts/devrules-lib/design-hub-command.mjs"
+    },
+    {
+      "id": "design-hub-contract-data",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "design-hub",
+      "files": [
+        "schema-registry.json",
+        "source-registry.json",
+        "storage-policy.json"
+      ]
+    },
+    {
+      "id": "design-hub-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/design-intelligence-hub.md"
+    },
+    {
+      "id": "design-hub-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/design-hub-session.md"
+    },
+    {
+      "id": "design-hub-routes",
+      "kind": "route",
+      "mode": "file",
+      "source": "hooks/hooks.module.json"
+    },
+    {
+      "id": "website-reconstruction-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/website-reconstruction.md"
+    },
+    {
+      "id": "website-region-observation",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "scripts/design-lib/website-observation.mjs"
+    },
+    {
+      "id": "website-component-brief",
+      "kind": "template",
+      "mode": "file",
+      "source": "templates/design-hub/website-component-brief.template.md"
+    },
+    {
+      "id": "design-hub-templates",
+      "kind": "template",
+      "mode": "set",
+      "source": "templates/design-hub",
+      "files": [
+        "candidate-plan.template.json",
+        "critique-bundle.template.json",
+        "design-brief.template.json",
+        "design-decision-receipt.template.json",
+        "design-session.template.json",
+        "direction-card.template.json",
+        "pairwise-preference.template.json",
+        "session-bundle-receipt.template.json"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "website-reconstruction",
+      "design-intelligence-hub",
+      "design-direction-exploration",
+      "design-candidate-evaluation",
+      "design-project-compilation"
+    ],
+    "commands": [
+      "design-hub",
+      "design-hub-direction",
+      "design-hub-review"
+    ],
+    "capabilities": [
+      "design.hub-contract@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/design-hub-contract-selftest.mjs",
+      "test:scripts/design-hub-cli-selftest.mjs",
+      "test:scripts/design-hub-routing-selftest.mjs",
+      "test:scripts/design-hub-module-selftest.mjs",
+      "test:scripts/website-reconstruction-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:design-intelligence-hub",
+    "sourceRevision": "revision:11",
+    "reviewedAt": "2026-08-30",
+    "evidenceRefs": [
+      "test:scripts/design-hub-contract-selftest.mjs",
+      "test:scripts/design-hub-cli-selftest.mjs",
+      "test:scripts/design-hub-routing-selftest.mjs",
+      "test:scripts/design-hub-module-selftest.mjs"
+    ]
+  }
+}

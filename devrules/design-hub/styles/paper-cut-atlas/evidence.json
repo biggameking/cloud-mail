@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "authorship": "Original devrules synthesis from three original generated references; no third-party image or component bytes are included.",
+  "method": "Safe image intake, per-image native visual observation, strict two-of-three consensus, content and identity quarantine, deterministic Style DNA compilation, and independent UI translation.",
+  "sources": [
+    {"name":"OpenAI-generated original reference set","revision":"sha256:fc910ab1a749a49ed89d7b9573360275d2fe79a1dd2c28210fa5c470c4431663","relationship":"independently-authored-reference-evidence","rights":"original"},
+    {"name":"devrules image-style case paper-cut-atlas","revision":"paper-cut-atlas-case-v1","relationship":"visual-acceptance-evidence","rights":"original"},
+    {"name":"community implementation study","revision":"2026-08-24","relationship":"method-research-only","rights":"reference-only"}
+  ],
+  "portableDecisions": [
+    {"decision":"Use layered paper relief, broad cut silhouettes, and shallow down-right shadows.","reason":"All three reference subjects repeat the same material and depth mechanism."},
+    {"decision":"Use parchment, midnight ink, mineral teal, and one limited coral focus.","reason":"The four roles remain stable across landscape, maritime, and transit subjects."},
+    {"decision":"Balance a lower-left information anchor with a quiet upper-right field.","reason":"The asymmetric density pattern survives all three unrelated subjects."},
+    {"decision":"Use contour curves and sparse ticks without readable labels.","reason":"Cartographic notation is repeated, while subject-specific labels are absent."},
+    {"decision":"Choose UI typography independently and label that inference boundary.","reason":"No reference contains readable type evidence."}
+  ],
+  "referenceInventory": [
+    {"id":"image-001","sha256":"2e26835ccabab8369716a3cead66da892f4642c8620d04a6f1d177767e6042ff","dimensions":"1254x1254","contentBoundary":"solar observatory and mountain valley"},
+    {"id":"image-002","sha256":"3e358dce901d9c609a81c33ef0e2a96bf60e73378fed849603cd2aec5869511e","dimensions":"1254x1254","contentBoundary":"oceanographic station and sea cliffs"},
+    {"id":"image-003","sha256":"d2d68137ceb26f82d980658f92b4ed7589a67fd555c1494392d683eff1973fc1","dimensions":"1254x1254","contentBoundary":"botanical transit garden"}
+  ],
+  "excluded": [
+    "all source subjects and object arrangements",
+    "people, artists, brands, logos, characters, signatures, and products",
+    "unobserved typography and motion claims",
+    "third-party community image and component bytes",
+    "provider-specific model, sampler, seed, and syntax"
+  ]
+}

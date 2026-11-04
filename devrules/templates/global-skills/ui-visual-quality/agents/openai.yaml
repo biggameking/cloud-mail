@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI Visual Quality"
+  short_description: "Design and verify polished, product-specific UI"
+  default_prompt: "Use $ui-visual-quality to design or repair this interface and verify it with fresh rendered evidence."
+policy:
+  allow_implicit_invocation: true

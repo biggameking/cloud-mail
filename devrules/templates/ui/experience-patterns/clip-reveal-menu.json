@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-experience-pattern",
+  "id": "clip-reveal-menu",
+  "name": "Interruptible Clip Reveal Menu",
+  "level": "primitive",
+  "maturity": "reusable",
+  "source": { "url": "https://tympanus.net/codrops/2026/04/22/a-playful-clip-menu-with-gsaps-easereverse/", "role": "demo", "observedAt": "2026-08-14", "rightsMode": "demo-mit-default", "disposition": "adapt" },
+  "fit": ["compact navigation with a visually expressive open state", "portfolio or cultural site menus"],
+  "notFor": ["menus whose options are unavailable before animation completes", "high-frequency operational navigation"],
+  "contract": {
+    "outcome": "A menu opens, closes, and reverses from its current visual state without trapping focus or leaving stale hit targets.",
+    "surfaces": ["menu trigger", "menu panel", "navigation items"],
+    "states": ["closed", "opening", "open", "closing"],
+    "triggers": ["activate trigger", "escape", "outside interaction", "route selection"],
+    "invariants": ["Visual and accessibility states change together.", "Escape returns focus to the trigger.", "Reversal starts from current progress instead of replaying from an endpoint."]
+  },
+  "implementation": { "families": ["CSS clip-path", "Web Animations API"], "optionalDependencies": ["GSAP"] },
+  "fallbacks": { "reducedMotion": "Toggle the settled panel without interpolation.", "narrow": "Use a full-height overlay with bounded internal scrolling.", "capability": "Use normal hidden/open menu behavior when clip-path or animation APIs are unavailable." }
+}

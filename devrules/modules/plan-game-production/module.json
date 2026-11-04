@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "id": "plan-game-production",
+  "revision": 1,
+  "archetypes": [
+    "skill"
+  ],
+  "owner": "templates/global-skills/plan-game-production",
+  "summary": "Managed stage-gated game-product planning, canonical-state, production-package, and handoff Skill.",
+  "provides": {
+    "capabilities": []
+  },
+  "requires": {
+    "modules": [],
+    "capabilities": [],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "skill-assets",
+      "kind": "skill",
+      "mode": "set",
+      "source": "templates/global-skills/plan-game-production",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/catalogs/large-scale-disciplines.json",
+        "assets/prompts/01-new-game-production-system-bootstrap-zh.md",
+        "assets/prompts/02-stage-gated-continuous-development-zh.md",
+        "assets/prompts/chatgpt-master-prompt-zh.md",
+        "assets/schemas/art-direction.schema.json",
+        "assets/schemas/game-intent.schema.json",
+        "assets/schemas/game-production-state.schema.json",
+        "assets/templates/3d-acceptance-matrix.csv",
+        "assets/templates/3d-asset-contract.md",
+        "assets/templates/3d-export-import-recipe.md",
+        "assets/templates/3d-lod-collision-register.csv",
+        "assets/templates/3d-material-texture-register.csv",
+        "assets/templates/3d-mesh-register.csv",
+        "assets/templates/3d-production-index.md",
+        "assets/templates/3d-production-profile.json",
+        "assets/templates/3d-rig-animation-register.csv",
+        "assets/templates/3d-source-derived-asset-graph.csv",
+        "assets/templates/acceptance-and-evidence.md",
+        "assets/templates/art-asset-masterplan.md",
+        "assets/templates/art-batch-status.csv",
+        "assets/templates/art-board-plan.csv",
+        "assets/templates/art-cut-specs.csv",
+        "assets/templates/art-direction.json",
+        "assets/templates/art-generation-log.md",
+        "assets/templates/asset-import-acceptance.csv",
+        "assets/templates/asset-register.csv",
+        "assets/templates/assumptions-and-questions.md",
+        "assets/templates/atlas-and-cutting-contract.md",
+        "assets/templates/audio-asset-register.csv",
+        "assets/templates/automation-development-sop.md",
+        "assets/templates/balance-table-schema.md",
+        "assets/templates/board-cell-map.csv",
+        "assets/templates/canonical-docs.md",
+        "assets/templates/change-control.md",
+        "assets/templates/content-register.csv",
+        "assets/templates/core-design.md",
+        "assets/templates/dataset-registry.csv",
+        "assets/templates/decision-log.md",
+        "assets/templates/deliverable-register.csv",
+        "assets/templates/dependency-matrix.csv",
+        "assets/templates/design-materials-index.md",
+        "assets/templates/discipline-coverage.md",
+        "assets/templates/discipline-decomposition.csv",
+        "assets/templates/discipline-outline.md",
+        "assets/templates/economy-flows.csv",
+        "assets/templates/engine-asset-integration.md",
+        "assets/templates/engine-import-presets.csv",
+        "assets/templates/environment-prerequisites.md",
+        "assets/templates/execution-plan-index.md",
+        "assets/templates/experience-curves.csv",
+        "assets/templates/external-capability-bindings.csv",
+        "assets/templates/external-integrations.md",
+        "assets/templates/external-tools-register.csv",
+        "assets/templates/feature-brief.md",
+        "assets/templates/feature-system-catalog.csv",
+        "assets/templates/game-intent.json",
+        "assets/templates/gate-decisions.csv",
+        "assets/templates/gitattributes.template",
+        "assets/templates/gitignore.template",
+        "assets/templates/handoff-index.md",
+        "assets/templates/industrial-deliverables-readme.md",
+        "assets/templates/industrial-discipline-spec.md",
+        "assets/templates/industrial-package-index.md",
+        "assets/templates/industrial-package.json",
+        "assets/templates/industrial-product-prd.md",
+        "assets/templates/industrial-traceability.csv",
+        "assets/templates/industrial-validation-readme.md",
+        "assets/templates/large-scale-balance-data.md",
+        "assets/templates/large-scale-balance-table-schema.md",
+        "assets/templates/large-scale-dataset-registry.csv",
+        "assets/templates/large-scale-discipline-index.md",
+        "assets/templates/large-scale-discipline-model.md",
+        "assets/templates/large-scale-discipline-spec.md",
+        "assets/templates/large-scale-parameters.csv",
+        "assets/templates/large-scale-qa-cases.csv",
+        "assets/templates/large-scale-simulation-scenarios.csv",
+        "assets/templates/large-scale-telemetry-events.csv",
+        "assets/templates/market-operations.md",
+        "assets/templates/master-execution-plan.md",
+        "assets/templates/monetization-conditions.csv",
+        "assets/templates/numeric-version-manifest.csv",
+        "assets/templates/other-device-start-prompt.md",
+        "assets/templates/parameter-families.csv",
+        "assets/templates/parameter-impact-matrix.csv",
+        "assets/templates/parameters.csv",
+        "assets/templates/playtest-report.md",
+        "assets/templates/product-goals.csv",
+        "assets/templates/project-brief.md",
+        "assets/templates/prototype-experiment.md",
+        "assets/templates/provenance-license-register.csv",
+        "assets/templates/qa-cases.csv",
+        "assets/templates/qa-report.md",
+        "assets/templates/repository-AGENTS.md",
+        "assets/templates/repository-README.md",
+        "assets/templates/requirements.csv",
+        "assets/templates/reward-drops.csv",
+        "assets/templates/risk-register.md",
+        "assets/templates/roadmap.md",
+        "assets/templates/simulation-scenarios.csv",
+        "assets/templates/source-register.csv",
+        "assets/templates/stage-gates.md",
+        "assets/templates/technical-brief.md",
+        "assets/templates/telemetry-events.csv",
+        "assets/templates/terminology-and-id-conventions.md",
+        "assets/templates/traceability.csv",
+        "assets/templates/tuning-experiments.csv",
+        "assets/templates/ui-component-register.csv",
+        "assets/templates/vertical-slice-contract.md",
+        "assets/templates/work-package-contract.md",
+        "assets/templates/work-packages.csv",
+        "assets/tools/build_industrial_package.py",
+        "assets/tools/materialize_game_discipline.py",
+        "assets/tools/validate_game_production_workspace.py",
+        "assets/tools/validate_industrial_package.py",
+        "references/automation-and-handoff.md",
+        "references/discipline-standards.md",
+        "references/industrial-package-domain-contracts.md",
+        "references/industrial-package-mode.md",
+        "references/industrial-package-validation.md",
+        "references/intent-and-art-direction-compilers.md",
+        "references/large-scale-discipline-decomposition.md",
+        "references/output-contracts.md",
+        "references/specialist-routing.md",
+        "references/state-and-art-pipeline.md",
+        "references/workflow-and-gates.md",
+        "route-hints.json",
+        "scripts/game_state.py",
+        "scripts/init_game_production.py",
+        "scripts/inspect_art_board.py",
+        "scripts/next_art_batch.py",
+        "scripts/next_work_item.py",
+        "scripts/selftest.py",
+        "scripts/transition_art_batch.py",
+        "scripts/transition_work_item.py",
+        "scripts/validate_game_state.py"
+      ]
+    }
+  ],
+  "projections": {
+    "codex": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "plan-game-production"
+        }
+      ],
+      "limitations": []
+    },
+    "claude-code": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "plan-game-production"
+        }
+      ],
+      "limitations": []
+    },
+    "workbuddy": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "plan-game-production"
+        }
+      ],
+      "limitations": [
+        "interim-bridge-projects-the-claude-code-runtime-hook"
+      ]
+    },
+    "cursor": {
+      "strategy": "resource",
+      "channel": "managed-skill",
+      "distribution": "default",
+      "capabilities": [],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [
+        {
+          "resource": "skill-assets",
+          "target": "plan-game-production"
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "game-development"
+    ],
+    "commands": [],
+    "capabilities": []
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:templates/global-skills/plan-game-production/scripts/selftest.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  },
+  "interfaces": {
+    "skill": {
+      "id": "plan-game-production",
+      "resource": "skill-assets",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/catalogs/large-scale-disciplines.json",
+        "assets/prompts/01-new-game-production-system-bootstrap-zh.md",
+        "assets/prompts/02-stage-gated-continuous-development-zh.md",
+        "assets/prompts/chatgpt-master-prompt-zh.md",
+        "assets/schemas/art-direction.schema.json",
+        "assets/schemas/game-intent.schema.json",
+        "assets/schemas/game-production-state.schema.json",
+        "assets/templates/3d-acceptance-matrix.csv",
+        "assets/templates/3d-asset-contract.md",
+        "assets/templates/3d-export-import-recipe.md",
+        "assets/templates/3d-lod-collision-register.csv",
+        "assets/templates/3d-material-texture-register.csv",
+        "assets/templates/3d-mesh-register.csv",
+        "assets/templates/3d-production-index.md",
+        "assets/templates/3d-production-profile.json",
+        "assets/templates/3d-rig-animation-register.csv",
+        "assets/templates/3d-source-derived-asset-graph.csv",
+        "assets/templates/acceptance-and-evidence.md",
+        "assets/templates/art-asset-masterplan.md",
+        "assets/templates/art-batch-status.csv",
+        "assets/templates/art-board-plan.csv",
+        "assets/templates/art-cut-specs.csv",
+        "assets/templates/art-direction.json",
+        "assets/templates/art-generation-log.md",
+        "assets/templates/asset-import-acceptance.csv",
+        "assets/templates/asset-register.csv",
+        "assets/templates/assumptions-and-questions.md",
+        "assets/templates/atlas-and-cutting-contract.md",
+        "assets/templates/audio-asset-register.csv",
+        "assets/templates/automation-development-sop.md",
+        "assets/templates/balance-table-schema.md",
+        "assets/templates/board-cell-map.csv",
+        "assets/templates/canonical-docs.md",
+        "assets/templates/change-control.md",
+        "assets/templates/content-register.csv",
+        "assets/templates/core-design.md",
+        "assets/templates/dataset-registry.csv",
+        "assets/templates/decision-log.md",
+        "assets/templates/deliverable-register.csv",
+        "assets/templates/dependency-matrix.csv",
+        "assets/templates/design-materials-index.md",
+        "assets/templates/discipline-coverage.md",
+        "assets/templates/discipline-decomposition.csv",
+        "assets/templates/discipline-outline.md",
+        "assets/templates/economy-flows.csv",
+        "assets/templates/engine-asset-integration.md",
+        "assets/templates/engine-import-presets.csv",
+        "assets/templates/environment-prerequisites.md",
+        "assets/templates/execution-plan-index.md",
+        "assets/templates/experience-curves.csv",
+        "assets/templates/external-capability-bindings.csv",
+        "assets/templates/external-integrations.md",
+        "assets/templates/external-tools-register.csv",
+        "assets/templates/feature-brief.md",
+        "assets/templates/feature-system-catalog.csv",
+        "assets/templates/game-intent.json",
+        "assets/templates/gate-decisions.csv",
+        "assets/templates/gitattributes.template",
+        "assets/templates/gitignore.template",
+        "assets/templates/handoff-index.md",
+        "assets/templates/industrial-deliverables-readme.md",
+        "assets/templates/industrial-discipline-spec.md",
+        "assets/templates/industrial-package-index.md",
+        "assets/templates/industrial-package.json",
+        "assets/templates/industrial-product-prd.md",
+        "assets/templates/industrial-traceability.csv",
+        "assets/templates/industrial-validation-readme.md",
+        "assets/templates/large-scale-balance-data.md",
+        "assets/templates/large-scale-balance-table-schema.md",
+        "assets/templates/large-scale-dataset-registry.csv",
+        "assets/templates/large-scale-discipline-index.md",
+        "assets/templates/large-scale-discipline-model.md",
+        "assets/templates/large-scale-discipline-spec.md",
+        "assets/templates/large-scale-parameters.csv",
+        "assets/templates/large-scale-qa-cases.csv",
+        "assets/templates/large-scale-simulation-scenarios.csv",
+        "assets/templates/large-scale-telemetry-events.csv",
+        "assets/templates/market-operations.md",
+        "assets/templates/master-execution-plan.md",
+        "assets/templates/monetization-conditions.csv",
+        "assets/templates/numeric-version-manifest.csv",
+        "assets/templates/other-device-start-prompt.md",
+        "assets/templates/parameter-families.csv",
+        "assets/templates/parameter-impact-matrix.csv",
+        "assets/templates/parameters.csv",
+        "assets/templates/playtest-report.md",
+        "assets/templates/product-goals.csv",
+        "assets/templates/project-brief.md",
+        "assets/templates/prototype-experiment.md",
+        "assets/templates/provenance-license-register.csv",
+        "assets/templates/qa-cases.csv",
+        "assets/templates/qa-report.md",
+        "assets/templates/repository-AGENTS.md",
+        "assets/templates/repository-README.md",
+        "assets/templates/requirements.csv",
+        "assets/templates/reward-drops.csv",
+        "assets/templates/risk-register.md",
+        "assets/templates/roadmap.md",
+        "assets/templates/simulation-scenarios.csv",
+        "assets/templates/source-register.csv",
+        "assets/templates/stage-gates.md",
+        "assets/templates/technical-brief.md",
+        "assets/templates/telemetry-events.csv",
+        "assets/templates/terminology-and-id-conventions.md",
+        "assets/templates/traceability.csv",
+        "assets/templates/tuning-experiments.csv",
+        "assets/templates/ui-component-register.csv",
+        "assets/templates/vertical-slice-contract.md",
+        "assets/templates/work-package-contract.md",
+        "assets/templates/work-packages.csv",
+        "assets/tools/build_industrial_package.py",
+        "assets/tools/materialize_game_discipline.py",
+        "assets/tools/validate_game_production_workspace.py",
+        "assets/tools/validate_industrial_package.py",
+        "references/automation-and-handoff.md",
+        "references/discipline-standards.md",
+        "references/industrial-package-domain-contracts.md",
+        "references/industrial-package-mode.md",
+        "references/industrial-package-validation.md",
+        "references/intent-and-art-direction-compilers.md",
+        "references/large-scale-discipline-decomposition.md",
+        "references/output-contracts.md",
+        "references/specialist-routing.md",
+        "references/state-and-art-pipeline.md",
+        "references/workflow-and-gates.md",
+        "route-hints.json",
+        "scripts/game_state.py",
+        "scripts/init_game_production.py",
+        "scripts/inspect_art_board.py",
+        "scripts/next_art_batch.py",
+        "scripts/next_work_item.py",
+        "scripts/selftest.py",
+        "scripts/transition_art_batch.py",
+        "scripts/transition_work_item.py",
+        "scripts/validate_game_state.py"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "3bdf6a4763f8bd7d05d3088e31b7565255b4704b18b134c5fd78f1418b951191"
+        ],
+        "assets/prompts/01-new-game-production-system-bootstrap-zh.md": [
+          "e0d069345f26fa240ca5c1cb7b61ca68c226094a6f3d00360056242e88772f1f"
+        ],
+        "assets/prompts/02-stage-gated-continuous-development-zh.md": [
+          "8caa98f2e564904eaaf5e489dd1105d263b32fe332950778121b907cf06842b1"
+        ],
+        "assets/tools/validate_game_production_workspace.py": [
+          "b5e6aef472de5d0c473e25c3d9ca6e4a498b264f0f2cd740f037bd20e8f1f937"
+        ],
+        "references/automation-and-handoff.md": [
+          "092ec6fb144350f88db1707f718858306cb1186fd3ec42da19f449e2ef92548f"
+        ],
+        "references/output-contracts.md": [
+          "87415e3b6a321196f7faf4d3b30e7ef79b25b3b169c6a479b43e851ccc0d7517"
+        ],
+        "route-hints.json": [
+          "64ec5a19bce23070868190544ee44bf7b37b83cb9ba4afce496bbe98b967ea5f"
+        ],
+        "scripts/init_game_production.py": [
+          "4d158413bb25c4357153f355c2e2dd2e8635ae5f00d4a8d7f787da7d48c40a08"
+        ],
+        "scripts/selftest.py": [
+          "0c6945b486e5d3a3a2591453522e1441177db0d3b0433a8d783a856c28a57e77"
+        ]
+      }
+    }
+  },
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:plan-game-production",
+    "sourceRevision": "revision:1",
+    "reviewedAt": "2026-08-22",
+    "evidenceRefs": [
+      "test:templates/global-skills/plan-game-production/scripts/selftest.py",
+      "test:scripts/model-game-selftest.mjs",
+      "test:scripts/skill-dispatch-selftest.mjs",
+      "test:scripts/global-managed-skills-selftest.mjs"
+    ]
+  }
+}

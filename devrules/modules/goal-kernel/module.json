@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "goal-kernel",
+  "revision": 9,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/goal",
+  "summary": "Durable Goal Kernel with strict claims, scoped evidence, independent role rounds, candidate promotion, causal continuation diagnosis and adaptation, wait, and managed-run controls.",
+  "provides": {
+    "capabilities": [
+      "goal.continuation@1",
+      "goal.external-wait@1",
+      "goal.managed-run@1",
+      "goal.persistence@1",
+      "goal.proof-gate@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "governed-orchestration"
+    ],
+    "capabilities": [
+      "orchestration.budget@1",
+      "orchestration.isolation@1",
+      "orchestration.journal@1",
+      "orchestration.structured-result@1"
+    ],
+    "optionalCapabilities": []
+  },
+  "resources": [
+    {
+      "id": "kernel",
+      "kind": "kernel",
+      "mode": "tree",
+      "source": "scripts/devrules-lib/goal",
+      "extensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "pi-adapter",
+      "kind": "host-adapter",
+      "mode": "set",
+      "source": "hooks",
+      "files": [
+        "pi-global-goal-extension.ts",
+        "pi-goal-context.mjs",
+        "pi-goal-controller.mjs",
+        "pi-goal-orchestration-controller.mjs",
+        "pi-goal-round-control.mjs",
+        "pi-goal-watcher-service.mjs",
+        "user-directive-ledger.mjs"
+      ]
+    },
+    {
+      "id": "pi-support",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "scripts/devrules-lib",
+      "files": [
+        "pi-goal-surface.mjs",
+        "pi-goal-workspace-evidence.mjs"
+      ]
+    },
+    {
+      "id": "pi-registration",
+      "kind": "host-entry",
+      "mode": "file",
+      "source": "hooks/pi-module-goal-registration.ts"
+    }
+  ],
+  "projections": {
+    "pi": {
+      "strategy": "auto",
+      "channel": "pi-extension",
+      "adapterId": "devrules/goal-kernel",
+      "minimumEvidenceLevel": "E3",
+      "distribution": "default",
+      "capabilities": [
+        "goal.continuation@1",
+        "goal.external-wait@1",
+        "goal.managed-run@1",
+        "goal.persistence@1",
+        "goal.proof-gate@1"
+      ],
+      "requiredEvents": [
+        "onSessionStart",
+        "onTurnEnd"
+      ],
+      "requiresModules": [
+        "capability-runtime-foundation",
+        "routing-runtime",
+        "governed-orchestration"
+      ],
+      "requiresCapabilities": [
+        "routing.context-injection@1"
+      ],
+      "resources": [
+        {
+          "resource": "kernel",
+          "target": "goal"
+        },
+        {
+          "resource": "pi-adapter",
+          "target": ""
+        },
+        {
+          "resource": "pi-support",
+          "target": ""
+        },
+        {
+          "resource": "pi-registration",
+          "target": "pi-module-goal-registration.ts"
+        }
+      ],
+      "registration": {
+        "resource": "pi-registration",
+        "service": "goal-kernel",
+        "after": [
+          "routing-runtime"
+        ]
+      },
+      "limitations": [
+        "managed-run-default-disabled",
+        "ui-runtime-evidence-adapter-required"
+      ]
+    },
+    "codex": {
+      "strategy": "auto",
+      "channel": "module-bundle",
+      "adapterId": "devrules/goal-kernel",
+      "minimumEvidenceLevel": "E2",
+      "distribution": "on-demand",
+      "capabilities": [
+        "goal.persistence@1"
+      ],
+      "requiredEvents": [],
+      "requiresModules": [],
+      "requiresCapabilities": [],
+      "resources": [],
+      "limitations": [
+        "host-native-goal-lifecycle-retained",
+        "native-continuation-conformance-unproven",
+        "native-three-turn-circuit-breaker-unavailable",
+        "strict-kernel-state-bridge-unavailable",
+        "native-goal-completion-interception-unavailable",
+        "devrules-workflow-stop-gate-remains-independent"
+      ]
+    }
+  },
+  "activation": {
+    "mode": "on-demand",
+    "routes": [],
+    "commands": [
+      "devrules-goal"
+    ],
+    "capabilities": [
+      "goal.continuation@1",
+      "goal.external-wait@1",
+      "goal.managed-run@1",
+      "goal.persistence@1",
+      "goal.proof-gate@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read",
+      "local-write"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "installer-only",
+    "background": "explicit-opt-in"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/watcher-native-goal-selftest.mjs",
+      "test:scripts/watcher-goal-round-selftest.mjs",
+      "test:scripts/goal-kernel-selftest.mjs",
+      "test:scripts/goal-kernel-generative-selftest.mjs",
+      "test:scripts/goal-progress-circuit-breaker-selftest.mjs",
+      "test:scripts/autonomous-development-continuation-selftest.mjs",
+      "test:scripts/goal-strict-claims-selftest.mjs",
+      "test:scripts/goal-orchestrator-selftest.mjs",
+      "test:scripts/goal-ui-acceptance-selftest.mjs",
+      "test:scripts/goal-long-horizon-benchmark.mjs",
+      "test:scripts/pi-global-goal-extension-selftest.mjs",
+      "test:scripts/pi-goal-orchestration-selftest.mjs",
+      "test:scripts/pi-goal-ui-orchestration-selftest.mjs",
+      "test:scripts/pi-goal-orchestration-runtime-smoke.mjs",
+      "test:scripts/pi-goal-runtime-smoke.mjs",
+      "test:scripts/dsh-strict-goal-orchestration-runtime-smoke.mjs",
+      "test:scripts/codex-goal-native-compatibility-selftest.mjs",
+      "test:scripts/hook-recovery-continuation-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [
+      "pi-goal-kernel"
+    ],
+    "conflicts": [],
+    "supersedes": [
+      "npm:@narumitw/pi-goal"
+    ]
+  },
+  "origin": {
+    "kind": "absorbed-external",
+    "source": "npm:@narumitw/pi-goal@0.52.1",
+    "sourceRevision": "854a742e0b8e0f79a5c30b30d4bb9783322390ef",
+    "reviewedAt": "2026-08-20",
+    "evidenceRefs": [
+      "repo:docs/pi-plugin-capability-decoupling-implementation-ledger.md#d1"
+    ]
+  },
+  "lifecycle": {
+    "implementationId": "pi-goal-kernel"
+  }
+}

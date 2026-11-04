@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/debug-case.schema.json",
+  "title": "devrules Debug Experience Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "id", "problemFingerprint", "title", "signature", "boundary",
+    "symptom", "expected", "actual", "status", "causalStatus", "rootCause",
+    "environment", "reproduction", "hypotheses", "attempts", "resolution",
+    "betterFirstCheck", "counterexamples", "applicability", "relations",
+    "evidenceRefs", "abstractions", "devrulesRuntime", "createdAt", "updatedAt"
+  ],
+  "$defs": {
+    "shortText": { "type": "string", "maxLength": 600 },
+    "textList": { "type": "array", "maxItems": 40, "uniqueItems": true, "items": { "$ref": "#/$defs/shortText" } },
+    "caseIds": { "type": "array", "maxItems": 40, "uniqueItems": true, "items": { "type": "string", "pattern": "^DBG-[0-9]{8}-[A-Z0-9]{6,12}$" } },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "relativeRef": {
+      "type": "string",
+      "maxLength": 500,
+      "not": { "anyOf": [
+        { "pattern": "^(?:/|[A-Za-z]:[\\\\/])" },
+        { "pattern": "(?:^|/)\\.\\.(?:/|$)" }
+      ] }
+    },
+    "oracleId": { "type": "string", "pattern": "^oracle-[a-f0-9]{12,64}$" }
+  },
+  "properties": {
+    "schemaVersion": { "enum": [1, 2] },
+    "id": { "type": "string", "pattern": "^DBG-[0-9]{8}-[A-Z0-9]{6,12}$" },
+    "problemFingerprint": { "type": "string", "pattern": "^problem-[a-f0-9]{12,64}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "signature": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "boundary": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "symptom": { "type": "string", "minLength": 1, "maxLength": 1600 },
+    "expected": { "type": "string", "minLength": 1, "maxLength": 1200 },
+    "actual": { "type": "string", "minLength": 1, "maxLength": 1200 },
+    "status": { "enum": ["open", "investigating", "resolved", "superseded"] },
+    "causalStatus": { "enum": ["unresolved", "probable", "confirmed", "refuted"] },
+    "rootCause": { "type": "string", "maxLength": 1600 },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["platform", "stack", "tools", "versions", "tags"],
+      "properties": {
+        "platform": { "type": "string", "maxLength": 80 },
+        "stack": { "$ref": "#/$defs/textList" },
+        "tools": { "$ref": "#/$defs/textList" },
+        "versions": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 160 } },
+        "tags": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "reproduction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["steps", "command", "result"],
+      "properties": {
+        "steps": { "$ref": "#/$defs/textList" },
+        "command": { "type": "string", "maxLength": 800 },
+        "result": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "problemOracle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "procedure", "failureSignal", "passSignal", "environmentBinding"],
+      "properties": {
+        "id": { "$ref": "#/$defs/oracleId" },
+        "kind": { "enum": ["test", "command", "interaction", "observation"] },
+        "procedure": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "failureSignal": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "passSignal": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "environmentBinding": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "baseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "observedAt", "oracleId", "observation", "evidenceRefs"],
+      "properties": {
+        "status": { "enum": ["reproduced", "not-reproduced", "blocked", "inconclusive"] },
+        "observedAt": { "$ref": "#/$defs/timestamp" },
+        "oracleId": { "$ref": "#/$defs/oracleId" },
+        "observation": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "evidenceRefs": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/relativeRef" } }
+      }
+    },
+    "scopeAssessment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["classification", "owner", "rationale", "signals"],
+      "properties": {
+        "classification": { "enum": ["local", "structural", "undetermined"] },
+        "owner": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "signals": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "hypotheses": { "$ref": "#/$defs/textList" },
+    "attempts": {
+      "type": "array", "maxItems": 40,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "at", "hypothesis", "action", "outcome", "observation", "evidenceRefs"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "at": { "$ref": "#/$defs/timestamp" },
+          "hypothesis": { "type": "string", "minLength": 1, "maxLength": 800 },
+          "prediction": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "controlledVariable": { "type": "string", "minLength": 1, "maxLength": 800 },
+          "action": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "outcome": { "enum": ["failed", "partial", "succeeded", "inconclusive"] },
+          "causalDisposition": { "enum": ["supports", "refutes", "inconclusive"] },
+          "observation": { "type": "string", "minLength": 1, "maxLength": 1200 },
+          "evidenceRefs": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/relativeRef" } }
+        }
+      }
+    },
+    "resolution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["summary", "resolvedAt", "verification", "limitations"],
+      "properties": {
+        "summary": { "type": "string", "maxLength": 1600 },
+        "resolvedAt": { "type": "string", "maxLength": 40 },
+        "verification": { "$ref": "#/$defs/textList" },
+        "limitations": { "$ref": "#/$defs/textList" },
+        "disposition": { "enum": ["unresolved", "fixed", "contained", "workaround"] },
+        "verificationObservation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["outcome", "observedAt", "oracleId", "observation", "evidenceRefs"],
+          "properties": {
+            "outcome": { "enum": ["not-run", "pass", "fail", "inconclusive"] },
+            "observedAt": { "type": "string", "maxLength": 40 },
+            "oracleId": { "$ref": "#/$defs/oracleId" },
+            "observation": { "type": "string", "maxLength": 1200 },
+            "evidenceRefs": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/relativeRef" } }
+          }
+        },
+        "regressionVerification": { "$ref": "#/$defs/textList" }
+      }
+    },
+    "betterFirstCheck": { "type": "string", "maxLength": 1200 },
+    "counterexamples": { "$ref": "#/$defs/textList" },
+    "applicability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["conditions", "invalidWhen"],
+      "properties": { "conditions": { "$ref": "#/$defs/textList" }, "invalidWhen": { "$ref": "#/$defs/textList" } }
+    },
+    "relations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recurrenceOf", "supersedes", "related"],
+      "properties": { "recurrenceOf": { "$ref": "#/$defs/caseIds" }, "supersedes": { "$ref": "#/$defs/caseIds" }, "related": { "$ref": "#/$defs/caseIds" } }
+    },
+    "evidenceRefs": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/relativeRef" } },
+    "abstractions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["lesson", "architectureSignals", "testSignals", "observabilitySignals", "automationSignals", "evolutionCandidate"],
+      "properties": {
+        "lesson": { "type": "string", "maxLength": 1200 },
+        "architectureSignals": { "$ref": "#/$defs/textList" },
+        "testSignals": { "$ref": "#/$defs/textList" },
+        "observabilitySignals": { "$ref": "#/$defs/textList" },
+        "automationSignals": { "$ref": "#/$defs/textList" },
+        "evolutionCandidate": { "type": "string", "maxLength": 1200 }
+      }
+    },
+    "devrulesRuntime": {
+      "type": ["object", "null"],
+      "required": ["templateId", "version", "revision"],
+      "properties": {
+        "templateId": { "type": "string", "maxLength": 160 },
+        "version": { "type": "string", "maxLength": 40 },
+        "revision": { "type": ["integer", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "updatedAt": { "$ref": "#/$defs/timestamp" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schemaVersion": { "const": 2 } }, "required": ["schemaVersion"] },
+      "then": {
+        "required": ["problemOracle", "baseline", "scopeAssessment"],
+        "properties": {
+          "attempts": {
+            "items": {
+              "required": ["id", "at", "hypothesis", "prediction", "controlledVariable", "action", "outcome", "causalDisposition", "observation", "evidenceRefs"]
+            }
+          },
+          "resolution": {
+            "required": ["summary", "resolvedAt", "verification", "limitations", "disposition", "verificationObservation", "regressionVerification"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "causalStatus": { "const": "confirmed" } }, "required": ["causalStatus"] },
+      "then": { "properties": { "rootCause": { "minLength": 1 } } },
+      "else": { "properties": { "rootCause": { "maxLength": 0 } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": { "const": 2 },
+          "causalStatus": { "const": "confirmed" }
+        },
+        "required": ["schemaVersion", "causalStatus"]
+      },
+      "then": {
+        "properties": {
+          "attempts": { "contains": { "properties": { "causalDisposition": { "const": "supports" } }, "required": ["causalDisposition"] } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "resolved" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "resolution": {
+            "properties": {
+              "summary": { "minLength": 1 },
+              "resolvedAt": { "$ref": "#/$defs/timestamp" },
+              "verification": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": { "const": 2 },
+          "resolution": { "properties": { "disposition": { "const": "fixed" } }, "required": ["disposition"] }
+        },
+        "required": ["schemaVersion", "resolution"]
+      },
+      "then": {
+        "properties": {
+          "status": { "const": "resolved" },
+          "causalStatus": { "const": "confirmed" },
+          "rootCause": { "minLength": 1 },
+          "baseline": { "properties": { "status": { "const": "reproduced" } } },
+          "attempts": { "contains": { "properties": { "causalDisposition": { "const": "supports" } }, "required": ["causalDisposition"] } },
+          "resolution": {
+            "properties": {
+              "verificationObservation": {
+                "properties": {
+                  "outcome": { "const": "pass" },
+                  "observedAt": { "$ref": "#/$defs/timestamp" },
+                  "observation": { "minLength": 1 }
+                }
+              },
+              "regressionVerification": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": { "const": 2 },
+          "status": { "not": { "const": "resolved" } }
+        },
+        "required": ["schemaVersion", "status"]
+      },
+      "then": { "properties": { "resolution": { "properties": { "disposition": { "const": "unresolved" } } } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": { "const": 2 },
+          "status": { "const": "resolved" }
+        },
+        "required": ["schemaVersion", "status"]
+      },
+      "then": { "properties": { "resolution": { "properties": { "disposition": { "enum": ["fixed", "contained", "workaround"] } } } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": { "const": 2 },
+          "resolution": { "properties": { "disposition": { "enum": ["contained", "workaround"] } }, "required": ["disposition"] }
+        },
+        "required": ["schemaVersion", "resolution"]
+      },
+      "then": { "properties": { "resolution": { "properties": { "limitations": { "minItems": 1 } } } } }
+    }
+  ]
+}

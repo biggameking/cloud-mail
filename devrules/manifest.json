@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "system": "devrules",
-  "devrulesVersion": "4.0.7",
+  "devrulesVersion": "5.96.0",
   "initializedAt": "2026-07-19T19:20:51.897Z",
-  "updatedAt": "2026-07-19T19:20:51.897Z",
+  "updatedAt": "2026-10-08T13:00:59.357Z",
   "adoptionProfile": "minimal",
   "selectedProfileLevel": 1,
   "observedAdoptionLevel": 2,
@@ -63,7 +63,8 @@
     "scripts"
   ],
   "enabledModules": [
-    "core-orchestration"
+    "core-orchestration",
+    "context-fractal"
   ],
   "dormantModules": [
     "configuration",
@@ -72,7 +73,6 @@
     "work-system-assets",
     "profiles",
     "design-system",
-    "context-fractal",
     "hooks",
     "memory",
     "scripts"
@@ -83,9 +83,39 @@
     "mail-vue",
     "mail-worker"
   ],
-  "semanticModules": [],
+  "semanticModules": [
+    "mail-vue/src/layout/account",
+    "mail-worker/src/api",
+    "mail-worker/src/service"
+  ],
   "anchorCandidates": [],
   "detectedStack": [],
   "legacyImports": [],
-  "templateSyncApplied": true
+  "templateSyncApplied": true,
+  "contextFractalProjection": {
+    "schemaVersion": 1,
+    "readmeAnchorSchemaVersion": 2,
+    "mode": "source-root-and-strong-boundaries",
+    "sourceRoots": [
+      "mail-vue",
+      "mail-worker"
+    ],
+    "semanticModules": [
+      "mail-vue/src/layout/account",
+      "mail-worker/src/api",
+      "mail-worker/src/service"
+    ],
+    "anchorCount": 5,
+    "appliedAt": "2026-10-08T13:00:59.357Z"
+  },
+  "devrulesRevision": 361,
+  "directoryContractProjection": {
+    "schemaVersion": 1,
+    "catalogVersion": "2026.08.1",
+    "profile": "generic",
+    "runtimeRoot": "devrules/runtime",
+    "contractPath": "devrules/project-directory-contract.json",
+    "extensionPath": "devrules/project-directory-contract.extend.json",
+    "appliedAt": "2026-09-02T04:21:44.678Z"
+  }
 }

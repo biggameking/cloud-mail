@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "name": "CopilotKit",
+      "revision": "bd2b2a7a9c0dd457973177abd9e0189688eabf3f",
+      "license": "MIT",
+      "rights": "reference-only"
+    },
+    {
+      "name": "assistant-ui",
+      "revision": "c67168eef015da3885ee22d4f6aae4f624a681b5",
+      "license": "MIT",
+      "rights": "reference-only"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "clean-room-original",
+      "disposition": "retain",
+      "reason": "Retain only portable interaction architecture and re-author every contract, fixture, value, and example in devrules."
+    },
+    {
+      "id": "brand-assets-and-copy",
+      "disposition": "reject",
+      "reason": "Exclude upstream code, tokens, product copy, trademarks, screenshots, icons, and brand identity."
+    },
+    {
+      "id": "authentic-product-data",
+      "disposition": "retain",
+      "reason": "Reusable previews use explicitly synthetic fixtures; applied products must replace them with source-backed content."
+    }
+  ]
+}

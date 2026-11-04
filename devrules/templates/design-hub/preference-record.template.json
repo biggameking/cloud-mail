@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "recordId": "preference-11111111111111111111111111111111",
+  "capability": "design.preference-learning@1",
+  "userRef": "user-1111111111111111",
+  "mechanismKey": "axis-macrostructure-example",
+  "dimension": "macrostructure",
+  "mechanism": "A focused primary stage places the main task ahead of secondary navigation.",
+  "polarity": "prefer",
+  "scope": "project",
+  "scopeRef": "project-1111111111111111",
+  "constraints": {
+    "projectRefs": ["project-1111111111111111"],
+    "productDomains": ["mobile-consumer"],
+    "surfaceIds": ["surface-home"],
+    "surfaceTypes": ["primary-workflow"],
+    "taskTypes": [],
+    "platforms": ["mobile"],
+    "locales": [],
+    "appearances": [],
+    "excludedProjectRefs": [],
+    "excludedProductDomains": []
+  },
+  "supportObservationDigests": [
+    "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  ],
+  "independentDecisionDigests": [
+    "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+  ],
+  "explicitConfirmationDigests": [
+    "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  ],
+  "conflictObservationDigests": [],
+  "confidence": 0.78,
+  "confidenceBasis": {
+    "sourceKind": "explicit-user",
+    "observationCount": 2,
+    "independentDecisionCount": 2,
+    "explicitConfirmationCount": 1,
+    "conflictCount": 0,
+    "projectCount": 1,
+    "domainCount": 1,
+    "decayMultiplier": 1,
+    "asOf": "2026-08-30"
+  },
+  "provenance": {
+    "origin": "explicit-user",
+    "modelInference": false,
+    "userConfirmed": true,
+    "projectAuthorityConfirmed": false
+  },
+  "status": "active",
+  "applyMode": "eligible-within-exact-scope",
+  "createdAt": "2026-08-29T09:00:00Z",
+  "updatedAt": "2026-08-30T00:00:00Z",
+  "reviewAfter": "2026-11-28",
+  "supersedesRecordDigest": ""
+}

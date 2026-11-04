@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "decisionId": "decision-template",
+  "capability": "design.pairwise-preference@1",
+  "boardDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "candidateSetDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "critiqueBundleDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "contextDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "presentationOrder": [
+    {"label":"A","candidateId":"candidate-a"},
+    {"label":"B","candidateId":"candidate-b"}
+  ],
+  "choice": "tie",
+  "outcome": "tie",
+  "selectedCandidateId": "",
+  "selectionOwner": "user",
+  "reasons": ["Both candidates remain credible under the same context and evidence."],
+  "rejectedTraits": [],
+  "eligibility": [
+    {"candidateId":"candidate-a","eligible":true,"reasons":[]},
+    {"candidateId":"candidate-b","eligible":true,"reasons":[]}
+  ],
+  "criticalVetoPolicy": "non-overridable",
+  "promotion": "candidate-observation-only",
+  "preferencePersistence": "forbidden-phase-4",
+  "observedAt": "2026-08-28T12:00:00Z",
+  "status": "recorded"
+}

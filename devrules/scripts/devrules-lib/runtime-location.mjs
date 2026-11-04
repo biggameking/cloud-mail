@@ -16,6 +16,7 @@ export {
 const SCHEMA_VERSION = 1;
 const ENV_CONFIG = 'DEVRULES_RUNTIME_CONFIG';
 const ENV_TEMPLATE = 'DEVRULES_TEMPLATE_ROOT';
+const ENV_SOURCE = 'DEVRULES_SOURCE_ROOT';
 const ENV_WORKSPACES = 'DEVRULES_WORKSPACE_ROOTS';
 
 function hasOwn(value, key) {
@@ -50,6 +51,12 @@ function normalizeRoot(value, { homeDir, pathApi, label }) {
 
 function environment(options) {
   return options.env ?? process.env;
+}
+
+function commandArgument(value, platform) {
+  const text = String(value);
+  if (platform === 'win32') return `"${text.replace(/"/g, '""')}"`;
+  return `'${text.replace(/'/g, `'"'"'`)}'`;
 }
 
 export function defaultRuntimeConfigPath(options = {}) {
@@ -94,14 +101,26 @@ function validateConfigShape(config, configPath) {
     throw new Error(`Runtime config schemaVersion must be ${SCHEMA_VERSION}: ${configPath}`);
   }
   requireString(config.templateRoot, `runtime config templateRoot (${configPath})`);
+  if (config.sourceRoot !== undefined) {
+    requireString(config.sourceRoot, `runtime config sourceRoot (${configPath})`);
+  }
   if (config.workspaceRoots !== undefined && !Array.isArray(config.workspaceRoots)) {
     throw new Error(`Runtime config workspaceRoots must be an array: ${configPath}`);
   }
   return {
     schemaVersion: SCHEMA_VERSION,
+    ...(config.sourceRoot === undefined ? {} : { sourceRoot: config.sourceRoot }),
     templateRoot: config.templateRoot,
     workspaceRoots: config.workspaceRoots ?? [],
   };
+}
+
+export function isImmutableTemplateReleasePath(value, platform = process.platform) {
+  if (typeof value !== 'string' || value.trim() === '') return false;
+  const pathApi = pathApiFor(platform);
+  const normalized = pathApi.normalize(value);
+  return pathApi.basename(pathApi.dirname(normalized)).toLowerCase() === 'releases'
+    && /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(pathApi.basename(normalized));
 }
 
 async function readRuntimeConfig(configPath, required) {
@@ -156,6 +175,31 @@ async function requiredTemplateRoot(root) {
   return realpath;
 }
 
+async function requiredMutableSourceRoot(root, platform) {
+  const realpath = await requiredTemplateRoot(root);
+  if (isImmutableTemplateReleasePath(root, platform) || isImmutableTemplateReleasePath(realpath, platform)) {
+    throw new Error(`Template source root cannot be an immutable releases/v<version> runtime: ${root}`);
+  }
+  return realpath;
+}
+
+export async function resolveTemplateSourceLocation(runtime, options = {}) {
+  const platform = options.platform ?? process.platform;
+  const pathApi = pathApiFor(platform);
+  const homeDir = options.homeDir ?? os.homedir();
+  const explicit = options.sourceRoot;
+  const fallback = !isImmutableTemplateReleasePath(runtime?.templateRoot || '', platform)
+    ? runtime?.templateRoot
+    : undefined;
+  const rawSourceRoot = explicit ?? runtime?.sourceRoot ?? fallback;
+  if (!rawSourceRoot) {
+    throw new Error('No mutable template source root is configured; run devrules location configure --source-root <source-clone> --apply');
+  }
+  const sourceRoot = normalizeRoot(rawSourceRoot, { platform, pathApi, homeDir, label: 'sourceRoot' });
+  const sourceRealpath = await requiredMutableSourceRoot(sourceRoot, platform);
+  return { sourceRoot, sourceRealpath };
+}
+
 async function workspaceLocations(values, pathOptions) {
   if (!Array.isArray(values)) throw new Error('workspaceRoots must be an array');
   const roots = [];
@@ -203,6 +247,21 @@ export async function resolveRuntimeLocation(options = {}) {
 
   const templateRoot = normalizeRoot(rawTemplateRoot, { ...pathOptions, label: 'templateRoot' });
   const templateRealpath = await requiredTemplateRoot(templateRoot);
+  const rawSourceRoot = hasOwn(env, ENV_SOURCE)
+    ? requireString(env[ENV_SOURCE], ENV_SOURCE)
+    : config?.sourceRoot;
+  const sourceRoot = rawSourceRoot === undefined
+    ? (isImmutableTemplateReleasePath(templateRoot, platform) ? null : templateRoot)
+    : normalizeRoot(rawSourceRoot, { ...pathOptions, label: 'sourceRoot' });
+  let sourceRealpath = null;
+  let sourceIssue = '';
+  if (sourceRoot) {
+    try {
+      sourceRealpath = await requiredMutableSourceRoot(sourceRoot, platform);
+    } catch (error) {
+      sourceIssue = error.message;
+    }
+  }
   const workspaceSource = hasOwn(env, ENV_WORKSPACES) ? 'environment' : config ? 'config' : 'default';
   const rawWorkspaceRoots = hasOwn(env, ENV_WORKSPACES)
     ? parseWorkspaceOverride(env[ENV_WORKSPACES], platform)
@@ -216,8 +275,13 @@ export async function resolveRuntimeLocation(options = {}) {
     sources: {
       configPath: options.configPath !== undefined ? 'option' : hasOwn(env, ENV_CONFIG) ? 'environment' : 'default',
       templateRoot: source,
+      sourceRoot: hasOwn(env, ENV_SOURCE) ? 'environment' : config?.sourceRoot ? 'config' : sourceRoot ? 'legacy-template-root' : 'unconfigured',
       workspaceRoots: workspaceSource,
     },
+    sourceRoot,
+    sourceRealpath,
+    sourceAvailable: Boolean(sourceRealpath),
+    sourceIssue,
     templateRoot,
     templateRealpath,
     workspaceRoots: workspaces.roots,
@@ -267,12 +331,25 @@ async function configure(options, context) {
   const pathOptions = { platform: runtimeContext.platform, pathApi, homeDir: runtimeContext.homeDir };
   const templateRoot = normalizeRoot(rawTemplateRoot, { ...pathOptions, label: 'templateRoot' });
   const templateRealpath = await requiredTemplateRoot(templateRoot);
+  const rawSourceRoot = options.sourceRoot ?? currentRuntime?.sourceRoot
+    ?? (!isImmutableTemplateReleasePath(templateRoot, runtimeContext.platform) ? templateRoot : undefined);
+  const sourceRoot = rawSourceRoot === undefined
+    ? null
+    : normalizeRoot(rawSourceRoot, { ...pathOptions, label: 'sourceRoot' });
+  const sourceRealpath = sourceRoot
+    ? await requiredMutableSourceRoot(sourceRoot, runtimeContext.platform)
+    : null;
   const workspaceInput = options.workspaceRoots ?? options.workspaceRoot ?? currentRuntime?.workspaceRoots ?? [];
   const rawWorkspaceRoots = typeof workspaceInput === 'string'
     ? parseWorkspaceOverride(workspaceInput, runtimeContext.platform)
     : workspaceInput;
   const workspaces = await workspaceLocations(rawWorkspaceRoots, pathOptions);
-  const configuration = { schemaVersion: SCHEMA_VERSION, templateRoot, workspaceRoots: workspaces.roots };
+  const configuration = {
+    schemaVersion: SCHEMA_VERSION,
+    ...(sourceRoot ? { sourceRoot } : {}),
+    templateRoot,
+    workspaceRoots: workspaces.roots,
+  };
   const content = `${JSON.stringify(configuration, null, 2)}\n`;
   const current = await fs.readFile(configPath, 'utf8').catch((error) => error?.code === 'ENOENT' ? null : Promise.reject(error));
   const changed = current !== content;
@@ -287,6 +364,10 @@ async function configure(options, context) {
     runtimeLocation: {
       configPath,
       source: 'config',
+      sourceRoot,
+      sourceRealpath,
+      sourceAvailable: Boolean(sourceRealpath),
+      sourceIssue: '',
       templateRoot,
       templateRealpath,
       workspaceRoots: workspaces.roots,
@@ -299,6 +380,15 @@ async function configure(options, context) {
 async function audit(options, context) {
   const runtime = await commandRuntime(options, context);
   const checks = [{ name: 'template-root', ok: true, path: runtime.templateRoot, realpath: runtime.templateRealpath }];
+  if (runtime.sourceRoot) {
+    checks.push({
+      name: 'source-root',
+      ok: runtime.sourceAvailable === true,
+      path: runtime.sourceRoot,
+      realpath: runtime.sourceRealpath,
+      detail: runtime.sourceAvailable === true ? 'mutable source available' : runtime.sourceIssue || 'unavailable',
+    });
+  }
   for (const root of runtime.workspaceRoots) {
     try {
       const stat = await fs.stat(root);
@@ -314,6 +404,16 @@ async function audit(options, context) {
     }
   }
   return { ...runtime, command: 'audit', status: checks.every((check) => check.ok) ? 'pass' : 'fail', checks };
+}
+
+async function source(options, context) {
+  const runtime = await commandRuntime(options, context);
+  const location = await resolveTemplateSourceLocation(runtime, {
+    sourceRoot: options.sourceRoot,
+    platform: context.platform ?? options.platform,
+    homeDir: context.homeDir ?? options.homeDir,
+  });
+  return { ...runtime, ...location, command: 'source', status: 'pass' };
 }
 
 async function installLauncher(options, context) {
@@ -339,6 +439,10 @@ async function installLauncher(options, context) {
   const commandChanged = commandContent !== null && currentCommand !== commandContent;
   if (options.apply === true && launcherChanged) await atomicWriteFile(launcherPath, content, { mode: 0o755 });
   if (options.apply === true && commandChanged) await atomicWriteFile(commandPath, commandContent, { mode: 0o755 });
+  const configExists = await fs.readFile(runtime.configPath, 'utf8').then(
+    () => true,
+    (error) => error?.code === 'ENOENT' ? false : Promise.reject(error),
+  );
   return {
     command: 'install-launcher',
     status: options.apply === true ? 'pass' : 'dry-run',
@@ -348,6 +452,10 @@ async function installLauncher(options, context) {
     commandPath,
     configPath: runtime.configPath,
     templateRoot: runtime.templateRoot,
+    ...(!configExists ? {
+      hint: 'the standalone launcher requires a runtime config; without it every invocation exits with "No runtime template root is configured"',
+      next: `devrules location configure --template-root ${commandArgument(runtime.templateRoot, runtimeContext.platform)} --apply`,
+    } : {}),
     actions: [
       ...(launcherChanged ? [{ kind: current === null ? 'create' : 'update', path: launcherPath }] : []),
       ...(commandChanged ? [{ kind: currentCommand === null ? 'create' : 'update', path: commandPath }] : []),
@@ -358,6 +466,7 @@ async function installLauncher(options, context) {
 export async function runRuntimeLocationCommand(subcommand, options = {}, context = {}) {
   if (subcommand === 'configure') return configure(options, context);
   if (subcommand === 'show') return { ...await commandRuntime(options, context), command: 'show', status: 'pass' };
+  if (subcommand === 'source') return source(options, context);
   if (subcommand === 'audit') return audit(options, context);
   if (subcommand === 'install-launcher') return installLauncher(options, context);
   throw new Error(`Unknown runtime location command: ${subcommand}`);

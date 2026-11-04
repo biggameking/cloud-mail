@@ -1,5 +1,5 @@
 ---
-description: Risk-tiered product architecture review for changes that affect user capabilities, journeys, navigation, surface ownership, or product data ownership.
+description: Risk-tiered product architecture and source-coherence review for user capabilities, journeys, ownership, and conflicting product documents.
 ownership: shared
 governs: product
 activation: conditional
@@ -10,15 +10,20 @@ side_effects: none
 
 # Product architecture review
 
-Activate this workflow only when the requested change affects a user-facing
+Activate this workflow when the requested change affects a user-facing
 capability, journey, entry point, navigation structure, product-domain or
-surface ownership, visible state, or product data ownership. The project or
-user owns product choices. devrules supplies review structure and evidence
-requirements; it does not choose the product model.
+surface ownership, visible state, or product data ownership. Also activate it
+when core product sources materially conflict, contain an unreasonable or
+unsupported assumption, or assign incompatible dependencies to affected work.
+The project or user owns material product choices. The Agent owns evidence-led
+coherence repair that stays inside the approved product outcome; devrules
+supplies the review structure and authority boundary.
 
-A PRD, research package, analytics finding, redesign request, or current product
-behavior can be an input. None is automatically an executable screen list,
-module list, backlog, or navigation model.
+A PRD, execution plan, roadmap, visual or design specification, research
+package, analytics finding, redesign request, technical constraint, or current
+product behavior can be an input. Each may be authoritative for a bounded
+contract, but none is automatically a universal authority, executable screen
+list, module list, backlog, or navigation model.
 
 ## Applicability and N/A
 
@@ -56,6 +61,19 @@ For every material open choice, name the project or user decision owner. The
 reviewer may recommend an option and explain trade-offs, but must not silently
 turn an inference into an approved requirement.
 
+When this review is exchanged asynchronously, use
+`structured-review-exchange.md` for stable annotations, revision digests, and
+handoff. `routine-quality` feedback stays Agent-reviewable. Classify an item as
+`product-direction` or `material-user-outcome` only when credible choices
+would actually change the user result; those classes require the named user or
+project owner and cannot be accepted by an Agent actor.
+
+Do not classify every source defect as a material product choice. When current
+evidence proves that a source is stale, derived from a superseded decision,
+internally impossible, or inconsistent with the approved initiative anchor,
+the Agent should repair that coherence defect directly when the resolution is
+bounded and does not change a protected product decision.
+
 Use the smallest useful evidence set:
 
 - approved product inputs and their authority or confidence;
@@ -65,6 +83,53 @@ Use the smallest useful evidence set:
   performance, migration, and release constraints actually touched;
 - representative content and acceptance observations for the target channel.
 
+## Core-source coherence gate
+
+PRDs, product or IA baselines, execution plans, visual specifications, design
+systems, technical architecture, acceptance sources, and current product
+behavior own different contracts. File order, document age, implementation
+convenience, or the loudest wording does not create a universal precedence
+rule.
+
+Before planning or implementing behavior that depends on more than one of
+these sources:
+
+1. Read only the affected clauses and state the incompatible claims,
+   dependencies, assumptions, or missing decisions in product terms.
+2. Judge the whole product from the initiative anchor, intended users, user
+   value, active non-goals, capability and journey coherence, current evidence,
+   feasibility, long-lived constraints, and acceptance consequences. Do not
+   optimize one document locally while making the product globally
+   inconsistent.
+3. Classify the resolution:
+   - **Evidence-resolvable defect:** one source is stale, unsupported, derived,
+     incomplete, or inconsistent, and one coherent answer follows from current
+     approved evidence without changing the initiative anchor or a protected
+     decision. Select that answer, record the rationale, and update or
+     explicitly supersede every affected long-lived source before dependent
+     implementation continues. This does not require user approval.
+   - **Bounded reversible assumption:** evidence is incomplete, but one option
+     has bounded impact, an owner, a review trigger, and a real rollback path.
+     It may proceed only under `ready_with_reversible_assumptions`.
+   - **Material product choice:** credible options would change the initiative
+     anchor, intended users, material capability or scope, navigation or data
+     ownership, monetization, legal/privacy position, irreversible state, or
+     another protected commitment. Recommend a coherent option and ask the
+     named owner once; do not guess.
+4. Propagate a resolved decision through the owners of the affected contracts:
+   Project Truth or the decision record, requirements/product or IA source,
+   design authority, technical architecture, execution plan, and acceptance
+   evidence as applicable. Update only affected clauses; do not copy whole
+   documents or volatile state into high-level Agent entry files.
+5. Recheck the affected dependency chain. Unresolved material conflict blocks
+   only the planning or implementation that consumes it; read-only diagnosis
+   and independent reversible work may continue.
+
+A conflict is not resolved merely because one document was chosen. It is
+resolved when the product-level rationale is traceable, incompatible downstream
+instructions are corrected or superseded, and the dependent plan consumes one
+coherent contract.
+
 ## Review steps
 
 ### 1. Establish outcome and boundary
@@ -73,13 +138,14 @@ For every tier, state the user result, target context, in-scope behavior,
 non-goals, version boundary, and authoritative decision owner. Identify what is
 intentionally unchanged.
 
-### 2. Review the source critically
+### 2. Reconcile the source critically
 
 Record only material contradictions, duplicate entry points, missing states,
 unclear ownership, version conflicts, unsupported assumptions, or requirements
 without a user outcome. For each issue, capture evidence, impact,
 recommendation, owner, status, and whether the unresolved consequence blocks
-this change.
+this change. Apply the core-source coherence gate instead of merely listing the
+conflict and continuing from whichever document is easiest to follow.
 
 Missing `REQ-*`, `CAP-*`, `FLOW-*`, `SURFACE-*`, or `DEC-*` identifiers is never
 by itself a reason to block implementation. Use stable identifiers when they
@@ -154,7 +220,8 @@ source -> capability -> journey -> surface or no-surface decision -> acceptance 
 When applicability is `required`, issue exactly one verdict:
 
 - `ready`: material decisions for the selected tier are resolved and acceptance
-  evidence is defined.
+  evidence is defined; affected long-lived sources no longer issue incompatible
+  instructions to the dependent work.
 - `ready_with_reversible_assumptions`: only low-risk, bounded assumptions remain;
   each has an owner, review date or trigger, bounded impact, and rollback path.
 - `blocked`: an unresolved material scope, ownership, journey, IA, navigation,
@@ -180,6 +247,9 @@ artifact. The format is replaceable; the risk decision and evidence are not.
   accessibility presentation standards.
 - Technical architecture owns code boundaries, state, contracts, data flow,
   adapters, migrations, and tests.
+- The execution plan owns sequencing, dependencies, and delivery evidence, but
+  it cannot silently redefine the approved product, design, or architecture
+  contract that it consumes.
 - The review brief records the risk tier, evidence, decisions, and verdict; it
   does not replace those long-lived sources.
 
@@ -194,6 +264,9 @@ design subsystem when the project has not adopted one.
 - Review depth matches the real risk; irrelevant sections have a justified
   `N/A`.
 - Material conflicts, ownership, states, dependencies, and recovery are clear.
+- Evidence-resolvable source defects are repaired and propagated before
+  dependent implementation; owner escalation is reserved for material product
+  choices.
 - Two IA options exist only for a genuine broad IA choice.
 - High-risk changes preserve migration, rollback/recovery, and acceptance
   evidence.

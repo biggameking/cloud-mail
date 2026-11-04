@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/structured-prompt.schema.json",
+  "title": "Structured Prompt (prompt middle layer)",
+  "description": "Prompt interpretation contract. outcomeMode carries current-turn executable/read-only semantics; goalAlignment optionally pins the protected goal and mutable interpretation independently.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "modality", "intent", "goals", "constraints", "inputs", "routeHints", "source", "expectedSideEffects"],
+  "$defs": {
+    "sideEffect": {
+      "type": "string",
+      "enum": ["write", "network", "external", "none"]
+    },
+    "sourceConfidence": {
+      "type": "string",
+      "enum": ["verbatim", "inferred", "reconstructed"]
+    },
+    "outcomeMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "basis", "requiredPhases", "terminalEvidence"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["executable", "read_only", "unspecified"]
+        },
+        "writeScope": {
+          "type": "string",
+          "enum": ["documents_only"],
+          "description": "Limits executable output to requested document artifacts; never authorizes code, runtime rules or configuration changes."
+        },
+        "basis": {
+          "type": "string",
+          "enum": ["explicit_read_only", "explicit_executable", "concrete_product_issue", "semantic_executable", "insufficient_evidence"]
+        },
+        "requiredPhases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["diagnose", "implement", "verify"]
+          },
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "terminalEvidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["implemented_and_verified", "no_change_required_proven", "retained_protected_blocker_after_unaffected_work_exhausted"]
+          },
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "description": "Optional for legacy documents; new deterministic structure output emits it. Semantic phase/evidence and mode/effect consistency are also checked in code."
+    },
+    "alignmentSource": {
+      "type": "string",
+      "enum": ["explicit", "conversation", "repository", "platform", "safety", "inferred"]
+    },
+    "alignmentItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "source"],
+      "properties": {
+        "item": {"type": "string", "minLength": 1},
+        "source": {"$ref": "#/$defs/alignmentSource"},
+        "sourceRef": {"type": "string", "minLength": 1}
+      }
+    },
+    "solutionPreference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "source", "strength"],
+      "properties": {
+        "item": {"type": "string", "minLength": 1},
+        "source": {"$ref": "#/$defs/alignmentSource"},
+        "sourceRef": {"type": "string", "minLength": 1},
+        "strength": {"type": "string", "enum": ["suggested", "required"]}
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "source", "confidence", "impactIfWrong", "validationMode", "validationPlan", "defaultDecision", "evidenceRefs"],
+      "properties": {
+        "item": {"type": "string", "minLength": 1},
+        "source": {"$ref": "#/$defs/alignmentSource"},
+        "sourceRef": {"type": "string", "minLength": 1},
+        "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+        "impactIfWrong": {"type": "string", "enum": ["low", "medium", "high"]},
+        "validationMode": {"type": "string", "enum": ["repository_evidence", "probe", "runtime_evidence", "user_decision", "not_required"]},
+        "validationPlan": {"type": "string", "minLength": 1},
+        "defaultDecision": {"type": "string", "enum": ["proceed", "ask", "defer"]},
+        "evidenceRefs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "maxItems": 10,
+          "uniqueItems": true
+        }
+      }
+    },
+    "goalAlignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "goalAnchorId", "interpretationId", "outcomeSource", "solutionPreferences", "lockedConstraints", "allowedChanges", "nonGoals", "assumptions"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "goalAnchorId": {"type": "string", "pattern": "^ga-[a-f0-9]{24}$"},
+        "interpretationId": {"type": "string", "pattern": "^gi-[a-f0-9]{24}$"},
+        "outcomeSource": {"$ref": "#/$defs/alignmentSource"},
+        "outcomeSourceRef": {"type": "string", "minLength": 1},
+        "solutionPreferences": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/solutionPreference"},
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "lockedConstraints": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/alignmentItem"},
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "allowedChanges": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/alignmentItem"},
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "nonGoals": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/alignmentItem"},
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/assumption"},
+          "maxItems": 12,
+          "uniqueItems": true
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "source", "strength", "blocking", "appliesTo", "defaultDecision"],
+      "properties": {
+        "item": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "enum": ["explicit", "repository", "platform", "safety", "inferred", "legacy"]},
+        "sourceRef": {"type": "string"},
+        "strength": {"type": "string", "enum": ["hard", "soft"]},
+        "blocking": {"type": "boolean"},
+        "appliesTo": {"type": "string", "enum": ["current", "downstream", "unavailable", "not-applicable"]},
+        "defaultDecision": {"type": "string", "enum": ["proceed", "defer", "ask"]},
+        "protects": {"type": "string"},
+        "actorKind": {"type": "string", "enum": ["none", "agent-role", "workflow-role", "fictional-role", "human", "external-organization", "platform"]},
+        "authorityClass": {"type": "string", "enum": ["none", "production", "public-release", "destructive", "financial", "credential", "legal", "privacy", "external-contact", "material-product", "ambiguous-target", "technical-permission"]}
+      }
+    },
+    "voiceFidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reconstructed", "verbatim"],
+      "properties": {
+        "reconstructed": {"type": "array", "items": {"type": "string"}},
+        "verbatim": {"type": "array", "items": {"type": "string"}},
+        "lowConfidence": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "tradeoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item"],
+      "properties": {
+        "item": {"type": "string"},
+        "default": {}
+      }
+    },
+    "routeHint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain"],
+      "properties": {
+        "domain": {"type": "string", "minLength": 1},
+        "leafCandidates": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "recordId": {"type": "string"},
+    "modality": {"type": "string", "enum": ["text", "voice"]},
+    "intent": {"type": "string", "minLength": 1},
+    "goals": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "acceptance": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "constraints": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"type": "string", "minLength": 1},
+          {"$ref": "#/$defs/constraint"}
+        ]
+      }
+    },
+    "tradeoffs": {"type": "array", "items": {"$ref": "#/$defs/tradeoff"}},
+    "inputs": {"type": "array", "items": {"type": "string"}},
+    "openQuestions": {"type": "array", "items": {"type": "string", "minLength": 1}, "maxItems": 1},
+    "routeHints": {"$ref": "#/$defs/routeHint"},
+    "voiceFidelity": {"$ref": "#/$defs/voiceFidelity"},
+    "source": {"$ref": "#/$defs/sourceConfidence"},
+    "outcomeMode": {"$ref": "#/$defs/outcomeMode"},
+    "expectedSideEffects": {"type": "array", "items": {"$ref": "#/$defs/sideEffect"}},
+    "goalAlignment": {"$ref": "#/$defs/goalAlignment"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"modality": {"const": "voice"}}},
+      "then": {"required": ["voiceFidelity"]}
+    }
+  ]
+}

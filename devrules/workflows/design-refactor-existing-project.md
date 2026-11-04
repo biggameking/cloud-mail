@@ -42,6 +42,9 @@ tests, preview path, protected directories, and user-visible behavior to retain.
 Record a lightweight phase plan in the repository's existing task/design area or
 the task itself. `docs/ui-refactor/`, devrules inventory scripts, state JSON, and
 scorecard templates are optional aids only when the project has selected them.
+For a broad system refactor, use `rules/ui-quality-foundations.md` to keep
+surface, pattern, component, token, accessibility, and evidence boundaries
+coherent; it does not replace the active project design authority.
 
 ## 3. Read-only intake and audit
 
@@ -79,8 +82,47 @@ Work one coherent page or flow at a time:
    devices/viewports, appearance modes, and accessibility;
 4. capture unresolved debt before expanding to the next slice.
 
+Keep evidence honest: `partial`, `fail`, and `not_observed` remain valid
+findings and guide the next slice. They block only a completion or approval
+claim that depends on the missing proof.
+
 Secondary surfaces and edge states are included based on risk and requested
 scope, not a mandatory fixed phase count.
+
+## Optional proven path · product-surface rehearsal
+
+When an existing product already has a promising visual direction, the following
+path is a useful accelerator rather than a required ceremony. It was distilled
+from a successful native-app iteration where the UI reached a strong result with
+few correction loops:
+
+1. Start from the real application shell, navigation container, production
+   components, and authentic copy/data. Do not begin with an isolated mock page
+   that can hide routing, safe-area, state, or component-owner problems.
+2. Build a compact surface/state map before styling: primary entry, adjacent
+   destinations, empty, offline, error, recovery, loading, and accessibility
+   variants that can materially change the composition.
+3. Stabilize the shared visual language first—semantic tokens, typography,
+   spacing, card/chrome ownership, icon language, and image roles—then let each
+   surface vary by task. Reusing a visual motif is not a reason to reuse the
+   same subject asset when two states communicate different ideas.
+4. Render one representative end-to-end slice with the real content and the
+   highest-risk non-happy state. Inspect the actual pixels and accessibility
+   tree, fix the dominant residual family, and repeat. Prefer one meaningful
+   correction per loop over simultaneous page-local tweaks.
+5. Re-run the exact project-native target (for example, the configured
+   Simulator/device) after every material UI pass. Source inspection predicts
+   drift; the runtime surface decides whether hierarchy, wrapping, safe areas,
+   overlays, and asset crops actually work together.
+6. Before handoff, traverse the neighboring surfaces and confirm that shared
+   changes did not create duplicated feedback, overlapping chrome, stale empty
+   states, or misleading platform-only messages.
+
+Use this path when the direction is settled and the host can render the real
+product. Skip or shorten it for a one-token fix, a purely structural change, an
+open-ended redesign that first needs direction work, or a target whose runtime
+lane is unavailable. In all cases, the claim remains bounded by the surfaces,
+states, and target evidence actually observed.
 
 ## 6. Final review and handoff
 

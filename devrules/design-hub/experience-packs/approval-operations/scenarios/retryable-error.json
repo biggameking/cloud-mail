@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "retryable-error",
+  "kind": "retryable-error",
+  "title": "Approval Operations: Retryable Error",
+  "surface": "review-queue",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Approval Operations — Executing",
+      "component": "review-queue"
+    },
+    {
+      "state": "failed",
+      "actor": "agent",
+      "statusText": "Approval Operations — Failed",
+      "component": "review-queue",
+      "action": "retry"
+    },
+    {
+      "state": "queued",
+      "actor": "system",
+      "statusText": "Approval Operations — Queued",
+      "component": "review-queue"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Change Request to Plan Authority",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "SUBMITTED",
+        "APPROVED",
+        "REJECTED",
+        "SUPERSEDED"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "requested_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "player-promise",
+        "scope",
+        "design",
+        "art",
+        "engine",
+        "platform",
+        "architecture",
+        "save-data",
+        "monetization",
+        "licence",
+        "budget",
+        "stage-gate",
+        "release"
+        ,"production-convergence"
+        ,"evidence-economy"
+      ]
+    },
+    "current_authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "signals", "automatic_threshold_used"],
+      "properties": {
+        "kind": {"enum": ["manual", "convergence-review", "evidence-budget-review"]},
+        "signals": {"type": "array", "items": {"type": "object"}},
+        "automatic_threshold_used": {"const": false}
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ChangeOption",
+        "type": "object",
+        "properties": {
+          "option_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pros": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cost": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "risk": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "option_id",
+          "description",
+          "pros",
+          "cons",
+          "cost",
+          "risk"
+        ]
+      },
+      "minItems": 1
+    },
+    "recommended_option": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "approval_required": {
+      "const": true
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "status",
+    "project_id",
+    "requested_by",
+    "domain",
+    "current_authority",
+    "problem",
+    "trigger",
+    "evidence_ids",
+    "options",
+    "recommended_option",
+    "impact",
+    "approval_required",
+    "decision",
+    "created_at"
+  ]
+}

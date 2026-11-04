@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "https://devrules.local/schemas/intelligence-kernel/decision-packet.schema.json",
+  "title": "DevRules Intelligence Kernel Decision Packet",
+  "required": ["schemaVersion", "decisionId", "createdAt", "engineVersion", "policyVersion", "activationLevel", "autonomyMode", "proposal", "systemSnapshot", "problemAssessment", "overlapAnalysis", "options", "hardGates", "decision", "routing", "validationContract", "opportunityLift", "learningHooks", "unknowns", "packetDigest"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "decisionId": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "engineVersion": { "type": "string" },
+    "policyVersion": { "type": "string" },
+    "activationLevel": { "enum": ["L0", "L1", "L2", "L3"] },
+    "autonomyMode": { "enum": ["advisory", "guarded", "bounded-autonomous"] },
+    "proposal": { "$ref": "feature-proposal.schema.json" },
+    "systemSnapshot": { "$ref": "system-snapshot.schema.json" },
+    "problemAssessment": { "type": "object" },
+    "overlapAnalysis": { "type": "object" },
+    "options": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+    "hardGates": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+    "decision": { "type": "object" },
+    "routing": { "type": "object" },
+    "validationContract": { "type": "object" },
+    "opportunityLift": { "type": "object" },
+    "learningHooks": { "type": "object" },
+    "unknowns": { "type": "array", "items": { "type": "object" } },
+    "packetDigest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  }
+}

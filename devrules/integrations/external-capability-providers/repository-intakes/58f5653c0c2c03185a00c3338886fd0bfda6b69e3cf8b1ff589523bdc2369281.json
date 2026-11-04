@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "recordType": "devrules-external-repository-intake",
+  "sourceId": "github:epicgames/lore",
+  "repository": "https://github.com/epicgames/lore",
+  "distribution": "universal",
+  "requestedUrls": [
+    "https://github.com/epicgames/lore"
+  ],
+  "disposition": "candidate",
+  "reason": "Optional single-writer pilot on disposable copies of large game source assets; preserve Git/Git LFS. Source review and independent helper tests are not runtime approval or measured project benefit.",
+  "reviews": [
+    {
+      "commit": "b1debb249efb99c80478adcef3a928ce7b2c8630",
+      "license": "MIT",
+      "evidenceRefs": [
+        "https://epicgames.github.io/lore/faq/",
+        "https://epicgames.github.io/lore/roadmap/",
+        "https://github.com/EpicGames/lore/blob/b1debb249efb99c80478adcef3a928ce7b2c8630/LICENSE",
+        "https://github.com/EpicGames/lore/releases/tag/v0.10.0"
+      ],
+      "capabilities": [
+        {
+          "capability": "game.assets.source-versioning.pilot",
+          "domains": [
+            "devrules",
+            "jax-skills"
+          ],
+          "platforms": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "useCases": [
+            "game.source-asset-pilot",
+            "game.source-asset-restore"
+          ],
+          "triggers": [
+            "Lore",
+            "large game assets",
+            "游戏资产版本",
+            "源资产版本"
+          ],
+          "excludedUseCases": [
+            "game.concurrent-binary-editing",
+            "game.runtime-asset-migration",
+            "game.vcs-replacement"
+          ],
+          "requiredProjectConstraints": [
+            "disposable-copy",
+            "git-primary",
+            "single-writer",
+            "source-assets-only"
+          ],
+          "excludedProjectConstraints": [
+            "concurrent-asset-writers",
+            "production-only-copy"
+          ],
+          "input": "A frozen disposable source-asset corpus with multiple real versions; original manifests and project-owned paired Git LFS comparison targets.",
+          "output": "Candidate restore/binding checks and paired evidence; no adoption, installation or game gate decision.",
+          "entrypoint": "biggameking/jax-skills:evaluations/lore-asset-pilot/README.md (PR #16); reviewed Lore v0.10.0 only.",
+          "mode": "bounded-adapter",
+          "steps": [
+            "Read the source pin, companion README and existing plan-game-production/integrate-game-production-tools owners.",
+            "Validate the exact local tool/source identity and allowed disposable target; retain Git/Git LFS and independent originals.",
+            "Prepare one single-writer source-asset trial using the pinned CLI help; no existing Lore adapter is allow-listed by this record.",
+            "Compare the same corpus, versions, cache and environment against correctly configured Git LFS; record unknown metrics as unmeasured.",
+            "Independently verify each restored version, fixed repository/revision binding, offline/backup recovery, engine import and rollback export.",
+            "Review measured benefit and total cost through existing project authority; retain Git if unsuitable and never infer adoption from fixtures."
+          ],
+          "verification": "Run the companion unittest suite, hash all restored files, inspect original paired logs and complete exact local checks. Lock enforcement and real-project savings remain unverified.",
+          "fallback": "Keep the original Git/Git LFS workflow and independent originals. Stop the isolated pilot; export and hash-check copies before any task-owned cleanup.",
+          "evidenceRefs": [
+            "delivery/changes/lore-source-asset-pilot/report.md",
+            "https://github.com/biggameking/jax-skills/pull/16"
+          ]
+        }
+      ]
+    }
+  ],
+  "providerRefs": [],
+  "createdAt": "2026-09-22T00:00:00.000Z",
+  "updatedAt": "2026-09-22T00:00:00.000Z",
+  "digest": "sha256:e53314c45d5bd27f24e922d76f97e6f308670235dca000279bfca2f7e3afa9f5"
+}

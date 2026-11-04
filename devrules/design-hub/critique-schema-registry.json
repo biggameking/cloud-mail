@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-review-contract-registry",
+  "capabilities": [
+    "design.critique@1",
+    "design.pairwise-preference@1"
+  ],
+  "contracts": [
+    {"kind":"critic-registry","template":"design-hub/critic-registry.json"},
+    {"kind":"candidate-evidence-bundle","template":"templates/design-hub/candidate-evidence-bundle.template.json"},
+    {"kind":"candidate-evidence-verification","template":"templates/design-hub/candidate-evidence-verification.template.json"},
+    {"kind":"critique-request","template":"templates/design-hub/critique-request.template.json"},
+    {"kind":"critic-observation-set","template":"templates/design-hub/critic-observation-set.template.json"},
+    {"kind":"evidence-bound-critique-bundle","template":"templates/design-hub/evidence-bound-critique-bundle.template.json"},
+    {"kind":"pairwise-comparison-request","template":"templates/design-hub/pairwise-comparison-request.template.json"},
+    {"kind":"blind-pairwise-board","template":"templates/design-hub/blind-pairwise-board.template.json"},
+    {"kind":"pairwise-decision-input","template":"templates/design-hub/pairwise-decision-input.template.json"},
+    {"kind":"pairwise-decision-receipt","template":"templates/design-hub/pairwise-decision-receipt.template.json"},
+    {"kind":"repair-cycle-plan","template":"templates/design-hub/repair-cycle-plan.template.json"},
+    {"kind":"review-workspace-receipt","template":"templates/design-hub/review-workspace-receipt.template.json"}
+  ],
+  "strictness": {
+    "unknownFields": "reject",
+    "artifactBytes": "verified-before-observation",
+    "screenshotFormat": "valid-png-with-crc",
+    "scalarAestheticScore": "forbidden",
+    "criticDimensions": "role-authorized-only",
+    "criticVetoClasses": "role-authorized-only",
+    "criticalVeto": "non-overridable",
+    "generatorSoleEvaluator": "forbidden",
+    "contradictions": "preserve",
+    "visualUnavailable": "not-observed",
+    "blindPairwise": "required",
+    "blindOrder": "immutable-review-digest-derived",
+    "tieAndRejectBoth": "required",
+    "preferencePersistence": "forbidden-phase-4",
+    "projectWrites": "forbidden",
+    "authorityPromotion": "forbidden",
+    "workspace": "device-private-only"
+  }
+}

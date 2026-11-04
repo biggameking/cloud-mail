@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0.0",
+  "authority": "operational_projection_only",
+  "project_id": "example-game",
+  "state": "WAITING_FOR_PLAN",
+  "previous_state": "UNINITIALIZED",
+  "plan_handoff_id": "",
+  "plan_baseline_hash": "",
+  "projected_stage": "",
+  "projected_milestone_id": "",
+  "active_task_ids": [],
+  "blocked_task_ids": [],
+  "build": {"git_sha": "", "branch": "", "dirty": false, "artifact_id": "", "engine_version": ""},
+  "next_safe_action": "Obtain and ingest a valid handoff from plan-game-production.",
+  "pause_reason": "",
+  "incident_id": null,
+  "last_event_seq": 0,
+  "last_snapshot_id": null,
+  "updated_at": "2026-08-21T00:00:00Z"
+}

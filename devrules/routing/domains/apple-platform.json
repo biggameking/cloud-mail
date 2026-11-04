@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "id": "apple-platform",
+  "description": "Apple application architecture, Swift/Xcode, Simulator, previews, accounts, and packaging diagnostics.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 9,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ios-account-data-model-gate",
+      "event": "ios_account_data_model_decision",
+      "when": "An iOS/iPadOS task introduces or materially changes persistence, iCloud/CloudKit, Sign in with Apple/Google, email login, data ownership, primary keys, collaboration, account recovery, deletion, migration, or another persistent user-data boundary, and the affected decision is missing or stale. A new app without evidence of such a boundary does not preload this workflow; its lifecycle or Apple coordinator may route here after intake discovers one.",
+      "promptPatterns": [
+        "CloudKit|iCloud",
+        "Sign in with (Apple|Google)",
+        "SwiftData|Core ?Data",
+        "(account|login|登录|账号|账户).*(ios|iphone|ipad|app)|((ios|iphone|ipad|app).*(account|login|登录|账号|账户))",
+        "数据归属|data ownership",
+        "(?=[\\s\\S]*(?:Apple|苹果|iOS|iPadOS|iPhone|iPad|SwiftUI))(?=[\\s\\S]*(?:persistence|persistent data|local storage|sync|collaboration|account recovery|data migration|data deletion|持久化|本地存储|同步|协作|账号恢复|账户恢复|数据迁移|数据删除))"
+      ],
+      "pathPatterns": [
+        "**/*.xcdatamodeld/**",
+        "**/Persistence*.swift",
+        "**/*.entitlements"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/ios-account-data-model.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/ios-account-data-architecture.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/ios-account-data-decision.md",
+          "activation": "always"
+        },
+        {
+          "target": "project-local approved iOS account/data decision artifact when present, using the single-app path or applicable app-id path",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.data-decision-artifact-when-present-using-the-single-app-path-or-applicable-app-id-path",
+            "equals": true
+          }
+        },
+        {
+          "target": "devrules/templates/sync/local-first-sync.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.local-first-sync",
+            "equals": true
+          },
+          "note": "devrules/templates/sync/local-first-sync.md when local-first or iCloud sync is selected"
+        },
+        {
+          "target": "devrules/templates/auth/auth-session.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.auth-session",
+            "equals": true
+          },
+          "note": "devrules/templates/auth/auth-session.md when any Apple, Google, email, or other app login/authentication is in scope"
+        },
+        {
+          "target": "devrules/workflows/product-architecture-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.product-architecture-review",
+            "equals": true
+          },
+          "note": "devrules/workflows/product-architecture-review.md when starting a new app or changing broad product ownership"
+        },
+        {
+          "target": "devrules/workflows/production-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.production-change",
+            "equals": true
+          },
+          "note": "devrules/workflows/production-change.md when a released app changes identity lane or persistent ownership"
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "ios-account-data-architecture.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "product-architecture-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.product-architecture-review",
+            "equals": true
+          },
+          "note": "product-architecture-review.md when starting a new app or changing broad product ownership"
+        },
+        {
+          "target": "architecture-change-review.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.architecture-change-review",
+            "equals": true
+          },
+          "note": "architecture-change-review.md when an existing implementation boundary changes"
+        },
+        {
+          "target": "production-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-account-data-model-gate.production-change",
+            "equals": true
+          },
+          "note": "production-change.md when a released app changes identity lane or persistent ownership"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 10,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "revenuecat-apple-suitability-decision",
+      "routingPriority": 390,
+      "event": "apple_app_revenuecat_suitability_decision",
+      "when": "An Apple app introduces, evaluates, or materially changes subscriptions, in-app purchases, paywalls, digital-goods monetization, cross-platform entitlements, or RevenueCat usage and lacks a current suitability decision. A generic new-app request does not preload this provider-specific workflow; its lifecycle or Apple coordinator routes here after product intake discovers a relevant commercial boundary.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:Apple|苹果|iOS|iPadOS|macOS|watchOS|tvOS|visionOS|SwiftUI))(?=[\\s\\S]*(?:commercial model|monetization|subscription|IAP|in-app purchase|paywall|digital goods|cross-platform entitlement|商业化|变现|订阅|内购|付费墙|数字商品|跨平台权益))",
+        "(?:RevenueCat).*(?:suitability|decision|evaluate|adopt|remove|适用|决策|评估|接入|移除)|(?:suitability|decision|evaluate|适用|决策|评估).*(?:RevenueCat)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/revenuecat-integration.md",
+          "activation": "always"
+        },
+        {
+          "target": "project-local RevenueCat suitability decision when present",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.revenuecat-apple-suitability-decision.project-decision-when-present",
+            "equals": true
+          },
+          "note": "Use the current project decision to avoid repeating the gate when assumptions are unchanged"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "revenuecat-integration.md",
+          "activation": "always",
+          "primary": true,
+          "note": "Run only the Apple default and suitability gate unless the selected lane and current request activate RevenueCat integration"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 12,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ios-build-error-triage",
+      "routingPriority": 500,
+      "event": "ios_build_or_canvas_build_failure",
+      "when": "An iOS, iPadOS, Catalyst, simulator, Xcode Canvas, package resolution, dependency scanning, module resolution, SDK, or signing build failure appears.",
+      "promptPatterns": [
+        "(build|编译|构建).*(fail|error|失败|报错)",
+        "xcodebuild.*(fail|error)",
+        "(?:Xcode|xcodebuild|build|构建|编译).*(?:stuck|hang|hung|freeze|卡住|卡死|挂起|无响应)",
+        "SwiftPM|package resolution|dependency scanning",
+        "(?:codesign|CodeSign|provisioning|signing).*(?:fail|error|失败|报错)"
+      ],
+      "commandPatterns": [
+        "xcodebuild"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/ios-build-error-triage.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.debug-root-cause",
+            "equals": true
+          },
+          "note": "devrules/workflows/debug-root-cause.md after the primary triage workflow when broader root-cause analysis is needed"
+        },
+        {
+          "target": "devrules/workflows/ios-live-preview-ui-iteration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.ios-live-preview-ui-iteration",
+            "equals": true
+          },
+          "note": "devrules/workflows/ios-live-preview-ui-iteration.md when Canvas or live-preview behavior is involved"
+        },
+        {
+          "target": "devrules/workflows/macos-credential-prompts.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.macos-credential-prompts",
+            "equals": true
+          },
+          "note": "devrules/workflows/macos-credential-prompts.md when signing, Keychain, password, or Apple credential prompts are involved"
+        },
+        {
+          "target": "devrules/workflows/apple-developer-api-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.apple-developer-api-automation",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-developer-api-automation.md only after local gates prove provider-side signing or provisioning state must be read or changed"
+        },
+        {
+          "target": "nearest README anchors for the app target, package manifest, lockfile, and build scripts",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.ios-build-error-triage.nearest-readme-anchors-for-the-app-target-package-manifest-lockfile-and-build-scripts",
+            "equals": true
+          }
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "ios-build-error-triage.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.debug-root-cause",
+            "equals": true
+          },
+          "note": "debug-root-cause.md after ios-build-error-triage.md when broader root-cause analysis is needed"
+        },
+        {
+          "target": "ios-live-preview-ui-iteration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.ios-live-preview-ui-iteration",
+            "equals": true
+          },
+          "note": "ios-live-preview-ui-iteration.md when Canvas or live-preview behavior is involved"
+        },
+        {
+          "target": "macos-credential-prompts.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.macos-credential-prompts",
+            "equals": true
+          },
+          "note": "macos-credential-prompts.md when signing or credential prompts are involved"
+        },
+        {
+          "target": "apple-developer-api-automation.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-build-error-triage.apple-developer-api-automation",
+            "equals": true
+          },
+          "note": "apple-developer-api-automation.md only after local gates prove provider-side signing or provisioning state must be read or changed"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 13,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ios-xcode-verification",
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredEvidence": [
+          {
+            "id": "apple-stage-proof",
+            "description": "For each changed acceptance criterion, the verification stage selected under docs/apple-verification-stages.md (host test, Simulator build or test, or a bounded device session) ran against the changed target with a recorded command or test receipt; a build alone does not prove changed runtime behavior.",
+            "requiredAt": "before_completion",
+            "proofKinds": [
+              "test-receipt",
+              "command-receipt"
+            ]
+          }
+        ]
+      },
+      "routingPriority": 360,
+      "event": "ios_xcode_local_verification",
+      "when": "An iOS/Xcode task needs local build or test evidence on a Simulator.",
+      "promptPatterns": [
+        "xcodebuild|XCTest|UI ?test",
+        "(ios|iphone|ipad|swift).*(test|build|测试|构建|编译)",
+        "(?=[\\s\\S]*(?:\\biOS\\b|\\biPhone\\b|\\biPad\\b|SwiftUI|苹果应用))(?=[\\s\\S]*(?:开发|新增|添加|实现|加.{0,12}功能|implement|add.{0,30}feature))"
+      ],
+      "pathPatterns": [
+        "**/*.xcodeproj/**",
+        "**/*.xcworkspace/**",
+        "**/*.{swift,m,mm,metal}"
+      ],
+      "commandPatterns": [
+        "xcodebuild (test|build-for-testing|test-without-building)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/ios-xcode-verification.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/decision-threshold-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/device-resource-safety.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/ios-simulator-ownership.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-xcode-verification.ios-simulator-ownership",
+            "equals": true
+          },
+          "note": "devrules/rules/ios-simulator-ownership.md when a Simulator is used"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/ios-simulator-profile.mjs ensure --repo . --apply --json when the project profile or its exact local Simulator is missing and identities are unambiguous",
+        "node devrules/scripts/ios-simulator-profile.mjs --profile devrules/memory/ios-simulator-device-profile.json before persistent Simulator mutation",
+        "node devrules/scripts/xcode-verification-plan.mjs with explicit container, scheme, UDID, DerivedData, tier, focused test targets, project/task/attempt identity, execution-lane admission, and task-artifact lifecycle identifiers/budget",
+        "one build-for-testing followed by reusable test-without-building batches"
+      ],
+      "workflows": [
+        {
+          "target": "ios-xcode-verification.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "ios-simulator-handoff.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-xcode-verification.ios-simulator-handoff",
+            "equals": true
+          },
+          "note": "ios-simulator-handoff.md when UI tests or visible Simulator control are required"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 54,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ios-physical-device-testing",
+      "routingPriority": 520,
+      "event": "ios_physical_device_testing",
+      "when": "An iOS or iPadOS task requires real-device compatibility, one-time device bootstrap, unattended XCTest or TestFlight mirroring, exact-candidate device evidence, or a physical-device receipt.",
+      "promptPatterns": [
+        "真机|实体设备|physical device|real device",
+        "iPhone Mirroring|iPhone 镜像|Authenticate Automatically",
+        "(TestFlight|XCTest|xcodebuild).*(iPhone|iPad|device|设备|无人值守)",
+        "(?:iPhone|iPad).*(?:physical|real device|on-device|真机|实体设备).*(?:test|测试|自动化|unattended)|(?:Developer Mode|开发者模式).*(?:test|测试|自动化|unattended)"
+      ],
+      "pathPatterns": [
+        "**/docs/testflight/device-sessions/**",
+        "**/ios-physical-device-test*.json"
+      ],
+      "commandPatterns": [
+        "xcodebuild.*platform=iOS,id=",
+        "devicectl device info details",
+        "apple physical-device audit",
+        "apple testflight record-qa.*--receipt"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/ios-physical-device-testing.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/ios-xcode-verification.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-physical-device-testing.xctest",
+            "equals": true
+          },
+          "note": "devrules/workflows/ios-xcode-verification.md when direct XCTest is selected"
+        },
+        {
+          "target": "devrules/workflows/apple-testflight-release-control.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-physical-device-testing.testflight",
+            "equals": true
+          },
+          "note": "devrules/workflows/apple-testflight-release-control.md for an exact distributed TestFlight Build"
+        },
+        {
+          "target": "devrules/rules/decision-threshold-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/device-resource-safety.md",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "devrules apple physical-device audit --repo <repo> --receipt <repo-relative-path> --stage compatibility|session|candidate --json",
+        "node devrules/scripts/xcode-verification-plan.mjs with --destination physical, exact runtime-only UDID, task identity, execution-lane admission, and task-artifact lifecycle when XCTest is selected",
+        "devrules apple testflight record-qa --repo <repo> --receipt <repo-relative-path> after the candidate receipt passes"
+      ],
+      "workflows": [
+        {
+          "target": "ios-physical-device-testing.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "ios-xcode-verification.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-physical-device-testing.xctest",
+            "equals": true
+          },
+          "note": "ios-xcode-verification.md for direct XCTest"
+        },
+        {
+          "target": "apple-testflight-release-control.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-physical-device-testing.testflight",
+            "equals": true
+          },
+          "note": "apple-testflight-release-control.md for TestFlight candidate QA"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 62,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Coordinates local TestFlight state with Apple Developer/App Store Connect identity, Build assignment, tester membership, and invitation readback.",
+      "requires": [
+        {
+          "id": "apple-developer-api-automation",
+          "domain": "developer-services"
+        }
+      ],
+      "id": "apple-testflight-release-control",
+      "excludedOutcomeModes": ["read_only"],
+      "routingPriority": 625,
+      "event": "apple_testflight_build_iteration_or_candidate_control",
+      "when": "An Apple application has passed or is evaluating Beta Entry, is preparing or iterating Internal or External TestFlight Builds, is recording exact-Build distribution/device QA, or is selecting one tested Build as the formal release candidate. Pure product development before Beta Entry and App Store materials/submission/public release remain outside this coordinator.",
+      "promptPatterns": [
+        "(?:upload|distribute|assign|invite|iterate|promote|including|create|上传|分发|指派|邀请|迭代|验收|选择|准备|完成|开展|进行|启动|交付|创建|发送)[^。！？；;\\n]{0,60}(?:TestFlight|Internal Beta|External Beta|内测|公测)",
+        "(?:TestFlight|Internal Beta|External Beta|内测|公测)[^。！？；;\\n]{0,36}(?:Build\\s*[0-9]+|上传|分发|邀请|版本迭代|缺陷回归|真机验收|候选选择|candidate selection|device QA)",
+        "(?:Beta Entry|测试准入|内测准入).*(?:Apple|iOS|iPadOS|macOS|TestFlight)|(?:Apple|iOS|iPadOS|macOS|TestFlight).*(?:Beta Entry|测试准入|内测准入)",
+        "(?:TestFlight|内测).*(?:Build [0-9]+|版本迭代|缺陷回归|device QA|真机验收|候选选择)"
+      ],
+      "pathPatterns": [
+        "**/docs/testflight/state.json",
+        "**/docs/testflight/builds/**",
+        "**/docs/testflight/device-sessions/**"
+      ],
+      "commandPatterns": [
+        "devrules apple testflight",
+        "apple testflight (?:init-current|prepare-build|record-distribution|record-qa|promote|approve|audit|status)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/agent-access-mode-authorization.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/apple-testflight-release-control.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/product-development-lifecycle.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-testflight-release-control.beta-entry",
+            "equals": true
+          },
+          "note": "for the Beta Entry Gate before a product's first Internal Build"
+        },
+        {
+          "target": "devrules/templates/ops/testflight-packaging.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-testflight-release-control.packaging-or-upload",
+            "equals": true
+          },
+          "note": "for archive, exact-IPA validation, upload, processing, or distribution"
+        },
+        {
+          "target": "devrules/workflows/apple-developer-api-automation.md",
+          "activation": "always",
+          "note": "mandatory provider identity, Build assignment, tester, invitation, and readback leaf"
+        },
+        {
+          "target": "devrules/workflows/ios-physical-device-testing.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-testflight-release-control.physical-device-qa",
+            "equals": true
+          },
+          "note": "for exact distributed Build device evidence"
+        }
+      ],
+      "run": [
+        "devrules apple testflight status --repo <repo> --json",
+        "devrules apple testflight audit --repo <repo> --stage registry|candidate|submission|release --json",
+        "devrules services inspect --root <workspace> --project <project-id> --provider apple --json",
+        "resolve the project Apple binding, processed Build, internal group/tester, Build assignment, and invitation state through apple-developer-api-automation.md before completion",
+        "use testflight-packaging.md only after Beta Entry/replacement-Build acceptance and exact upload authority"
+      ],
+      "workflows": [
+        {
+          "target": "apple-testflight-release-control.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "apple-developer-api-automation.md",
+          "activation": "always",
+          "note": "provider execution leaf; it returns exact target/Build/group/tester/invitation readback to TestFlight control"
+        },
+        {
+          "target": "ios-physical-device-testing.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.apple-testflight-release-control.physical-device-qa",
+            "equals": true
+          },
+          "note": "exact-Build device evidence leaf"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "release",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "decision_owner": "user",
+      "side_effects": "external",
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredActions": [
+          {
+            "id": "resolve-apple-testflight-target",
+            "description": "Read back the exact Apple account/team, App Store Connect app, Bundle ID, platform, and project binding before provider mutation.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "reconcile-internal-testflight-access",
+            "description": "Reuse or, when explicitly authorized for the current task, repair the project-scoped internal group, tester membership, Build assignment, and invitation.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "readback-testflight-invitation",
+            "description": "Read the exact Build, group, tester, and invitation state back after the provider operation; report a concrete blocker when it remains unresolved.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "apple-testflight-target-readback",
+            "description": "Fresh provider identity/readback receipt for the exact account, app, Bundle ID, platform, and project binding.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "internal-group-build-readback",
+            "description": "Fresh readback proving the processed Build and its selected internal-group assignment or automatic-distribution state.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "internal-tester-invitation-readback",
+            "description": "Fresh readback proving tester membership and final invitation state, including the concrete provider reason when blocked.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      }
+    },
+    {
+      "order": 16,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "macos-credential-prompts",
+      "routingPriority": 450,
+      "event": "macos_credential_or_security_prompt",
+      "when": "A task may trigger, or the user reports, macOS Keychain, signing private-key, password, Allow/Deny, Always Allow, sudo, or privacy/security dialogs.",
+      "promptPatterns": [
+        "Keychain|钥匙串",
+        "^(?![\\s\\S]*(?:Windows|Android|安卓))(?=[\\s\\S]*(?:macOS|Mac|苹果系统|codesign|notari[sz](?:e|ation)|公证|打包|packag(?:e|ing)))(?=[\\s\\S]*(?:codesign|code sign|notari[sz](?:e|ation)|公证|签名|signing|签署))(?=[\\s\\S]*(?:Keychain|password|prompt|dialog|hang|stuck|钥匙串|密码|授权请求|凭证请求|Allow|弹窗|弹出|对话框|提示框|框|卡住))",
+        "(?=[\\s\\S]*(?:macOS|Mac|苹果系统|Keychain|钥匙串))(?=[\\s\\S]*(?:codesign|code sign|notari[sz](?:e|ation)|公证|签名|signing|签署))(?=[\\s\\S]*(?:Keychain|password|prompt|dialog|hang|stuck|钥匙串|密码|授权请求|凭证请求|弹窗|弹出|提示框|框|卡住))",
+        "User interaction is not allowed|errSecInternalComponent|CSSMERR",
+        "(?=[\\s\\S]*(?:macOS|Mac|苹果系统))(?=[\\s\\S]*(?:password|密码|授权|Allow))(?=[\\s\\S]*(?:prompt|dialog|弹窗|弹出|提示框|框))",
+        "\\bsudo\\b"
+      ],
+      "commandPatterns": [
+        "\\bsecurity \\b",
+        "codesign",
+        "\\bsudo\\b",
+        "xcodebuild.*(archive|export)",
+        "notarytool"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/macos-credential-prompts.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/script-governance.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/security/local-security.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.macos-credential-prompts.local-security",
+            "equals": true
+          },
+          "note": "devrules/templates/security/local-security.md when designing product credential storage"
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "macos-credential-prompts.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 50,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ios-simulator-ownership-handoff",
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredEvidence": [
+          {
+            "id": "simulator-landmark-observation",
+            "description": "The exact built app was installed through the canonical install lane on the owned simulator UDID and the intended product landmark (for a feature change, the changed behavior) was observed after the stability interval; process launch alone is not evidence.",
+            "requiredAt": "before_completion",
+            "proofKinds": [
+              "observation",
+              "command-receipt"
+            ]
+          }
+        ]
+      },
+      "event": "ios_simulator_foreground_or_handoff",
+      "when": "An Agent opens, switches, launches, visually verifies, or hands off an iOS Simulator; an External Display window appears; or multiple projects, UI tests, or workers may contend for the Simulator foreground.",
+      "promptPatterns": [
+        "[Ss]imulator|模拟器",
+        "External Display"
+      ],
+      "commandPatterns": [
+        "simctl"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/ios-simulator-ownership.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/ios-simulator-handoff.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-simulator-ownership-handoff.debug-root-cause",
+            "equals": true
+          },
+          "note": "devrules/workflows/debug-root-cause.md when the wrong window or repeated focus change is already occurring"
+        },
+        {
+          "target": "devrules/workflows/idle-resource-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-simulator-ownership-handoff.idle-resource-maintenance",
+            "equals": true
+          },
+          "note": "devrules/workflows/idle-resource-maintenance.md when Booted count exceeds the soft target with sustained pressure/lag, or a resource-constrained pending Simulator/test launch requires preflight"
+        }
+      ],
+      "run": [
+        "before a resource-constrained pending Simulator/test launch, reuse the project profile's existing exact device, run idle-resource status/process/lease and pressure preflight, apply only safe authorized actions, then pause the current task's pending testing phase if pressure or ownership/profile gates remain unresolved; count alone is report-only and never authorizes cross-task interruption"
+      ],
+      "workflows": [
+        {
+          "target": "ios-simulator-handoff.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "idle-resource-maintenance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-simulator-ownership-handoff.idle-resource-maintenance",
+            "equals": true
+          },
+          "note": "idle-resource-maintenance.md when Booted count exceeds the soft target with sustained pressure/lag, or a resource-constrained pending Simulator/test launch requires preflight"
+        },
+        {
+          "target": "debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-simulator-ownership-handoff.debug-root-cause",
+            "equals": true
+          },
+          "note": "debug-root-cause.md when the wrong window or repeated focus change is already occurring"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 18,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ios-live-preview-ui-iteration",
+      "event": "ios_ui_or_live_preview_work",
+      "when": "An iOS app task involves UI changes, frontend interactions, live preview, hot reload, Xcode Canvas, Storybook/Widgetbook/catalog previews, simulator-preview mismatch, or iPhone/iPad visual verification.",
+      "promptPatterns": [
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览|HTML Canvas|Canvas API|游戏画布))[\\s\\S]*(?:Xcode Canvas|live preview|hot reload|热重载|Canvas|画布)",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:ios|iphone|ipad|swiftui|uikit|xcode|interface builder|苹果应用))(?=[\\s\\S]*(?:preview|预览|Canvas|画布))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*(?:iterate|adjust|tweak|change|update|add|fix))(?=[\\s\\S]*(?:layout|spacing|padding|margin|button|color|font|text|interaction|screen|component|UI|view))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*\\b(?:layout|spacing|padding|margin|button|color|font|text|interaction|screen|component|UI|view)\\b)(?=[\\s\\S]*\\b(?:iterate|adjust|tweak|change|update|add|fix|confirm|preview)\\b)",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*(?:迭代|调整|修改|改|新增|添加|修复))(?=[\\s\\S]*(?:界面|页面|样式|视觉|布局|间距|边距|按钮|颜色|字体|字号|文案|交互|点击|视图|组件|屏幕))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))(?=[\\s\\S]*(?:iOS|iPhone|iPad|SwiftUI|UIKit|Xcode|Interface Builder|苹果应用))(?=[\\s\\S]*(?:设置页|界面|页面|样式|视觉|布局|间距|边距|按钮|颜色|字体|字号|文案|交互|点击|视图|组件|屏幕))(?=[\\s\\S]*(?:迭代|调整|调到|调成|修改|改|新增|添加|修复|确认|预览|看到效果))",
+        "^(?![\\s\\S]*(?:App Preview|应用预览视频|App 预览))[\\s\\S]*(?:SwiftUI|UIKit|iPhone|iPad).*(?:layout|spacing|button|interaction|screen|component|UI|view|布局|间距|按钮|交互|页面|组件|界面)"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/ios-live-preview-ui-iteration.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/ios-simulator-ownership.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-live-preview-ui-iteration.ios-simulator-ownership",
+            "equals": true
+          },
+          "note": "devrules/rules/ios-simulator-ownership.md when Simulator runtime verification or handoff is involved"
+        },
+        {
+          "target": "devrules/workflows/ios-simulator-handoff.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-live-preview-ui-iteration.ios-simulator-handoff",
+            "equals": true
+          },
+          "note": "devrules/workflows/ios-simulator-handoff.md when Simulator runtime verification or handoff is involved"
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        },
+        {
+          "target": "nearest README anchors for the iOS app root, screen, component, route, preview, story, or fixture files",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.ios-live-preview-ui-iteration.nearest-readme-anchors-for-the-ios-app-root-screen-component-route-preview-story-or-fixture-files",
+            "equals": true
+          }
+        }
+      ],
+      "run": [
+        "node devrules/scripts/ios-simulator-profile.mjs ensure --repo . --apply --json when the project profile or its exact local Simulator is missing and identities are unambiguous",
+        "node devrules/scripts/ios-simulator-profile.mjs --profile devrules/memory/ios-simulator-device-profile.json before persistent Simulator runtime verification"
+      ],
+      "workflows": [
+        {
+          "target": "ios-live-preview-ui-iteration.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "ios-simulator-handoff.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-live-preview-ui-iteration.ios-simulator-handoff",
+            "equals": true
+          },
+          "note": "ios-simulator-handoff.md when Simulator runtime verification or handoff is involved"
+        },
+        {
+          "target": "debug-root-cause.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-live-preview-ui-iteration.debug-root-cause",
+            "equals": true
+          },
+          "note": "debug-root-cause.md when preview, build, package, or hot-reload behavior fails"
+        },
+        {
+          "target": "design-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-live-preview-ui-iteration.design-change",
+            "equals": true
+          },
+          "note": "design-change.md when the task is a visual styling adjustment"
+        },
+        {
+          "target": "design-refactor-existing-project.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.ios-live-preview-ui-iteration.design-refactor-existing-project",
+            "equals": true
+          },
+          "note": "design-refactor-existing-project.md when the task is a broad existing-UI refactor"
+        }
+      ],
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 17,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "ios-simulator-authentication-state",
+      "event": "ios_simulator_authentication_state",
+      "when": "An iOS Simulator task signs in, preserves, refreshes, restores, migrates, clones, or diagnoses an app session, Apple Account, iCloud/CloudKit identity, Sign in with Apple identity, Keychain-backed session, or StoreKit Sandbox Apple Account.",
+      "promptPatterns": [
+        "([Ss]imulator|模拟器).*(Apple Account|Apple ID|iCloud|CloudKit|Sign in with Apple|登录|账号|账户|会话|认证|Keychain|钥匙串)",
+        "(Apple Account|Apple ID|iCloud|CloudKit|Sign in with Apple|登录|账号|账户|会话|认证|Keychain|钥匙串).*([Ss]imulator|模拟器)",
+        "(StoreKit|内购|订阅).*(Sandbox Apple Account|sandbox account|沙盒账号|沙盒账户)"
+      ],
+      "commandPatterns": [
+        "simctl\\s+(clone|keychain|install_app_data)"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/ios-simulator-ownership.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/workflows/ios-simulator-authentication-state.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/memory/ios-simulator-device-profile.json",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "node devrules/scripts/ios-simulator-profile.mjs --profile devrules/memory/ios-simulator-device-profile.json before authentication-sensitive Simulator mutation",
+        "reuse or refresh the exact app session first; require user presence for Apple Account first sign-in, two-factor authentication, consent, or recovery; never export or clone account tokens"
+      ],
+      "workflows": [
+        {
+          "target": "ios-simulator-authentication-state.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "ownership": "shared",
+      "governs": "device",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "devrules-design-production-adapter-contract-registry",
+  "capability": "design.project-compilation@1",
+  "contracts": [
+    {"kind":"production-adapter-registry","template":"design-hub/adapter-registry.json"},
+    {"kind":"production-adapter-descriptor","template":"templates/design-hub/production-adapter-descriptor.template.json"},
+    {"kind":"project-adapter-snapshot","template":"templates/design-hub/project-adapter-snapshot.template.json"},
+    {"kind":"project-compilation-request","template":"templates/design-hub/project-compilation-request.template.json"},
+    {"kind":"project-compilation-plan","template":"templates/design-hub/project-compilation-plan.template.json"},
+    {"kind":"project-compilation-receipt","template":"templates/design-hub/project-compilation-receipt.template.json"}
+  ],
+  "strictness": {
+    "unknownFields": "reject",
+    "selection": "project-native-first",
+    "structuredSourcePriority": "structured-before-pixels",
+    "externalAdoption": "explicit",
+    "install": "forbidden-cloud",
+    "execution": "forbidden-cloud",
+    "network": "forbidden-cloud",
+    "projectWrites": "forbidden-cloud",
+    "healthyStackMigration": "forbidden",
+    "designIntentOwner": "preserve",
+    "projectAuthorityOwner": "preserve",
+    "runtimeClaims": "local-evidence-required",
+    "generatedFiles": "owner-and-regeneration-required"
+  }
+}

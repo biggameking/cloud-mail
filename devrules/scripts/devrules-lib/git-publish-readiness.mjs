@@ -1,181 +1,32 @@
-import { execFile } from 'node:child_process';
-import fs from 'node:fs/promises';
+export { parseGitHubRemote } from './git-repository.mjs';
 import path from 'node:path';
-import { promisify } from 'node:util';
+import { readCarryOver } from './git-carry-over.mjs';
+import { pathExists } from './fs-actions.mjs';
+import { inspectGitRepository, isExactGitWorktree } from './git-repository.mjs';
+import { expectedRepositoryVisibility } from './project-publication-governance.mjs';
+import { loadRepoConfig } from './repo-config.mjs';
+import { TEMPLATE_SYNC_DIRS, TEMPLATE_SYNC_ROOT_FILES } from './repo-init-audit.mjs';
+import { changedByActions } from './template-auto-update-projects.mjs';
+import { templateAuthorityIssues } from './template-authority.mjs';
+import { syncTemplateRepository } from './template-sync.mjs';
+import { normalizePath, unique } from './git-publish-primitives.mjs';
+import { inspectBranches } from './git-publish-branches.mjs';
+import { normalizedCommitIdentity, inspectHosting } from './git-publish-host.mjs';
+export { inspectCommitIdentity, runGhWithTransportRetry, inspectGitHubHost } from './git-publish-host.mjs';
 
-import {
-  PROJECT_INVENTORY_RELATIVE_PATH,
-  loadDeveloperServiceAccounts,
-} from './developer-services-registry.mjs';
-import { validateDeveloperServicesProject } from './developer-services-validation.mjs';
-import { pathExists, readJson } from './fs-actions.mjs';
-import { inspectGitRepository, runGit } from './git-repository.mjs';
-
-const execFileAsync = promisify(execFile);
-const ACTIVE_BINDING_STATUSES = new Set(['active']);
 const SENSITIVE_FILE_PATTERN = /(^|\/)(\.env(?:\..+)?|[^/]+\.(?:key|pem|p12|pfx|jks|keystore)|credentials?(?:\.[^/]+)?)$/i;
+
 const GENERATED_SEGMENTS = new Set([
   '.build', '.gradle', '.next', '.nuxt', 'build', 'coverage', 'deriveddata',
   'dist', 'node_modules', 'out', 'target', 'temp', 'tmp',
 ]);
+
 const GENERATED_FILE_PATTERN = /(^|\/)(?:\.DS_Store|Thumbs\.db|[^/]+\.(?:log|swp|tmp))$/i;
-
-function normalizePath(value) {
-  return String(value || '').replace(/\\/g, '/');
-}
-
-function unique(values) {
-  return [...new Set(values.filter(Boolean))];
-}
 
 function isGeneratedPath(filePath) {
   const normalized = normalizePath(filePath);
   if (GENERATED_FILE_PATTERN.test(normalized)) return true;
   return normalized.split('/').some((segment) => GENERATED_SEGMENTS.has(segment.toLowerCase()));
-}
-
-export function parseGitHubRemote(remoteUrl) {
-  const value = String(remoteUrl || '').trim();
-  if (!value) return null;
-  let repositoryPath = '';
-  try {
-    const parsed = new URL(value);
-    if (parsed.hostname.toLowerCase() !== 'github.com') return null;
-    repositoryPath = parsed.pathname;
-  } catch {
-    const scpMatch = /^(?:[^@]+@)?github\.com:(.+)$/i.exec(value);
-    if (!scpMatch) return null;
-    repositoryPath = scpMatch[1];
-  }
-  const parts = repositoryPath.replace(/^\/+|\/+$/g, '').replace(/\.git$/i, '').split('/');
-  if (parts.length !== 2 || parts.some((part) => !part)) return null;
-  const [owner, repository] = parts;
-  return { host: 'github.com', owner, repository, nameWithOwner: `${owner}/${repository}` };
-}
-
-function parseBranchRows(output, remote = false) {
-  return String(output || '').split(/\r?\n/).filter(Boolean).map((line) => {
-    const [name, commit, upstream = '', worktreePath = '', symref = ''] = line.split('\t');
-    return {
-      name,
-      commit,
-      upstream,
-      worktreePath,
-      symref,
-      remote,
-    };
-  });
-}
-
-async function listBranches(repoPath) {
-  const format = '%(refname:short)%09%(objectname)%09%(upstream:short)%09%(worktreepath)%09%(symref)';
-  const [local, remote] = await Promise.all([
-    runGit(repoPath, ['for-each-ref', `--format=${format}`, 'refs/heads/']),
-    runGit(repoPath, ['for-each-ref', `--format=${format}`, 'refs/remotes/origin/']),
-  ]);
-  return {
-    local: parseBranchRows(local.stdout),
-    remote: parseBranchRows(remote.stdout, true).filter((branch) => !branch.symref),
-  };
-}
-
-async function resolveDefaultBranch(repoPath, branches, requested) {
-  if (requested) return String(requested).replace(/^origin\//, '');
-  const originHead = await runGit(
-    repoPath,
-    ['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'],
-    { allowFailure: true },
-  );
-  if (originHead.ok && originHead.stdout) return originHead.stdout.replace(/^origin\//, '');
-  if (branches.local.some((branch) => branch.name === 'main')) return 'main';
-  if (branches.local.some((branch) => branch.name === 'master')) return 'master';
-  return '';
-}
-
-async function isAncestor(repoPath, ancestor, descendant) {
-  const result = await runGit(
-    repoPath,
-    ['merge-base', '--is-ancestor', ancestor, descendant],
-    { allowFailure: true },
-  );
-  return result.ok;
-}
-
-async function divergence(repoPath, left, right) {
-  const result = await runGit(
-    repoPath,
-    ['rev-list', '--left-right', '--count', `${left}...${right}`],
-    { allowFailure: true },
-  );
-  if (!result.ok) return { available: false, ahead: 0, behind: 0 };
-  const [ahead, behind] = result.stdout.split(/\s+/).map(Number);
-  return {
-    available: true,
-    ahead: Number.isFinite(ahead) ? ahead : 0,
-    behind: Number.isFinite(behind) ? behind : 0,
-  };
-}
-
-function normalizeWipBranches(value) {
-  return new Set(String(value || '').split(',').map((item) => item.trim()).filter(Boolean));
-}
-
-async function inspectBranches(repoPath, repoState, options) {
-  const branches = await listBranches(repoPath);
-  const defaultBranch = await resolveDefaultBranch(repoPath, branches, options.defaultBranch);
-  const localDefault = branches.local.find((branch) => branch.name === defaultBranch) || null;
-  const remoteDefault = branches.remote.find((branch) => branch.name === `origin/${defaultBranch}`) || null;
-  const wipBranches = normalizeWipBranches(options.wipBranches);
-  const localNonDefault = [];
-  if (localDefault) {
-    for (const branch of branches.local.filter((item) => item.name !== defaultBranch)) {
-      const merged = await isAncestor(repoPath, branch.commit, localDefault.commit);
-      const activeWorktree = Boolean(branch.worktreePath);
-      localNonDefault.push({
-        ...branch,
-        merged,
-        disposition: activeWorktree || wipBranches.has(branch.name)
-          ? 'wip'
-          : merged ? 'cleanup' : 'unclassified',
-      });
-    }
-  }
-  const localWipNames = new Set(
-    localNonDefault.filter((branch) => branch.disposition === 'wip').map((branch) => branch.name),
-  );
-  const remoteNonDefault = [];
-  if (remoteDefault) {
-    for (const branch of branches.remote.filter((item) => item.name !== `origin/${defaultBranch}`)) {
-      const shortName = branch.name.replace(/^origin\//, '');
-      const mergedIntoRemoteDefault = await isAncestor(repoPath, branch.commit, remoteDefault.commit);
-      const mergedIntoLocalDefault = localDefault
-        ? await isAncestor(repoPath, branch.commit, localDefault.commit)
-        : false;
-      remoteNonDefault.push({
-        ...branch,
-        merged: mergedIntoLocalDefault,
-        mergedIntoRemoteDefault,
-        disposition: localWipNames.has(shortName) || wipBranches.has(shortName)
-          ? 'wip'
-          : mergedIntoRemoteDefault
-            ? 'cleanup'
-            : mergedIntoLocalDefault ? 'cleanup-after-push' : 'unclassified',
-      });
-    }
-  }
-  const remoteDivergence = localDefault && remoteDefault
-    ? await divergence(repoPath, localDefault.commit, remoteDefault.commit)
-    : { available: false, ahead: 0, behind: 0 };
-  return {
-    current: repoState.branch,
-    default: defaultBranch,
-    localDefault,
-    remoteDefault,
-    remoteDivergence,
-    localNonDefault,
-    remoteNonDefault,
-    declaredWipBranches: [...wipBranches].sort(),
-  };
 }
 
 async function inspectHygiene(repoPath, repoState) {
@@ -193,155 +44,95 @@ async function inspectHygiene(repoPath, repoState) {
   };
 }
 
-function identifierValue(binding, kinds) {
-  const wanted = new Set(kinds);
-  const identifier = (binding?.target?.identifiers || []).find((item) => wanted.has(item.kind));
-  return String(identifier?.value || '');
+const FRESHNESS_ADOPTED_MARKERS = [
+  'devrules/.template-sync.json',
+  'devrules/always-readme.md',
+  'devrules/manifest.json',
+];
+
+async function isFreshnessTargetAdopted(repo) {
+  if (!(await isExactGitWorktree(repo))) return false;
+  for (const rel of FRESHNESS_ADOPTED_MARKERS) {
+    if (!(await pathExists(path.join(repo, rel)))) return false;
+  }
+  return true;
 }
 
-function accountIdentityValues(account) {
-  return Object.values(account?.identity || {}).filter((value) => typeof value === 'string');
+function summarizeFreshnessActions(actions) {
+  return (actions || []).reduce((counts, action) => {
+    const key = String(action?.action || '');
+    if (key) counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {});
 }
 
-function expectedLogin(account, binding) {
-  const direct = account?.identity?.login || account?.identity?.userLogin || '';
-  if (direct) return String(direct);
-  for (const automation of binding?.automation || []) {
-    const login = (automation.expectedIdentity || []).find((item) => item.kind === 'login');
-    if (login?.value) return String(login.value);
-  }
-  return '';
-}
-
-async function loadProjectGitHubBinding(repoPath, accountsDir, github, templateBinding) {
-  const inventoryPath = path.join(repoPath, PROJECT_INVENTORY_RELATIVE_PATH);
-  const accountState = await loadDeveloperServiceAccounts(accountsDir);
-  let inventory = null;
-  let inventoryError = '';
-  if (await pathExists(inventoryPath)) {
-    try {
-      inventory = await readJson(inventoryPath);
-    } catch (error) {
-      inventoryError = error.message;
-    }
-  }
-  const accountRecords = new Map([...accountState.accountsByRef].map(([ref, value]) => [ref, value.record]));
-  const validation = inventory && !inventoryError
-    ? validateDeveloperServicesProject(inventory, { filePath: inventoryPath, accountsByRef: accountRecords })
-    : { errors: [], warnings: [] };
-  const bindings = (inventory?.serviceBindings || []).filter((binding) => (
-    binding.provider === 'github' && ACTIVE_BINDING_STATUSES.has(binding.status)
-  ));
-  const normalizedTarget = github.nameWithOwner.toLowerCase();
-  let binding = bindings.find((item) => (
-    identifierValue(item, ['repository', 'name-with-owner', 'github-repository']).toLowerCase() === normalizedTarget
-  )) || null;
-  let source = binding ? normalizePath(path.relative(repoPath, inventoryPath)) : '';
-  if (!binding && templateBinding?.provider === 'github'
-    && String(templateBinding.repository || '').toLowerCase() === normalizedTarget) {
-    binding = {
-      bindingId: 'shared-template-github-authority',
-      provider: 'github',
-      accountRef: templateBinding.accountRef,
-      status: 'active',
-      target: { identifiers: [{ kind: 'repository', value: templateBinding.repository }] },
-      automation: [],
-    };
-    source = 'template.json:gitHosting';
-  }
-  const account = binding ? accountRecords.get(binding.accountRef) || null : null;
-  const ownerMatches = accountIdentityValues(account)
-    .some((value) => value.toLowerCase() === github.owner.toLowerCase());
+function slimFreshnessSource(source) {
+  if (!source) return null;
   return {
-    inventoryPath: normalizePath(path.relative(repoPath, inventoryPath)),
-    inventoryPresent: Boolean(inventory),
-    inventoryError,
-    validationErrors: [...accountState.errors, ...validation.errors],
-    binding,
-    bindingSource: source,
-    account,
-    expectedLogin: expectedLogin(account, binding),
-    ownerMatches,
+    version: source.version || '',
+    revision: source.revision ?? null,
+    commit: source.commit || '',
+    tagName: source.tagName || '',
   };
 }
 
-async function runGh(args) {
+// Read-only devrules version freshness: is the project's recorded template
+// baseline behind the released template authority? Mirrors the convergence
+// planner (`syncTemplateRepository({apply:false})`) without writing or
+// inspecting the project's Git state, so it stays safe on a dirty pre-publish
+// worktree. Surfaced only as a `reviewReasons` signal, never a block.
+
+export async function inspectFreshness(repo, options = {}) {
+  const templateRoot = options.templateRoot ? path.resolve(options.templateRoot) : '';
+  if (!templateRoot) return { status: 'skipped', reason: 'template-root-unavailable' };
+  if (path.resolve(repo) === templateRoot) return { status: 'skipped', reason: 'template-authority-repo' };
+  if (!(await isFreshnessTargetAdopted(repo))) {
+    return { status: 'not-adopted', reason: 'missing-template-sync-baseline-or-markers' };
+  }
+  const fetch = options.fetch === true;
   try {
-    const result = await execFileAsync('gh', args, {
-      encoding: 'utf8',
-      env: { ...process.env, GH_PROMPT_DISABLED: '1', GIT_TERMINAL_PROMPT: '0' },
-      maxBuffer: 1024 * 1024,
-      timeout: 30_000,
-      windowsHide: true,
+    const plan = await syncTemplateRepository({
+      repoPath: repo,
+      templateRoot,
+      directoryNames: TEMPLATE_SYNC_DIRS,
+      rootFiles: TEMPLATE_SYNC_ROOT_FILES,
+      apply: false,
+      verifyRemoteTag: fetch,
     });
-    return { ok: true, stdout: result.stdout.trim(), stderr: result.stderr.trim() };
-  } catch (error) {
+    const source = plan.source || null;
+    const authorityIssues = templateAuthorityIssues(source, {
+      mode: 'runtime',
+      remoteVerificationRequested: fetch,
+      fetchFailed: fetch && source?.remoteFetchOk === false,
+    });
+    if (plan.globalBlocked || (plan.transitionErrors || []).length > 0
+        || !source?.authoritative || authorityIssues.length > 0) {
+      return {
+        status: 'indeterminate',
+        reason: 'template-authority-not-verifiable',
+        behindCounts: summarizeFreshnessActions(plan.actions),
+        source: slimFreshnessSource(source),
+        previousSource: slimFreshnessSource(plan.previousSource),
+      };
+    }
+    const behindCounts = summarizeFreshnessActions(plan.actions);
+    const diverged = (plan.conflicts?.length || 0) > 0 || (plan.deferredModules?.length || 0) > 0;
+    const behind = changedByActions(behindCounts) || diverged;
     return {
-      ok: false,
-      stdout: String(error?.stdout || '').trim(),
-      stderr: String(error?.stderr || error?.message || '').trim(),
+      status: behind ? 'behind' : 'current',
+      behindCounts,
+      source: slimFreshnessSource(source),
+      previousSource: slimFreshnessSource(plan.previousSource),
+      reason: behind
+        ? 'released template authority is newer than the recorded project baseline'
+        : 'project baseline matches the released template authority',
     };
+  } catch (error) {
+    return { status: 'indeterminate', reason: `freshness-check-error: ${error?.message || 'unknown'}` };
   }
 }
 
-export async function inspectGitHubHost(github, enabled, ghRunner = runGh) {
-  if (!enabled) return { attempted: false, ok: false, login: '', repository: null, error: '' };
-  const [loginResult, repositoryResult] = await Promise.all([
-    ghRunner(['api', 'user', '--jq', '.login']),
-    ghRunner(['repo', 'view', github.nameWithOwner, '--json', 'nameWithOwner,visibility,defaultBranchRef']),
-  ]);
-  let repository = null;
-  if (repositoryResult.ok) {
-    try {
-      repository = JSON.parse(repositoryResult.stdout);
-    } catch {
-      repository = null;
-    }
-  }
-  let finalRepositoryResult = repositoryResult;
-  if (!repository) {
-    const restResult = await ghRunner(['api', `repos/${github.owner}/${github.repository}`]);
-    finalRepositoryResult = restResult;
-    if (restResult.ok) {
-      try {
-        const parsed = JSON.parse(restResult.stdout);
-        repository = {
-          nameWithOwner: parsed.full_name || '',
-          visibility: parsed.visibility || '',
-          defaultBranchRef: { name: parsed.default_branch || '' },
-        };
-      } catch {
-        repository = null;
-      }
-    }
-  }
-  return {
-    attempted: true,
-    ok: loginResult.ok && finalRepositoryResult.ok && Boolean(repository),
-    login: loginResult.ok ? loginResult.stdout : '',
-    repository,
-    error: unique([
-      loginResult.ok ? '' : loginResult.stderr,
-      finalRepositoryResult.ok ? '' : finalRepositoryResult.stderr,
-    ]).join('; '),
-  };
-}
-
-async function inspectHosting(repoPath, repoState, options) {
-  const github = parseGitHubRemote(repoState.remote);
-  if (!repoState.remote) return { kind: 'missing', github: null, binding: null, hostVerification: null };
-  if (!github) return { kind: 'other', github: null, binding: null, hostVerification: null };
-  const binding = await loadProjectGitHubBinding(
-    repoPath,
-    options.accountsDir,
-    github,
-    options.templateBinding,
-  );
-  const hostVerification = await inspectGitHubHost(github, options.verifyHost === true);
-  return { kind: 'github', github, binding, hostVerification };
-}
-
-function classifyReadiness(repoState, hygiene, branches, hosting) {
+function classifyReadiness(repoState, hygiene, branches, hosting, expectedVisibility, freshness) {
   const blockingReasons = [];
   const reviewReasons = [];
   const actions = [];
@@ -374,13 +165,22 @@ function classifyReadiness(repoState, hygiene, branches, hosting) {
   if (!branches.default || !branches.localDefault) {
     blockingReasons.push('local default branch could not be resolved');
     actions.push('configure or create the intended default branch before publication');
-  } else if (branches.current !== branches.default) {
+  } else if (branches.replicaBranch && !branches.replicaLocal) {
+    blockingReasons.push(`replica branch ${branches.replicaBranch} is not checked out locally`);
+    actions.push(`create or switch to the exact replica branch ${branches.replicaBranch} from the fetched remote default branch`);
+  } else if (branches.replicaBranch && branches.current !== branches.replicaBranch) {
+    blockingReasons.push(`current branch ${branches.current || 'DETACHED'} is not the declared replica branch ${branches.replicaBranch}`);
+    actions.push(`switch to the declared replica branch ${branches.replicaBranch} only after preserving and reviewing current work`);
+  } else if (!branches.replicaBranch && branches.current !== branches.default) {
     blockingReasons.push(`current branch ${branches.current || 'DETACHED'} is not default branch ${branches.default}`);
     actions.push('merge the verified completed branch into the default branch before pushing the final state');
   }
   if (!branches.remoteDefault) {
     blockingReasons.push('remote default branch is unavailable');
     actions.push('fetch the configured remote or create the private remote repository after selecting its account');
+  } else if (branches.localDefault && !branches.remoteDivergence.available) {
+    blockingReasons.push('default branch divergence is unavailable; remote history is unverified');
+    actions.push('resolve the Git history query failure and rerun readiness before publication');
   } else if (branches.remoteDivergence.behind > 0) {
     blockingReasons.push(`local default branch is behind remote by ${branches.remoteDivergence.behind} commit(s)`);
     actions.push('pull with fast-forward when possible; otherwise inspect and merge remote changes without discarding content');
@@ -388,6 +188,18 @@ function classifyReadiness(repoState, hygiene, branches, hosting) {
   if (branches.remoteDivergence.ahead > 0 && branches.remoteDivergence.behind > 0) {
     blockingReasons.push('local and remote default branches have diverged');
     actions.push('resolve the divergence through an explicit reviewed merge; never reset or force-push');
+  }
+  if (branches.replicaLocal && branches.replicaRemote && !branches.replicaDivergence.available) {
+    blockingReasons.push('replica branch divergence is unavailable; remote history is unverified');
+    actions.push('resolve the replica history query failure and rerun readiness before publication');
+  }
+  if (branches.replicaBranch && branches.replicaRemote && branches.replicaDivergence.behind > 0) {
+    blockingReasons.push(`local replica branch ${branches.replicaBranch} is behind its remote by ${branches.replicaDivergence.behind} commit(s)`);
+    actions.push('fetch and integrate the remote replica branch with a fast-forward when possible; otherwise review both sides before merging');
+  }
+  if (branches.replicaBranch && branches.replicaDivergence.ahead > 0 && branches.replicaDivergence.behind > 0) {
+    blockingReasons.push(`local and remote replica branch ${branches.replicaBranch} have diverged`);
+    actions.push('resolve replica-branch divergence through an explicit reviewed merge; never reset or force-push');
   }
   const localCleanup = branches.localNonDefault.filter((branch) => branch.disposition === 'cleanup');
   const remoteCleanup = branches.remoteNonDefault.filter((branch) => branch.disposition === 'cleanup');
@@ -410,9 +222,17 @@ function classifyReadiness(repoState, hygiene, branches, hosting) {
   }
   if (hosting.kind === 'missing') {
     blockingReasons.push('origin remote is missing');
-    actions.push('select the repository GitHub account, then create a private repository and configure origin');
+    actions.push(`select the repository GitHub account, then create a ${expectedVisibility} repository and configure origin`);
+  } else if (hosting.kind === 'ambiguous') {
+    blockingReasons.push(`origin remote has ${hosting.configuredOriginUrlCount} configured fetch URLs`);
+    actions.push('configure exactly one intended fetch URL for origin before publication');
+  } else if (hosting.kind === 'unavailable') {
+    blockingReasons.push('configured origin URL could not be read');
+    actions.push('repair the local origin configuration, then rerun publish-readiness');
   } else if (hosting.kind === 'github') {
-    const { binding, hostVerification, github } = hosting;
+    const {
+      binding, hostVerification, github, commitIdentity,
+    } = hosting;
     if (binding.inventoryError) blockingReasons.push(`GitHub inventory JSON is invalid: ${binding.inventoryError}`);
     if (binding.validationErrors.length > 0) {
       blockingReasons.push(`developer-service registry has ${binding.validationErrors.length} validation error(s)`);
@@ -424,6 +244,30 @@ function classifyReadiness(repoState, hygiene, branches, hosting) {
       blockingReasons.push(`GitHub account record ${binding.binding.accountRef} is missing`);
     } else if (!binding.ownerMatches) {
       blockingReasons.push(`GitHub account record ${binding.binding.accountRef} does not identify owner ${github.owner}`);
+    }
+    if (binding.binding && binding.account) {
+      const expectedCommitIdentity = normalizedCommitIdentity(binding.account.commitIdentity);
+      if (expectedVisibility === 'public'
+        && binding.account.assignment?.role !== 'open-source-publication') {
+        blockingReasons.push(
+          `public visibility requires the dedicated open-source publication account; ${binding.binding.accountRef} is not designated assignment.role=open-source-publication`,
+        );
+        actions.push(
+          `bind the repository to the user-designated open-source publication account, or keep publication.visibility private while preparing the open-source standard`,
+        );
+      }
+      if (!expectedCommitIdentity) {
+        reviewReasons.push(`GitHub account record ${binding.binding.accountRef} has no complete commitIdentity`);
+        actions.push(`record the expected Git commit user.name and user.email in ${binding.binding.accountRef} before relying on the commit identity gate`);
+      } else {
+        const actual = commitIdentity?.effective || { name: '', email: '' };
+        if (actual.name !== expectedCommitIdentity.name || actual.email !== expectedCommitIdentity.email) {
+          const actualLabel = `${actual.name || '<unset>'} <${actual.email || '<unset>'}>`;
+          const expectedLabel = `${expectedCommitIdentity.name} <${expectedCommitIdentity.email}>`;
+          blockingReasons.push(`local commit identity ${actualLabel} does not match binding ${binding.binding.accountRef} (expected ${expectedLabel})`);
+          actions.push(`set repository-local user.name and user.email to the commitIdentity recorded for ${binding.binding.accountRef}, then rerun publish-readiness`);
+        }
+      }
     }
     if (!hostVerification.attempted) {
       blockingReasons.push('GitHub authenticated identity and repository readback were not verified');
@@ -442,7 +286,20 @@ function classifyReadiness(repoState, hygiene, branches, hosting) {
       if (hostDefault && branches.default && hostDefault !== branches.default) {
         blockingReasons.push(`GitHub default branch ${hostDefault} does not match local default ${branches.default}`);
       }
+      const actualVisibility = String(hostVerification.repository?.visibility || '').toLowerCase();
+      if (actualVisibility && actualVisibility !== expectedVisibility) {
+        blockingReasons.push(`GitHub visibility ${actualVisibility} does not match configured ${expectedVisibility}`);
+      }
     }
+  }
+  if (freshness?.status === 'behind') {
+    const fromRev = freshness.previousSource?.revision ?? 'none';
+    const toRev = freshness.source?.revision ?? 'unknown';
+    reviewReasons.push(`devrules template baseline is behind the released authority (recorded revision ${fromRev} vs ${toRev})`);
+    actions.push('converge before publication: run `devrules repo checkpoint-template-sync --repo <repo>` (dry-run) then `--apply` to commit only shared/seed template bytes in a separate checkpoint, or `devrules repo sync-template --apply`; seed files are three-way merged and project/local bytes stay untouched');
+  } else if (freshness?.status === 'indeterminate') {
+    reviewReasons.push('devrules template freshness could not be verified against the released authority');
+    actions.push('run `devrules template status --fetch --json` and `devrules template release-audit`; ensure the runtime template is fetched and released, then rerun publish-readiness');
   }
   const status = blockingReasons.length > 0 ? 'blocked' : reviewReasons.length > 0 ? 'review' : 'ready';
   return {
@@ -456,7 +313,12 @@ function classifyReadiness(repoState, hygiene, branches, hosting) {
 
 export async function inspectGitPublishReadiness(repoPath, options = {}) {
   const repo = path.resolve(repoPath);
-  const repoState = await inspectGitRepository(repo, { fetch: options.fetch === true });
+  const { config } = await loadRepoConfig(repo);
+  const expectedVisibility = expectedRepositoryVisibility(config);
+  const repoState = await inspectGitRepository(repo, {
+    fetch: options.fetch === true,
+    fetchRemote: options.replicaBranch ? options.fetchRemote || 'origin' : '',
+  });
   if (!repoState.head) {
     return {
       schemaVersion: 1,
@@ -468,23 +330,40 @@ export async function inspectGitPublishReadiness(repoPath, options = {}) {
       reviewReasons: [],
       actions: repoState.actions || [],
       repository: repoState,
+      freshness: { status: 'skipped', reason: 'no-head' },
     };
   }
-  const [hygiene, branches, hosting] = await Promise.all([
+  const [hygiene, branches, hosting, freshness] = await Promise.all([
     inspectHygiene(repo, repoState),
     inspectBranches(repo, repoState, options),
     inspectHosting(repo, repoState, options),
+    inspectFreshness(repo, options),
   ]);
-  const readiness = classifyReadiness(repoState, hygiene, branches, hosting);
+  const readiness = classifyReadiness(repoState, hygiene, branches, hosting, expectedVisibility, freshness);
+  const carryOver = await readCarryOver(repo);
+  const pending = carryOver?.items.filter((item) => item.disposition !== 'released') || [];
+  if (pending.length) {
+    // Historical preservation does not determine current publication readiness.
+    // Release inclusion needs a published tag and cannot be a prerequisite to push.
+    readiness.actions.push('run repo carry-over --fetch; verify candidates and retain unfinished work explicitly');
+  }
   return {
     schemaVersion: 1,
     kind: 'devrules-git-publish-readiness',
     repo,
     ...readiness,
     repository: repoState,
+    publication: {
+      standard: config.publication.standard,
+      visibility: config.publication.visibility,
+      documentationLanguage: config.publication.documentationLanguage,
+      expectedVisibility,
+    },
     hygiene,
     branches,
     hosting,
+    freshness,
+    carryOver: { status: carryOver ? 'recorded' : 'not-observed', outstandingCount: pending.length, otherDevices: 'unknown', publicationBlocking: false },
     checkedAt: new Date().toISOString(),
   };
 }

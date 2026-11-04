@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "incident_id": "INC-EXAMPLE-001",
+  "project_id": "example-game",
+  "severity": "SEV2",
+  "status": "OPEN",
+  "title": "Example deterministic build failure",
+  "impact": "Representative capture cannot complete.",
+  "commander": "incident-commander",
+  "build": {
+    "git_sha": "",
+    "platform": "web"
+  },
+  "reproduction": [
+    "Run the capture command with seed 2247."
+  ],
+  "timeline": [
+    {
+      "at": "2026-08-21T07:46:58Z",
+      "actor": "runtime",
+      "event": "Incident created."
+    }
+  ],
+  "containment": [
+    "Pause new task claims."
+  ],
+  "root_cause": "",
+  "rejected_hypotheses": [],
+  "recovery_decision": "",
+  "verification_evidence_ids": [],
+  "lesson_ids": [],
+  "created_at": "2026-08-21T07:46:58Z",
+  "updated_at": "2026-08-21T07:46:58Z"
+}

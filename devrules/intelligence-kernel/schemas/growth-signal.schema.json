@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/intelligence-kernel/growth-signal.schema.json",
+  "title": "Intelligence Kernel Growth Signal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "signalId", "createdAt", "kind", "problemKey", "problem", "scope", "sourceOwner", "sourceRef", "contextKey", "evidence", "dedupeKey", "candidateOnly"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "signalId": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "kind": { "enum": ["manual", "legacy-evolution", "user-correction", "recurrence", "regression", "rollback", "rework", "cost-deviation", "quality-deviation", "unexpected-outcome", "validated-success"] },
+    "problemKey": { "type": "string" },
+    "problem": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "sourceOwner": { "type": "string", "minLength": 1 },
+    "sourceRef": { "type": "string", "minLength": 1 },
+    "contextKey": { "type": "string" },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "dedupeKey": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "candidateOnly": { "const": true }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "selectionAuthority": "advisory",
+    "routeBudgetMeaning": "context-injection-only",
+    "recoveryActivation": "anomaly-or-explicit",
+    "broadImpactHandling": "preserve-explicit-contracts"
+  },
+  "cases": [
+    {
+      "id": "domain-without-leaf",
+      "scenario": "matched-domain-without-leaf",
+      "query": {
+        "prompt": "深入规划分形路由纠错、跨领域横向探索、回退重选、自主判断和软引导"
+      },
+      "baseline": {
+        "matchedDomains": [
+          "devrules-system"
+        ],
+        "selectedNodes": [],
+        "excludedCandidates": []
+      },
+      "target": {
+        "assessment": "unresolved",
+        "phase2Candidates": [],
+        "mustSuggest": [
+          "devrules-system-change"
+        ],
+        "mustNotSuggest": []
+      }
+    },
+    {
+      "id": "cross-domain-route-budget",
+      "scenario": "cross-domain-with-budget-exclusion",
+      "query": {
+        "prompt": "修复已登录网站中的 Supabase 订阅支付回调错误。"
+      },
+      "baseline": {
+        "matchedDomains": [
+          "core-engineering",
+          "developer-services",
+          "browser-automation"
+        ],
+        "selectedNodes": [
+          "web-payment-integration",
+          "before-edit-route",
+          "failure-root-cause"
+        ],
+        "excludedCandidates": [
+          "codex-browser-automation-health",
+          "supabase-project-operations"
+        ]
+      },
+      "target": {
+      "assessment": "uncertain",
+        "phase2Candidates": [
+          "web-payment-integration",
+          "before-edit-route",
+          "failure-root-cause",
+          "codex-browser-automation-health",
+          "supabase-project-operations"
+        ],
+        "mustSuggest": [
+          "supabase-project-operations"
+        ],
+        "mustNotSuggest": []
+      }
+    },
+    {
+      "id": "prompt-path-conflict",
+      "scenario": "corroborated-cross-domain-evidence",
+      "query": {
+        "prompt": "Implement RevenueCat subscriptions for a web app.",
+        "relPaths": [
+          "Sources/App.swift"
+        ]
+      },
+      "baseline": {
+        "matchedDomains": [
+          "core-engineering",
+          "apple-platform",
+          "developer-services"
+        ],
+        "selectedNodes": [
+          "revenuecat-integration",
+          "ios-xcode-verification",
+          "before-edit-route"
+        ],
+        "excludedCandidates": []
+      },
+      "target": {
+      "assessment": "direct",
+        "phase2Candidates": [
+          "revenuecat-integration",
+          "ios-xcode-verification",
+          "before-edit-route"
+        ],
+        "mustSuggest": [
+          "revenuecat-integration",
+          "ios-xcode-verification"
+        ],
+        "mustNotSuggest": []
+      }
+    },
+    {
+      "id": "broad-impact-production",
+      "scenario": "explicit-broad-impact-contract",
+      "query": {
+        "prompt": "Apply a Production database schema migration with rollback and backup verification."
+      },
+      "baseline": {
+        "matchedDomains": [
+          "operations-release"
+        ],
+        "selectedNodes": [
+          "production-change-governance"
+        ],
+        "excludedCandidates": []
+      },
+      "target": {
+        "assessment": "direct",
+        "phase2Candidates": [
+          "production-change-governance"
+        ],
+        "mustSuggest": [
+          "production-change-governance"
+        ],
+        "mustNotSuggest": []
+      }
+    },
+    {
+      "id": "generic-answer-content-false-friend",
+      "scenario": "unresolved-with-negative-evidence",
+      "query": {
+        "prompt": "为普通博客改善问答内容结构。"
+      },
+      "baseline": {
+        "matchedDomains": [],
+        "selectedNodes": [],
+        "excludedCandidates": []
+      },
+      "target": {
+        "assessment": "unresolved",
+        "phase2Candidates": [],
+        "mustSuggest": [],
+        "mustNotSuggest": [
+          "apple-app-store-launch"
+        ]
+      }
+    },
+    {
+      "id": "rejected-primary-route",
+      "scenario": "agent-rejection-and-lateral-reselection",
+      "query": {
+        "prompt": "为网站做 AEO 与转化设计。",
+        "rejectedRoutes": [
+          {
+            "id": "landing-page",
+            "reason": "The task is not a landing page."
+          }
+        ]
+      },
+      "baseline": {
+        "matchedDomains": [
+          "product-design"
+        ],
+        "selectedNodes": [
+          "web-search-discoverability"
+        ],
+        "excludedCandidates": []
+      },
+      "target": {
+        "assessment": "direct",
+        "phase2Candidates": [
+          "web-search-discoverability"
+        ],
+        "mustSuggest": [
+          "ui-design-standards"
+        ],
+        "mustNotSuggest": [
+          "landing-page",
+          "apple-app-store-launch"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "game-development",
+  "description": "Game product planning, durable production operation, player-visible convergence, bounded implementation, external capability intake, 3D/content production, engine architecture, balance, playtests, saves, quality, export, release, and promotion preparation.",
+  "defaults": {
+    "kind": "workflow",
+    "impactScope": "local",
+    "requires": [],
+    "outputs": [
+      "selected primary target and applicable route guidance"
+    ],
+    "verification": [
+      "scripts/routing-architecture-selftest.mjs"
+    ]
+  },
+  "nodes": [
+    {
+      "order": 11,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "game-development",
+      "event": "game_development_work",
+      "when": "A task plans, operates, resumes, dispatches, implements, reviews, tests, tunes, profiles, recovers accepted work packages, packages, or releases a game; assesses a reusable game-production repository or 3D pipeline; or the repository contains a recognized Godot, Unity, or Unreal project marker.",
+      "promptPatterns": [
+        "\\bgame\\b|游戏|Godot|Unity|Unreal|gameplay|playtest|游戏制作|游戏生产|制作里程碑|执行队列|工作包|3D资产|三维资产|Blender.*游戏|游戏.*Blender"
+      ],
+      "pathPatterns": [
+        "**/project.godot",
+        "**/*.gd",
+        "**/*.tscn",
+        "**/*.tres",
+        "**/ProjectSettings/ProjectVersion.txt",
+        "**/*.uproject"
+      ],
+      "read": [
+        {
+          "target": "devrules/rules/game-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/templates/game/README.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/memory/project-profile.md",
+          "activation": "always"
+        },
+        {
+          "target": "nearest README anchor",
+          "activation": "explicit",
+          "condition": {
+            "fact": "route.game-development.nearest-readme-anchor",
+            "equals": true
+          }
+        }
+      ],
+      "run": [],
+      "workflows": [
+        {
+          "target": "game-source-of-truth.md",
+          "activation": "always",
+          "primary": true
+        },
+        {
+          "target": "game-preproduction.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-preproduction",
+            "equals": true
+          },
+          "note": "game-preproduction.md when defining vision, scope, pillars, prototype goals, or a vertical slice"
+        },
+        {
+          "target": "game-design-change.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-design-change",
+            "equals": true
+          },
+          "note": "game-design-change.md when changing gameplay rules, player experience, progression, or system behavior"
+        },
+        {
+          "target": "godot-module-architecture.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.godot-module-architecture",
+            "equals": true
+          },
+          "note": "godot-module-architecture.md when changing Godot scenes, nodes, resources, autoloads, signals, or module boundaries"
+        },
+        {
+          "target": "game-asset-integration.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-asset-integration",
+            "equals": true
+          },
+          "note": "game-asset-integration.md when importing or integrating art, audio, animation, levels, or other content"
+        },
+        {
+          "target": "game-3d-asset-production.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-3d-asset-production",
+            "equals": true
+          },
+          "note": "game-3d-asset-production.md when meshes, materials, textures, rigs, animation, LODs, collision, DCC export, or engine import are in scope"
+        },
+        {
+          "target": "game-capability-intake.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-capability-intake",
+            "equals": true
+          },
+          "note": "game-capability-intake.md when assessing, absorbing, promoting, binding, suspending, or retiring an external game-production repository, method, tool, or reusable pipeline"
+        },
+        {
+          "target": "game-production-runtime.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-production-runtime",
+            "equals": true
+          },
+          "note": "game-production-runtime.md when operating or resuming accepted packages through a durable queue, leases, bounded dispatch, recovery, incidents, snapshots, costs, evidence reconciliation, or cross-session handoff"
+        },
+        {
+          "target": "game-prototype-playtest.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-prototype-playtest",
+            "equals": true
+          },
+          "note": "game-prototype-playtest.md when building a prototype or planning, running, and evaluating a playtest"
+        },
+        {
+          "target": "game-data-balance.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-data-balance",
+            "equals": true
+          },
+          "note": "game-data-balance.md when tuning data-driven balance or progression values"
+        },
+        {
+          "target": "game-save-compatibility.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-save-compatibility",
+            "equals": true
+          },
+          "note": "game-save-compatibility.md when save data, persistence, checkpoints, or schema compatibility changes"
+        },
+        {
+          "target": "game-performance-profiling.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-performance-profiling",
+            "equals": true
+          },
+          "note": "game-performance-profiling.md when frame time, loading, memory, rendering, physics, or runtime budgets are in scope"
+        },
+        {
+          "target": "game-qa-regression.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-qa-regression",
+            "equals": true
+          },
+          "note": "game-qa-regression.md when verifying gameplay behavior or preventing regressions"
+        },
+        {
+          "target": "godot-export-release.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.godot-export-release",
+            "equals": true
+          },
+          "note": "godot-export-release.md when export presets, packaging, platform builds, or game release readiness are in scope"
+        },
+        {
+          "target": "game-retrospective.md",
+          "activation": "conditional",
+          "condition": {
+            "fact": "route.game-development.game-retrospective",
+            "equals": true
+          },
+          "note": "game-retrospective.md when closing an iteration or distilling reusable game-development lessons"
+        }
+      ],
+      "ownership": "seed",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    },
+    {
+      "order": 110,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "id": "game-promotion",
+      "routingPriority": 710,
+      "event": "game_promotion_preparation",
+      "when": "A game or prototype needs a public-facing promotion package, including Steam/store materials, promotional copy, screenshots, capsule or key art, gameplay capture, a trailer or short-form edit, or a building-in-public update.",
+      "promptPatterns": [
+        "(?![\\s\\S]*(?:Steam|store).{0,24}(?:API|SDK|integration|接口|接入|代码))(?=[\\s\\S]*(?:game|游戏))(?=[\\s\\S]*(?:promotion|promotional|marketing|宣发|宣传|推广|营销|Steam|store page|商店页|trailer|预告片|screenshot|截图|gameplay capture|screen recording|录屏|video edit|视频剪辑|building in public|公开开发))",
+        "(?![\\s\\S]*(?:Steam|store).{0,24}(?:API|SDK|integration|接口|接入|代码))(?=[\\s\\S]*(?:Steam|store page|商店页|trailer|预告片|gameplay capture|screen recording|录屏|video edit|视频剪辑|building in public|公开开发))(?=[\\s\\S]*(?:game|游戏))"
+      ],
+      "pathPatterns": [
+        "**/{game-promotion,gameplay-capture,store-assets,building-public,trailers}/**"
+      ],
+      "commandPatterns": [
+        "\\b(?:ffmpeg|ffprobe|obs|screen recording)\\b|录屏|视频剪辑|Steam"
+      ],
+      "read": [
+        {
+          "target": "devrules/workflows/game-promotion.md",
+          "activation": "always"
+        },
+        {
+          "target": "devrules/rules/game-development.md",
+          "activation": "always"
+        },
+        {
+          "target": "the project's canonical product truth, current playable evidence, approved creative brief, and asset/audio provenance",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "the target repository's recorded local capture, render, media-metadata, visual-inspection, language, and provenance checks",
+        "current official Steam documentation only when Steam/store materials are in scope; record the checked source and date",
+        "$game-promotion for the bounded promotion package; $jax-newmedia-writer only for appropriate platform-specific copy"
+      ],
+      "workflows": [
+        {
+          "target": "game-promotion.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [
+          {
+            "id": "game-promotion",
+            "requirement": "required",
+            "requiredAt": "activation",
+            "reason": "Use the canonical game-promotion Skill for the channel package, capture/edit boundary, and provenance contract."
+          }
+        ],
+        "requiredActions": [
+          {
+            "id": "classify-promotion-boundary",
+            "description": "Separate local preparation from Steam/social publication, account access, paid spend, and rights decisions before producing outputs.",
+            "requiredAt": "activation"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "game-promotion-asset-qa",
+            "description": "The candidate media, copy, requested language, and channel outputs pass project-native visual/audio/metadata checks.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "game-promotion-provenance",
+            "description": "Claims, raw-to-edited lineage, music/fonts/logos/third-party assets, and platform-source checks are recorded with unresolved risks explicit.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "outputs": [
+        "promotion brief, claim ledger, and channel/output matrix",
+        "preserved raw gameplay capture and traceable edited masters/variants",
+        "Steam/store and social/building-in-public copy and visual assets where in scope",
+        "provenance, rights, media QA, language QA, and non-published handoff evidence"
+      ],
+      "verification": [
+        "scripts/routing-architecture-selftest.mjs",
+        "the target repository's recorded local media metadata, visual, audio, language, claim, and provenance checks"
+      ],
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "advisory",
+      "decision_owner": "project",
+      "side_effects": "local"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 title: Game Development Template Library
-description: Engine-neutral game production forms with a separate Godot adapter layer.
+description: Engine-neutral game product forms, conditional 3D production contracts, and separate engine adapters.
 ownership: shared
 governs: product
 activation: conditional
@@ -23,6 +23,19 @@ These are seed forms. Copy only the selected form into the project instance, rem
 - `engines/godot/` adapts the core contracts to Godot scenes, nodes, resources, signals, Autoloads, import, and export.
 - Project-specific game rules, identifiers, values, engine versions, platform targets, credentials, and release paths belong in the project.
 - General architecture, analytics, accessibility, localization, performance, security, and operations templates remain authoritative for their domains.
+- `product-development-lifecycle.md` supplies shared product concerns; the
+  completed game stage-gate form remains the project's phase and progress
+  authority. Never maintain a second generic lifecycle ledger for the game.
+- Reusable external methods and tools enter through
+  `game-capability-intake.md`; a validated Capability Pack or adapter is not a
+  project dependency until its immutable project binding is authorized.
+- Durable or multi-package operation enters through
+  `game-production-runtime.md` and `$run-game-production`. Its queue, leases,
+  incidents, snapshots and candidate bundles are operational projections; the
+  completed game stage-gate form and canonical project state remain authority.
+- `3d/` is selected only when 3D assets enter the runtime. It adds technical
+  art contracts without making a particular DCC, engine, renderer, or external
+  repository mandatory.
 
 ## Core Index
 
@@ -53,6 +66,23 @@ Start with `engines/godot/README.md`.
 | `engines/godot/data-resource-schema.md` | Define authored Resource/config contracts and validation. |
 | `engines/godot/export-matrix.md` | Define repeatable platform exports and install checks. |
 | `engines/godot/version-upgrade-review.md` | Assess an engine/add-on/template upgrade before adoption. |
+
+## 3D Production Index
+
+Start with `3d/README.md` and `game-3d-asset-production.md` only when 3D
+content is in scope.
+
+| Template | Use |
+| --- | --- |
+| `3d/3d-asset-contract.md` | Freeze player purpose, scale, budgets, variants, ownership, and acceptance. |
+| `3d/3d-production-profile.json` | Declare the selected profile, required contracts, validator, and limitations. |
+| `3d/registers/source-derived-asset-graph.csv` | Trace source, editable derivatives, exports, imports, and runtime consumers. |
+| `3d/registers/mesh-register.csv` | Govern topology, UVs, normals, transforms, and mesh budgets. |
+| `3d/registers/material-texture-register.csv` | Govern shader model, texture channels, color space, resolution, compression, and rights. |
+| `3d/registers/rig-animation-register.csv` | Govern skeleton identity, skinning, clips, root motion, events, and retargeting. |
+| `3d/registers/lod-collision-register.csv` | Govern LOD transitions, collision ownership, physics cost, and representative checks. |
+| `3d/export-import-recipe.md` | Make DCC-to-engine conversion deterministic and reviewable. |
+| `3d/registers/3d-acceptance-matrix.csv` | Bind technical, visual, performance, provenance, and runtime evidence to status. |
 
 ## Selection Route
 

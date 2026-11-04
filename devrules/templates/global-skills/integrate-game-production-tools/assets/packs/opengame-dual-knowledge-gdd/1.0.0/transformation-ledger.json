@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pack_id": "opengame.dual-knowledge-gdd",
+  "pack_version": "1.0.0",
+  "source": {
+    "integration_id": "github:leigest519/opengame",
+    "repository_url": "https://github.com/leigest519/OpenGame",
+    "reviewed_commit": "c54307efe1dab927e7fc52dbb92af6b3df1d1c66",
+    "tree_hash": "b0f2980952f02b1fd7b35d54f46ae9c0e54542d3",
+    "license_evidence_hash": "c6ce1b0645f8183e274ba7f642b23b81a99c1f9090ba535adb72a900d2385f71"
+  },
+  "transformations": [
+    {
+      "id": "dual-knowledge-contract",
+      "source_evidence": ["agent-test/docs/README.md", "GDD and template API method"],
+      "extracted_mechanism": "Pair design knowledge with an explicit template/API knowledge layer so implementations consume structured decisions rather than ambiguous prose.",
+      "transformed_into": ["method.md"],
+      "changes": ["Reframed the two layers as canonical intent and project-owned consumer contracts", "Added ownership, traceability, version, migration, failure, and reverse-orphan validation", "Removed dependency on one GDD schema or tool"],
+      "omissions": ["No project IP, source templates, or prompts copied", "No generated GDD accepted as canonical by default", "No OpenGame runtime invocation included"],
+      "verification": ["Capability Pack structural and digest validator", "Project canonical registry and traceability validator"]
+    }
+  ],
+  "rejected_material": [
+    {"source_evidence": "OpenGame SDK tool invocation", "reason": "Executable classify/GDD behavior remains a separately reviewed pilot adapter."}
+  ]
+}

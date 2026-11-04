@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "name": "json-render",
+      "revision": "9d3dfc8917c1c6aa5568acbe0969523f3307376c",
+      "license": "Apache-2.0",
+      "rights": "reference-only"
+    },
+    {
+      "name": "Open Design",
+      "revision": "dceac12f70df2b9eb0fae9c90aff1fe75da309c0",
+      "license": "Apache-2.0",
+      "rights": "reference-only"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "clean-room-original",
+      "disposition": "retain",
+      "reason": "Retain only portable interaction architecture and re-author every contract, fixture, value, and example in devrules."
+    },
+    {
+      "id": "brand-assets-and-copy",
+      "disposition": "reject",
+      "reason": "Exclude upstream code, tokens, product copy, trademarks, screenshots, icons, and brand identity."
+    },
+    {
+      "id": "authentic-product-data",
+      "disposition": "retain",
+      "reason": "Reusable previews use explicitly synthetic fixtures; applied products must replace them with source-backed content."
+    }
+  ]
+}

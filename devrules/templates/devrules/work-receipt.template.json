@@ -1,0 +1,16 @@
+{
+  "objective": "Describe the requested outcome in one sentence.",
+  "summary": "Describe what changed and why in one concise paragraph.",
+  "changedPaths": [
+    "path/relative/to/repository"
+  ],
+  "verification": [
+    {
+      "command": "the exact focused check that ran",
+      "status": "pass",
+      "summary": "the fresh result"
+    }
+  ],
+  "artifacts": [],
+  "limitations": []
+}

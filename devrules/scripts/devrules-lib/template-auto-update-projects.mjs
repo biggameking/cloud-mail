@@ -1,10 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { currentDeviceId, mergeRegistryAuthorityRecords, workspaceRecordsForDevice } from './device-registry.mjs';
-import { inspectGitRepository, isExactGitWorktree } from './git-repository.mjs';
+import {
+  assessGitHubRepositoryRegistration,
+  inspectGitRepository,
+  isExactGitWorktree,
+} from './git-repository.mjs';
 import { refreshConfiguredEntryFiles } from './instance-bootstrap.mjs';
-import { declaresTemplateIdentity, isGitRepo } from './repo-discovery.mjs';
+import { syncMaintainedSkillsBundle } from './maintained-skills-sync.mjs';
+import { ensureProjectTruth } from './project-truth.mjs';
 import { TEMPLATE_SYNC_DIRS, TEMPLATE_SYNC_ROOT_FILES } from './repo-init-audit.mjs';
 import { syncTemplateRepository } from './template-sync.mjs';
 import {
@@ -17,223 +21,73 @@ import {
   verifyTemplateAutoUpdateProjectReceipt,
   writeTemplateAutoUpdateRoundRobin,
 } from './template-auto-update-project-state.mjs';
-import { safeRealpath } from './workspace-runtime.mjs';
+import {
+  appliedActions,
+  changedByActions,
+  deferred,
+  gitReady,
+  locallyAtBaseline,
+  locallyUnchanged,
+  manualOnly,
+  portable,
+  publicFetch,
+  committedTemplateState,
+  repositorySettlement,
+  summarize,
+  updaterOwnedDirtyGitReady,
+} from './template-auto-update-project-sync-support.mjs';
+import { settleConvergedProject } from './template-auto-update-publication.mjs';
+import {
+  availability,
+  devrulesInstance,
+  registeredTemplateProjects,
+} from './template-auto-update-project-selection.mjs';
 
-function portable(value) {
-  return String(value || '').replace(/\\/g, '/').replace(/\/$/, '');
+export { changedByActions, registeredTemplateProjects };
+
+function settlementFields(projectPath, changed) {
+  const templateSettlement = committedTemplateState(projectPath);
+  return { repositorySettlement: repositorySettlement(changed, templateSettlement), templateSettlement };
 }
 
-async function availability(target) {
-  try {
-    const stat = await fs.stat(target);
-    return stat.isDirectory() ? { available: true, reason: '' } : { available: false, reason: 'not a directory' };
-  } catch (error) {
-    return { available: false, reason: error.code || error.message };
-  }
-}
-
-function trustedBinding(workspace, options) {
-  if (!workspace || workspace.active === false || workspace.status === 'retired') return false;
-  const binding = workspace.templateBinding;
-  if (!binding || String(binding.templateId || '') !== options.templateId) return false;
-  const boundPath = binding.realpath || binding.path;
-  if (!boundPath) return false;
-  const bound = safeRealpath(boundPath);
-  if (bound === options.templateRealpath) return true;
-  const releaseParent = path.dirname(options.templateRealpath);
-  return path.basename(releaseParent) === 'releases'
-    && path.dirname(bound) === releaseParent
-    && /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(path.basename(bound));
-}
-
-function workspaceId(workspace) {
-  return String(workspace.workspaceId || portable(workspace.path || workspace.workspacePath));
-}
-
-async function discoverRepositories(workspace, options) {
-  if (options.discoverRepositories) return options.discoverRepositories(workspace.path);
-  const workspaceRealpath = await fs.realpath(workspace.path);
-  if (workspaceRealpath === options.templateRealpath) return { repos: [],
-    exclusions: [{ path: workspace.path, reason: 'workspace root is the shared template authority' }] };
-  if (await declaresTemplateIdentity(workspaceRealpath, options.templateId)) return { repos: [], exclusions: [{ path: workspace.path, reason: 'workspace root declares the shared template identity' }] };
-  if (await isGitRepo(workspace.path)) return { repos: [path.resolve(workspace.path)], exclusions: [] };
-  const entries = await fs.readdir(workspace.path, { withFileTypes: true });
-  const repos = [];
-  const exclusions = [];
-  for (const entry of entries) {
-    const candidate = path.join(workspace.path, entry.name);
-    if (/^\.(?:migration|backup)(?:$|[-_.])/i.test(entry.name)) {
-      exclusions.push({ path: candidate, reason: 'migration or backup control directory' });
-      continue;
-    }
-    if (['.git', '.devrules', '.codex', 'registry'].includes(entry.name.toLowerCase())) {
-      exclusions.push({ path: candidate, reason: 'device or repository control directory' });
-      continue;
-    }
-    if (!entry.isDirectory() && !entry.isSymbolicLink()) continue;
-    if (entry.isSymbolicLink()) {
-      const stat = await fs.stat(candidate);
-      if (!stat.isDirectory()) continue;
-    }
-    const candidateRealpath = await fs.realpath(candidate);
-    const relativeToWorkspace = path.relative(workspaceRealpath, candidateRealpath);
-    if (relativeToWorkspace.startsWith('..') || path.isAbsolute(relativeToWorkspace)) {
-      exclusions.push({ path: candidate, reason: 'symlink target escapes the configured workspace root' });
-      continue;
-    }
-    if (candidateRealpath === options.templateRealpath) {
-      exclusions.push({ path: candidate, reason: 'shared template authority is not a managed project' });
-      continue;
-    }
-    if (await declaresTemplateIdentity(candidateRealpath, options.templateId)) { exclusions.push({ path: candidate, reason: 'repository declares the shared template identity' }); continue; }
-    if (await isGitRepo(candidate)) repos.push(candidate);
-  }
-  return { repos: [...new Set(repos.map((repo) => path.resolve(repo)))].sort((left, right) => left.localeCompare(right)), exclusions };
-}
-
-export async function registeredTemplateProjects(options) {
-  const templateRoot = path.resolve(options.templateRoot);
-  const templateRealpath = options.templateRealpath || safeRealpath(templateRoot);
-  const deviceId = options.deviceId || currentDeviceId();
-  const registry = await mergeRegistryAuthorityRecords(path.join(templateRoot, 'registry'), null);
-  const byPath = new Map();
-  const add = (workspace, runtimeConfigured = false) => {
-    const rawPath = workspace?.path || workspace?.workspacePath;
-    if (!rawPath) return;
-    const normalized = { ...workspace, path: path.resolve(rawPath), deviceId: workspace.deviceId || deviceId };
-    if (normalized.deviceId !== deviceId || (!runtimeConfigured && !trustedBinding(normalized, { templateId: options.templateId, templateRealpath }))) return;
-    byPath.set(portable(normalized.path), normalized);
+export async function syncTemplateProjectForAutoUpdate(repo, options = {}) {
+  const syncRepository = options.syncTemplateRepository || syncTemplateRepository;
+  const refreshEntries = options.refreshConfiguredEntryFiles || refreshConfiguredEntryFiles;
+  const result = await syncRepository({
+    repoPath: repo,
+    templateRoot: options.templateRoot,
+    directoryNames: TEMPLATE_SYNC_DIRS,
+    rootFiles: TEMPLATE_SYNC_ROOT_FILES,
+    apply: true,
+    reconcileOwnership: options.reconcileOwnership === true,
+    verifiedTemplateAuthority: options.verifiedTemplateAuthority,
+  });
+  const actions = [...(result.actions || [])];
+  let projectTruth = {
+    status: 'blocked',
+    changed: false,
+    historyStatus: 'not-queried',
+    backfillStatus: 'not-needed',
+    candidateCount: null,
   };
-  for (const [index, root] of (options.runtimeWorkspaceRoots || []).entries()) {
-    if (root) add({ deviceId, workspaceId: `runtime-root-${index}`, path: root }, true);
-  }
-  for (const device of registry.devices.devices || []) {
-    if (device.deviceId === deviceId) for (const workspace of workspaceRecordsForDevice(device)) add(workspace);
-  }
-  for (const workspace of registry.projects.workspaces || []) {
-    if ((workspace.deviceId || registry.projects.deviceId) === deviceId) add(workspace);
-  }
-  const names = new Map((registry.projects.projects || [])
-    .filter((project) => (project.deviceId || registry.projects.deviceId) === deviceId && project.path)
-    .map((project) => [portable(path.resolve(project.path)), project.name]));
-  const workspaces = [];
-  const seenRepositories = new Set();
-  for (const workspace of [...byPath.values()].sort((left, right) => left.path.localeCompare(right.path))) {
-    let state = await availability(workspace.path);
-    let discovered = [];
-    let discoveryExclusions = [];
-    if (state.available) {
-      try {
-        const discovery = await discoverRepositories(workspace, { ...options, templateRealpath });
-        if (!Array.isArray(discovery) && !Array.isArray(discovery?.repos)) {
-          throw new Error('repository discovery returned an invalid result');
-        }
-        discovered = Array.isArray(discovery) ? discovery : discovery.repos;
-        discoveryExclusions = Array.isArray(discovery) ? [] : discovery.exclusions || [];
-      } catch (error) {
-        state = { available: false, reason: `repository discovery failed: ${error?.code || error?.message || 'unknown error'}` };
-      }
+  if (!result.globalBlocked && !(result.blockedModules || []).includes('core-orchestration')) {
+    try {
+      projectTruth = await ensureProjectTruth(repo, true, actions, {
+        historyBootstrap: options.historyBootstrap === true,
+        homeDir: options.homeDir,
+        dataRoot: options.retrospectiveDataRoot,
+        configRoot: options.retrospectiveConfigRoot,
+        projectContextProvider: options.projectContextProvider,
+        retrospectiveRunner: options.retrospectiveRunner,
+        templateRoot: options.templateRoot,
+      });
+      await refreshEntries(repo, true, actions);
+    } catch (error) {
+      error.actions = [...actions, ...(error?.actions || [])];
+      throw error;
     }
-    const repos = [];
-    if (state.available) for (const repo of discovered) {
-      const canonical = await fs.realpath(repo).catch(() => path.resolve(repo));
-      const key = process.platform === 'darwin' ? portable(canonical).toLowerCase() : portable(canonical);
-      if (seenRepositories.has(key)) {
-        discoveryExclusions.push({ path: repo, reason: 'duplicate canonical project worktree' });
-        continue;
-      }
-      seenRepositories.add(key);
-      repos.push(canonical);
-    }
-    workspaces.push({
-      workspaceId: workspaceId(workspace),
-      path: workspace.path,
-      enrolled: true,
-      ...state,
-      discoveryExcludedCount: discoveryExclusions.length,
-      discoveryExclusions,
-      projects: repos.map((repo) => ({
-        name: String(names.get(portable(repo)) || path.basename(repo)),
-        path: repo,
-        workspaceId: workspaceId(workspace),
-        enrolled: true,
-      })),
-    });
   }
-  const projectCount = workspaces.reduce((total, workspace) => total + workspace.projects.length, 0);
-  const discoveryExcludedCount = workspaces.reduce((total, workspace) => total + workspace.discoveryExcludedCount, 0);
-  return { deviceId, templateId: options.templateId, templateRealpath, workspaceCount: workspaces.length,
-    projectCount, discoveryExcludedCount, workspaces };
-}
-
-function deferred(project, reason, preflight = null) {
-  return {
-    ...project,
-    status: 'deferred',
-    applied: false,
-    current: false,
-    deferred: true,
-    reason,
-    ...(preflight ? { preflight: {
-      state: preflight.state,
-      fetch: publicFetch(preflight.fetch),
-      branch: preflight.branch,
-      upstream: preflight.upstream,
-      dirty: preflight.dirty,
-      ahead: preflight.ahead,
-      behind: preflight.behind,
-      reasons: preflight.reasons,
-    } } : {}),
-  };
-}
-
-function publicFetch(fetch) {
-  return {
-    attempted: fetch?.attempted === true,
-    ok: fetch?.ok === true,
-    remote: String(fetch?.remote || ''),
-    error: fetch?.attempted === true && fetch?.ok !== true ? 'fetch failed; details omitted from persistent device status' : '',
-  };
-}
-
-function gitReady(result) {
-  return result?.fetch?.attempted === true && result.fetch.ok === true && result.ready === true
-    && result.state === 'ready' && result.detached === false && Boolean(result.upstream)
-    && Boolean(result.head) && Boolean(result.upstreamSha) && result.head === result.upstreamSha
-    && result.dirty === false && result.ahead === 0 && result.behind === 0;
-}
-
-function updaterOwnedDirtyGitReady(result) {
-  return result?.fetch?.attempted === true && result.fetch.ok === true
-    && result.unborn !== true && result.detached === false && Boolean(result.branch)
-    && Boolean(result.upstream) && Boolean(result.upstreamRemote) && result.remoteTopologyValid === true
-    && result.dirty === true && result.ahead === 0 && result.behind === 0
-    && Boolean(result.head) && Boolean(result.upstreamSha) && result.head === result.upstreamSha;
-}
-
-function locallyUnchanged(result, baseline) {
-  return result?.state === 'ready' && result.ready === true && result.detached === false && Boolean(result.upstream)
-    && Boolean(result.head) && Boolean(result.upstreamSha) && result.head === result.upstreamSha
-    && Boolean(baseline.head) && Boolean(baseline.upstreamSha) && baseline.head === baseline.upstreamSha
-    && result.dirty === false && result.ahead === 0 && result.behind === 0
-    && result.head === baseline.head
-    && result.upstreamSha === baseline.upstreamSha
-    && result.upstream === baseline.upstream;
-}
-
-function summarize(actions) {
-  return (actions || []).reduce((result, action) => {
-    result[action.action] = (result[action.action] || 0) + 1;
-    return result;
-  }, {});
-}
-
-function locallyAtBaseline(result, baseline) {
-  return result?.unborn !== true && result.detached === false && Boolean(result.branch)
-    && Boolean(result.upstream) && result.ahead === 0 && result.behind === 0
-    && Boolean(result.head) && Boolean(result.upstreamSha) && result.head === result.upstreamSha
-    && result.head === baseline.head && result.upstreamSha === baseline.upstreamSha
-    && result.branch === baseline.branch && result.upstream === baseline.upstream;
+  return { ...result, actions, projectTruth };
 }
 
 export async function syncRegisteredTemplateProjects(registration, options) {
@@ -242,10 +96,10 @@ export async function syncRegisteredTemplateProjects(registration, options) {
   const exact = options.isExactWorktree || isExactGitWorktree;
   const clock = options.clockMs || Date.now;
   const roundStartedAt = clock();
-  const requestedRoundBudget = Number(options.projectRoundBudgetMs || 15 * 60_000);
-  const roundBudgetMs = Number.isFinite(requestedRoundBudget) && requestedRoundBudget > 0 ? requestedRoundBudget : 15 * 60_000;
+  const requestedRoundBudget = Number(options.projectRoundBudgetMs || 60 * 60_000);
+  const roundBudgetMs = Number.isFinite(requestedRoundBudget) && requestedRoundBudget > 0 ? requestedRoundBudget : 60 * 60_000;
   const remainingBudget = () => Math.max(0, roundBudgetMs - (clock() - roundStartedAt));
-  const boundedFetchTimeout = () => Math.max(1, Math.min(Number(options.fetchTimeout || 60_000), remainingBudget()));
+  const boundedFetchTimeout = () => Math.max(1, Math.min(Number(options.fetchTimeout || 5 * 60_000), remainingBudget()));
   const projectStateOptions = {
     projectStatePath: options.projectStatePath,
     homeDir: options.homeDir,
@@ -268,42 +122,66 @@ export async function syncRegisteredTemplateProjects(registration, options) {
   };
   const workspaceCursor = new Map(roundRobin.workspaces.map((entry) => [entry.workspaceId, entry.lastProjectPath]));
   let scheduleAttempted = false;
-  const sync = options.syncRepository || (async (repo) => {
-    const result = await syncTemplateRepository({
-      repoPath: repo,
-      templateRoot: options.templateRoot,
-      directoryNames: TEMPLATE_SYNC_DIRS,
-      rootFiles: TEMPLATE_SYNC_ROOT_FILES,
-      apply: true,
-      reconcileOwnership: options.reconcileOwnership === true,
-    });
-    const actions = [...(result.actions || [])];
-    if (!result.globalBlocked && !(result.blockedModules || []).includes('core-orchestration')) {
-      try {
-        await refreshConfiguredEntryFiles(repo, true, actions);
-      } catch (error) {
-        error.actions = [...actions, ...(error?.actions || [])];
-        throw error;
-      }
-    }
-    return { ...result, actions };
-  });
+  const sync = options.syncRepository
+    || ((repo, execution = {}) => syncTemplateProjectForAutoUpdate(repo, { ...options, ...execution }));
   // A caller may inject a focused adoption gate. Production convergence relies
   // on the stricter transactional planner instead of treating ordinary
   // template drift from a repository-wide audit as a reason to skip syncing.
   const audit = options.auditRepository || null;
-  const initialize = options.initializeRepository || (async (repo) => {
-    const module = await import('./repo-init-audit.mjs');
-    return module.initializeRepo(repo, { apply: true, profile: 'minimal', 'sync-template': true }, {
+  const initialize = options.initializeRepository || (async (repo, execution = {}) => {
+    const repoInitAudit = await import('./repo-init-audit.mjs');
+    return repoInitAudit.initializeRepo(repo, { apply: true, profile: 'minimal', 'sync-template': true }, {
       templateRoot: options.templateRoot,
       version: options.templateVersion,
+      verifiedTemplateAuthority: execution.verifiedTemplateAuthority || options.verifiedTemplateAuthority,
+      historyBootstrap: options.historyBootstrap === true,
+      homeDir: options.homeDir,
+      retrospectiveDataRoot: options.retrospectiveDataRoot,
+      retrospectiveConfigRoot: options.retrospectiveConfigRoot,
+      projectContextProvider: options.projectContextProvider,
+      retrospectiveRunner: options.retrospectiveRunner,
     });
   });
+  // This device maintains each selected project, so it settles template-owned
+  // bytes; project-owned paths stay with the project's own workflow.
+  const settleProject = (repo, actions, changed) => (remainingBudget() <= 0
+    ? { ...settlementFields(repo, changed), remoteWriteAttempted: false,
+      templatePublication: { status: 'pending', reasons: ['round budget exhausted before template settlement'] } }
+    : settleConvergedProject(repo, actions, changed, { ...options, fetchTimeout: boundedFetchTimeout() }));
   const workspaces = [];
-  let appliedCount = 0, currentCount = 0, deferredCount = 0;
+  let appliedCount = 0, currentCount = 0, deferredCount = 0, manualOnlyCount = 0;
+  const maintainedSkillsResults = [];
+  const syncProjectMaintainedSkills = async (repo) => {
+    if (!options.templateRoot) {
+      return { status: 'skipped', mode: 'skipped', actions: [], reason: 'project Skill sync has no active template root' };
+    }
+    const result = await syncMaintainedSkillsBundle(options.templateRoot, {
+      env: options.env,
+      homeDir: options.homeDir,
+      skillsBundlePolicyPath: options.skillsBundlePolicyPath,
+      skillsBundleRepo: options.skillsBundleRepo,
+      skillsBundleStatePath: options.skillsBundleStatePath,
+      projectRoot: repo,
+      apply: true,
+      // The device-level activation pass has already fetched and verified the
+      // bundle authority for this convergence transaction. Reuse that exact
+      // verified checkout for every project instead of multiplying one remote
+      // dependency into N otherwise-identical fetches.
+      fetchMaintainedSkills: false,
+      syncMaintainedSkillsBundle: options.syncMaintainedSkillsBundle,
+    });
+    maintainedSkillsResults.push({ projectRoot: path.resolve(repo), ...result });
+    return result;
+  };
   for (const workspace of fairTemplateAutoUpdateWorkspaceOrder(registration.workspaces || [], roundRobin)) {
     const projects = [];
     for (const project of workspace.projects) {
+      if (project.automatic === false && project.automaticInitialization !== true) {
+        projects.push(manualOnly(project,
+          'project is manually registered as paused; recurring template apply is disabled until its maintenance status returns to maintained'));
+        manualOnlyCount += 1;
+        continue;
+      }
       if (remainingBudget() <= 0) {
         projects.push(deferred(project, 'project convergence round budget exhausted; retry on the next scheduled run'));
         deferredCount += 1;
@@ -319,6 +197,83 @@ export async function syncRegisteredTemplateProjects(registration, options) {
       }
       if (!(await exact(project.path))) {
         projects.push(deferred(project, 'registered path is not the exact Git worktree root')); deferredCount += 1; continue;
+      }
+      const initialInstance = await devrulesInstance(project.path);
+      if (initialInstance.complete) {
+        let mutationAttempted = false;
+        try {
+          const registrationPreflight = await inspect(project.path, {
+            fetch: false,
+            platform: options.platform,
+          });
+          const githubRegistration = assessGitHubRepositoryRegistration(registrationPreflight);
+          if (!githubRegistration.registered) {
+            projects.push({ ...deferred(project,
+              `GitHub registration gate failed: ${githubRegistration.reasons.join('; ')}`,
+              registrationPreflight), convergenceMode: 'adopted-transaction' });
+            deferredCount += 1;
+            continue;
+          }
+          if (audit) {
+            const audited = await audit(project.path);
+            const issues = audited.issues || [];
+            if (issues.length) {
+              projects.push({ ...deferred(project, `devrules audit requires review: ${issues.map((issue) => issue.message).join('; ')}`),
+                convergenceMode: 'adopted-transaction' });
+              deferredCount += 1;
+              continue;
+            }
+          }
+          if (remainingBudget() <= 0) {
+            projects.push({ ...deferred(project, 'project convergence round budget exhausted before adopted synchronization'),
+              convergenceMode: 'adopted-transaction' });
+            deferredCount += 1;
+            continue;
+          }
+          // Complete adopted instances prove their local GitHub registration
+          // without borrowing one ambient credential for both the shared
+          // template and a potentially different project owner. Template-sync's per-file
+          // provenance, fingerprint revalidation, lock, transaction, and
+          // rollback journal remain the ownership gate, so unrelated product
+          // Git dirt does not force a branch change, stash, or whole-repository
+          // deferral.
+          await clearTemplateAutoUpdateProjectReceipt(project.path, projectStateOptions);
+          mutationAttempted = true;
+          const result = await sync(project.path, {
+            reconcileOwnership: options.reconcileOwnership === true,
+            verifiedTemplateAuthority: options.verifiedTemplateAuthority,
+          });
+          const actionSummary = result?.actionSummary || summarize(result?.actions);
+          const mutationReported = result?.applied === true || result?.partial === true || changedByActions(actionSummary);
+          await cleanupTemplateAutoUpdateActionMetadata(project.path, result?.actions, projectStateOptions)
+            .catch((error) => { error.actions = result?.actions; throw error; });
+          const maintainedSkills = await syncProjectMaintainedSkills(project.path);
+          if (result?.blocked) {
+            projects.push({ ...deferred(project, 'template baseline planner blocked this repository'),
+              convergenceMode: 'adopted-transaction', partialApplied: result.partial === true && mutationReported,
+              actionSummary, projectTruth: result.projectTruth || null,
+              blockedModules: result.blockedModules || [], updaterOwnedDirty: false, maintainedSkills });
+            deferredCount += 1;
+            continue;
+          }
+          const changed = changedByActions(actionSummary);
+          projects.push({ ...project, status: changed ? 'applied' : 'current', applied: changed, current: !changed,
+            deferred: false, initialized: false, reconcileOwnership: options.reconcileOwnership === true,
+            partialApplied: false, updaterOwnedDirty: false, actionSummary,
+            projectTruth: result?.projectTruth || null,
+            ...await settleProject(project.path, result?.actions, changed),
+            convergenceMode: 'adopted-transaction', maintainedSkills });
+          if (changed) appliedCount += 1; else currentCount += 1;
+        } catch (error) {
+          const actionSummary = summarize(error?.actions);
+          const partialApplied = mutationAttempted && appliedActions(error?.actions).length > 0;
+          await cleanupTemplateAutoUpdateActionMetadata(project.path, error?.actions, projectStateOptions).catch(() => {});
+          projects.push({ ...deferred(project, `template convergence failed closed: ${error.message}`),
+            convergenceMode: 'adopted-transaction', partialApplied, actionSummary,
+            blockedModules: error?.blockedModules || [], updaterOwnedDirty: false });
+          deferredCount += 1;
+        }
+        continue;
       }
       const preflight = await inspect(project.path, { fetch: true, fetchTimeout: boundedFetchTimeout(),
         cleanupAppleDouble: true, platform: options.platform });
@@ -348,13 +303,14 @@ export async function syncRegisteredTemplateProjects(registration, options) {
       let mutationBaseline = preflight;
       try {
         const devrules = await fs.stat(path.join(project.path, 'devrules')).catch((error) => error?.code === 'ENOENT' ? null : Promise.reject(error));
-        const hasAlways = await fs.stat(path.join(project.path, 'devrules', 'always-readme.md')).then((stat) => stat.isFile()).catch(() => false);
-        const hasManifest = await fs.stat(path.join(project.path, 'devrules', 'manifest.json')).then((stat) => stat.isFile()).catch(() => false);
-        const incompleteDevrules = Boolean(devrules) && (!hasAlways || !hasManifest);
+        const currentInstance = await devrulesInstance(project.path);
+        const incompleteDevrules = Boolean(devrules) && !currentInstance.complete;
         if (incompleteDevrules && !updaterOwnedDirty) {
-          projects.push(deferred(project, 'existing devrules instance is incomplete and requires explicit repair', preflight)); deferredCount += 1; continue;
+          projects.push(deferred(project,
+            `existing devrules instance is incomplete and requires explicit repair${currentInstance.reason ? `: ${currentInstance.reason}` : ''}`,
+            preflight)); deferredCount += 1; continue;
         }
-        let result, initialized = false;
+        let result, initialized = false, maintainedSkills = null;
         if (!devrules || incompleteDevrules) {
           if (remainingBudget() <= 0) {
             projects.push(deferred(project, 'project convergence round budget exhausted before initialization recheck', preflight)); deferredCount += 1; continue;
@@ -375,7 +331,10 @@ export async function syncRegisteredTemplateProjects(registration, options) {
           }
           mutationAttempted = true;
           mutationBaseline = recheck;
-          result = await initialize(project.path, { reconcileOwnership: options.reconcileOwnership === true }); initialized = true;
+          result = await initialize(project.path, {
+            reconcileOwnership: options.reconcileOwnership === true,
+            verifiedTemplateAuthority: options.verifiedTemplateAuthority,
+          }); initialized = true;
         } else {
           if (audit) {
             const audited = await audit(project.path);
@@ -403,11 +362,14 @@ export async function syncRegisteredTemplateProjects(registration, options) {
           }
           mutationAttempted = true;
           mutationBaseline = recheck;
-          result = await sync(project.path, { reconcileOwnership: options.reconcileOwnership === true });
+          result = await sync(project.path, {
+            reconcileOwnership: options.reconcileOwnership === true,
+            verifiedTemplateAuthority: options.verifiedTemplateAuthority,
+          });
         }
         const actionSummary = result?.actionSummary || summarize(result?.actions);
         const mutationReported = initialized || result?.applied === true || result?.partial === true
-          || ['copy', 'delete', 'write', 'create', 'update', 'run'].some((key) => Number(actionSummary[key] || 0) > 0);
+          || changedByActions(actionSummary);
         await cleanupTemplateAutoUpdateActionMetadata(project.path, result?.actions, projectStateOptions)
           .catch((error) => { error.actions = result?.actions; throw error; });
         const expected = templateAutoUpdateActionAttestation(project.path, result?.actions, ownedFingerprints);
@@ -429,20 +391,25 @@ export async function syncRegisteredTemplateProjects(registration, options) {
         }
         if (!receiptResult.accepted) {
           projects.push({ ...deferred(project, receiptResult.reason, preflight), partialApplied: mutationReported,
-            updaterOwnedDirty, actionSummary, blockedModules: result?.blockedModules || [] });
+            updaterOwnedDirty, actionSummary, projectTruth: result?.projectTruth || null,
+            blockedModules: result?.blockedModules || [], maintainedSkills });
           deferredCount += 1; continue;
         }
+        maintainedSkills = await syncProjectMaintainedSkills(project.path);
         if (result?.blocked) {
           projects.push({ ...deferred(project, 'template baseline planner blocked this repository', preflight),
             partialApplied: result.partial === true && result.applied === true, actionSummary,
-            blockedModules: result.blockedModules || [], updaterOwnedDirty });
+            projectTruth: result.projectTruth || null,
+            blockedModules: result.blockedModules || [], updaterOwnedDirty, maintainedSkills });
           deferredCount += 1; continue;
         }
-        const changed = initialized || ['copy', 'delete', 'write', 'create', 'update', 'run'].some((key) => Number(actionSummary[key] || 0) > 0);
+        const changed = initialized || changedByActions(actionSummary);
         projects.push({ ...project, status: changed ? 'applied' : 'current', applied: changed, current: !changed,
           deferred: false, initialized, reconcileOwnership: options.reconcileOwnership === true,
           partialApplied: false, updaterOwnedDirty, actionSummary,
-          preflight: { state: preflight.state, fetch: publicFetch(preflight.fetch), branch: preflight.branch, upstream: preflight.upstream } });
+          projectTruth: result?.projectTruth || null,
+          ...await settleProject(project.path, result?.actions, changed),
+          preflight: { state: preflight.state, fetch: publicFetch(preflight.fetch), branch: preflight.branch, upstream: preflight.upstream }, maintainedSkills });
         if (changed) appliedCount += 1; else currentCount += 1;
       } catch (error) {
         let receiptRecorded = false;
@@ -492,6 +459,7 @@ export async function syncRegisteredTemplateProjects(registration, options) {
       appliedCount: projects.filter((project) => project.applied).length,
       currentCount: projects.filter((project) => project.current).length,
       deferredCount: projects.filter((project) => project.deferred).length,
+      manualOnlyCount: projects.filter((project) => project.manualOnly).length,
       partialAppliedCount: projects.filter((project) => project.partialApplied).length,
       projects,
     });
@@ -503,10 +471,37 @@ export async function syncRegisteredTemplateProjects(registration, options) {
       .sort((left, right) => left.workspaceId.localeCompare(right.workspaceId));
     await writeTemplateAutoUpdateRoundRobin(roundRobin, projectStateOptions);
   }
-  if (discoveredCount !== appliedCount + currentCount + deferredCount) throw new Error('project convergence accounting invariant failed');
+  if (discoveredCount !== appliedCount + currentCount + deferredCount + manualOnlyCount) throw new Error('project convergence accounting invariant failed');
+  const maintainedSkillsStatus = maintainedSkillsResults.some((result) => result.status === 'blocked')
+    ? 'blocked'
+    : maintainedSkillsResults.some((result) => result.status === 'pass') ? 'pass' : 'skipped';
   return { deviceId: registration.deviceId, enrolledWorkspaceCount: workspaces.length,
     deferredWorkspaceCount: workspaces.filter((workspace) => workspace.available === false).length, discoveredCount,
     discoveryExcludedCount: workspaces.reduce((total, workspace) => total + workspace.discoveryExcludedCount, 0),
-    enrolledProjectCount: discoveredCount, appliedCount, currentCount, deferredCount,
-    partialAppliedCount: workspaces.reduce((total, workspace) => total + workspace.partialAppliedCount, 0), workspaces };
+    enrolledProjectCount: discoveredCount, automaticProjectCount: registration.automaticProjectCount || 0,
+    automaticInitializationCount: registration.automaticInitializationCount || 0,
+    manualOnlyProjectCount: manualOnlyCount, appliedCount, currentCount, deferredCount,
+    projectSelection: registration.projectSelection || {
+      scope: 'manual-global-portfolio',
+      sourceStatus: 'caller-provided',
+      exactPathMatching: true,
+    },
+    partialAppliedCount: workspaces.reduce((total, workspace) => total + workspace.partialAppliedCount, 0),
+    repositoryPublication: {
+      attempted: workspaces.some((workspace) => (workspace.projects || []).some((project) => project.remoteWriteAttempted)),
+      responsibility: 'template-owned paths settle on the maintaining device; project-owned paths use the project workflow',
+      templateSettledCount: workspaces.reduce((total, workspace) => total + (workspace.projects || []).filter((project) => (
+        project.templatePublication?.status === 'settled')).length, 0),
+      pendingCount: workspaces.reduce((total, workspace) => total + (workspace.projects || []).filter((project) => (
+        project.repositorySettlement === 'pending-project-workflow' || project.partialApplied)).length, 0),
+      settlementOverdueCount: workspaces.reduce((total, workspace) => total + (workspace.projects || []).filter((project) => (
+        project.templateSettlement?.lagging)).length, 0),
+    },
+    maintainedSkills: {
+      status: maintainedSkillsStatus,
+      projectCount: maintainedSkillsResults.length,
+      blockedCount: maintainedSkillsResults.filter((result) => result.status === 'blocked').length,
+      results: maintainedSkillsResults,
+    },
+    workspaces };
 }

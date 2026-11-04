@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "design-project-compilation",
+  "revision": 7,
+  "archetypes": [
+    "capability"
+  ],
+  "owner": "scripts/devrules-lib/design-hub",
+  "summary": "Project-native zero-write plans replay the Phase4 Critique, Pairwise Request, Blind Board and Decision Receipt. Discovery preserves Git identity and reports bounded or incomplete sources; optional adapters remain uninstalled, unexecuted and subject to project adoption and runtime evidence.",
+  "provides": {
+    "capabilities": [
+      "design.project-compilation@1"
+    ]
+  },
+  "requires": {
+    "modules": [
+      "design-intelligence-hub",
+      "design-intent-compiler",
+      "design-knowledge-retrieval",
+      "design-direction-synthesis",
+      "design-critique-pairwise",
+      "safeguard"
+    ],
+    "capabilities": [
+      "design.hub-contract@1",
+      "design.intent@1",
+      "design.knowledge-retrieval@1",
+      "design.direction-synthesis@1",
+      "design.critique@1",
+      "design.pairwise-preference@1"
+    ],
+    "optionalCapabilities": [
+      "skills.dispatch@1"
+    ]
+  },
+  "resources": [
+    {
+      "id": "adapter-runtime",
+      "kind": "kernel",
+      "mode": "set",
+      "source": "scripts/devrules-lib/design-hub",
+      "files": [
+        "adapter-contract.mjs",
+        "adapter-contract-primitives.mjs",
+        "adapter-contract-registry.mjs",
+        "adapter-contract-project.mjs",
+        "adapter-registry.mjs",
+        "project-native-adapter.mjs",
+        "project-compilation.mjs"
+      ]
+    },
+    {
+      "id": "adapter-contract-data",
+      "kind": "runtime-support",
+      "mode": "set",
+      "source": "design-hub",
+      "files": [
+        "adapter-registry.json",
+        "adapter-schema-registry.json"
+      ]
+    },
+    {
+      "id": "adapter-routes",
+      "kind": "route",
+      "mode": "file",
+      "source": "hooks/hooks.adapter.module.json"
+    },
+    {
+      "id": "adapter-status",
+      "kind": "runtime-support",
+      "mode": "file",
+      "source": "docs/design-hub/production-adapters-status.md"
+    },
+    {
+      "id": "adapter-rule",
+      "kind": "rule",
+      "mode": "file",
+      "source": "rules/design-project-compilation.md"
+    },
+    {
+      "id": "adapter-workflow",
+      "kind": "workflow",
+      "mode": "file",
+      "source": "workflows/design-project-compilation.md"
+    },
+    {
+      "id": "adapter-templates",
+      "kind": "template",
+      "mode": "set",
+      "source": "templates/design-hub",
+      "files": [
+        "production-adapter-descriptor.template.json",
+        "project-adapter-snapshot.template.json",
+        "project-compilation-request.template.json",
+        "project-compilation-plan.template.json",
+        "project-compilation-receipt.template.json"
+      ]
+    }
+  ],
+  "projections": {},
+  "activation": {
+    "mode": "on-demand",
+    "routes": [
+      "design-project-compilation"
+    ],
+    "commands": [],
+    "capabilities": [
+      "design.project-compilation@1"
+    ]
+  },
+  "policy": {
+    "effects": [
+      "local-read"
+    ],
+    "credentials": "none",
+    "credentialRefs": [],
+    "dataEgress": "none",
+    "globalMutation": "forbidden",
+    "background": "forbidden"
+  },
+  "conformance": {
+    "minimumEvidenceLevel": "E2",
+    "fixtures": [
+      "test:scripts/design-hub-adapter-contract-selftest.mjs",
+      "test:scripts/design-hub-adapter-registry-selftest.mjs",
+      "test:scripts/design-hub-project-native-adapter-selftest.mjs",
+      "test:scripts/design-hub-project-native-adapter-hardening-selftest.mjs",
+      "test:scripts/design-hub-project-compilation-selftest.mjs",
+      "test:scripts/design-hub-project-compilation-chain-selftest.mjs",
+      "test:scripts/design-hub-adapter-cli-selftest.mjs",
+      "test:scripts/design-hub-adapter-routing-selftest.mjs",
+      "test:scripts/design-hub-adapter-module-selftest.mjs",
+      "test:scripts/design-hub-adapter-selftest.mjs",
+      "test:scripts/design-hub-adapter-intake-selftest.mjs"
+    ]
+  },
+  "interfaces": {},
+  "compatibility": {
+    "aliases": [],
+    "conflicts": [],
+    "supersedes": []
+  },
+  "origin": {
+    "kind": "devrules-native",
+    "source": "devrules:design-intelligence-hub-phase-5",
+    "sourceRevision": "revision:7",
+    "reviewedAt": "2026-08-30",
+    "evidenceRefs": [
+      "test:scripts/design-hub-adapter-contract-selftest.mjs",
+      "test:scripts/design-hub-adapter-registry-selftest.mjs",
+      "test:scripts/design-hub-project-native-adapter-selftest.mjs",
+      "test:scripts/design-hub-project-native-adapter-hardening-selftest.mjs",
+      "test:scripts/design-hub-project-compilation-selftest.mjs",
+      "test:scripts/design-hub-project-compilation-chain-selftest.mjs",
+      "test:scripts/design-hub-adapter-cli-selftest.mjs",
+      "test:scripts/design-hub-adapter-routing-selftest.mjs",
+      "test:scripts/design-hub-adapter-module-selftest.mjs",
+      "test:scripts/design-hub-adapter-selftest.mjs",
+      "test:scripts/design-hub-adapter-intake-selftest.mjs"
+    ]
+  }
+}

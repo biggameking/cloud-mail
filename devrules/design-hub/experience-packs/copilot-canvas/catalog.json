@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "format": "devrules-component-catalog",
+  "components": [
+    {
+      "id": "shared-canvas",
+      "role": "product-owned working surface"
+    },
+    {
+      "id": "copilot-panel",
+      "role": "contextual assistant region"
+    },
+    {
+      "id": "selection-context",
+      "role": "shared selection summary"
+    },
+    {
+      "id": "suggestion-card",
+      "role": "bounded proposal"
+    },
+    {
+      "id": "approval-card",
+      "role": "high-impact confirmation"
+    }
+  ],
+  "actions": [
+    {
+      "id": "suggest",
+      "risk": "low",
+      "confirmation": "never"
+    },
+    {
+      "id": "apply-suggestion",
+      "risk": "medium",
+      "confirmation": "conditional"
+    },
+    {
+      "id": "approve-structural-change",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "deny-change",
+      "risk": "high",
+      "confirmation": "required"
+    },
+    {
+      "id": "retry",
+      "risk": "medium",
+      "confirmation": "conditional"
+    }
+  ],
+  "renderers": [
+    {
+      "id": "proposal-card",
+      "accepts": [
+        "proposal",
+        "diff"
+      ]
+    },
+    {
+      "id": "selection-preview",
+      "accepts": [
+        "selection",
+        "snapshot"
+      ]
+    }
+  ]
+}

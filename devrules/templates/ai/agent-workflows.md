@@ -25,13 +25,7 @@ outputs:
   - review/evaluation plan
   - failure handling checklist
 case_sources:
-  - NovelEditor/src/modules/agent-learning
-  - NovelEditor/src/services/ai/incrementalGenerator.ts
-  - DeGit/src/pages/FlowMode
-  - DeGit/src/services/agent-runtime-job-runner.ts
-  - auto-threads/src/components/agent/WorkflowDesigner.tsx
-  - structureUI/apps/web/lib/ai-action-graph.ts
-  - structureUI/apps/web/lib/ai-assistant-memory.ts
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
 last_reviewed: 2026-06-11

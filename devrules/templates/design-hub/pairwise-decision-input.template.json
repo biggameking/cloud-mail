@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "decisionId": "decision-template",
+  "boardDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "choice": "tie",
+  "reasons": ["Both candidates solve the locked task with different but equally credible mechanisms."],
+  "rejectedTraits": [],
+  "selectionOwner": "user",
+  "observedAt": "2026-08-28T12:00:00Z"
+}

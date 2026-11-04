@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "model": "gpt-5.6-luna",
+  "contextPolicy": {
+    "defaultMode": "model-default",
+    "extendedMode": "extended",
+    "extended": {
+      "modelContextWindow": 872000,
+      "modelAutoCompactTokenLimit": 700000,
+      "modelAutoCompactTokenLimitScope": "total"
+    }
+  },
+  "profiles": [
+    { "name": "worker", "reasoningEffort": "max" },
+    { "name": "verifier", "reasoningEffort": "max" },
+    { "name": "docs-summarizer", "reasoningEffort": "xhigh" },
+    { "name": "memory-network-builder", "reasoningEffort": "xhigh" },
+    { "name": "crypto-whitepaper-writer", "reasoningEffort": "max" },
+    { "name": "n8n-mcp-master", "reasoningEffort": "max" }
+  ]
+}

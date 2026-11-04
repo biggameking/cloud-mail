@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 3,
+  "description": "Template-owned Phase 5 Design Hub project-compilation route fragment. Project hooks.local.json may override the same route id.",
+  "hooks": [
+    {
+      "id": "design-project-compilation",
+      "domain": "product-design",
+      "order": 810003,
+      "kind": "workflow",
+      "impactScope": "local",
+      "requires": [],
+      "outputs": [
+        "an authority-bound project-native implementation plan, complete Phase 4 decision-proof replay, optional-adapter decisions, owner mappings, asset and rights requirements, generated-file ownership constraints, unresolved items, and a zero-write Phase 5 receipt"
+      ],
+      "verification": [
+        "scripts/design-hub-adapter-contract-selftest.mjs",
+        "scripts/design-hub-adapter-registry-selftest.mjs",
+        "scripts/design-hub-project-native-adapter-selftest.mjs",
+        "scripts/design-hub-project-compilation-selftest.mjs",
+        "scripts/design-hub-adapter-cli-selftest.mjs",
+        "scripts/design-hub-adapter-routing-selftest.mjs",
+        "scripts/design-hub-adapter-module-selftest.mjs",
+        "scripts/design-hub-adapter-selftest.mjs"
+      ],
+      "invocation_policy": "default_standard",
+      "routingPriority": 710,
+      "event": "accepted_design_direction_to_project_native_implementation_plan",
+      "when": "A concrete eligible Design Hub direction has already been selected and must be mapped into a project-native implementation plan, adapter prerequisite plan, owner map, generated-file policy, or zero-write compilation receipt. Candidate generation, candidate comparison, ordinary UI maintenance, exact reproduction, adapter installation, and production implementation are excluded.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:\\b(?:Design Intelligence Hub|Design Hub|design-hub|Design Intent|UI|UX|visual|design (?:directions?|candidates?|critique)|direction candidates)\\b|设计智能中枢|设计中枢|美学中枢|审美中枢|设计意图|设计知识|设计方向|方向候选|设计稿|视觉|界面候选|页面候选|净室设计))(?![\\s\\S]*(?:generate|create|author|produce)[\\s\\S]*(?:new|three|3)[\\s\\S]*(?:direction candidates|design directions))(?=[\\s\\S]*(?:selected direction|selected candidate|accepted candidate|pairwise decision|production adapter|project-native adapter|project compilation|implementation plan))(?=[\\s\\S]*(?:compile|map|plan|owner|prerequisite|fallback|generated file|project stack))",
+        "(?=[\\s\\S]*(?:\\b(?:Design Intelligence Hub|Design Hub|design-hub|Design Intent|UI|UX|visual|design (?:directions?|candidates?|critique)|direction candidates)\\b|设计智能中枢|设计中枢|美学中枢|审美中枢|设计意图|设计知识|设计方向|方向候选|设计稿|视觉|界面候选|页面候选|净室设计))(?![\\s\\S]*(?:生成|创建|产出)[\\s\\S]*(?:新|三|3)[\\s\\S]*(?:方向候选|设计方向))(?=[\\s\\S]*(?:已选方向|选定候选|候选决策|生产适配器|项目原生适配器|项目编译|实施计划))(?=[\\s\\S]*(?:编译|映射|规划|所有者|前置条件|回退|生成文件|技术栈))"
+      ],
+      "pathPatterns": [
+        "design-hub/adapter-registry.json",
+        "design-hub/adapter-schema-registry.json",
+        "docs/design-hub/production-adapters-status.md",
+        "delivery/changes/2026-08-29-design-intelligence-hub-production-adapters/**",
+        "modules/design-project-compilation/**",
+        "rules/design-project-compilation.md",
+        "workflows/design-project-compilation.md",
+        "scripts/design-hub-adapter-*.mjs",
+        "scripts/design-hub-project-*.mjs",
+        "scripts/devrules-lib/design-hub/adapter-contract.mjs",
+        "scripts/devrules-lib/design-hub/adapter-registry.mjs",
+        "scripts/devrules-lib/design-hub/project-native-adapter.mjs",
+        "scripts/devrules-lib/design-hub/project-compilation.mjs",
+        "templates/design-hub/*adapter*",
+        "templates/design-hub/*compilation*",
+        "hooks/hooks.adapter.module.json"
+      ],
+      "commandPatterns": [
+        "(?:^|\\s)devrules(?:\\s+)design-hub(?:\\s+)adapter(?:\\s|$)",
+        "(?:^|\\s)design-hub(?:\\s+)adapter(?:\\s|$)"
+      ],
+      "read": [
+        {
+          "target": "rules/design-intelligence-hub.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/design-project-compilation.md",
+          "activation": "always"
+        },
+        {
+          "target": "rules/ui-execution-contract.md",
+          "activation": "always"
+        },
+        {
+          "target": "workflows/design-project-compilation.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/production-adapters-status.md",
+          "activation": "always"
+        },
+        {
+          "target": "docs/design-hub/cloud-development-continuation.md",
+          "activation": "always"
+        },
+        {
+          "target": "design-hub/adapter-registry.json",
+          "activation": "always"
+        },
+        {
+          "target": "the exact selected Phase 3 candidate, exact Phase 4 Critique Bundle, Pairwise Request, Blind Board and Decision Receipt, current Design Intent digest, target surfaces, project product/design authority, project-native components, tokens, themes, assets, previews, platform configuration, and current stacked parent head",
+          "activation": "always"
+        }
+      ],
+      "run": [
+        "verify that Phase 4 recorded one concrete eligible selected candidate rather than tie, reject-both, or blocked",
+        "devrules design-hub adapter list --json",
+        "devrules design-hub adapter snapshot --repo <repo> --json",
+        "bind project, authority, intent, candidate-set, Critique Bundle, Pairwise Request, Blind Board, Decision Receipt, selected-candidate, and target-surface identities",
+        "use project-native structured sources before external metadata and pixels",
+        "devrules design-hub adapter plan --repo <repo> --input <request.json> --candidate-set <candidate-set.json> --critique <critique-bundle.json> --pairwise-request <pairwise-request.json> --board <blind-board.json> --decision <decision-receipt.json> --json",
+        "require the compiler to reconstruct the Blind Board and replay the Decision Receipt from the exact Phase 4 proof before planning",
+        "keep every external adapter candidate-only or excluded until explicit local adoption and capable runtime evidence",
+        "preserve existing project owners and emit unresolved owner, rights, adoption, performance, accessibility, reduced-motion, or runtime items instead of inventing defaults",
+        "require zero project writes, production UI writes, authority promotions, dependency installs, external executions, and network requests",
+        "record local-only validation as a later acceptance backlog and continue unrelated cloud source work through the stacked Draft PR"
+      ],
+      "workflows": [
+        {
+          "target": "design-project-compilation.md",
+          "activation": "always",
+          "primary": true
+        }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [],
+        "requiredActions": [
+          {
+            "id": "replay-full-phase4-decision-proof",
+            "description": "Require one concrete eligible Phase 4 decision and reconstruct its Blind Board and Decision Receipt from the exact Candidate Set, Critique Bundle and Pairwise Request before accepting the selected candidate.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "bind-selected-candidate-and-parent-receipt",
+            "description": "Bind project, authority, intent, candidate set, selected candidate, decision receipt and target surfaces after the complete Phase 4 proof has replayed successfully.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "discover-project-native-structured-sources-first",
+            "description": "Read bounded project design authority, components, tokens, themes, assets, previews, manifests, and platform configuration before any external adapter or pixel fallback.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "preserve-project-stack-and-adapter-permissions",
+            "description": "Preserve the healthy project stack; allow no adapter installation, external execution, network access, project write, production UI write, or authority promotion in the cloud planning slice.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "bind-owners-rights-fallbacks-and-generated-files",
+            "description": "Map candidate owners to project-native owners, retain unresolved decisions, and require explicit rights, prerequisites, fallbacks, performance, reduced-motion, generated-file ownership, and regeneration contracts for optional adapters.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "separate-cloud-plan-from-local-runtime-acceptance",
+            "description": "Emit only a zero-write source-plan receipt, record exact local validation obligations, and allow continued cloud source development without claiming runtime, device, visual, accessibility, performance, adapter adoption, or production implementation success.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "phase-5-project-compilation-source-proof",
+            "description": "Current adapter-registry and Source Atlas binding, project-native snapshot, full Phase 4 decision-proof replay digests, selected candidate and decision bindings, owner mappings, adapter decisions, unresolved ledger, zero-effect counters, stacked PR identity, and content-free project-compilation receipt.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "phase-5-local-validation-backlog",
+            "description": "Exact deferred repository-native tests, private project Pilots, module/routing/strict/delivery checks, and any adapter-specific runtime, platform, rights, accessibility, reduced-motion, performance, or visual evidence required before the protected final claim or merge.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "product",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "experimental",
+      "decision_owner": "project",
+      "side_effects": "none"
+    }
+  ]
+}

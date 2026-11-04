@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "repairPlanId": "repair-cycle-template",
+  "candidateSetDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "critiqueBundleDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "candidateId": "candidate-a",
+  "dominantResidualFamily": "information-hierarchy",
+  "findingIds": ["hierarchy-residual"],
+  "repairHypothesis": "Move the authentic primary task before secondary context and capture fresh evidence.",
+  "previousEvidenceBundleDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "requiredFreshEvidence": true,
+  "iteration": 1,
+  "scopePolicy": "one-dominant-residual-family",
+  "status": "repair-required"
+}

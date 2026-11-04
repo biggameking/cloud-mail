@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "projectId": "domain-mail",
+  "ownership": "project",
+  "writerLease": "single-writer-per-cache-key",
+  "cacheRoot": ".build",
+  "caches": {
+    "build": {
+      "path": ".build/devrules/build",
+      "purpose": "default reusable build output"
+    }
+  },
+  "evidence": {
+    "root": ".build/devrules/evidence",
+    "retain": [
+      "current",
+      "last-failure"
+    ]
+  },
+  "migration": {
+    "nonstandardPaths": "report-and-quarantine-after-owner-check",
+    "allowedExternalRoots": []
+  }
+}

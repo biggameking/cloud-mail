@@ -25,11 +25,7 @@ outputs:
   - dashboard plan
   - review checklist
 case_sources:
-  - OpsHub analytics app routes
-  - planner-v0 analytics and admin analytics pages
-  - AutoMarketing analytics hooks and reports
-  - HumanSphere simulation reporting
-  - NovelWiki novel metrics
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/release.md
 last_reviewed: 2026-06-11
@@ -56,6 +52,15 @@ Product analytics begins with questions:
 | Conversion | trial to paid, credit purchase, upgrade after limit reached |
 | Quality | successful job rate, accepted AI suggestion, rollback rate |
 | Operations | failed webhook count, background job latency, restore success |
+
+Keep three metric namespaces distinct even when one dashboard presents them:
+
+- **business**: revenue, supply, orders, margin, paid retention;
+- **product**: activation, engagement, conversion, feature quality;
+- **operations**: queue depth, SLA, failure, latency, cost, recovery, and data freshness.
+
+Every metric has a definition owner and source authority. Similar labels from
+different namespaces do not silently share a denominator or time window.
 
 ## Funnel Pattern
 
@@ -108,3 +113,4 @@ For admin surfaces, add operational actions only when permissioned and audited.
 - Dashboards state data freshness and filters.
 - Privacy and retention are documented.
 - Product and operational metrics are named distinctly.
+- Business, product, and operational metrics cannot silently reuse incompatible definitions.

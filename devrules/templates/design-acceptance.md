@@ -87,8 +87,9 @@ inapplicable merely to satisfy the checklist.
 - [ ] Semantics, labels, reading/navigation order, keyboard or platform focus,
       contrast, target size, announcements, text scaling, and reduced motion were
       checked where the change can affect them. <or N/A + reason>
-- [ ] Accessibility verification used the project's existing automated/manual
-      path; limitations and untested behavior are explicit. <or N/A + reason>
+- [ ] Accessibility verification used the project's existing automated or
+      Agent-operated inspection path; limitations and untested behavior are
+      explicit. <or N/A + reason>
 
 ## 7. Active design-system consistency
 

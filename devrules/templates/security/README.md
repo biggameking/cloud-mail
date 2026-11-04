@@ -23,11 +23,7 @@ outputs:
   - local security checklist
   - review questions
 case_sources:
-  - SetMail security modules
-  - planner-v0 BYOK and desktop key storage policy
-  - DeGit encrypted sync and backup
-  - cardforge RedditFlow crypto/auth modules
-  - magic-novel-forge RLS and callback tests
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/debug-root-cause.md
   - devrules/workflows/release.md

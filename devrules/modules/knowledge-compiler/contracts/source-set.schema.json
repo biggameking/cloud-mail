@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/source-set.schema.json",
+  "title": "Knowledge Compiler Source Set",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceSetId", "sources", "portable", "rawBytesEmbedded"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "sourceSetId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{2,127}$"},
+    "portable": {"const": true},
+    "rawBytesEmbedded": {"const": false},
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sourceId", "contentDigest", "mediaType", "acquisitionMethod", "rightsClass", "confidentialityClass", "egressPolicy", "status"],
+        "properties": {
+          "sourceId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{2,127}$"},
+          "contentDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+          "mediaType": {"type": "string", "minLength": 1, "maxLength": 160},
+          "acquisitionMethod": {"enum": ["supplied-local", "verified-reader", "existing-candidate", "existing-maintained-skill", "other-explicit"]},
+          "rightsClass": {"enum": ["user-authored", "openly-licensed", "public-domain", "licensed-internal", "third-party-copyrighted", "internal-confidential", "personal-sensitive", "unknown"]},
+          "confidentialityClass": {"enum": ["public", "internal", "confidential", "personal-sensitive"]},
+          "egressPolicy": {"enum": ["local-only", "explicit-provider-only", "blocked"]},
+          "status": {"enum": ["ready", "incomplete", "blocked", "unreadable", "unknown"]},
+          "portableRef": {"type": "string", "minLength": 1},
+          "observedDate": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+        }
+      }
+    }
+  }
+}

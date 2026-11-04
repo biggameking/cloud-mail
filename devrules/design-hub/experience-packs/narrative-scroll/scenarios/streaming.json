@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "streaming", "kind": "streaming", "title": "Active checkpoint", "surface": "story", "synthetic": true,
+  "viewport": { "width": 1440, "height": 960 }, "reducedMotion": false,
+  "steps": [
+    { "state": "connecting", "actor": "system", "statusText": "Checkpoint observer attaches", "component": "checkpoint-panel" },
+    { "state": "streaming", "actor": "user", "statusText": "Emphasis advances while document order remains stable", "component": "chapter-index", "action": "advance" }
+  ]
+}

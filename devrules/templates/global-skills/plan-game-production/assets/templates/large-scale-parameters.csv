@@ -1,0 +1,1 @@
+ParameterID,ParameterFamilyID,Module,Name,ValueType,Value,Unit,FormulaID,Precision,Rounding,Clamp,DependsOn,Guardrail,Baseline,Rollback,EffectiveVersion,Evidence,Minimum,Maximum,Default,Formula,Status,DesignRationale,SourceAuthority,ImpactRefs,Sensitivity,ValidationMethod,OwnerHat,LastChangedVersion,ExperienceCurveRefs,AuditEvidenceRefs,Notes

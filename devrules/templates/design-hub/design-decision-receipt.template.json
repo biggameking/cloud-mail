@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "decisionId": "decision-template",
+  "sessionId": "session-template",
+  "productAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "designAuthorityDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "candidateDigests": {
+    "direction-a": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "direction-b": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "selectedDirection": "direction-a",
+  "rejectedDirections": [
+    "direction-b"
+  ],
+  "decisionOwner": "project",
+  "reasons": [
+    "Replace with a concrete decision reason bound to the candidate comparison."
+  ],
+  "exceptions": [],
+  "implementationContract": {
+    "mode": "project-native",
+    "scope": "replace-with-reviewed-scope"
+  },
+  "reviewTriggers": [
+    "authority-digest-change"
+  ],
+  "decidedAt": "2026-08-27T00:00:00Z"
+}

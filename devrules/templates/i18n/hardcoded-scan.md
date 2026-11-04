@@ -23,18 +23,21 @@ outputs:
   - false-positive policy
   - verification checklist
 case_sources:
-  - magic-novel-forge/docs/templates early i18n automation experience
-  - planner-v0/lib/i18n/script-definitions.ts
-  - planner-v0/lib/i18n/script-runner.ts
-  - DeGit/src/i18n/locales
+  - reusable mechanisms abstracted from project-local evidence retained outside the managed template payload
 related_workflows:
   - devrules/workflows/documentation-update.md
-last_reviewed: 2026-06-11
+last_reviewed: 2026-07-30
 ---
 
 # Hardcoded String Scan
 
 A hardcoded string scan should classify strings before editing. Automated migration is powerful, but blind replacement breaks tests, routes, CSS selectors, and domain constants.
+
+Run `devrules i18n scan --repo <repo> --json` before editing. The shared
+scanner recognizes common Web, Swift/SwiftUI, Android, Flutter, and configured
+localization calls, ignores fenced Markdown/frontmatter, and reports scan
+truncation or unsupported resources as blocking findings. Project-native AST
+checks may add precision; they must not weaken the shared result.
 
 ## Scan Scope
 
@@ -83,6 +86,11 @@ The "unsafe automated change" bucket is important. It prevents automation from m
 5. Run typecheck/tests.
 6. Validate key parity across locales.
 7. Screenshot important surfaces if visual fit matters.
+
+After each batch run `devrules i18n plan` and `devrules i18n validate`. Consume
+the generated operation, suggested key, surface ID, namespace, and proposed
+target resource path; review proposals against the project architecture before
+editing.
 
 ## Key Generation
 

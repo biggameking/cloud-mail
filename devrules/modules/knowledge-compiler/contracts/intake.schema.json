@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "devrules://knowledge-compiler/intake.schema.json",
+  "title": "Knowledge Compiler Intake",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "requestId", "scope", "requestedOutcome", "targetTasks", "reuseEvidence", "sources", "operationality", "overlap", "stateOwner", "destinations", "permissions"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "requestId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{2,127}$"},
+    "scope": {"enum": ["corpus-bound", "multi-source-synthesis", "research-first", "update-fold-in", "generalized-procedure"]},
+    "requestedOutcome": {"enum": ["AUTO", "ANALYZE_ONLY", "REFERENCE_PACKAGE", "UPDATE_EXISTING", "PRIVATE_SOURCE_BOUND_CANDIDATE", "GENERALIZED_OPERATIONAL_CANDIDATE", "HYBRID_CANDIDATE", "DEFER", "REJECT"]},
+    "targetTasks": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 240}},
+    "reuseEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["expectedRecurrence", "failureCost", "ordinaryRetrievalSufficient"],
+      "properties": {
+        "expectedRecurrence": {"enum": ["one-off", "occasional", "recurrent"]},
+        "failureCost": {"enum": ["low", "medium", "high"]},
+        "ordinaryRetrievalSufficient": {"type": "boolean"}
+      }
+    },
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sourceId", "title", "sourceType", "contentDigest", "rightsClass", "confidentialityClass", "egressPolicy", "processingStatus"],
+        "properties": {
+          "sourceId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{2,127}$"},
+          "title": {"type": "string", "minLength": 1, "maxLength": 500},
+          "sourceType": {"enum": ["pdf", "epub", "docx", "rtf", "html", "markdown", "text", "article", "policy", "manual", "standard", "research-dossier", "existing-skill", "document-set", "other"]},
+          "contentDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+          "rightsClass": {"enum": ["user-authored", "openly-licensed", "public-domain", "licensed-internal", "third-party-copyrighted", "internal-confidential", "personal-sensitive", "unknown"]},
+          "confidentialityClass": {"enum": ["public", "internal", "confidential", "personal-sensitive"]},
+          "egressPolicy": {"enum": ["local-only", "explicit-provider-only", "blocked"]},
+          "processingStatus": {"enum": ["ready", "incomplete", "blocked", "unreadable", "unknown"]},
+          "sourceRef": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "operationality": {
+      "type": "object", "additionalProperties": false,
+      "required": ["procedures", "decisionRules", "validations", "stableTriggers", "sourceBoundRequired", "generalizable"],
+      "properties": {
+        "procedures": {"type": "boolean"}, "decisionRules": {"type": "boolean"}, "validations": {"type": "boolean"},
+        "stableTriggers": {"type": "boolean"}, "sourceBoundRequired": {"type": "boolean"}, "generalizable": {"type": "boolean"}
+      }
+    },
+    "overlap": {
+      "type": "object", "additionalProperties": false, "required": ["relationship"],
+      "properties": {
+        "relationship": {"enum": ["none", "exact", "partial", "conflicting", "unknown"]},
+        "ownerId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{2,127}$"},
+        "authorityDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      }
+    },
+    "stateOwner": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "writable"],
+      "properties": {"kind": {"enum": ["none", "device-private", "project-local"]}, "writable": {"type": "boolean"}, "ref": {"type": "string", "minLength": 1}}
+    },
+    "destinations": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"staging": {"type": "string", "minLength": 1}, "output": {"type": "string", "minLength": 1}, "promotionTarget": {"type": "string", "minLength": 1}, "publicationTarget": {"type": "string", "minLength": 1}}
+    },
+    "permissions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["allowPersistentState", "allowModelEgress", "allowProviderExecution", "allowCandidateRendering", "allowPromotion", "allowPublication"],
+      "properties": {
+        "allowPersistentState": {"type": "boolean"}, "allowModelEgress": {"type": "boolean"}, "allowProviderExecution": {"type": "boolean"},
+        "allowCandidateRendering": {"type": "boolean"}, "allowPromotion": {"type": "boolean"}, "allowPublication": {"type": "boolean"}
+      }
+    }
+  }
+}

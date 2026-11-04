@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "id": "computer-use",
+      "defaultEnabled": true,
+      "enabledSince": "5.80.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    },
+    {
+      "id": "develop-game",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/schemas/game-execution-receipt.schema.json",
+        "references/deterministic-production-evidence.md",
+        "references/evidence-and-gates.md",
+        "references/execution-contract.md",
+        "references/three-dimensional-production.md",
+        "route-hints.json",
+        "scripts/selftest.py",
+        "scripts/validate_execution_receipt.py"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "aaa84d3e1070b9dbbeb91a7045ff4f38374c4719bf7180c99f55ed8ec7bd546e"
+        ],
+        "assets/schemas/game-execution-receipt.schema.json": [
+          "ca900538a49a1b3c23b392853c37c159f7cc143c379016130203092e8aa6022d"
+        ],
+        "references/evidence-and-gates.md": [
+          "48010a7a7720d65fdc165f3da525712168c9f5a3619fb00f76a763c4c9245f0a"
+        ],
+        "references/execution-contract.md": [
+          "ec0e069ddf18bcc4d4bf6eb380463fca122b36167cbaf736fc1c1f5342dfab47"
+        ],
+        "route-hints.json": [
+          "7d7ca9e785c5158b0e0e7ad2f110c8d9e9dc047ae79b6dbafb15215a26458ea1"
+        ],
+        "scripts/selftest.py": [
+          "e62d0161618ab99f32dab8a7ba438dd45e7fbe70197b74a48275eda357a15175"
+        ],
+        "scripts/validate_execution_receipt.py": [
+          "0a9e5200b8caf59eeb57d3e5b029abddea217fe0ceaeec002568752c026d135e"
+        ]
+      }
+    },
+    {
+      "id": "inspect-files-efficiently",
+      "defaultEnabled": false,
+      "enabledSince": "5.1.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "aa4f881e50f94878b3eb5272dec6b1c89b0d9025e5153258bcfb0fb77ef1602d",
+          "7ee78d33359f7f15eb8a413eebd905de1d6f944ad5b94c5c32445010bcbe0be6"
+        ]
+      }
+    },
+    {
+      "id": "integrate-game-production-tools",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/assessments/alayaworld.json",
+        "assets/assessments/godogen.json",
+        "assets/assessments/infiplot.json",
+        "assets/assessments/opengame.json",
+        "assets/assessments/u3-sdk.json",
+        "assets/catalog/integration-catalog.json",
+        "assets/packs/godogen-asset-generate/1.0.0/lifecycle-ledger.json",
+        "assets/packs/godogen-asset-generate/1.0.0/method.md",
+        "assets/packs/godogen-asset-generate/1.0.0/pack.json",
+        "assets/packs/godogen-asset-generate/1.0.0/transformation-ledger.json",
+        "assets/packs/godogen-proof-loop/1.0.0/lifecycle-ledger.json",
+        "assets/packs/godogen-proof-loop/1.0.0/method.md",
+        "assets/packs/godogen-proof-loop/1.0.0/pack.json",
+        "assets/packs/godogen-proof-loop/1.0.0/transformation-ledger.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/lifecycle-ledger.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/method.md",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/pack.json",
+        "assets/packs/infiplot-state-and-fallback-patterns/1.0.0/transformation-ledger.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/lifecycle-ledger.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/method.md",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/pack.json",
+        "assets/packs/opengame-dual-knowledge-gdd/1.0.0/transformation-ledger.json",
+        "assets/schemas/assessment.schema.json",
+        "assets/schemas/capability-feedback.schema.json",
+        "assets/schemas/capability-pack-lifecycle.schema.json",
+        "assets/schemas/capability-pack.schema.json",
+        "assets/schemas/catalog-entry.schema.json",
+        "assets/schemas/integration-catalog.schema.json",
+        "assets/schemas/integration.schema.json",
+        "assets/schemas/integrations-lock.schema.json",
+        "assets/schemas/project-binding.schema.json",
+        "assets/schemas/run-manifest.schema.json",
+        "assets/schemas/transformation-ledger.schema.json",
+        "references/adapter-contract.md",
+        "references/capability-pack-system.md",
+        "references/governance-policy.md",
+        "references/repository-assessment.md",
+        "route-hints.json",
+        "scripts/_common.py",
+        "scripts/adapters/__init__.py",
+        "scripts/adapters/base.py",
+        "scripts/adapters/godogen.py",
+        "scripts/adapters/opengame.py",
+        "scripts/bind_capability.py",
+        "scripts/evaluate_assessment.py",
+        "scripts/inspect_repository.py",
+        "scripts/promote_assessment.py",
+        "scripts/record_capability_feedback.py",
+        "scripts/run_adapter.py",
+        "scripts/select_capability.py",
+        "scripts/selftest.py",
+        "scripts/transition_capability_pack.py",
+        "scripts/validate_capability_packs.py",
+        "scripts/validate_lock.py",
+        "scripts/validate_registry.py"
+      ],
+      "legacyFileDigests": {}
+    },
+    {
+      "id": "plan-game-production",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/catalogs/large-scale-disciplines.json",
+        "assets/prompts/01-new-game-production-system-bootstrap-zh.md",
+        "assets/prompts/02-stage-gated-continuous-development-zh.md",
+        "assets/prompts/chatgpt-master-prompt-zh.md",
+        "assets/schemas/art-direction.schema.json",
+        "assets/schemas/game-intent.schema.json",
+        "assets/schemas/game-production-state.schema.json",
+        "assets/templates/3d-acceptance-matrix.csv",
+        "assets/templates/3d-asset-contract.md",
+        "assets/templates/3d-export-import-recipe.md",
+        "assets/templates/3d-lod-collision-register.csv",
+        "assets/templates/3d-material-texture-register.csv",
+        "assets/templates/3d-mesh-register.csv",
+        "assets/templates/3d-production-index.md",
+        "assets/templates/3d-production-profile.json",
+        "assets/templates/3d-rig-animation-register.csv",
+        "assets/templates/3d-source-derived-asset-graph.csv",
+        "assets/templates/acceptance-and-evidence.md",
+        "assets/templates/art-asset-masterplan.md",
+        "assets/templates/art-batch-status.csv",
+        "assets/templates/art-board-plan.csv",
+        "assets/templates/art-cut-specs.csv",
+        "assets/templates/art-direction.json",
+        "assets/templates/art-generation-log.md",
+        "assets/templates/asset-import-acceptance.csv",
+        "assets/templates/asset-register.csv",
+        "assets/templates/assumptions-and-questions.md",
+        "assets/templates/atlas-and-cutting-contract.md",
+        "assets/templates/audio-asset-register.csv",
+        "assets/templates/automation-development-sop.md",
+        "assets/templates/balance-table-schema.md",
+        "assets/templates/board-cell-map.csv",
+        "assets/templates/canonical-docs.md",
+        "assets/templates/change-control.md",
+        "assets/templates/content-register.csv",
+        "assets/templates/core-design.md",
+        "assets/templates/dataset-registry.csv",
+        "assets/templates/decision-log.md",
+        "assets/templates/deliverable-register.csv",
+        "assets/templates/dependency-matrix.csv",
+        "assets/templates/design-materials-index.md",
+        "assets/templates/discipline-coverage.md",
+        "assets/templates/discipline-decomposition.csv",
+        "assets/templates/discipline-outline.md",
+        "assets/templates/economy-flows.csv",
+        "assets/templates/engine-asset-integration.md",
+        "assets/templates/engine-import-presets.csv",
+        "assets/templates/environment-prerequisites.md",
+        "assets/templates/execution-plan-index.md",
+        "assets/templates/experience-curves.csv",
+        "assets/templates/external-capability-bindings.csv",
+        "assets/templates/external-integrations.md",
+        "assets/templates/external-tools-register.csv",
+        "assets/templates/feature-brief.md",
+        "assets/templates/feature-system-catalog.csv",
+        "assets/templates/game-intent.json",
+        "assets/templates/gate-decisions.csv",
+        "assets/templates/gitattributes.template",
+        "assets/templates/gitignore.template",
+        "assets/templates/handoff-index.md",
+        "assets/templates/industrial-deliverables-readme.md",
+        "assets/templates/industrial-discipline-spec.md",
+        "assets/templates/industrial-package-index.md",
+        "assets/templates/industrial-package.json",
+        "assets/templates/industrial-product-prd.md",
+        "assets/templates/industrial-traceability.csv",
+        "assets/templates/industrial-validation-readme.md",
+        "assets/templates/large-scale-balance-data.md",
+        "assets/templates/large-scale-balance-table-schema.md",
+        "assets/templates/large-scale-dataset-registry.csv",
+        "assets/templates/large-scale-discipline-index.md",
+        "assets/templates/large-scale-discipline-model.md",
+        "assets/templates/large-scale-discipline-spec.md",
+        "assets/templates/large-scale-parameters.csv",
+        "assets/templates/large-scale-qa-cases.csv",
+        "assets/templates/large-scale-simulation-scenarios.csv",
+        "assets/templates/large-scale-telemetry-events.csv",
+        "assets/templates/market-operations.md",
+        "assets/templates/master-execution-plan.md",
+        "assets/templates/monetization-conditions.csv",
+        "assets/templates/numeric-version-manifest.csv",
+        "assets/templates/other-device-start-prompt.md",
+        "assets/templates/parameter-families.csv",
+        "assets/templates/parameter-impact-matrix.csv",
+        "assets/templates/parameters.csv",
+        "assets/templates/playtest-report.md",
+        "assets/templates/product-goals.csv",
+        "assets/templates/project-brief.md",
+        "assets/templates/prototype-experiment.md",
+        "assets/templates/provenance-license-register.csv",
+        "assets/templates/qa-cases.csv",
+        "assets/templates/qa-report.md",
+        "assets/templates/repository-AGENTS.md",
+        "assets/templates/repository-README.md",
+        "assets/templates/requirements.csv",
+        "assets/templates/reward-drops.csv",
+        "assets/templates/risk-register.md",
+        "assets/templates/roadmap.md",
+        "assets/templates/simulation-scenarios.csv",
+        "assets/templates/source-register.csv",
+        "assets/templates/stage-gates.md",
+        "assets/templates/technical-brief.md",
+        "assets/templates/telemetry-events.csv",
+        "assets/templates/terminology-and-id-conventions.md",
+        "assets/templates/traceability.csv",
+        "assets/templates/tuning-experiments.csv",
+        "assets/templates/ui-component-register.csv",
+        "assets/templates/vertical-slice-contract.md",
+        "assets/templates/work-package-contract.md",
+        "assets/templates/work-packages.csv",
+        "assets/tools/build_industrial_package.py",
+        "assets/tools/materialize_game_discipline.py",
+        "assets/tools/validate_game_production_workspace.py",
+        "assets/tools/validate_industrial_package.py",
+        "references/automation-and-handoff.md",
+        "references/discipline-standards.md",
+        "references/industrial-package-domain-contracts.md",
+        "references/industrial-package-mode.md",
+        "references/industrial-package-validation.md",
+        "references/intent-and-art-direction-compilers.md",
+        "references/large-scale-discipline-decomposition.md",
+        "references/output-contracts.md",
+        "references/specialist-routing.md",
+        "references/state-and-art-pipeline.md",
+        "references/workflow-and-gates.md",
+        "route-hints.json",
+        "scripts/game_state.py",
+        "scripts/init_game_production.py",
+        "scripts/inspect_art_board.py",
+        "scripts/next_art_batch.py",
+        "scripts/next_work_item.py",
+        "scripts/selftest.py",
+        "scripts/transition_art_batch.py",
+        "scripts/transition_work_item.py",
+        "scripts/validate_game_state.py"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "3bdf6a4763f8bd7d05d3088e31b7565255b4704b18b134c5fd78f1418b951191"
+        ],
+        "assets/prompts/01-new-game-production-system-bootstrap-zh.md": [
+          "e0d069345f26fa240ca5c1cb7b61ca68c226094a6f3d00360056242e88772f1f"
+        ],
+        "assets/prompts/02-stage-gated-continuous-development-zh.md": [
+          "8caa98f2e564904eaaf5e489dd1105d263b32fe332950778121b907cf06842b1"
+        ],
+        "assets/tools/validate_game_production_workspace.py": [
+          "b5e6aef472de5d0c473e25c3d9ca6e4a498b264f0f2cd740f037bd20e8f1f937"
+        ],
+        "references/automation-and-handoff.md": [
+          "092ec6fb144350f88db1707f718858306cb1186fd3ec42da19f449e2ef92548f"
+        ],
+        "references/output-contracts.md": [
+          "87415e3b6a321196f7faf4d3b30e7ef79b25b3b169c6a479b43e851ccc0d7517"
+        ],
+        "route-hints.json": [
+          "64ec5a19bce23070868190544ee44bf7b37b83cb9ba4afce496bbe98b967ea5f"
+        ],
+        "scripts/init_game_production.py": [
+          "4d158413bb25c4357153f355c2e2dd2e8635ae5f00d4a8d7f787da7d48c40a08"
+        ],
+        "scripts/selftest.py": [
+          "0c6945b486e5d3a3a2591453522e1441177db0d3b0433a8d783a856c28a57e77"
+        ]
+      }
+    },
+    {
+      "id": "run-game-production",
+      "defaultEnabled": false,
+      "enabledSince": "5.31.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/provenance/agentic-game-production-library-v1.0.json",
+        "references/authority-and-handoff.md",
+        "references/evidence-cost-and-context.md",
+        "references/production-profiles-and-compilers.md",
+        "references/queue-recovery-and-incidents.md",
+        "references/runtime-contract.md",
+        "references/source-absorption.md",
+        "route-hints.json",
+        "schemas/change-request.schema.json",
+        "schemas/cost-entry.schema.json",
+        "schemas/document-registry.schema.json",
+        "schemas/evidence-manifest.schema.json",
+        "schemas/incident.schema.json",
+        "schemas/plan-handoff.schema.json",
+        "schemas/project-observation.schema.json",
+        "schemas/run-state.schema.json",
+        "schemas/runtime-config.schema.json",
+        "schemas/snapshot.schema.json",
+        "schemas/task-result.schema.json",
+        "schemas/telemetry-event-catalog.schema.json",
+        "schemas/template-schema-map.json",
+        "schemas/work-orders.schema.json",
+        "scripts/agp.py",
+        "scripts/agp_core.py",
+        "scripts/bootstrap_runtime.py",
+        "scripts/cost_manager.py",
+        "scripts/doc_governance.py",
+        "scripts/evidence_manager.py",
+        "scripts/governance_ops.py",
+        "scripts/reporting.py",
+        "scripts/runtime_engine.py",
+        "scripts/selftest.py",
+        "scripts/shadow_adoption.py",
+        "scripts/snapshot_manager.py",
+        "scripts/validate_package.py",
+        "scripts/validate_source_absorption.py",
+        "templates/INCIDENT.md",
+        "templates/change-request.json",
+        "templates/cost-entry.json",
+        "templates/cost-ledger.csv",
+        "templates/document-registry.json",
+        "templates/evidence-manifest.json",
+        "templates/incident.json",
+        "templates/plan-handoff.json",
+        "templates/project-observation.json",
+        "templates/run-state.json",
+        "templates/runtime-config.json",
+        "templates/snapshot.json",
+        "templates/task-result.json",
+        "templates/telemetry-event-catalog.json",
+        "templates/work-orders.json",
+        "tests/test_product_convergence.py",
+        "tests/test_runtime.py",
+        "tests/test_schemas.py",
+        "workflows/bootstrap-and-ingest.md",
+        "workflows/dispatch-and-reconcile.md",
+        "workflows/operate-production-wave.md",
+        "workflows/recover-and-handoff.md"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "f097b7498565bd60c97c854b5bbff3d15253868bc718bd7e394f2bc08174b27e"
+        ],
+        "schemas/change-request.schema.json": [
+          "b67c9e1dec6d3bc82463d4cd90898af933d8f29249acd79f61c71e588b0c4295"
+        ],
+        "schemas/cost-entry.schema.json": [
+          "7c1248098228c2648cc31639a3d496e97140f54c908b609d049153b6949952e1"
+        ],
+        "schemas/document-registry.schema.json": [
+          "870c2ee9193963266a0d8c07b6009f2c2b20620252a224dc971de54a802d9dcf"
+        ],
+        "schemas/evidence-manifest.schema.json": [
+          "3605a054632a25f7e6ef215f24860a70c05fc684ee2078bc59e6f1865399154d"
+        ],
+        "schemas/plan-handoff.schema.json": [
+          "b6d88725209a830b169687da34ba9384d02e5c3d07934e7c6b83b0e6aa941c99"
+        ],
+        "schemas/runtime-config.schema.json": [
+          "de00173bf42103e0f5b1767f5878a96fd1d3d52458e2a83c272230aae0d4ff7b"
+        ],
+        "schemas/snapshot.schema.json": [
+          "81780d08aa4a47c101e221bc2088441eb35326824028a5dd871bba4d32151be8"
+        ],
+        "schemas/task-result.schema.json": [
+          "ca699ee3125f3d67015c29fb362a3d0235e8b2e04af8d55fda34bf941c37988b"
+        ],
+        "schemas/template-schema-map.json": [
+          "7a4f3c8e74e336092de553c677c02552a4a521f4d53698ae1a9ed2066834f619"
+        ],
+        "schemas/work-orders.schema.json": [
+          "787ba407bb3cf4c9078ab9603610d0384b33d05653d050868166380fb3e2a6e8"
+        ],
+        "scripts/agp.py": [
+          "abe0c39dee5d4cdb525e07bc6546ba45a871a5a1b83a4bc5076645c617e8c105"
+        ],
+        "scripts/agp_core.py": [
+          "76dd5a5cec0671b7518d2862eb037ac6a40895901f879a5641f5a4c7f797f148"
+        ],
+        "scripts/bootstrap_runtime.py": [
+          "e2ce85f725ecd099b4a83a18b49b17e58e2f84d648bf11428f42402714900bf2"
+        ],
+        "scripts/cost_manager.py": [
+          "93c01d527d25eef3d3ba7e6560a231bbc62cc82905e09514c24e6abbdefc0a3c"
+        ],
+        "scripts/doc_governance.py": [
+          "4f0be59eac2f89ab524bb21699bdd5c4d7f37f18ec420ce24debd55d35f840ac"
+        ],
+        "scripts/evidence_manager.py": [
+          "60f000ddd84bbafa03e0de4633738f294bd19fb06e10db7cb9dec034aaa0962a"
+        ],
+        "scripts/governance_ops.py": [
+          "c132f4771c30777f2f70bb1072be0da5f0b80c890cf3cf82ff4738c1e1364588"
+        ],
+        "scripts/reporting.py": [
+          "ad7b3e27b6d7e177cc8aa15968af6fa73f579ef31fd2fef52b655edec398fa58"
+        ],
+        "scripts/runtime_engine.py": [
+          "0aa9e0b2938d4150856080cc0e2635d28f9088c4bd692cd9d95508091ba3cda2"
+        ],
+        "scripts/selftest.py": [
+          "4d2c3b1872aeb86baeafd6efd9c1916a0be8a21391037d79425b11f59ba678e1"
+        ],
+        "scripts/snapshot_manager.py": [
+          "1cc436a0fa608043da7665d22690ca4381b84dc57a3c5fc8fbaaf6c3225ac65c"
+        ],
+        "scripts/validate_package.py": [
+          "cd5801abab5afcc429e706ff7ebf8328577807d82d848f6b0d494a0158fb85a7"
+        ],
+        "templates/change-request.json": [
+          "1a548a1676d5391dec841d59cce50d00c5daea257eb19768cd4d1a5f66ca49d4"
+        ],
+        "templates/cost-entry.json": [
+          "ff3720abcd3fd954bcb372f85f436510234cd4e4a41ba6259eace2aac4ff1e84"
+        ],
+        "templates/cost-ledger.csv": [
+          "c878e814721c3634582b67eed1cb0e5219dd014bdb2e99652ca6e4f734dd9aa6"
+        ],
+        "templates/document-registry.json": [
+          "51d036078e9bd5da9c422d8e81f4f2a5cfac04a455dea47bfccca20277459175"
+        ],
+        "templates/evidence-manifest.json": [
+          "74ffa9dce7f8c65654b4b61186fb50dd19458732b9bdef8d32f52abd8808c7aa"
+        ],
+        "templates/plan-handoff.json": [
+          "38642612f1763884c291fa910e7939bbae921e3cd03b7ee492dbddd4123393d2"
+        ],
+        "templates/runtime-config.json": [
+          "b5f4b32be2d09c16daae8b7f6d2d9a36feaaf801447bfbdae0f2bacdb88bb9d3"
+        ],
+        "templates/snapshot.json": [
+          "4768a1d7eeeb6587560fe2e0be4df198687e90cb56b04c8073989e55e88e9c81"
+        ],
+        "templates/task-result.json": [
+          "a5b8a39ddcd17a00f7ed899284e6977289ce412d952154b7e0dfcfbb3c4a0644"
+        ],
+        "templates/work-orders.json": [
+          "374782930175446c594f77c7e1da06fecbead433510630d1acf6972ee0c9d409"
+        ],
+        "tests/test_runtime.py": [
+          "c53f18985c7ce638d0cc66fec3ed3188b717204504711a64a2b56ebc94bac57d"
+        ]
+      }
+    },
+    {
+      "id": "ui-visual-quality",
+      "defaultEnabled": false,
+      "enabledSince": "5.30.0",
+      "surfaces": [
+        "codex",
+        "cursor",
+        "claude-code"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/anti-template-diagnostics.md",
+        "references/direction-and-composition.md",
+        "references/reference-study.md",
+        "references/visual-evidence-loop.md",
+        "references/visual-production.md",
+        "references/existing-ui-refinement.md"
+      ],
+      "legacyFileDigests": {
+        "SKILL.md": [
+          "4984ae73bc8603eebafb5bca0a0dfb21bb274779a784a6cd6f190b52ce55afbc"
+        ]
+      }
+    }
+  ]
+}

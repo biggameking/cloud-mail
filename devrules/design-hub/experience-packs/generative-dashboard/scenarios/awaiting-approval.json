@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "awaiting-approval",
+  "kind": "awaiting-approval",
+  "title": "Guardrailed Generative Dashboard: Awaiting Approval",
+  "surface": "dashboard",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Executing",
+      "component": "metric-grid"
+    },
+    {
+      "state": "awaiting-user",
+      "actor": "agent",
+      "statusText": "Guardrailed Generative Dashboard — Awaiting User",
+      "component": "approval-card"
+    },
+    {
+      "state": "approved",
+      "actor": "system",
+      "statusText": "Guardrailed Generative Dashboard — Approved",
+      "component": "metric-grid",
+      "action": "approve-material-action"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "recordType": "seo-execution-record",
+  "recordId": "seo-docs-example-2026-08",
+  "status": "complete",
+  "project": {
+    "id": "example-site",
+    "candidateId": "example-candidate",
+    "origins": ["https://example.invalid"],
+    "markets": ["US"],
+    "languages": ["en"],
+    "pageFamilies": ["documentation"]
+  },
+  "capabilities": [
+    {
+      "id": "crawl",
+      "kind": "crawl_render",
+      "provider": "project-selected crawler",
+      "effect": "read",
+      "annotations": {
+        "readOnly": true,
+        "destructive": false,
+        "openWorld": true,
+        "paid": false
+      },
+      "connectionStatus": "available",
+      "outputModes": ["structured", "human", "deep_link"],
+      "outputRef": "artifacts/crawl/index.json",
+      "limitations": []
+    },
+    {
+      "id": "directory-submission",
+      "kind": "other",
+      "provider": "project-selected governed product directory",
+      "effect": "external_mutation",
+      "annotations": {
+        "readOnly": false,
+        "destructive": false,
+        "openWorld": true,
+        "paid": false
+      },
+      "connectionStatus": "available",
+      "outputModes": ["structured", "human", "deep_link"],
+      "outputRef": "artifacts/actions/directory-submission.json",
+      "limitations": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "engine-evidence",
+      "tier": 1,
+      "kind": "fact",
+      "source": "official engine property",
+      "surface": "organic search",
+      "market": "US",
+      "language": "en",
+      "checkedAt": "2026-08-16T00:00:00.000Z",
+      "window": "2026-07-16 through 2026-08-15",
+      "artifactRef": "artifacts/search/property.json",
+      "observation": "Query and page export completed.",
+      "coverage": "Owned property export with documented row limits.",
+      "limitations": []
+    },
+    {
+      "id": "product-evidence",
+      "tier": 2,
+      "kind": "fact",
+      "source": "product analytics",
+      "surface": "landing sessions and activation",
+      "market": "US",
+      "language": "en",
+      "checkedAt": "2026-08-16T00:00:00.000Z",
+      "window": "2026-07-16 through 2026-08-15",
+      "artifactRef": "artifacts/analytics/landing.json",
+      "observation": "Landing and activation export completed.",
+      "coverage": "Consented measured sessions.",
+      "limitations": []
+    },
+    {
+      "id": "crawl-evidence",
+      "tier": 3,
+      "kind": "fact",
+      "source": "repository crawl",
+      "surface": "rendered HTML",
+      "market": "US",
+      "language": "en",
+      "checkedAt": "2026-08-16T00:05:00.000Z",
+      "window": "candidate snapshot",
+      "artifactRef": "artifacts/crawl/pages.json",
+      "observation": "Representative canonical pages rendered successfully.",
+      "coverage": "Ten documentation routes.",
+      "limitations": []
+    },
+    {
+      "id": "geo-evidence",
+      "tier": 5,
+      "kind": "estimate",
+      "source": "sampled answer probe",
+      "surface": "generative answer",
+      "market": "US",
+      "language": "en",
+      "checkedAt": "2026-08-16T00:06:00.000Z",
+      "window": "one bounded sample",
+      "artifactRef": "artifacts/geo/sample.json",
+      "observation": "One documentation URL was cited.",
+      "coverage": "One fixed prompt and model version.",
+      "limitations": ["The answer can vary by retrieval, model, time, and location."]
+    },
+    {
+      "id": "directory-quality-evidence",
+      "tier": 3,
+      "kind": "fact",
+      "source": "directory policy and representative public listings",
+      "surface": "product directory eligibility",
+      "market": "US",
+      "language": "en",
+      "checkedAt": "2026-08-16T00:06:00.000Z",
+      "window": "pre-submission inspection",
+      "artifactRef": "artifacts/actions/directory-quality.json",
+      "observation": "The relevant governed directory offers a manual product-listing route without reciprocal requirements.",
+      "coverage": "Policy page, submission route, and representative listing page.",
+      "limitations": []
+    },
+    {
+      "id": "action-evidence",
+      "tier": 3,
+      "kind": "fact",
+      "source": "directory submission receipt",
+      "surface": "product directory form",
+      "market": "US",
+      "language": "en",
+      "checkedAt": "2026-08-16T00:07:00.000Z",
+      "window": "one authorized submission",
+      "artifactRef": "artifacts/actions/directory-submission.json",
+      "observation": "The authorized submission returned a stable receipt.",
+      "coverage": "One product and one directory route.",
+      "limitations": []
+    },
+    {
+      "id": "public-placement-evidence",
+      "tier": 3,
+      "kind": "fact",
+      "source": "public directory page",
+      "surface": "published product listing",
+      "market": "US",
+      "language": "en",
+      "checkedAt": "2026-08-16T00:08:00.000Z",
+      "window": "post-submission verification",
+      "artifactRef": "artifacts/actions/public-placement.json",
+      "observation": "The public listing displays the product link and recorded relationship attributes.",
+      "coverage": "One published listing.",
+      "limitations": []
+    }
+  ],
+  "thresholds": [
+    {
+      "id": "title-diagnostic",
+      "metric": "title length",
+      "value": 60,
+      "sourceType": "provider_default",
+      "sourceRef": "selected crawler documentation checked 2026-08-16",
+      "checkedAt": "2026-08-16T00:00:00.000Z",
+      "enforcement": "diagnostic"
+    }
+  ],
+  "auditRuns": [
+    {
+      "id": "crawl-run-1",
+      "capabilityId": "crawl",
+      "reconciliationKey": "example-site|example-candidate|crawl|docs",
+      "retryPolicy": "resume_local",
+      "state": "completed",
+      "origin": "https://example.invalid",
+      "scope": "ten canonical documentation routes",
+      "pageBudget": 10,
+      "startedAt": "2026-08-16T00:00:00.000Z",
+      "endedAt": "2026-08-16T00:05:00.000Z",
+      "phases": [
+        {
+          "id": "crawl",
+          "state": "completed",
+          "artifactRef": "artifacts/crawl/pages.json"
+        }
+      ],
+      "failure": null,
+      "limitations": [],
+      "resumeDecision": ""
+    }
+  ],
+  "issues": [
+    {
+      "id": "missing-description",
+      "runId": "crawl-run-1",
+      "status": "open",
+      "severity": "medium",
+      "evidenceRefs": ["crawl-evidence"],
+      "affectedUrls": ["https://example.invalid/docs/start"],
+      "assessment": "One canonical route lacks a useful description.",
+      "action": "Add a unique visible-intent description and re-render the route.",
+      "owner": "documentation owner",
+      "verification": ""
+    }
+  ],
+  "opportunityJoins": [
+    {
+      "id": "search-product-join",
+      "searchEvidenceRefs": ["engine-evidence"],
+      "productEvidenceRefs": ["product-evidence"],
+      "canonicalNormalization": "HTTPS host, canonical URL, and trailing-slash normalization.",
+      "timezone": "UTC",
+      "attribution": "Landing-session last non-direct source for directional prioritization.",
+      "matchedRows": 42,
+      "unmatchedRows": 3,
+      "limitations": ["Three search rows lacked a measurable landing-session join."]
+    }
+  ],
+  "geoObservations": [
+    {
+      "id": "geo-observation-1",
+      "promptId": "docs-selection",
+      "userJob": "choose setup documentation",
+      "prompt": "Where is the setup guide for Example?",
+      "market": "US",
+      "language": "en",
+      "surface": "project-selected generative answer surface",
+      "model": "project-selected model",
+      "modelVersion": "2026-08 snapshot",
+      "checkedAt": "2026-08-16T00:06:00.000Z",
+      "brandMention": true,
+      "citations": ["https://example.invalid/docs/start"],
+      "supportedFacts": ["The setup guide exists."],
+      "unsupportedFacts": [],
+      "evidenceRef": "geo-evidence",
+      "comparisonKey": "docs-selection|US|en|selected-surface|selected-model|2026-08",
+      "limitations": ["One bounded sample; not a continuous ranking series."]
+    }
+  ],
+  "externalActions": [
+    {
+      "id": "directory-submission-example",
+      "capabilityId": "directory-submission",
+      "effect": "submission",
+      "target": "directory.example.invalid product listing",
+      "status": "executed",
+      "authorityStatus": "approved",
+      "estimatedCost": 0,
+      "currency": "",
+      "idempotencyKey": "directory.example.invalid|example-product|manual-route",
+      "evidenceRef": "action-evidence",
+      "authorizationReceiptId": "authorization-0123456789abcdef01234567",
+      "attemptId": "attempt-directory-example-001",
+      "performedAt": "2026-08-16T00:07:00.000Z",
+      "outcomeStatus": "published",
+      "placementQuality": {
+        "result": "passed",
+        "audienceRelevance": "pass",
+        "discoveryValue": "pass",
+        "governance": "governed_platform",
+        "paidLinkOffer": "none",
+        "networkQuality": "pass",
+        "termsCompatibility": "manual_only",
+        "reciprocalRequirement": "none",
+        "executionMode": "manual",
+        "checkedAt": "2026-08-16T00:06:00.000Z",
+        "evidenceRefs": ["directory-quality-evidence"]
+      },
+      "publicPlacement": {
+        "url": "https://directory.example.invalid/products/example",
+        "anchorType": "product",
+        "anchor": "Example",
+        "href": "https://example.invalid",
+        "rel": [],
+        "relationship": "organic",
+        "checkedAt": "2026-08-16T00:08:00.000Z",
+        "evidenceRef": "public-placement-evidence"
+      }
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "technical-audit",
+      "status": "pass",
+      "evidenceRefs": ["crawl-evidence"],
+      "limitation": ""
+    },
+    {
+      "id": "first-party-join",
+      "status": "pass",
+      "evidenceRefs": ["engine-evidence", "product-evidence"],
+      "limitation": ""
+    },
+    {
+      "id": "directory-placement",
+      "status": "pass",
+      "evidenceRefs": ["public-placement-evidence"],
+      "limitation": ""
+    }
+  ],
+  "limitations": ["GEO observations remain sampled and directional."],
+  "updatedAt": "2026-08-16T00:10:00.000Z"
+}

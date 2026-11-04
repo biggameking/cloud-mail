@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 3,
+  "description": "Template-owned delivery validation-lane route fragment. Project hooks.local.json may override the same route id.",
+  "hooks": [
+    {
+      "id": "delivery-validation-lanes",
+      "domain": "delivery-governance",
+      "order": 910001,
+      "kind": "workflow",
+      "impactScope": "cross-domain",
+      "impactRationale": "Composes scoped cloud, Git and local-assistance guidance across existing owners without adding a universal local preflight requirement to read-only delivery analysis.",
+      "requires": [],
+      "outputs": [
+        "validated delivery-lane bundle, separate cloud/acceptance/merge/release dispositions, or a parent-bound stacked Draft plan"
+      ],
+      "verification": [
+        "scripts/delivery-validation-lanes-selftest.mjs",
+        "scripts/delivery-validation-lanes-cli-selftest.mjs",
+        "scripts/delivery-validation-lanes-routing-selftest.mjs",
+        "scripts/delivery-validation-lanes-module-selftest.mjs",
+        "scripts/delivery-validation-lanes-intake-selftest.mjs"
+      ],
+      "invocation_policy": "default_standard",
+      "routingPriority": 760,
+      "event": "delivery_lane_cloud_continuation_local_deferral_or_stacked_phase_work",
+      "when": "A delivery packet distinguishes cloud-observable checks from local evidence; a cloud task needs DevSpace assistance or workspace convergence; or a dependent Draft phase must continue without misrepresenting deferred acceptance.",
+      "promptPatterns": [
+        "(?=[\\s\\S]*(?:cloud development|cloud continuation|validation lane|local validation deferred|stacked draft|dependent phase))(?=[\\s\\S]*(?:acceptance|merge|release|runtime|private project|device|local|deferred|continue))",
+        "(?=[\\s\\S]*(?:云端开发|云开发|验收通道|本地验收延期|堆叠 Draft|依赖阶段))(?=[\\s\\S]*(?:验收|合并|发布|运行时|私有项目|真机|本地|延期|继续))",
+        "(?=[\\s\\S]*(?:cloud development|cloud validation|local validation|device validation|private checkout|deferred validation|stacked draft|stacked PR|validation lane))(?=[\\s\\S]*(?:continue|defer|acceptance|merge|runtime|evidence|phase|pull request|PR))",
+        "(?=[\\s\\S]*(?:云开发|云端验收|本地验收|真机验收|私有仓库|延后验收|分层验收|堆叠草稿|堆叠 PR|验证通道))(?=[\\s\\S]*(?:继续|后补|验收|合并|运行时|证据|阶段|拉取请求|PR))",
+        "(?=[\\s\\S]*(?:云开发|cloud (?:GitHub )?development|hosted agent))(?=[\\s\\S]*(?:DevSpace|工作区|worktree|workspace))(?=[\\s\\S]*(?:PR|仓库|repository|repo|apply|应用|清理|cleanup|converge))",
+        "(?=[\\s\\S]*\\bdevrules\\b)(?=[\\s\\S]*(?:apply|应用|升级|更新|update))(?=[\\s\\S]*(?:dirty|unpublished|tag.{0,16}(?:mismatch|不匹配)|未提交|未发布|共享源))"
+      ],
+      "pathPatterns": [
+        "docs/delivery/validation-lanes-status.md",
+        "delivery/changes/*/validation-lanes.json",
+        "modules/delivery-validation-lanes/**",
+        "rules/delivery-validation-lanes.md",
+        "workflows/delivery-validation-lanes.md",
+        "scripts/delivery-validation-lanes*.mjs",
+        "scripts/devrules-lib/delivery/validation-lanes.mjs",
+        "templates/delivery/validation-lanes.template.json",
+        "hooks/hooks.delivery-validation.module.json",
+        "docs/delivery/validation-lanes.md",
+        "scripts/devrules-lib/delivery/validation-lanes-*.mjs",
+        "delivery/validation-lanes/*.json"
+      ],
+      "commandPatterns": [
+        "(?:^|[\\s/\\\\])delivery-validation-lanes(?:\\.mjs)?(?:\\s|$)"
+      ],
+      "read": [
+        { "target": "rules/delivery-validation-lanes.md", "activation": "always" },
+        { "target": "workflows/delivery-validation-lanes.md", "activation": "always" },
+        { "target": "docs/delivery/validation-lanes-status.md", "activation": "always" },
+        { "target": "the current delivery manifest, exact source base/head, parent pull request identity, deferred evidence backlog and protected claims", "activation": "always" },
+        {
+          "target": "workflows/devspace-chatgpt-mcp-setup.md",
+          "activation": "conditional",
+          "condition": { "source": "context", "pattern": "DevSpace|本地|local|device|simulator|signing" },
+          "note": "Before deferring a local-required step, discover and actually use the current DevSpace read-only preflight. A missing tool, connection failure and path rejection are different observations."
+        },
+        {
+          "target": "workflows/cloud-github-development.md",
+          "activation": "conditional",
+          "condition": { "source": "context", "pattern": "云开发|云端开发|cloud (?:GitHub )?development|hosted agent|GitHub\\.(?:create|update)" },
+          "note": "Cloud repository delivery remains PR-first even when local assistance is used."
+        },
+        {
+          "target": "rules/git-topology-minimization.md",
+          "activation": "conditional",
+          "condition": { "source": "context", "pattern": "工作区|分支|worktree|workspace|branch|GitHub|\\bPR\\b" },
+          "note": "Reuse task-owned closeout; loading this rule grants no merge or deletion authority."
+        }
+      ],
+      "run": [
+        "classify each validation by environment and protected claim rather than one generic blocking flag",
+        "validate the lane bundle with node scripts/delivery-validation-lanes.mjs validate --input <bundle.json> --json",
+        "evaluate cloud, acceptance, merge, release, runtime, authority and dependent-phase dispositions independently",
+        "when cloud continuation is authorized, create a parent-bound stacked Draft plan and preserve every deferred local lane",
+        "when a parent head changes, restack the child and rerun affected cloud-observable checks",
+        "before local-required deferral, discover DevSpace and invoke its actual read-only preflight using a verified exact allowed absolute project path; never guess dot, home or a device identity",
+        "keep discovery-unavailable, connection-failed, path-blocked and verified-ready distinct; never substitute a prior-turn HTTP error or installed-app label for current capability evidence",
+        "repair authorized task-owned prerequisites through the existing source/Git owner, then resume the original project goal; reuse active maintenance instead of creating a second PR or queue"
+      ],
+      "workflows": [
+        { "target": "delivery-validation-lanes.md", "activation": "always", "primary": true }
+      ],
+      "activationContract": {
+        "schemaVersion": 1,
+        "requiredSkills": [],
+        "requiredActions": [
+          {
+            "id": "classify-validation-environment-and-claims",
+            "description": "Identify the exact environment, evidence, protected claims and owner for every validation; attempt the available DevSpace read-only local preflight before local-required deferral.",
+            "requiredAt": "activation"
+          },
+          {
+            "id": "separate-cloud-continuation-from-final-acceptance",
+            "description": "Do not allow an unavailable local environment to block source development unless it is explicitly a source-contract dependency.",
+            "requiredAt": "before_completion"
+          },
+          {
+            "id": "preserve-stacked-parent-identity",
+            "description": "A dependent Draft phase must bind the exact parent PR, branch and head and restack whenever that head changes.",
+            "requiredAt": "before_completion"
+          }
+        ],
+        "requiredEvidence": [
+          {
+            "id": "delivery-validation-lanes-disposition",
+            "description": "A validated bundle and deterministic evaluation showing independent blockers for cloud development, acceptance, merge, release and dependent phases.",
+            "requiredAt": "before_completion"
+          }
+        ]
+      },
+      "ownership": "shared",
+      "governs": "agent",
+      "activation": "conditional",
+      "enforcement": "gate",
+      "maturity": "experimental",
+      "decision_owner": "project",
+      "side_effects": "none"
+    }
+  ]
+}

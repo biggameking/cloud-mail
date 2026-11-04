@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devrules.local/schemas/ui-visual-production.schema.json",
+  "title": "UI visual production decision; semantic and artifact checks are enforced by the UI owner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "stage",
+    "intent",
+    "brief",
+    "regions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "stage": {
+      "enum": [
+        "sample",
+        "integration"
+      ]
+    },
+    "intent": {
+      "enum": [
+        "delivery",
+        "technical-prototype"
+      ]
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prototypeAuthority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prototypeExit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revisionReason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "surfaceId",
+          "role",
+          "visualDemand",
+          "appearance",
+          "behavior",
+          "route",
+          "reason",
+          "tool",
+          "capability",
+          "provenance",
+          "placeholder",
+          "acceptance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "surfaceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "core-asset",
+              "interface"
+            ]
+          },
+          "visualDemand": {
+            "enum": [
+              "simple",
+              "complex"
+            ]
+          },
+          "appearance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "behavior": {
+            "enum": [
+              "static",
+              "timeline",
+              "spatial-interactive"
+            ]
+          },
+          "route": {
+            "enum": [
+              "existing-asset",
+              "generated-image",
+              "offline-3d",
+              "realtime-3d",
+              "native-geometry"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "enum": [
+              "available",
+              "unavailable",
+              "unverified"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "placeholder": {
+            "type": "boolean"
+          },
+          "acceptance": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "sample": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

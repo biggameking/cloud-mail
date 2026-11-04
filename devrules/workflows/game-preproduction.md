@@ -31,10 +31,10 @@ Run for a new game, a major direction reset, or before moving from exploration i
 1. Write the player promise, target player, core loop, design pillars, and explicit non-goals.
 2. Identify the few assumptions that could invalidate the project: fun, clarity, content cost, technical feasibility, performance, or market fit.
 3. Rank assumptions by uncertainty multiplied by impact.
-4. Define time-boxed prototypes that isolate the highest risks without production polish.
+4. Plan the smallest integrated playable loop: player input, rules, feedback, a representative scenario, an outcome and restart. Add a bounded technical probe only when a concrete uncertainty prevents that loop; name its decision and same-phase integration checkpoint. Do not make a sequence of disconnected technical prototypes the default product milestone.
 5. Set target platforms, input, accessibility, localization, hardware, performance, save, and distribution constraints.
 6. Estimate content throughput using representative samples; distinguish recurring content cost from one-time system cost.
-7. Define stages and evidence-based entry/exit gates. Reserve production for risks already reduced enough to justify durable implementation.
+7. Define stages and evidence-based entry/exit gates against actual maturity. Use runtime/Agent playthroughs for observable behavior; retain real-player enjoyment and market questions for explicit research after a relevant playable build exists. Unknown subjective results do not prohibit reversible implementation of that build.
 8. Build a capacity-aware milestone plan with contingency and explicit cuts.
 9. Review go, revise, or stop. Record the decision in the canonical registry.
 
@@ -51,6 +51,7 @@ Run for a new game, a major direction reset, or before moving from exploration i
 - The core loop can be stated as player actions and feedback, not feature nouns.
 - Each pillar has observable evidence and each non-goal blocks foreseeable scope growth.
 - Top risks have bounded experiments and decision thresholds.
+- Prototype, recruitment and approval requirements are admitted only for the question and stage they actually protect. Apply the inherited-plan reconciliation in `product-development-lifecycle.md` during project adaptation.
 - The first production stage fits declared capacity with contingency.
 - Platform and content constraints are explicit enough to influence architecture.
 

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "retryable-error",
+  "kind": "retryable-error",
+  "title": "Artifact Studio: Retryable Error",
+  "surface": "studio",
+  "synthetic": true,
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "state": "executing",
+      "actor": "system",
+      "statusText": "Artifact Studio — Executing",
+      "component": "artifact-canvas"
+    },
+    {
+      "state": "failed",
+      "actor": "agent",
+      "statusText": "Artifact Studio — Failed",
+      "component": "artifact-canvas",
+      "action": "retry"
+    },
+    {
+      "state": "queued",
+      "actor": "system",
+      "statusText": "Artifact Studio — Queued",
+      "component": "artifact-canvas"
+    }
+  ]
+}
