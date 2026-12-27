@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27",
+  "profile": {
+    "kind": "product",
+    "archetype": "web-app",
+    "tier": "l",
+    "engine": null,
+    "multiSurface": false,
+    "surfaces": [],
+    "exempt": false
+  },
+  "coldStart": {
+    "ready": true,
+    "readOrder": [
+      "devrules/memory/project-truth.md",
+      "docs/README.md",
+      "docs/handoff/LATEST.md"
+    ],
+    "commands": [],
+    "estimatedTokens": 5484,
+    "entryBytes": 21935
+  },
+  "layers": {
+    "L0": [
+      "docs/README.md"
+    ],
+    "L1": [
+      "docs/prd/PRD.md"
+    ],
+    "L2": [],
+    "L3": [
+      "docs/execution-plan/roadmap.md",
+      "docs/handoff/LATEST.md"
+    ],
+    "L4": [
+      "docs/ACCEPTANCE.md",
+      "docs/AI_MAIL_AGENT_ACCEPTANCE.md",
+      "docs/AI_MAIL_AGENT_PLAN.md",
+      "docs/AI_MAIL_AGENT_RUNBOOK.md",
+      "docs/archive/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION.md",
+      "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/01-architecture-and-requirements.md",
+      "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/02-data-api-and-backend.md",
+      "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/03-frontend-security-and-deploy.md",
+      "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/04-sprints-testing-and-ops.md",
+      "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/index.md",
+      "docs/DEPLOYMENT_RUNBOOK.md",
+      "docs/SECURITY_AUDIT.md",
+      "docs/spark/SPARK_PLAN.md",
+      "docs/UPSTREAM_BASE.md"
+    ]
+  },
+  "documents": [
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 5163,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/AI_MAIL_AGENT_ACCEPTANCE.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 20157,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/AI_MAIL_AGENT_PLAN.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 41290,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/AI_MAIL_AGENT_RUNBOOK.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 8779,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/archive/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION.md",
+      "layer": "L4",
+      "docId": "DOMAIN-MAIL-CUSTOM-IMPL-ARCHIVE",
+      "status": "Superseded",
+      "owner": null,
+      "updated": "2026-12-27",
+      "docRole": null,
+      "bytes": 74557,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/01-architecture-and-requirements.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 29025,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/02-data-api-and-backend.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 15525,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/03-frontend-security-and-deploy.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 15095,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/04-sprints-testing-and-ops.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 14899,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/index.md",
+      "layer": "L4",
+      "docId": "DOMAIN-MAIL-CUSTOM-IMPL-INDEX",
+      "status": "Active",
+      "owner": "engineering",
+      "updated": "2026-12-27",
+      "docRole": "reference",
+      "bytes": 969,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/DEPLOYMENT_RUNBOOK.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 4479,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/execution-plan/roadmap.md",
+      "layer": "L3",
+      "docId": "DOMAIN-MAIL-ROADMAP",
+      "status": "Active",
+      "owner": "engineering",
+      "updated": "2026-12-27",
+      "docRole": "execution-plan",
+      "bytes": 2552,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/handoff/LATEST.md",
+      "layer": "L3",
+      "docId": "HANDOFF-LATEST",
+      "status": "Active",
+      "owner": "antigravity",
+      "updated": "2026-12-27",
+      "docRole": "handoff",
+      "bytes": 1991,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/prd/PRD.md",
+      "layer": "L1",
+      "docId": "DOMAIN-MAIL-PRD",
+      "status": "Active",
+      "owner": "engineering",
+      "updated": "2026-12-27",
+      "docRole": "prd",
+      "bytes": 1482,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/README.md",
+      "layer": "L0",
+      "docId": "DOMAIN-MAIL-DOCS-README",
+      "status": "Active",
+      "owner": "engineering",
+      "updated": "2026-12-27",
+      "docRole": "navigation",
+      "bytes": 2069,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/SECURITY_AUDIT.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 3033,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/spark/SPARK_PLAN.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 2563,
+      "dependsOn": []
+    },
+    {
+      "path": "docs/UPSTREAM_BASE.md",
+      "layer": "L4",
+      "docId": null,
+      "status": null,
+      "owner": null,
+      "updated": null,
+      "docRole": null,
+      "bytes": 481,
+      "dependsOn": []
+    }
+  ]
+}

@@ -1,4 +1,13 @@
 ---
+doc_id: DOMAIN-MAIL-CUSTOM-IMPL-ARCHIVE
+status: Superseded
+superseded_by: docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/index.md
+updated: 2026-12-27
+---
+
+> **Superseded**: Sharded into [docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/index.md](../CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/index.md) to comply with the 60 KB active-doc budget.
+
+---
 title: "Cloud Mail 自定义域名邮箱实施与二次开发说明书"
 subtitle: "需求说明（PRD）· 技术设计 · Cloudflare 部署手册"
 author: "适用仓库：maillab/cloud-mail"

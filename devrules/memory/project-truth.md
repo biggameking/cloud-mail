@@ -11,19 +11,20 @@ This is the compact, project-local source of truth for durable user requirements
 
 ## Active Snapshot
 
-- Current outcome:
-- Intended users:
-- Durable preferences:
-- External facts and causal constraints:
-- Current project reality:
-- Active non-goals:
-- Highest-priority gaps:
-- Last reconciled: 2026-07-31
+- Current outcome: Cloudflare Workers (`mail-worker`) + Vue 3 (`mail-vue`) custom-domain mail platform with AI Mail Agent (`ai_digest`, daily triage, Telegram/Resend delivery) deployed and undergoing remediation/acceptance on branch `codex/ai-mail-agent`.
+- Intended users: Domain mail operator (`cloudmail.echoec.com`) and AI agent mailbox consumers.
+- Durable preferences: Upstream is `maillab/cloud-mail.git` (`origin` — NEVER push); personal fork/remote is `publish` (`biggameking/cloud-mail.git`). Keep `mail-worker` Vitest + Wrangler checks passing before any deploy.
+- External facts and causal constraints: `mail-worker` runs on Cloudflare Workers + D1 (`drizzle-orm`) + R2 (`@aws-sdk/client-s3`) + Resend; `mail-vue` is Vue 3.5 + Element Plus + Pinia + Vite 8.
+- Current project reality: Recent commits (`53e746c`, `4eafa41`, `5ab88cc`) cleared AI mail dependency vulnerabilities and recorded remediation/acceptance; `598847f` preserved working-tree cleanup.
+- Active non-goals: Upstream PRs to `maillab/cloud-mail.git` or committing Cloudflare/Resend/Telegram secrets.
+- Highest-priority gaps: Re-verify `mail-worker` `npm test` (Vitest) and `mail-vue` `npm run build` after `598847f`, and complete any remaining AI Mail Agent acceptance gates in `docs/AI_MAIL_AGENT_ACCEPTANCE.md`.
+- Last reconciled: 2026-12-27
 
 ## Truth Ledger
 
 <!-- DEVRULES:PROJECT-TRUTH-LEDGER-START -->
-_No reconciled truth claims yet._
+- [2026-12-27] [remote-boundary] `origin` points to 3rd-party `maillab/cloud-mail.git` (read-only/no-push); `publish` points to `biggameking/cloud-mail.git`.
+- [2026-12-27] [doc-sharding] Monolithic custom-domain implementation spec (74 KB) was sharded into `docs/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION/index.md` + 4 parts and archived at `docs/archive/CUSTOM_DOMAIN_MAIL_IMPLEMENTATION.md`.
 <!-- DEVRULES:PROJECT-TRUTH-LEDGER-END -->
 
 ## Historical Candidate Inbox
